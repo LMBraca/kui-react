@@ -26,6 +26,16 @@
       "import": "./dist/common.mjs",
       "require": "./dist/common.js"
     },
+    "./next": {
+      "types": "./dist/next.d.ts",
+      "import": "./dist/next.mjs",
+      "require": "./dist/next.js"
+    },
+    "./chart": {
+      "types": "./dist/chart.d.ts",
+      "import": "./dist/chart.mjs",
+      "require": "./dist/chart.js"
+    },
     "./styles": "./styles/index.css"
   },
   "files": [
@@ -60,6 +70,7 @@
     "debt:check": "node scripts/debt-ratchet.mjs",
     "check:circular": "madge --circular --extensions ts,tsx --ts-config tsconfig.json modules libs",
     "check:cross-vertical": "node scripts/check-cross-vertical-imports.mjs",
+    "check:next-free": "node scripts/check-next-free.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:visual": "playwright test",
@@ -77,6 +88,9 @@
     "tailwindcss": "^4"
   },
   "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    },
     "tailwindcss": {
       "optional": true
     },
@@ -99,9 +113,6 @@
       "optional": true
     },
     "zod": {
-      "optional": true
-    },
-    "react-hook-form": {
       "optional": true
     },
     "@hookform/resolvers": {
@@ -127,6 +138,7 @@
     "qrcode": "^1.5.4",
     "quill": "^2.0.3",
     "react-chartjs-2": "^5.3.1",
+    "react-hook-form": "^7.92.0",
     "react-leaflet": "^5.0.0",
     "tailwind-merge": "^3.7.2",
     "zod": "^4.6.7",
@@ -161,7 +173,6 @@
     "puppeteer": "^25.19.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-hook-form": "^7.92.0",
     "tailwindcss": "^4",
     "tsup": "^8.5.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",

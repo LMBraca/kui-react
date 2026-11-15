@@ -1948,7 +1948,7 @@
       "category": "Organism",
       "filePath": "modules/ui/Overlays/Drawer/index.tsx",
       "abbr": "Da",
-      "description": "Side panel sliding in from the screen edge. Left / right placement with focus management and Escape close. Body scroll is locked while open via the shared Overlays useScrollLock hook (iOS rubber-band safe). closeOnRouteChange closes it when the Next.js pathname changes while open, as the AppShell mobile sidebar does.",
+      "description": "Side panel sliding in from the screen edge. Left / right placement with focus management and Escape close. Body scroll is locked while open via the shared Overlays useScrollLock hook (iOS rubber-band safe). closeOnRouteChange closes it when the pathname changes while open (RouteProvider at the app root; NextRouteAdapter in Next.js), as the AppShell mobile sidebar does.",
       "status": "stable",
       "since": "2025-02",
       "designTokens": [

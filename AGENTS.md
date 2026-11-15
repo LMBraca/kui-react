@@ -554,6 +554,12 @@ Always use `cn()` when building className strings. Never concatenate strings dir
 10. **Spread `...rest`** — pass remaining HTML attributes to the root element.
 11. **No business logic in `ui/`** — data fetching, routing, and external calls belong in `app/` or `domain/`.
 12. **Right to left**: logical sides only (`ms-`/`me-`, `ps-`/`pe-`, `inset-s-`/`inset-e-`, `text-start`/`text-end`, `border-s`/`border-e`, `rounded-s`/`rounded-e`), never `ml-`/`pl-`/`left-`/`text-left`/`border-l` (`npm run audit:rtl`, `npm run fix:rtl`). A slide (`translate-x-*`) gets its `rtl:` partner; horizontal arrow keys swap under RTL (`isRtlElement`); a drawn surface that never mirrors (chart, code, media timeline, canvas, map) carries `dir="ltr"`. `left`/`right` props mean the start/end side. Direction icons flip by themselves (base CSS); `kui-no-flip` opts out.
+13. **No Next imports in package entries** — `./ui`, `./app` and `./chart` must not reach `next` or `next/*`
+    (`npm run check:next-free`, blocking in CI). Read the pathname and the client-side link through
+    `libs/hooks/routeContext.tsx` (`useRoutePathname`, and `RouteAnchor` for links: rendering `useRouteLink()`
+    as JSX trips the React Compiler lint). Next-only code goes in
+    `libs/adapters/next.tsx`, the `./next` entry, whose `NextRouteAdapter` the showcase mounts in `app/layout.tsx`.
+    Lazy loading uses `clientOnly` in `modules/ui/lazy.tsx`, not `next/dynamic`.
 
 ---
 
