@@ -245,6 +245,18 @@ export {
 } from './mgmt';
 export type { DeviceManagementPanelProps, MgmtAdapter, MgmtMessages, MgmtMessagesInput, MgmtView, MgmtStatus, MgmtJob, MgmtLogPage, MgmtDiag } from './mgmt';
 
+// ── Edge (next-boilerplate phase 88, D88-33/D88-34): a unit attached to a site Edge and detached again, each move a trial with a window ──
+export {
+  EdgeConnectionBadge, AttachToEdgeDialog, DetachFromEdgeDialog, EdgeMoveProgress, EdgeUnitsTable, EdgeAttachAction, useEdgeAttach,
+  EdgeTextProvider, EdgeApiError, isEdgeApiError, createDemoEdgeAdapter, demoEdgeUnitRows, DEMO_EDGES,
+  EDGE_MESSAGES, mergeEdgeMessages, flattenEdgeMessages, edgeMessagesFrom, EDGE_DEFAULT_PORT, EDGE_CONFIRM_WINDOW_S, isValidHost, parsePort,
+} from './edge';
+export type {
+  EdgeConnectionBadgeProps, AttachToEdgeDialogProps, DetachFromEdgeDialogProps, EdgeMoveProgressProps, EdgeUnitsTableProps, EdgeAttachActionProps,
+  UseEdgeAttach, UseEdgeAttachOptions, EdgeAdapter, EdgeMessages, EdgeMessagesInput, EdgeLink, EdgeSummary, EdgeMove, EdgeMoveState,
+  EdgeMoveDirection, EdgeUnitState, EdgeAttachInput, EdgeUnitRow, EdgeUnitRowState, DemoEdgeOptions,
+} from './edge';
+
 // ── Rate limits (next-boilerplate iot-gateway 06 §6.4, W8G-6): the device page's "Rate limits" header button and drawer (read-only) ──────
 export {
   DeviceRateLimitsAction, DeviceRateLimitsPanel, limitText, createDemoRateLimitsAdapter, DEMO_RATE_LIMITS,

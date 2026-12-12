@@ -647,6 +647,12 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'iot-settings-baselines-view',      title: 'BaselinesView',             category: 'Domain', abbr: 'BV', since: '2026-11' },
       { id: 'iot-settings-jobs-view',           title: 'JobsView',                  category: 'Domain', abbr: 'JV', since: '2026-11' },
       { id: 'iot-settings-job-detail-view',     title: 'JobDetailView',             category: 'Domain', abbr: 'JD', since: '2026-11' },
+      { id: 'iot-edge-connection-badge',        title: 'EdgeConnectionBadge',       category: 'Domain', abbr: 'EB', since: '2026-12' },
+      { id: 'iot-attach-to-edge-dialog',        title: 'AttachToEdgeDialog',        category: 'Domain', abbr: 'EJ', since: '2026-12' },
+      { id: 'iot-edge-move-progress',           title: 'EdgeMoveProgress',          category: 'Domain', abbr: 'EM', since: '2026-12' },
+      { id: 'iot-edge-units-table',             title: 'EdgeUnitsTable',            category: 'Domain', abbr: 'EU', since: '2026-12' },
+      { id: 'iot-detach-from-edge-dialog',      title: 'DetachFromEdgeDialog',      category: 'Domain', abbr: 'EX', since: '2026-12' },
+      { id: 'iot-edge-attach-action',           title: 'EdgeAttachAction',          category: 'Domain', abbr: 'EK', since: '2026-12' },
     ],
   },
   {

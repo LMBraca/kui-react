@@ -3,7 +3,7 @@
   "name": "kui-react",
   "version": "0.1.0",
   "registryVersion": "1.0.0",
-  "generatedAt": "2026-12-06T15:27:45.241Z",
+  "generatedAt": "2026-12-12T20:35:42.761Z",
   "description": "Machine-readable catalog of every component, theme, design token, and convention in the kui-react library. Consume this from an AI assistant to know what exists, where it lives, and how to use it.",
   "layers": {
     "ui": "modules/ui/ — Primitive, locally-stateful components (atoms + molecules). No business logic. Every file starts with 'use client' and imports cn from @/libs/utils/cn.",
@@ -3010,6 +3010,89 @@
       ]
     },
     {
+      "id": "restricted-mark",
+      "name": "RestrictedMark",
+      "layer": "ui",
+      "category": "Atom",
+      "filePath": "modules/ui/RestrictedMark.tsx",
+      "abbr": "Rm",
+      "description": "A lock that marks something only some people may see: overlay on the corner of a picture or cover (a docs section card), or inline after a title (a forum, a doc in a menu). Its label is the tooltip and what a screen reader hears.",
+      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faLock } from '@fortawesome/free-solid-svg-icons';\n\n// A lock that marks something only some people may see (a doc section for partners, a members-only forum).\n// 'overlay' sits on the top-right corner of a picture or cover (its parent must be `relative`); 'inline' follows a\n// title. The label is what a screen reader hears and the tooltip shows, e.g. \"Only for partners\". It marks\n// visibility, not a closed topic: TopicStatusBadge's \"locked\" means no more replies.\n\ntype RestrictedMarkProps = {\n  /** What the lock means, e.g. \"Only for partners\". Read by screen readers and shown as the tooltip. */\n  label?: string;\n  /** 'overlay' (on a picture) or 'inline' (after a title). Default 'inline'. */\n  variant?: 'overlay' | 'inline';\n  /** Overlay only: also print the label beside the lock. Default false (the lock alone). */\n  showLabel?: boolean;\n  className?: string;\n};\n\nexport function RestrictedMark({ label = 'Restricted', variant = 'inline', showLabel = false, className }: RestrictedMarkProps) {\n  if (variant === 'overlay') {\n    return (\n      <span\n        title={label}\n        className={cn(\n          'absolute right-3 top-3 z-[1] inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-base/90 text-text-primary shadow-sm backdrop-blur-sm',\n          showLabel ? 'h-8 px-3 text-xs font-semibold' : 'h-8 w-8 justify-center',\n          className\n        )}\n      >\n        <FontAwesomeIcon icon={faLock} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n        {showLabel ? <span>{label}</span> : <span className=\"sr-only\">{label}</span>}\n      </span>\n    );\n  }\n  return (\n    <span title={label} className={cn('inline-flex shrink-0 items-center text-text-secondary', className)}>\n      <FontAwesomeIcon icon={faLock} className=\"h-3 w-3\" aria-hidden=\"true\" />\n      <span className=\"sr-only\">{label}</span>\n    </span>\n  );\n}\n",
+      "variants": [
+        {
+          "title": "Overlay on a cover",
+          "code": "<div className=\"relative aspect-video\">\n  <img src={cover} alt=\"\" className=\"h-full w-full object-cover\" />\n  <RestrictedMark variant=\"overlay\" label=\"Only for partners\" />\n</div>"
+        },
+        {
+          "title": "Overlay with its label",
+          "code": "<RestrictedMark variant=\"overlay\" label=\"Partners\" showLabel />"
+        },
+        {
+          "title": "Inline after a title",
+          "code": "<a href=\"/docs/remote-control/pairing/\">Pairing <RestrictedMark label=\"Only for partners\" /></a>"
+        }
+      ],
+      "status": "stable",
+      "designTokens": [
+        "--border",
+        "--primary",
+        "--secondary",
+        "--surface-base",
+        "--text-primary",
+        "--text-secondary"
+      ]
+    },
+    {
+      "id": "code-block",
+      "name": "CodeBlock",
+      "layer": "ui",
+      "category": "Molecule",
+      "filePath": "modules/ui/CodeBlock/CodeBlock.tsx",
+      "abbr": "Cb",
+      "description": "Read-only code with syntax colours on a dark panel: docs examples, API requests and responses. Copy button on hover, optional title bar (a file name) with the language. ts/js, json, bash, python, php, yaml, sql, css and html; other languages show plain. The tokenizer has no dependency and is shared rule for rule with the WordPress docs plugin.",
+      "source": "'use client';\nimport { useMemo, useState } from 'react';\nimport { cn } from '@/libs/utils/cn';\nimport { tokenize } from './highlight';\n\n// Read-only code with syntax colours (a docs example, an API response). A dark panel in both themes, a Copy button\n// that shows on hover or focus, an optional title bar (a file name) with the language. Colours come from the\n// `.kui-tok-*` classes in app/globals.css; the tokenizer (./highlight) is shared, rule for rule, with\n// kui-wordpress-saas (kui-saas-core CodeHighlight) so WordPress docs look the same.\n// Languages: ts/js, json, bash, python, php, yaml, sql, css, html/xml; anything else is shown plain.\n\ntype CodeBlockProps = {\n  code: string;\n  /** e.g. 'ts', 'json', 'bash'; unknown or empty = plain text */\n  language?: string;\n  /** a title bar above the code, e.g. a file name */\n  title?: string;\n  /** show the Copy button (default true) */\n  copyable?: boolean;\n  className?: string;\n};\n\nexport function CodeBlock({ code, language, title, copyable = true, className }: CodeBlockProps) {\n  const tokens = useMemo(() => tokenize(code, language), [code, language]);\n  const [copied, setCopied] = useState(false);\n\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(code);\n      setCopied(true);\n      setTimeout(() => setCopied(false), 1500);\n    } catch {\n      /* clipboard refused: nothing to do */\n    }\n  }\n\n  const button = copyable ? (\n    <button\n      type=\"button\"\n      onClick={copy}\n      aria-label={copied ? 'Copied' : 'Copy code'}\n      className={cn(\n        'kui-code__copy rounded-md border border-white/20 bg-white/[0.08] px-2 py-[0.1875rem] text-[0.6875rem] font-semibold leading-[1.4] text-[#e5e7eb] transition-opacity duration-150',\n        'focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',\n        title ? 'opacity-100' : 'absolute end-2 top-2 opacity-0 group-hover:opacity-100'\n      )}\n    >\n      {copied ? 'Copied' : 'Copy'}\n    </button>\n  ) : null;\n\n  return (\n    <div className={cn('kui-code group relative mb-5 overflow-hidden rounded-[0.625rem] border border-border bg-[#0b1020] text-[#e5e7eb]', className)}>\n      {title && (\n        <div className=\"flex items-center justify-between gap-3 border-b border-white/10 px-[1.125rem] py-1.5 text-xs text-[#9ca3af]\">\n          <span className=\"truncate font-mono\">{title}</span>\n          <span className=\"flex items-center gap-2\">\n            {language && <span className=\"uppercase tracking-wide\">{language}</span>}\n            {button}\n          </span>\n        </div>\n      )}\n      <pre className=\"m-0 overflow-x-auto px-[1.125rem] py-4 font-mono text-[0.8125rem] leading-[1.6]\" data-language={language || undefined}>\n        <code>\n          {tokens.map((t, i) => (t.type ? <span key={i} className={cn(`kui-tok-${t.type}`)}>{t.text}</span> : t.text))}\n        </code>\n      </pre>\n      {!title && button}\n    </div>\n  );\n}\n",
+      "variants": [
+        {
+          "title": "TypeScript",
+          "code": "<CodeBlock language=\"ts\" code={source} />"
+        },
+        {
+          "title": "With a title bar",
+          "code": "<CodeBlock language=\"bash\" title=\"install.sh\" code={script} />"
+        },
+        {
+          "title": "JSON response",
+          "code": "<CodeBlock language=\"json\" code={JSON.stringify(reply, null, 2)} />"
+        }
+      ],
+      "status": "stable",
+      "designTokens": [
+        "--border",
+        "--border-focus"
+      ]
+    },
+    {
+      "id": "code-tabs",
+      "name": "CodeTabs",
+      "layer": "ui",
+      "category": "Molecule",
+      "filePath": "modules/ui/CodeBlock/CodeTabs.tsx",
+      "abbr": "Ct",
+      "description": "The same example in several languages, one at a time, on the CodeBlock panel: language tabs in the title bar, Copy for the shown one. The choice is remembered (localStorage) and every CodeTabs on the page follows it, so a reader picks a language once. Keyboard: the tablist pattern (arrows, Home, End).",
+      "source": "'use client';\nimport { useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';\nimport { cn } from '@/libs/utils/cn';\nimport { tokenize } from './highlight';\n\n// The same example in several languages (C | Python | Go), one at a time, on CodeBlock's dark panel: the tabs sit in\n// its title bar, the Copy button copies the shown one. The choice is remembered (localStorage `syncKey`) and every\n// CodeTabs on the page with that language follows it (a `kui-code-lang` window event), so a reader picks a language\n// once. Keyboard: the tablist pattern (arrow keys, Home, End). Shares the tokenizer and colours with CodeBlock.\n\nexport type CodeTab = {\n  /** tokenizer language, e.g. 'c', 'python', 'go'; also the key the choice is remembered by */\n  language: string;\n  /** the tab's text (default: the language) */\n  label?: string;\n  code: string;\n};\n\ntype CodeTabsProps = {\n  tabs: CodeTab[];\n  /** storage key and event scope of the remembered language (default 'kui-code-lang'); '' = not remembered */\n  syncKey?: string;\n  /** show the Copy button (default true) */\n  copyable?: boolean;\n  className?: string;\n};\n\nconst EVENT = 'kui-code-lang';\n\nfunction subscribe(onChange: () => void) {\n  window.addEventListener(EVENT, onChange);\n  window.addEventListener('storage', onChange);\n  return () => {\n    window.removeEventListener(EVENT, onChange);\n    window.removeEventListener('storage', onChange);\n  };\n}\n\nfunction read(key: string): string | null {\n  try {\n    return key ? window.localStorage.getItem(key) : null;\n  } catch {\n    return null; // storage blocked\n  }\n}\n\nexport function CodeTabs({ tabs, syncKey = 'kui-code-lang', copyable = true, className }: CodeTabsProps) {\n  const base = useId();\n  const remembered = useSyncExternalStore(subscribe, () => read(syncKey), () => null);\n  const [local, setLocal] = useState<string | null>(null);\n  const [copied, setCopied] = useState(false);\n  const refs = useRef<(HTMLButtonElement | null)[]>([]);\n\n  const indexOf = (lang: string | null) => (lang ? tabs.findIndex((t) => t.language === lang) : -1);\n  // the page-wide remembered language wins; this group's own click when storage is off or the language is not here\n  const found = indexOf(remembered) >= 0 ? indexOf(remembered) : indexOf(local);\n  const active = found >= 0 ? found : 0;\n\n  function choose(i: number, focus = false) {\n    const language = tabs[i]?.language ?? null;\n    setLocal(language);\n    if (focus) refs.current[i]?.focus();\n    if (!syncKey || !language) return;\n    try {\n      window.localStorage.setItem(syncKey, language);\n    } catch {\n      /* storage blocked: this group still switches */\n    }\n    window.dispatchEvent(new CustomEvent(EVENT, { detail: { key: syncKey, language } }));\n  }\n\n  function onKey(e: KeyboardEvent<HTMLButtonElement>, i: number) {\n    const n = tabs.length;\n    const to = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;\n    if (to < 0) return;\n    e.preventDefault();\n    choose(to, true);\n  }\n\n  const current = tabs[active];\n  const tokens = useMemo(() => (current ? tokenize(current.code, current.language) : []), [current]);\n  if (!current) return null;\n\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(current.code);\n      setCopied(true);\n      setTimeout(() => setCopied(false), 1500);\n    } catch {\n      /* clipboard refused */\n    }\n  }\n\n  return (\n    <div className={cn('kui-code group relative mb-5 overflow-hidden rounded-[0.625rem] border border-border bg-[#0b1020] text-[#e5e7eb]', className)}>\n      <div className=\"flex items-center justify-between gap-3 border-b border-white/10 px-[1.125rem] py-1.5 text-xs text-[#9ca3af]\">\n        <div role=\"tablist\" aria-label=\"Language\" className=\"-ms-2 flex flex-wrap items-center gap-1\">\n          {tabs.map((t, i) => (\n            <button\n              key={t.language + i}\n              ref={(el) => {\n                refs.current[i] = el;\n              }}\n              type=\"button\"\n              role=\"tab\"\n              id={`${base}-tab-${i}`}\n              aria-selected={i === active}\n              aria-controls={`${base}-panel`}\n              tabIndex={i === active ? 0 : -1}\n              onClick={() => choose(i)}\n              onKeyDown={(e) => onKey(e, i)}\n              className={cn(\n                'rounded-md px-2 py-0.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',\n                i === active ? 'bg-white/10 text-[#e5e7eb]' : 'hover:text-[#e5e7eb]'\n              )}\n            >\n              {t.label ?? t.language}\n            </button>\n          ))}\n        </div>\n        {copyable && (\n          <button\n            type=\"button\"\n            onClick={copy}\n            aria-label={copied ? 'Copied' : 'Copy code'}\n            className=\"kui-code__copy rounded-md border border-white/20 bg-white/[0.08] px-2 py-[0.1875rem] text-[0.6875rem] font-semibold leading-[1.4] text-[#e5e7eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus\"\n          >\n            {copied ? 'Copied' : 'Copy'}\n          </button>\n        )}\n      </div>\n      <pre\n        id={`${base}-panel`}\n        role=\"tabpanel\"\n        aria-labelledby={`${base}-tab-${active}`}\n        tabIndex={0}\n        className=\"m-0 overflow-x-auto px-[1.125rem] py-4 font-mono text-[0.8125rem] leading-[1.6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus\"\n        data-language={current.language}\n      >\n        <code>\n          {tokens.map((t, i) => (t.type ? <span key={i} className={cn(`kui-tok-${t.type}`)}>{t.text}</span> : t.text))}\n        </code>\n      </pre>\n    </div>\n  );\n}\n",
+      "variants": [
+        {
+          "title": "C | Python | Go",
+          "code": "<CodeTabs tabs={[{ language: 'c', label: 'C', code: c }, { language: 'python', label: 'Python', code: py }, { language: 'go', label: 'Go', code: go }]} />"
+        }
+      ],
+      "status": "stable",
+      "designTokens": [
+        "--border",
+        "--border-focus"
+      ]
+    },
+    {
       "id": "share-bar",
       "name": "ShareBar",
       "layer": "ui",
@@ -3697,6 +3780,24 @@
       ],
       "status": "stable",
       "since": "2026-10",
+      "designTokens": []
+    },
+    {
+      "id": "assistant-ask-box",
+      "name": "AssistantAskBox",
+      "layer": "ui",
+      "category": "Organism",
+      "filePath": "modules/ui/AssistantLauncher/AssistantAskBox.tsx",
+      "abbr": "Ax",
+      "description": "The assistant's composer on the page itself: a large box where a visitor describes the problem in plain words, with example questions that fill it. Sending calls `onAsk` with the text; the page hands it to its AssistantLauncher, which answers in the panel, so consent, limits and the quote flow stay in one place. Enter sends, Shift+Enter breaks the line; every string from `messages`.",
+      "source": "<AssistantAskBox onAsk={(text) => { setOpen(true); ask(text); }} examples={examples} note=\"Our team sees the suggestion too.\" />",
+      "variants": [
+        {
+          "title": "With examples",
+          "code": "<AssistantAskBox onAsk={handOver} examples={examples} note={note} />"
+        }
+      ],
+      "status": "stable",
       "designTokens": []
     },
     {
@@ -8149,6 +8250,42 @@
       "designTokens": []
     },
     {
+      "id": "landing-compare-lists",
+      "name": "CompareLists",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/landing/feature/CompareLists.tsx",
+      "abbr": "Cx",
+      "description": "Two short lists side by side, how a job is done today (crosses, muted) and with the product (ticks, primary colour). Sells the result instead of the parts; stacks on a narrow container.",
+      "source": "import { CompareLists } from '@/modules/domains/landing/feature/CompareLists';\n<CompareLists before={{ label: 'Today', items: ['Someone drives out to read the meter'] }} after={{ label: 'With us', items: ['Every reading on one screen'] }} />",
+      "variants": [
+        {
+          "title": "Today / with us",
+          "code": "<CompareLists before={{ label: 'Today', items: today }} after={{ label: 'With us', items: withUs }} />"
+        }
+      ],
+      "status": "stable",
+      "designTokens": []
+    },
+    {
+      "id": "landing-topic-picker",
+      "name": "TopicPicker",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/landing/listing/TopicPicker.tsx",
+      "abbr": "Tc",
+      "description": "Picture tiles a visitor recognises their own work in, each a link that filters the list below; the chosen one is marked aria-current. Six in a row on a wide container, two on a phone; smaller topics follow as chips.",
+      "source": "import { TopicPicker } from '@/modules/domains/landing/listing/TopicPicker';\n<TopicPicker topics={topics} activeId=\"water\" more={[{ label: 'Smart parking', href: '?topic=parking' }]} />",
+      "variants": [
+        {
+          "title": "Use cases by topic",
+          "code": "<TopicPicker topics={topics} activeId={current} more={smallTopics} />"
+        }
+      ],
+      "status": "stable",
+      "designTokens": []
+    },
+    {
       "id": "landing-quote-calculator",
       "name": "QuoteCalculator",
       "layer": "domain",
@@ -9278,6 +9415,10 @@
           "code": "<SiteTrafficView report={report} locale=\"en-US\" siteUrl=\"https://example.com\" onRefresh={refresh} onLiveRefresh={pollLive} liveIntervalMs={30000} />"
         },
         {
+          "title": "Period picker: ranges, a custom range and the comparison (previous period, same weekdays, a year earlier, none)",
+          "code": "<SiteTrafficView report={report} period={period} onPeriodChange={(p) => { setPeriod(p); load(p); }} />"
+        },
+        {
           "title": "Sources: channels, AI assistants and every referring site (open a row for its pages)",
           "code": "<SiteTrafficView report={report} defaultTab=\"sources\" />"
         },
@@ -9292,6 +9433,10 @@
         {
           "title": "Nobody visited yet",
           "code": "<SiteTrafficView report={emptyReport} />"
+        },
+        {
+          "title": "Counting check failed: an optimiser delays the script and a firewall refuses visits (shown in the empty state too)",
+          "code": "<SiteTrafficView report={{ ...report, check: { at, state: 'error', problems: ['beaconBlocked', 'delayed'], cached: true, code: 403, blocker: 'wordfence' } }} />"
         }
       ],
       "status": "stable",
@@ -10296,8 +10441,8 @@
       "category": "Domain",
       "filePath": "modules/domains/forum/category/ForumCategoryCard.tsx",
       "abbr": "Fr",
-      "description": "Hoverable card displaying a forum category with icon, description, topic/post stats, and last activity timestamp.",
-      "source": "import { ForumCategoryCard } from '@/modules/domains/forum/category/ForumCategoryCard';\n<ForumCategoryCard category={category} href=\"/forum/tech-help\" />",
+      "description": "Hoverable card displaying a forum category with icon, description, topic/post stats, and last activity timestamp; `restricted` adds a lock after the title for a forum only some people may see.",
+      "source": "import { ForumCategoryCard } from '@/modules/domains/forum/category/ForumCategoryCard';\n<ForumCategoryCard category={category} href=\"/forum/tech-help\" />\n<ForumCategoryCard category={category} href=\"/forum/partners\" restricted=\"Only for partners\" />",
       "variants": [
         {
           "title": "With stats and activity",
@@ -10306,6 +10451,10 @@
         {
           "title": "Minimal (no stats)",
           "code": "<ForumCategoryCard category={{ categoryId, title, slug }} />"
+        },
+        {
+          "title": "Restricted (only some people see it)",
+          "code": "<ForumCategoryCard category={category} href=\"/forum/partners\" restricted=\"Only for partners\" />"
         }
       ],
       "status": "stable",
@@ -12151,12 +12300,20 @@
       "category": "Domain",
       "filePath": "modules/domains/iot/device/DeviceTable.tsx",
       "abbr": "DX",
-      "description": "The body of a dashboard device table (iot.device-table): rows a host delivers, online dot with last seen and a stale threshold, telemetry key columns with unit and decimals, keyboard row focus and a row click.",
+      "description": "The body of a dashboard device table (iot.device-table): rows a host delivers, online dot with last seen and a stale threshold, telemetry key columns with unit and decimals, keyboard row focus and a row click. variant=\"plain\" is the dashboard table card look: no toolbar or pager, every row scrolling inside the card.",
       "source": "<DeviceTable rows={data.rows.rows} keyColumns={[{ key: 'temperature', unit: '°C', decimals: 1 }]} staleAfterSeconds={600} onRowClick={onRowClick} />",
       "variants": [
         {
           "title": "With key columns",
           "code": "<DeviceTable rows={rows} keyColumns={keys} />"
+        },
+        {
+          "title": "Plain (dashboard card)",
+          "code": "<DeviceTable variant=\"plain\" rows={rows} keyColumns={keys} />"
+        },
+        {
+          "title": "Plain, no rows",
+          "code": "<DeviceTable variant=\"plain\" rows={[]} />"
         },
         {
           "title": "Empty and failing",
@@ -12257,6 +12414,175 @@
       ],
       "status": "beta",
       "since": "2026-10",
+      "designTokens": []
+    },
+    {
+      "id": "iot-device-management-panel",
+      "name": "DeviceManagementPanel",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/mgmt/DeviceManagementPanel.tsx",
+      "abbr": "DM",
+      "description": "What a device managed over MQTT (mgmt/1) says about itself, read on demand: Status (current values, active alarms, running jobs; a job read again or cancelled behind a confirmation), Logs (page after page, lowest level filter, in the LogViewer) and Diagnostics (label/value rows). A device without mgmt says why.",
+      "source": "<DeviceManagementPanel adapter={mgmtAdapter} deviceId={deviceId} />",
+      "variants": [
+        {
+          "title": "A managed device",
+          "code": "<DeviceManagementPanel adapter={adapter} deviceId={deviceId} />"
+        },
+        {
+          "title": "Firmware without every capability",
+          "code": "<DeviceManagementPanel adapter={adapter} deviceId={deviceId} />"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-10",
+      "designTokens": []
+    },
+    {
+      "id": "iot-edge-connection-badge",
+      "name": "EdgeConnectionBadge",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/EdgeConnectionBadge.tsx",
+      "abbr": "EB",
+      "description": "How a unit reaches the platform: \"Direct to the platform\" (neutral) or \"Via Edge · <name>\" (secondary, violet). A unit that is offline because its Edge is offline also says \"Edge offline\".",
+      "source": "<EdgeConnectionBadge link={unit.link} unitOnline={unit.online} />",
+      "variants": [
+        {
+          "title": "Direct and via an Edge",
+          "code": "<EdgeConnectionBadge link={{ via: 'edge', edgeId, edgeName }} />"
+        },
+        {
+          "title": "Offline because the Edge is",
+          "code": "<EdgeConnectionBadge link={{ via: 'edge', edgeId, edgeName, edgeOnline: false }} unitOnline={false} />"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "iot-attach-to-edge-dialog",
+      "name": "AttachToEdgeDialog",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/AttachToEdgeDialog.tsx",
+      "abbr": "EJ",
+      "description": "Attach a unit to a site Edge: the Edges as a radio list (same site first, attached units, online or offline; an offline Edge can be chosen), the address the unit dials (prefilled from the Edge's local name, host name or IP checked) and the port (default 8883), and a callout that the trial change undoes itself if the unit is not back within the confirm window.",
+      "source": "<AttachToEdgeDialog open={open} unitName={unit.name} edges={edges} onSubmit={({ edgeId, host, port }) => adapter.attach(unit.id, { edgeId, host, port })} onCancel={close} />",
+      "variants": [
+        {
+          "title": "Open it",
+          "code": "<AttachToEdgeDialog open unitName=\"Tank level 4\" edges={edges} onSubmit={attach} onCancel={close} />"
+        },
+        {
+          "title": "Inside EdgeAttachAction",
+          "code": "<EdgeAttachAction adapter={adapter} unitId={id} unitName={name} canAttach />"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "iot-edge-move-progress",
+      "name": "EdgeMoveProgress",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/EdgeMoveProgress.tsx",
+      "abbr": "EM",
+      "description": "One card for a unit moving onto an Edge or back to direct: the steps, a countdown to the revert deadline and a bar over the confirm window while moving; done with the new badge; or reverted, with what to check and Try again….",
+      "source": "<EdgeMoveProgress move={state.move} unitName={unit.name} link={state.link} onTryAgain={reopen} onClose={close} />",
+      "variants": [
+        {
+          "title": "Moving onto an Edge",
+          "code": "<EdgeMoveProgress move={move} unitName=\"Tank level 4\" />"
+        },
+        {
+          "title": "Attached",
+          "code": "<EdgeMoveProgress move={{ ...move, state: 'attached' }} unitName=\"Tank level 4\" onClose={close} />"
+        },
+        {
+          "title": "Reverted to direct",
+          "code": "<EdgeMoveProgress move={{ ...move, state: 'reverted' }} unitName=\"Tank level 4\" onTryAgain={reopen} onClose={close} />"
+        },
+        {
+          "title": "Detaching (back to direct)",
+          "code": "<EdgeMoveProgress move={{ ...move, direction: 'detach' }} unitName=\"Tank level 4\" />"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "iot-edge-units-table",
+      "name": "EdgeUnitsTable",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/EdgeUnitsTable.tsx",
+      "abbr": "EU",
+      "description": "An Edge page's Units tab: each attached unit (a link), its serial, its state (Connected, Moving · m:ss, Accepted, not seen yet), when it was attached, and Detach…. Scrolls sideways on a phone.",
+      "source": "<EdgeUnitsTable rows={units} unitHref={(r) => `/iot/devices/${r.unitId}`} renderLink={(href, label) => <Link href={href}>{label}</Link>} onDetach={openDetach} />",
+      "variants": [
+        {
+          "title": "Three states",
+          "code": "<EdgeUnitsTable rows={units} unitHref={href} onDetach={openDetach} />"
+        },
+        {
+          "title": "No unit yet",
+          "code": "<EdgeUnitsTable rows={[]} />"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "iot-detach-from-edge-dialog",
+      "name": "DetachFromEdgeDialog",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/DetachFromEdgeDialog.tsx",
+      "abbr": "EX",
+      "description": "Detach a unit from its Edge (a ConfirmDialog): it goes back to connecting directly and needs its own internet access; a trial too, so if it cannot reach the platform directly within the window it stays on the Edge.",
+      "source": "<DetachFromEdgeDialog open={open} unitName={unit.name} onConfirm={() => adapter.detach(unit.id)} onCancel={close} />",
+      "variants": [
+        {
+          "title": "Open it",
+          "code": "<DetachFromEdgeDialog open unitName=\"Tank level 1\" onConfirm={detach} onCancel={close} />"
+        },
+        {
+          "title": "From the Units tab",
+          "code": "<EdgeUnitsTable rows={units} onDetach={openDetach} />"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "iot-edge-attach-action",
+      "name": "EdgeAttachAction",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/EdgeAttachAction.tsx",
+      "abbr": "EK",
+      "description": "A unit page's More menu with Attach to Edge… or Detach from Edge…, wired to the dialogs and the progress through an EdgeAdapter (useEdgeAttach gives the item and the dialogs for a host's own menu). Without canAttach the item is left out, never disabled.",
+      "source": "<EdgeAttachAction adapter={edgeAdapter} unitId={unit.id} unitName={unit.name} canAttach={can.manage} items={otherMoreItems} onChange={refresh} />",
+      "variants": [
+        {
+          "title": "The unit comes back through the Edge",
+          "code": "<EdgeAttachAction adapter={adapter} unitId={id} unitName={name} canAttach />"
+        },
+        {
+          "title": "The unit never comes back (20 s window)",
+          "code": "<EdgeAttachAction adapter={adapter} unitId={id} unitName={name} canAttach confirmWindowSeconds={20} />"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-12",
       "designTokens": []
     },
     {

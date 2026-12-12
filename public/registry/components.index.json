@@ -3,7 +3,7 @@
   "name": "kui-react",
   "version": "0.1.0",
   "registryVersion": "1.0.0",
-  "generatedAt": "2026-12-06T15:27:45.241Z",
+  "generatedAt": "2026-12-12T20:35:42.761Z",
   "description": "Machine-readable catalog of every component, theme, design token, and convention in the kui-react library. Consume this from an AI assistant to know what exists, where it lives, and how to use it.",
   "layers": {
     "ui": "modules/ui/ — Primitive, locally-stateful components (atoms + molecules). No business logic. Every file starts with 'use client' and imports cn from @/libs/utils/cn.",
@@ -1820,6 +1820,55 @@
       "variantCount": 2
     },
     {
+      "id": "restricted-mark",
+      "name": "RestrictedMark",
+      "layer": "ui",
+      "category": "Atom",
+      "filePath": "modules/ui/RestrictedMark.tsx",
+      "abbr": "Rm",
+      "description": "A lock that marks something only some people may see: overlay on the corner of a picture or cover (a docs section card), or inline after a title (a forum, a doc in a menu). Its label is the tooltip and what a screen reader hears.",
+      "status": "stable",
+      "designTokens": [
+        "--border",
+        "--primary",
+        "--secondary",
+        "--surface-base",
+        "--text-primary",
+        "--text-secondary"
+      ],
+      "variantCount": 3
+    },
+    {
+      "id": "code-block",
+      "name": "CodeBlock",
+      "layer": "ui",
+      "category": "Molecule",
+      "filePath": "modules/ui/CodeBlock/CodeBlock.tsx",
+      "abbr": "Cb",
+      "description": "Read-only code with syntax colours on a dark panel: docs examples, API requests and responses. Copy button on hover, optional title bar (a file name) with the language. ts/js, json, bash, python, php, yaml, sql, css and html; other languages show plain. The tokenizer has no dependency and is shared rule for rule with the WordPress docs plugin.",
+      "status": "stable",
+      "designTokens": [
+        "--border",
+        "--border-focus"
+      ],
+      "variantCount": 3
+    },
+    {
+      "id": "code-tabs",
+      "name": "CodeTabs",
+      "layer": "ui",
+      "category": "Molecule",
+      "filePath": "modules/ui/CodeBlock/CodeTabs.tsx",
+      "abbr": "Ct",
+      "description": "The same example in several languages, one at a time, on the CodeBlock panel: language tabs in the title bar, Copy for the shown one. The choice is remembered (localStorage) and every CodeTabs on the page follows it, so a reader picks a language once. Keyboard: the tablist pattern (arrows, Home, End).",
+      "status": "stable",
+      "designTokens": [
+        "--border",
+        "--border-focus"
+      ],
+      "variantCount": 1
+    },
+    {
       "id": "share-bar",
       "name": "ShareBar",
       "layer": "ui",
@@ -2182,6 +2231,18 @@
       "since": "2026-10",
       "designTokens": [],
       "variantCount": 2
+    },
+    {
+      "id": "assistant-ask-box",
+      "name": "AssistantAskBox",
+      "layer": "ui",
+      "category": "Organism",
+      "filePath": "modules/ui/AssistantLauncher/AssistantAskBox.tsx",
+      "abbr": "Ax",
+      "description": "The assistant's composer on the page itself: a large box where a visitor describes the problem in plain words, with example questions that fill it. Sending calls `onAsk` with the text; the page hands it to its AssistantLauncher, which answers in the panel, so consent, limits and the quote flow stay in one place. Enter sends, Shift+Enter breaks the line; every string from `messages`.",
+      "status": "stable",
+      "designTokens": [],
+      "variantCount": 1
     },
     {
       "id": "assistant-launcher",
@@ -4891,6 +4952,30 @@
       "variantCount": 2
     },
     {
+      "id": "landing-compare-lists",
+      "name": "CompareLists",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/landing/feature/CompareLists.tsx",
+      "abbr": "Cx",
+      "description": "Two short lists side by side, how a job is done today (crosses, muted) and with the product (ticks, primary colour). Sells the result instead of the parts; stacks on a narrow container.",
+      "status": "stable",
+      "designTokens": [],
+      "variantCount": 1
+    },
+    {
+      "id": "landing-topic-picker",
+      "name": "TopicPicker",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/landing/listing/TopicPicker.tsx",
+      "abbr": "Tc",
+      "description": "Picture tiles a visitor recognises their own work in, each a link that filters the list below; the chosen one is marked aria-current. Six in a row on a wide container, two on a phone; smaller topics follow as chips.",
+      "status": "stable",
+      "designTokens": [],
+      "variantCount": 1
+    },
+    {
       "id": "landing-quote-calculator",
       "name": "QuoteCalculator",
       "layer": "domain",
@@ -5528,7 +5613,7 @@
       "status": "stable",
       "since": "2026-12",
       "designTokens": [],
-      "variantCount": 5
+      "variantCount": 7
     },
     {
       "id": "analytics-traffic-heatmap",
@@ -6094,11 +6179,11 @@
       "category": "Domain",
       "filePath": "modules/domains/forum/category/ForumCategoryCard.tsx",
       "abbr": "Fr",
-      "description": "Hoverable card displaying a forum category with icon, description, topic/post stats, and last activity timestamp.",
+      "description": "Hoverable card displaying a forum category with icon, description, topic/post stats, and last activity timestamp; `restricted` adds a lock after the title for a forum only some people may see.",
       "status": "stable",
       "since": "2026-05",
       "designTokens": [],
-      "variantCount": 2
+      "variantCount": 3
     },
     {
       "id": "forum-topic-row",
@@ -7123,11 +7208,11 @@
       "category": "Domain",
       "filePath": "modules/domains/iot/device/DeviceTable.tsx",
       "abbr": "DX",
-      "description": "The body of a dashboard device table (iot.device-table): rows a host delivers, online dot with last seen and a stale threshold, telemetry key columns with unit and decimals, keyboard row focus and a row click.",
+      "description": "The body of a dashboard device table (iot.device-table): rows a host delivers, online dot with last seen and a stale threshold, telemetry key columns with unit and decimals, keyboard row focus and a row click. variant=\"plain\" is the dashboard table card look: no toolbar or pager, every row scrolling inside the card.",
       "status": "beta",
       "since": "2026-10",
       "designTokens": [],
-      "variantCount": 2
+      "variantCount": 4
     },
     {
       "id": "iot-device-list-view",
@@ -7178,6 +7263,97 @@
       "description": "An RPC request status (queued, sent, delivered, successful, failed, timed out, expired, cancelled) with its outcome: a timeout reads \"outcome unknown\", never \"did not run\".",
       "status": "beta",
       "since": "2026-10",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "iot-device-management-panel",
+      "name": "DeviceManagementPanel",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/mgmt/DeviceManagementPanel.tsx",
+      "abbr": "DM",
+      "description": "What a device managed over MQTT (mgmt/1) says about itself, read on demand: Status (current values, active alarms, running jobs; a job read again or cancelled behind a confirmation), Logs (page after page, lowest level filter, in the LogViewer) and Diagnostics (label/value rows). A device without mgmt says why.",
+      "status": "beta",
+      "since": "2026-10",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "iot-edge-connection-badge",
+      "name": "EdgeConnectionBadge",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/EdgeConnectionBadge.tsx",
+      "abbr": "EB",
+      "description": "How a unit reaches the platform: \"Direct to the platform\" (neutral) or \"Via Edge · <name>\" (secondary, violet). A unit that is offline because its Edge is offline also says \"Edge offline\".",
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "iot-attach-to-edge-dialog",
+      "name": "AttachToEdgeDialog",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/AttachToEdgeDialog.tsx",
+      "abbr": "EJ",
+      "description": "Attach a unit to a site Edge: the Edges as a radio list (same site first, attached units, online or offline; an offline Edge can be chosen), the address the unit dials (prefilled from the Edge's local name, host name or IP checked) and the port (default 8883), and a callout that the trial change undoes itself if the unit is not back within the confirm window.",
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "iot-edge-move-progress",
+      "name": "EdgeMoveProgress",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/EdgeMoveProgress.tsx",
+      "abbr": "EM",
+      "description": "One card for a unit moving onto an Edge or back to direct: the steps, a countdown to the revert deadline and a bar over the confirm window while moving; done with the new badge; or reverted, with what to check and Try again….",
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 4
+    },
+    {
+      "id": "iot-edge-units-table",
+      "name": "EdgeUnitsTable",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/EdgeUnitsTable.tsx",
+      "abbr": "EU",
+      "description": "An Edge page's Units tab: each attached unit (a link), its serial, its state (Connected, Moving · m:ss, Accepted, not seen yet), when it was attached, and Detach…. Scrolls sideways on a phone.",
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "iot-detach-from-edge-dialog",
+      "name": "DetachFromEdgeDialog",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/DetachFromEdgeDialog.tsx",
+      "abbr": "EX",
+      "description": "Detach a unit from its Edge (a ConfirmDialog): it goes back to connecting directly and needs its own internet access; a trial too, so if it cannot reach the platform directly within the window it stays on the Edge.",
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "iot-edge-attach-action",
+      "name": "EdgeAttachAction",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/EdgeAttachAction.tsx",
+      "abbr": "EK",
+      "description": "A unit page's More menu with Attach to Edge… or Detach from Edge…, wired to the dialogs and the progress through an EdgeAdapter (useEdgeAttach gives the item and the dialogs for a host's own menu). Without canAttach the item is left out, never disabled.",
+      "status": "beta",
+      "since": "2026-12",
       "designTokens": [],
       "variantCount": 2
     },

@@ -17,6 +17,12 @@ The site's own visitor analytics, counted on the site with no third party (a sel
 <SiteTrafficView report={report} locale="en-US" siteUrl="https://example.com" onRefresh={refresh} onLiveRefresh={pollLive} liveIntervalMs={30000} />
 ```
 
+### Period picker: ranges, a custom range and the comparison (previous period, same weekdays, a year earlier, none)
+
+```tsx
+<SiteTrafficView report={report} period={period} onPeriodChange={(p) => { setPeriod(p); load(p); }} />
+```
+
 ### Sources: channels, AI assistants and every referring site (open a row for its pages)
 
 ```tsx
@@ -39,6 +45,12 @@ The site's own visitor analytics, counted on the site with no third party (a sel
 
 ```tsx
 <SiteTrafficView report={emptyReport} />
+```
+
+### Counting check failed: an optimiser delays the script and a firewall refuses visits (shown in the empty state too)
+
+```tsx
+<SiteTrafficView report={{ ...report, check: { at, state: 'error', problems: ['beaconBlocked', 'delayed'], cached: true, code: 403, blocker: 'wordfence' } }} />
 ```
 
 ## Full source

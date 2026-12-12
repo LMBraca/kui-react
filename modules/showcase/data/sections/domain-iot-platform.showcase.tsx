@@ -35,6 +35,14 @@ import { RpcRequestDetail } from '@/modules/domains/iot/rpc/RpcRequestDetail';
 import { RpcConsoleView } from '@/modules/domains/iot/rpc/RpcConsoleView';
 import { DeviceManagementPanel } from '@/modules/domains/iot/mgmt/DeviceManagementPanel';
 import { createDemoMgmtAdapter } from '@/modules/domains/iot/mgmt/demo-mgmt';
+import { EdgeConnectionBadge } from '@/modules/domains/iot/edge/EdgeConnectionBadge';
+import { AttachToEdgeDialog } from '@/modules/domains/iot/edge/AttachToEdgeDialog';
+import { DetachFromEdgeDialog } from '@/modules/domains/iot/edge/DetachFromEdgeDialog';
+import { EdgeMoveProgress } from '@/modules/domains/iot/edge/EdgeMoveProgress';
+import { EdgeUnitsTable } from '@/modules/domains/iot/edge/EdgeUnitsTable';
+import { EdgeAttachAction } from '@/modules/domains/iot/edge/EdgeAttachAction';
+import { createDemoEdgeAdapter, demoEdgeUnitRows, DEMO_EDGES } from '@/modules/domains/iot/edge/demo-edge';
+import type { EdgeMove } from '@/modules/domains/iot/edge/types';
 import type { RpcCatalogCommand, RpcCommand, RpcRequest } from '@/modules/domains/iot/types/rpc';
 import { DeviceProfileCard } from '@/modules/domains/iot/profile/DeviceProfileCard';
 import { DeviceProfileListView } from '@/modules/domains/iot/profile/DeviceProfileListView';
@@ -584,6 +592,55 @@ function NewDeviceDemo() {
   );
 }
 
+// ── Edge demos: the countdowns run on the real clock, so the moves start when the preview mounts ──────────────────────────────
+
+function edgeDemoMove(state: EdgeMove['state'], direction: EdgeMove['direction'] = 'attach', at = Date.now()): EdgeMove {
+  return {
+    direction, state, edgeId: 'edge-1', edgeName: 'North tank Edge', host: 'edge-north.local', port: 8883,
+    startedAt: at - 75_000, deadline: at + 225_000, edgeAccepted: true, endpointSent: true,
+  };
+}
+
+function EdgeMoveProgressDemo({ state, direction = 'attach' }: { state: EdgeMove['state']; direction?: EdgeMove['direction'] }) {
+  const [move] = useState(() => edgeDemoMove(state, direction));
+  return <EdgeMoveProgress move={move} unitName="Tank level 4" onClose={() => {}} onTryAgain={() => {}} />;
+}
+
+function EdgeUnitsTableDemo({ empty = false }: { empty?: boolean }) {
+  const [rows] = useState(() => (empty ? [] : demoEdgeUnitRows(Date.now())));
+  return <EdgeUnitsTable rows={rows} unitHref={(r) => `#unit-${r.unitId}`} onDetach={() => {}} />;
+}
+
+function AttachToEdgeDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Fixture>
+      <Button variant="outline" size="sm" onClick={() => setOpen(true)}>Attach to Edge…</Button>
+      <AttachToEdgeDialog open={open} unitName="Tank level 4" edges={DEMO_EDGES} onSubmit={() => wait().then(() => setOpen(false))} onCancel={() => setOpen(false)} />
+    </Fixture>
+  );
+}
+
+function DetachFromEdgeDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Fixture>
+      <Button variant="outline" size="sm" onClick={() => setOpen(true)}>Detach from Edge…</Button>
+      <DetachFromEdgeDialog open={open} unitName="Tank level 1" onConfirm={() => wait().then(() => setOpen(false))} onCancel={() => setOpen(false)} />
+    </Fixture>
+  );
+}
+
+function EdgeAttachActionDemo({ outcome }: { outcome: 'confirm' | 'revert' }) {
+  const windowSeconds = outcome === 'revert' ? 20 : 300;
+  const [adapter] = useState(() => createDemoEdgeAdapter({ outcome, comeBackMs: 6000, windowSeconds }));
+  return (
+    <Fixture>
+      <EdgeAttachAction adapter={adapter} unitId="demo-unit" unitName="Tank level 4" canAttach confirmWindowSeconds={windowSeconds} items={[{ id: 'rename', label: 'Rename…' }]} />
+    </Fixture>
+  );
+}
+
 function LogFilterDemo() {
   const [filter, setFilter] = useState<DeviceLogFilter>('all');
   return <DeviceLogTimeline entries={LOG_SORTED.filter((e) => filter === 'all' || e.source === filter)} filter={filter} onFilterChange={setFilter} hasMore onLoadMore={() => undefined} locale="en-GB" />;
@@ -954,6 +1011,86 @@ export function buildIoTPlatformEntries(): ShowcaseComponent[] {
       variants: [
         { title: 'A managed device', layout: 'stack', preview: <DeviceManagementPanel adapter={createDemoMgmtAdapter()} deviceId="demo-1" />, code: '<DeviceManagementPanel adapter={adapter} deviceId={deviceId} />' },
         { title: 'Firmware without every capability', layout: 'stack', preview: <DeviceManagementPanel adapter={createDemoMgmtAdapter({ management: { state: 'missing', missing: ['secret.ref'] } })} deviceId="demo-2" />, code: '<DeviceManagementPanel adapter={adapter} deviceId={deviceId} />' },
+      ],
+    }),
+    entry({
+      id: 'iot-edge-connection-badge',
+      title: 'EdgeConnectionBadge',
+      abbr: 'EB',
+      since: '2026-12',
+      description: 'How a unit reaches the platform: "Direct to the platform" (neutral) or "Via Edge · <name>" (secondary, violet). A unit that is offline because its Edge is offline also says "Edge offline".',
+      filePath: 'modules/domains/iot/edge/EdgeConnectionBadge.tsx',
+      usage: `<EdgeConnectionBadge link={unit.link} unitOnline={unit.online} />`,
+      variants: [
+        { title: 'Direct and via an Edge', layout: 'side', preview: <div className="flex flex-wrap gap-2"><EdgeConnectionBadge link={{ via: 'direct' }} /><EdgeConnectionBadge link={{ via: 'edge', edgeId: 'edge-1', edgeName: 'North tank Edge', edgeOnline: true }} /></div>, code: "<EdgeConnectionBadge link={{ via: 'edge', edgeId, edgeName }} />" },
+        { title: 'Offline because the Edge is', layout: 'side', preview: <EdgeConnectionBadge link={{ via: 'edge', edgeId: 'edge-2', edgeName: 'Pump hall Edge', edgeOnline: false }} unitOnline={false} />, code: "<EdgeConnectionBadge link={{ via: 'edge', edgeId, edgeName, edgeOnline: false }} unitOnline={false} />" },
+      ],
+    }),
+    entry({
+      id: 'iot-attach-to-edge-dialog',
+      title: 'AttachToEdgeDialog',
+      abbr: 'EJ',
+      since: '2026-12',
+      description: 'Attach a unit to a site Edge: the Edges as a radio list (same site first, attached units, online or offline; an offline Edge can be chosen), the address the unit dials (prefilled from the Edge\'s local name, host name or IP checked) and the port (default 8883), and a callout that the trial change undoes itself if the unit is not back within the confirm window.',
+      filePath: 'modules/domains/iot/edge/AttachToEdgeDialog.tsx',
+      usage: `<AttachToEdgeDialog open={open} unitName={unit.name} edges={edges} onSubmit={({ edgeId, host, port }) => adapter.attach(unit.id, { edgeId, host, port })} onCancel={close} />`,
+      variants: [
+        { title: 'Open it', layout: 'side', preview: <AttachToEdgeDemo />, code: '<AttachToEdgeDialog open unitName="Tank level 4" edges={edges} onSubmit={attach} onCancel={close} />' },
+        { title: 'Inside EdgeAttachAction', layout: 'side', preview: <p className="text-sm text-text-secondary">EdgeAttachAction opens it from More, Attach to Edge…, with the Edges loaded through the adapter.</p>, code: '<EdgeAttachAction adapter={adapter} unitId={id} unitName={name} canAttach />' },
+      ],
+    }),
+    entry({
+      id: 'iot-edge-move-progress',
+      title: 'EdgeMoveProgress',
+      abbr: 'EM',
+      since: '2026-12',
+      description: 'One card for a unit moving onto an Edge or back to direct: the steps, a countdown to the revert deadline and a bar over the confirm window while moving; done with the new badge; or reverted, with what to check and Try again….',
+      filePath: 'modules/domains/iot/edge/EdgeMoveProgress.tsx',
+      usage: `<EdgeMoveProgress move={state.move} unitName={unit.name} link={state.link} onTryAgain={reopen} onClose={close} />`,
+      variants: [
+        { title: 'Moving onto an Edge', layout: 'stack', preview: <EdgeMoveProgressDemo state="moving" />, code: '<EdgeMoveProgress move={move} unitName="Tank level 4" />' },
+        { title: 'Attached', layout: 'stack', preview: <EdgeMoveProgressDemo state="attached" />, code: "<EdgeMoveProgress move={{ ...move, state: 'attached' }} unitName=\"Tank level 4\" onClose={close} />" },
+        { title: 'Reverted to direct', layout: 'stack', preview: <EdgeMoveProgressDemo state="reverted" />, code: "<EdgeMoveProgress move={{ ...move, state: 'reverted' }} unitName=\"Tank level 4\" onTryAgain={reopen} onClose={close} />" },
+        { title: 'Detaching (back to direct)', layout: 'stack', preview: <EdgeMoveProgressDemo state="moving" direction="detach" />, code: "<EdgeMoveProgress move={{ ...move, direction: 'detach' }} unitName=\"Tank level 4\" />" },
+      ],
+    }),
+    entry({
+      id: 'iot-edge-units-table',
+      title: 'EdgeUnitsTable',
+      abbr: 'EU',
+      since: '2026-12',
+      description: 'An Edge page\'s Units tab: each attached unit (a link), its serial, its state (Connected, Moving · m:ss, Accepted, not seen yet), when it was attached, and Detach…. Scrolls sideways on a phone.',
+      filePath: 'modules/domains/iot/edge/EdgeUnitsTable.tsx',
+      usage: `<EdgeUnitsTable rows={units} unitHref={(r) => \`/iot/devices/\${r.unitId}\`} renderLink={(href, label) => <Link href={href}>{label}</Link>} onDetach={openDetach} />`,
+      variants: [
+        { title: 'Three states', layout: 'stack', preview: <EdgeUnitsTableDemo />, code: '<EdgeUnitsTable rows={units} unitHref={href} onDetach={openDetach} />' },
+        { title: 'No unit yet', layout: 'stack', preview: <EdgeUnitsTableDemo empty />, code: '<EdgeUnitsTable rows={[]} />' },
+      ],
+    }),
+    entry({
+      id: 'iot-detach-from-edge-dialog',
+      title: 'DetachFromEdgeDialog',
+      abbr: 'EX',
+      since: '2026-12',
+      description: 'Detach a unit from its Edge (a ConfirmDialog): it goes back to connecting directly and needs its own internet access; a trial too, so if it cannot reach the platform directly within the window it stays on the Edge.',
+      filePath: 'modules/domains/iot/edge/DetachFromEdgeDialog.tsx',
+      usage: `<DetachFromEdgeDialog open={open} unitName={unit.name} onConfirm={() => adapter.detach(unit.id)} onCancel={close} />`,
+      variants: [
+        { title: 'Open it', layout: 'side', preview: <DetachFromEdgeDemo />, code: '<DetachFromEdgeDialog open unitName="Tank level 1" onConfirm={detach} onCancel={close} />' },
+        { title: 'From the Units tab', layout: 'side', preview: <p className="text-sm text-text-secondary">EdgeUnitsTable&apos;s Detach… and EdgeAttachAction&apos;s Detach from Edge… open it.</p>, code: '<EdgeUnitsTable rows={units} onDetach={openDetach} />' },
+      ],
+    }),
+    entry({
+      id: 'iot-edge-attach-action',
+      title: 'EdgeAttachAction',
+      abbr: 'EK',
+      since: '2026-12',
+      description: 'A unit page\'s More menu with Attach to Edge… or Detach from Edge…, wired to the dialogs and the progress through an EdgeAdapter (useEdgeAttach gives the item and the dialogs for a host\'s own menu). Without canAttach the item is left out, never disabled.',
+      filePath: 'modules/domains/iot/edge/EdgeAttachAction.tsx',
+      usage: `<EdgeAttachAction adapter={edgeAdapter} unitId={unit.id} unitName={unit.name} canAttach={can.manage} items={otherMoreItems} onChange={refresh} />`,
+      variants: [
+        { title: 'The unit comes back through the Edge', layout: 'side', preview: <EdgeAttachActionDemo outcome="confirm" />, code: '<EdgeAttachAction adapter={adapter} unitId={id} unitName={name} canAttach />' },
+        { title: 'The unit never comes back (20 s window)', layout: 'side', preview: <EdgeAttachActionDemo outcome="revert" />, code: '<EdgeAttachAction adapter={adapter} unitId={id} unitName={name} canAttach confirmWindowSeconds={20} />' },
       ],
     }),
     entry({

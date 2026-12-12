@@ -401,6 +401,24 @@
     "category": "Organism",
     "file": "doc-pager.md"
   },
+  "restricted-mark": {
+    "name": "RestrictedMark",
+    "layer": "ui",
+    "category": "Atom",
+    "file": "restricted-mark.md"
+  },
+  "code-block": {
+    "name": "CodeBlock",
+    "layer": "ui",
+    "category": "Molecule",
+    "file": "code-block.md"
+  },
+  "code-tabs": {
+    "name": "CodeTabs",
+    "layer": "ui",
+    "category": "Molecule",
+    "file": "code-tabs.md"
+  },
   "share-bar": {
     "name": "ShareBar",
     "layer": "ui",
@@ -526,6 +544,12 @@
     "layer": "ui",
     "category": "Organism",
     "file": "chat-thread.md"
+  },
+  "assistant-ask-box": {
+    "name": "AssistantAskBox",
+    "layer": "ui",
+    "category": "Organism",
+    "file": "assistant-ask-box.md"
   },
   "assistant-launcher": {
     "name": "AssistantLauncher",
@@ -1444,6 +1468,18 @@
     "layer": "domain",
     "category": "Domain",
     "file": "landing-before-after.md"
+  },
+  "landing-compare-lists": {
+    "name": "CompareLists",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "landing-compare-lists.md"
+  },
+  "landing-topic-picker": {
+    "name": "TopicPicker",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "landing-topic-picker.md"
   },
   "landing-quote-calculator": {
     "name": "QuoteCalculator",
@@ -2488,6 +2524,48 @@
     "layer": "domain",
     "category": "Domain",
     "file": "iot-rpc-status-badge.md"
+  },
+  "iot-device-management-panel": {
+    "name": "DeviceManagementPanel",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "iot-device-management-panel.md"
+  },
+  "iot-edge-connection-badge": {
+    "name": "EdgeConnectionBadge",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "iot-edge-connection-badge.md"
+  },
+  "iot-attach-to-edge-dialog": {
+    "name": "AttachToEdgeDialog",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "iot-attach-to-edge-dialog.md"
+  },
+  "iot-edge-move-progress": {
+    "name": "EdgeMoveProgress",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "iot-edge-move-progress.md"
+  },
+  "iot-edge-units-table": {
+    "name": "EdgeUnitsTable",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "iot-edge-units-table.md"
+  },
+  "iot-detach-from-edge-dialog": {
+    "name": "DetachFromEdgeDialog",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "iot-detach-from-edge-dialog.md"
+  },
+  "iot-edge-attach-action": {
+    "name": "EdgeAttachAction",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "iot-edge-attach-action.md"
   },
   "iot-rpc-send-panel": {
     "name": "RpcSendPanel",
