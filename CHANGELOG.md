@@ -10,8 +10,8 @@ All notable changes to this project will be documented here. Format follows [Kee
   `{ viewBox, d }`, filled), the change chip (`deltaModel` returns `icon` beside the `arrow` text), external-link marks, scene
   editors' move / remove buttons, Pagination, TimeWindowSelect, RichTextEditor image alignment, seat map accessibility mark,
   Tour close button, cart and product placeholders, RulesetEditor select chevron and JSON tree caret, and the showcase
-  demos and code samples. Keyboard keys, emoji content and arrows inside sentences stay text. kui-ejs and KUInative draw
-  the vendored `ICON_*` drawings and the chip's `icon` the same way (parity golden updated).
+  demos and code samples. Keyboard keys, emoji content and arrows inside sentences stay text. Parity golden updated:
+  kui-ejs and KUInative must draw the vendored `ICON_*` drawings and the chip's `icon` when they vendor this change.
 
 ### Added
 -- Chart: a point may set `tooltip: false` (`SeriesPoint.tooltip`): drawn, but not listed in the tooltip. For the point a
