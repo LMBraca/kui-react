@@ -4,6 +4,15 @@ All notable changes to this project will be documented here. Format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- One icon set everywhere: Font Awesome Free Solid. Text glyphs and emoji that stood in for icons (× ✓ ↑ ↓ ↗ ⇤ ♿ ☰ …) and the
+  hand-drawn line icons are Font Awesome now: WidgetKit table toolbar and pager (`table-logic` `ICON_*` are `IconDrawing`s,
+  `{ viewBox, d }`, filled), the change chip (`deltaModel` returns `icon` beside the `arrow` text), external-link marks, scene
+  editors' move / remove buttons, Pagination, TimeWindowSelect, RichTextEditor image alignment, seat map accessibility mark,
+  Tour close button, cart and product placeholders, RulesetEditor select chevron and JSON tree caret, and the showcase
+  demos and code samples. Keyboard keys, emoji content and arrows inside sentences stay text. kui-ejs and KUInative draw
+  the vendored `ICON_*` drawings and the chip's `icon` the same way (parity golden updated).
+
 ### Added
 -- Chart: a point may set `tooltip: false` (`SeriesPoint.tooltip`): drawn, but not listed in the tooltip. For the point a
   dashed projection leaves the solid line from, which the solid series already lists. Mirrored in kui-ejs.
