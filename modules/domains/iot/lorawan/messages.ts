@@ -79,6 +79,7 @@ export const LORA_MESSAGES = {
     certOwnKey: 'Use the private key your gateway made with its certificate request: it never left the gateway.',
     certGone: 'The certificate files were shown once, when the certificate was issued. Issue a new certificate to get new ones; the gateway stays disconnected until it has them.',
     downloadAll: 'Download all (.zip)',
+    firewall: 'The gateway’s network must allow outbound connections on TCP port {port}.',
   },
   devices: {
     caption: 'LoRaWAN devices',

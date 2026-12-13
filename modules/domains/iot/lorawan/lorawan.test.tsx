@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import userEvent from '@testing-library/user-event';
 import {
   LoraDeviceForm, LoraDeviceTable, LoraFrameTable, LoraGatewayForm, LoraGatewayPanel, LoraGatewayTable, LoraJoinStateBadge, LoraStationSetup, isEui, isKey,
-  loraJoinStateOf, LORA_DEVICE_SORT_KEYS,
+  loraJoinStateOf, loraLnsPort, LORA_DEVICE_SORT_KEYS,
 } from '.';
 import type { LoraDeviceRow, LoraGatewayRow } from '.';
 
@@ -25,6 +25,16 @@ describe('LoRaWAN components (NB iot_lorawan 13)', () => {
     expect(screen.getByText(/Rotate the token/)).toBeTruthy();
     rerender(<LoraStationSetup gateway={{ ...gw, protocol: 'ROLTEK_LINK' }} setup={setup} />);
     expect(screen.getByText(/device certificate/)).toBeTruthy();
+  });
+  it('the setup card says the gateway\'s network must allow outbound TCP on the LNS port (NB D88-38)', () => {
+    const setup = { lnsUrl: 'wss://acme.example.com:8887', routerInfoUrl: 'wss://acme.example.com:8887/router-info', trustAvailable: true };
+    const { rerender } = render(<LoraStationSetup gateway={gw} setup={setup} issued={null} />);
+    expect(screen.getByText('The gateway’s network must allow outbound connections on TCP port 8887.')).toBeTruthy();
+    rerender(<LoraStationSetup gateway={gw} setup={{ ...setup, lnsUrl: 'wss://acme.example.com:9000' }} issued={null} />);
+    expect(screen.getByText(/TCP port 9000\./)).toBeTruthy();
+    expect(loraLnsPort('wss://lns.example.com')).toBe(8887);
+    expect(loraLnsPort('wss://lns.example.com:8887/router-info')).toBe(8887);
+    expect(loraLnsPort('wss://lns.example.com:0')).toBe(8887);
   });
   it('the forms refuse bad identifiers and hand normalised values on', () => {
     const onGw = vi.fn();

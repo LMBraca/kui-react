@@ -11,7 +11,8 @@ import type { LoraGatewayRow, LoraIssuedCertificate, LoraIssuedToken, LoraSetup 
  * after it was issued (`issued`): shown with Copy and the three files to download, and said to be shown once; later the card says how to get a
  * new one (rotate). A client-certificate gateway (NB LWP-1) gets `tc.crt` and, when the platform made its key, `tc.key` instead of the token
  * (`issuedCert`, right after issuance; later the card says how to get new ones). With `onDownloadAll` the host also offers every file in one
- * zip (the host packs it). A Roltek router has no token: it connects with its device certificate.
+ * zip (the host packs it). A Roltek router has no token: it connects with its device certificate. A note under the steps says the gateway's
+ * network must allow outbound TCP on the LNS port (NB D88-38: the port of `lnsUrl`, 8887 when it names none).
  */
 export type LoraStationSetupProps = {
   gateway: Pick<LoraGatewayRow, 'eui' | 'protocol'> & Partial<Pick<LoraGatewayRow, 'authType'>>;
@@ -26,6 +27,13 @@ export type LoraStationSetupProps = {
   messages?: LoraMessagesInput;
   className?: string;
 };
+
+/** The TCP port a gateway dials: the port of the LNS address, else 8887 (the LNS port, NB D88-38; never the web's 443). */
+export function loraLnsPort(lnsUrl: string): number {
+  const m = /^wss?:\/\/[^/:]+:(\d{1,5})(?:\/|$)/i.exec(lnsUrl.trim());
+  const port = m ? Number(m[1]) : NaN;
+  return port > 0 && port < 65536 ? port : 8887;
+}
 
 function CopyValue({ label, value, copy, copied }: { label: string; value: string; copy: string; copied: string }) {
   const [done, setDone] = useState(false);
@@ -81,6 +89,7 @@ export function LoraStationSetup({ gateway, setup, issued, issuedCert, onDownloa
         )}
         <li>{m.step5}</li>
       </ol>
+      <Callout variant="note">{fillText(m.firewall, { port: loraLnsPort(setup.lnsUrl) })}</Callout>
       {files?.length && (onDownload || onDownloadAll) ? (
         <div className="flex flex-wrap gap-2">
           {onDownloadAll && files.length > 1 && <Button size="sm" onClick={() => onDownloadAll(files)}>{m.downloadAll}</Button>}

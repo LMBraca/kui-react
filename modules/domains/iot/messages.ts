@@ -267,6 +267,7 @@ export const IOT_MESSAGES = {
     connected_limit: 'Plan\'s connected-device limit reached',
     takeover_backoff: 'Too many session takeovers: login held back',
     wrong_password: 'Wrong password',
+    shared_host_refused: 'Connected to the shared address: use the workspace\'s own address',
   },
   connection: {
     connected: 'Connected',

@@ -64,7 +64,7 @@ const PAIRING: LoraPairingView = {
 const CODEC_OPTIONS = [{ value: 'auto', label: 'Automatic (by maker and port)' }, { value: 'none', label: 'None (raw payload to the flows)' }, ...CODECS.map((c) => ({ value: c.id, label: `${c.title} (${c.id})` }))];
 const later = <T,>(v: T) => new Promise<T>((r) => setTimeout(() => r(v), 300));
 
-const SETUP = { lnsUrl: 'wss://acme.lns.example.com', routerInfoUrl: 'wss://acme.lns.example.com/router-info', trustAvailable: true, clientCertAvailable: true };
+const SETUP = { lnsUrl: 'wss://acme.example.com:8887', routerInfoUrl: 'wss://acme.example.com:8887/router-info', trustAvailable: true, clientCertAvailable: true };
 const ISSUED_CERT: LoraIssuedCertificate = {
   keyIncluded: true,
   files: [

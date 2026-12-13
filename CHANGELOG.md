@@ -14,6 +14,10 @@ All notable changes to this project will be documented here. Format follows [Kee
   kui-ejs and KUInative must draw the vendored `ICON_*` drawings and the chip's `icon` when they vendor this change.
 
 ### Added
+- IoT LoRaWAN `LoraStationSetup`: a note under the steps that the gateway's network must allow outbound TCP on the LNS port (the port of
+  `setup.lnsUrl`, 8887 when it names none; `loraLnsPort()` exported), message `setup.firewall` with `{port}` (NB phase 88 D88-38: every
+  LoRaWAN connection is on 8887). IoT device log: the login refusal reason `shared_host_refused` has its words (`loginRefusal`: a claimed
+  device dialled the shared address while it is closed, it must use its workspace's own address). No kui-ejs or KUInative counterpart.
 -- Chart: a point may set `tooltip: false` (`SeriesPoint.tooltip`): drawn, but not listed in the tooltip. For the point a
   dashed projection leaves the solid line from, which the solid series already lists. Mirrored in kui-ejs.
 - Analytics site traffic: today while it runs. `SiteTrafficReport.today` (`TrafficTodaySchema`, nullable, default null):
