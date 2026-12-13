@@ -941,6 +941,7 @@ export const IOT_MESSAGES = {
     device_forbidden: 'The device does not allow this command.',
     device_payload_too_large: 'The device found the command too large.',
     device_internal: 'The device reported an error.',
+    device_cancelled: 'The job was cancelled on the device.',
   },
   alarmTable: {
     caption: 'Alarms',
