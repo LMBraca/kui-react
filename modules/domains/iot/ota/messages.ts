@@ -90,6 +90,8 @@ export const OTA_MESSAGES = {
     ota_disabled: 'Updates are off for its profile',
     unsigned_not_allowed: 'Its profile does not allow unsigned images',
     signature_required: 'Its profile takes only images signed with its required kind',
+    ota_unsupported: 'Its gateway has not announced firmware updates for it',
+    no_updater: 'No updater on its router for this model',
   },
   errors: {
     package_exists: 'A package with this name and version already exists. Use a new version number.',

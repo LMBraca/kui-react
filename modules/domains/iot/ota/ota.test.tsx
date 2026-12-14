@@ -243,5 +243,7 @@ describe('NB W8P-12: a profile that requires a signature kind', () => {
     await userEvent.click(screen.getByRole('button', { name: OTA_MESSAGES.common.save }));
     await waitFor(() => expect(sent).toEqual([expect.objectContaining({ requiredSignature: 'usign-ed25519', allowUnsigned: false })]));
     expect(OTA_MESSAGES.block.signature_required).toBeTruthy();
+    expect(OTA_MESSAGES.block.no_updater).toBeTruthy();
+    expect(OTA_MESSAGES.block.ota_unsupported).toBeTruthy();
   });
 });

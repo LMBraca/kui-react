@@ -121,6 +121,9 @@ export type OtaAssignTarget =
 export const OTA_BLOCK_REASONS = [
   'package_not_ready', 'profile_mismatch', 'hardware_mismatch', 'version_unknown', 'version_too_old', 'ota_disabled', 'unsigned_not_allowed',
   'signature_required',
+  // NB phase 88 MQ11.4: a gateway child outside a site endpoint, or a unit behind one without firmware over MQTT; a field device whose
+  // router has no updater for its model (D88-42)
+  'ota_unsupported', 'no_updater',
 ] as const;
 /** NB W8P-12 (DS-Q11): the signature schemes a profile may require; absent or null = any. */
 export const OTA_REQUIRED_SIGNATURES = ['usign-ed25519', 'esp32-secure-boot-v2'] as const;
