@@ -170,7 +170,7 @@ export const IOT_MESSAGES = {
     clientReadOnly: 'Client attributes are reported by the device and cannot be changed here.',
     sharedHint: 'Shared attributes are sent to the device.',
     serverHint: 'Server attributes stay on the platform.',
-    invalidJson: 'Not valid JSON: write a number, true or false, "text" in quotes, an array or an object.',
+    invalidJson: 'Not a valid value: write a number, true or false, text, an array or an object (an array or an object must be valid JSON).',
     keyRequired: 'A key is required.',
     saved: 'Attribute saved',
     removed: 'Attribute deleted',

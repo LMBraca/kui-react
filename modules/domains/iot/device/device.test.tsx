@@ -189,12 +189,17 @@ describe('DeviceAttributeTable', () => {
   it('parses and prints JSON values', () => {
     expect(parseValue('42')).toEqual({ ok: true, value: 42 });
     expect(parseValue('"on"')).toEqual({ ok: true, value: 'on' });
-    expect(parseValue('on')).toEqual({ ok: false });
+    expect(parseValue('on')).toEqual({ ok: true, value: 'on' });
+    expect(parseValue('  çatı katı  ')).toEqual({ ok: true, value: 'çatı katı' });
+    expect(parseValue('{"a": 1')).toEqual({ ok: false });
+    expect(parseValue('[1, 2')).toEqual({ ok: false });
+    expect(parseValue('"open')).toEqual({ ok: false });
+    expect(parseValue('   ')).toEqual({ ok: false });
     expect(parseValue('null')).toEqual({ ok: false });
     expect(valueToText({ a: 1 })).toContain('"a": 1');
   });
 
-  it('opens a scope lazily, refuses invalid JSON before any request, saves a valid value, hides secrets', async () => {
+  it('opens a scope lazily, refuses a broken value before any request, saves a valid value, hides secrets', async () => {
     const user = userEvent.setup();
     const onSave = vi.fn().mockResolvedValue(undefined);
     const onScopeOpen = vi.fn();
@@ -215,10 +220,10 @@ describe('DeviceAttributeTable', () => {
     await user.click(screen.getByRole('button', { name: 'Edit cfg.speed' }));
     const box = screen.getByLabelText('Value');
     await user.clear(box);
-    await user.type(box, 'fast');
+    await user.type(box, '"fast');
     await user.click(screen.getByRole('button', { name: 'Save' }));
     expect(onSave).not.toHaveBeenCalled();
-    expect(screen.getByText(/Not valid JSON/)).toBeInTheDocument();
+    expect(screen.getByText(/Not a valid value/)).toBeInTheDocument();
     await user.clear(box);
     await user.type(box, '20');
     await user.click(screen.getByRole('button', { name: 'Save' }));

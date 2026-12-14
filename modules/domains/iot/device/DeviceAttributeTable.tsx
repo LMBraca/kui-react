@@ -96,13 +96,19 @@ export function valueToText(v: unknown): string {
   return JSON.stringify(v, null, typeof v === 'object' && v !== null ? 2 : 0) ?? '';
 }
 
-/** Parses an edited value; `{ ok: false }` when it is not JSON. */
+/**
+ * Parses an edited value: JSON first (a number, true or false, "text" in quotes, an array or an object); any other text that is not
+ * empty is taken as it is, as a string (`roof` = `"roof"`). Text that starts like JSON (`{`, `[` or `"`) but does not parse is refused,
+ * so a broken object is never saved as a string; so are an empty value and `null`.
+ */
 export function parseValue(text: string): { ok: true; value: unknown } | { ok: false } {
+  const trimmed = text.trim();
+  if (!trimmed) return { ok: false };
   try {
-    const value = JSON.parse(text);
+    const value = JSON.parse(trimmed);
     return value === null ? { ok: false } : { ok: true, value };
   } catch {
-    return { ok: false };
+    return /^[[{"]/.test(trimmed) ? { ok: false } : { ok: true, value: trimmed };
   }
 }
 
