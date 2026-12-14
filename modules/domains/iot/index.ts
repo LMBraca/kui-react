@@ -224,6 +224,12 @@ export { SettingsApiError, isSettingsApiError } from './settings/settings-adapte
 export { formModelOf, widgetOf, scalarWidgetOf, checksOf, issueField, kitIssueCode, ISSUE_MESSAGE_CODES } from './settings/settings-form-model';
 export type { FormModel, FormSection, FormField, FormWidget, FormModelOptions, DeviceIssue, IssueField } from './settings/settings-form-model';
 export type { DeviceSettingsAdapter, SettingsFleetAdapter, SettingsDeviceOption } from './settings/settings-adapter';
+// "Write a value" (NB phase 88, owner 2026-12-14): one point or setting of a device that manages itself, through the existing paths
+export { WriteValueForm } from './settings/WriteValueForm';
+export type { WriteValueFormProps } from './settings/WriteValueForm';
+export { writeTargetsOf, searchWriteTargets, writeValueOf, writeValueIssues, writeWidgetOf, sectionWithValue } from './settings/write-value-model';
+export type { WriteTarget, WriteWidget, WriteBlock, WriteTargetOptions } from './settings/write-value-model';
+export { WRITE_VALUE_MESSAGES_TR } from './settings/write-value.messages.tr';
 
 // ── Firmware updates (docs/concepts/iot-platform/phases/06; next-boilerplate iot_ota 04): packages, signing keys, assignment, devices ────
 export {

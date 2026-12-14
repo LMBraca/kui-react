@@ -13,7 +13,9 @@ import { SettingsDiffTable } from '@/modules/domains/iot/settings/SettingsDiffTa
 import { BaselinesView } from '@/modules/domains/iot/settings/BaselinesView';
 import { JobsView } from '@/modules/domains/iot/settings/JobsView';
 import { JobDetailView } from '@/modules/domains/iot/settings/JobDetailView';
-import { createDemoFleetAdapter, createDemoSettingsAdapter } from '@/modules/domains/iot/settings/demo-settings';
+import { WriteValueForm } from '@/modules/domains/iot/settings/WriteValueForm';
+import { RpcSendPanel } from '@/modules/domains/iot/rpc/RpcSendPanel';
+import { createDemoFleetAdapter, createDemoSettingsAdapter, DEMO_POINT_VALUES } from '@/modules/domains/iot/settings/demo-settings';
 import { DEMO_SETTINGS_MANIFEST } from '@/modules/domains/iot/settings/demo-settings-manifest';
 import { prepareForEdit } from '@/modules/domains/iot/settings/settings-schema';
 import { SETTINGS_SECTION_STATES } from '@/modules/domains/iot/types/settings';
@@ -35,6 +37,18 @@ const WIFI_DOC = {
 function SettingsViewDemo({ device }: { device: string }) {
   const [adapter] = useState(() => createDemoSettingsAdapter({ devices: { router: 'r1', unsupported: 's1', unknown: 'u1' } }));
   return <DeviceSettingsView adapter={adapter} deviceId={device} pollMs={1500} />;
+}
+
+/** "Write a value" (NB phase 88): the router's points and scalar settings, in the command panel as the first choice. */
+function WriteValueDemo({ inPanel, restricted = false }: { inPanel?: boolean; restricted?: boolean }) {
+  const [adapter] = useState(() => {
+    const a = createDemoSettingsAdapter({ devices: { router: 'r1', unsupported: 's1', unknown: 'u1' } });
+    // a viewer who may only operate: the admin and dangerous values are listed, disabled, with the reason
+    return restricted ? { ...a, read: async (id: string, signal?: AbortSignal) => ({ ...(await a.read(id, signal)), viewer: { classes: ['operate' as const] } }) } : a;
+  });
+  const form = <WriteValueForm deviceId="r1" adapter={adapter} readPoints={async () => ({ ...DEMO_POINT_VALUES })} settingsHref={(s) => `#settings-${s}`} />;
+  if (!inPanel) return form;
+  return <RpcSendPanel commands={[]} canSendRaw onSend={() => new Promise((r) => setTimeout(r, 400))} writeValue={form} />;
 }
 
 function FormDemo({ mode }: { mode: 'device' | 'baseline' }) {
@@ -78,6 +92,18 @@ export function buildIoTSettingsEntries(): ShowcaseComponent[] {
         { title: 'A Roltek router (Wi-Fi, LTE, firewall, port forwards; firewall rules changed on the device)', layout: 'stack', preview: <SettingsViewDemo device="r1" />, code: '<DeviceSettingsView adapter={adapter} deviceId="r1" />' },
         { title: 'A device that takes no settings from the cloud', layout: 'stack', preview: <SettingsViewDemo device="s1" />, code: '<DeviceSettingsView adapter={adapter} deviceId="s1" />' },
         { title: 'A model not described yet', layout: 'stack', preview: <SettingsViewDemo device="u1" />, code: '<DeviceSettingsView adapter={adapter} deviceId="u1" />' },
+      ],
+    }),
+    entry({
+      id: 'iot-write-value-form',
+      title: 'WriteValueForm',
+      abbr: 'WV',
+      description: '"Write a value" for a device that manages itself over mgmt/1: its writable points (remote: true) and the scalar settings of its sections, searchable by key, with the current value when known. A point goes through the point writer, a setting is a desired change of its section (dry run, rev, the device\'s trial for a connectivity section), the same two paths the Settings tab and the RPC route use. Secrets and device-only values are left out; what the viewer may not write is disabled with the reason.',
+      filePath: 'modules/domains/iot/settings/WriteValueForm.tsx',
+      usage: `<RpcConsoleView deviceId={id} writeValue={({ onWritten }) => <WriteValueForm deviceId={id} adapter={settingsAdapter} readPoints={readStatusPoints} settingsHref={(s) => settingsUrl(s)} onWritten={onWritten} />} />`,
+      variants: [
+        { title: 'In the command panel (the first choice)', layout: 'stack', preview: <WriteValueDemo inPanel />, code: '<RpcSendPanel commands={commands} canSendRaw writeValue={<WriteValueForm deviceId={id} adapter={adapter} />} onSend={send} />' },
+        { title: 'A viewer who may only operate', layout: 'stack', preview: <WriteValueDemo restricted />, code: '<WriteValueForm deviceId={id} adapter={adapter} />' },
       ],
     }),
     entry({

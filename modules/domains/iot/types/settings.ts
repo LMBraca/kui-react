@@ -67,7 +67,31 @@ export interface DeviceSettingsSchema {
   /** `false`: the manifest came from a development unit, not from a firmware build (D72). */
   verified: boolean;
   sections: Record<string, SettingsManifestSection>;
+  /**
+   * A manifest 2's live status points (protocol 15 §3; NB phase 88): a point whose schema says `remote: true` is written with `setValue`
+   * `{ values }` through the host's point writer (the "Write a value" form). Absent for a manifest 1 or a host that does not send them.
+   */
+  points?: Record<string, SettingsPoint>;
 }
+
+/** One status point of a manifest 2: its schema node (with `x-roltek` `remote`, `class`, `sensitive`), title and unit. */
+export interface SettingsPoint {
+  title?: Record<string, string>;
+  unit?: string;
+  /** `attribute`: reported as a client attribute; else telemetry. */
+  report?: 'telemetry' | 'attribute';
+  schema: SettingsSchemaNode;
+}
+
+/** A point write (NB `POST /api/iot/devices/[id]/points`, protocol 15 §4.4): one `setValue` with only `values`, never kept as desired. */
+export interface PointWriteInput {
+  values: Record<string, unknown>;
+  /** A `dangerous` point needs the person's confirmation. */
+  confirm?: boolean;
+}
+
+/** The request the point write made (read it in the device's command history). */
+export interface PointWriteResult { rpcId: string; status: string; keys: string[] }
 
 /** Device states and the platform's own: `pending` until the device answers, `expired`, `needs_review` after a firmware change. */
 export type SettingsSectionState = 'pending' | 'confirming' | 'applied' | 'reverted' | 'rejected' | 'expired' | 'needs_review';

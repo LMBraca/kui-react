@@ -15,7 +15,7 @@ pki/        device certificates: status badge, detail card (Renew, Revoke), revo
 provisioning/ adding a device by the claim code on its screen (ClaimDeviceWizard on QrScanner) and the owner's ReleaseDeviceDialog (NB iot_provisioning 04)
 profile/    device profile list, editor and its sections (online rule, auth modes, transport policy, topic schemes, rate limits, key schemas)
 ruleset/
-settings/   a device's settings from its own manifest (the Settings tab, SettingsForm, firewall / Wi-Fi / LTE hints, baselines, bulk jobs; phase 12); settings-form-model.ts, the form model as data, replayed against the contract fixtures of NB phase 88 MQ11.14 (contracts/)
+settings/   a device's settings from its own manifest (the Settings tab, SettingsForm, firewall / Wi-Fi / LTE hints, baselines, bulk jobs; phase 12); settings-form-model.ts, the form model as data, replayed against the contract fixtures of NB phase 88 MQ11.14 (contracts/); WriteValueForm + write-value-model.ts, "Write a value" for a device that manages itself (a point through writePoints, a setting as its section's desired change; RpcSendPanel/RpcConsoleView `writeValue`, NB phase 88, owner 2026-12-14)
 telemetry/
 types/      platform entities, one file per entity (access.ts, alarm.ts, alarm-rule.ts, asset.ts, device.ts, profile.ts, rpc.ts); ../types.ts re-exports them
 workspace/

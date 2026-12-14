@@ -1,7 +1,7 @@
 import { SettingsApiError, type DeviceSettingsAdapter, type SettingsDeviceOption, type SettingsFleetAdapter } from './settings-adapter';
 import { annotationsOf, differences, pathOf, schemaAt, secretPaths, validateValues, valueAt } from './settings-schema';
 import type {
-  DeviceSettings, SettingClass, SettingsBaseline, SettingsHistoryEntry, SettingsJob, SettingsJobTarget, SettingsSchemaNode, SettingsSection,
+  DeviceSettings, SettingClass, SettingsBaseline, SettingsHistoryEntry, SettingsJob, SettingsJobTarget, SettingsPoint, SettingsSchemaNode, SettingsSection,
   SettingsTargetState, SettingsWaveCounters,
 } from '../types/settings';
 import { DEMO_SETTINGS_MANIFEST } from './demo-settings-manifest';
@@ -50,6 +50,16 @@ const SEED: Record<string, Record<string, unknown>> = {
     roamingGuard: true,
   },
 };
+
+/** The router's live points (a manifest 2's `points`): two it takes from the cloud ("Write a value"), one only it sets. */
+export const DEMO_SETTINGS_POINTS: Record<string, SettingsPoint> = {
+  'relay.out1': { title: { en: 'Output 1', tr: 'Çıkış 1' }, schema: { type: 'boolean', 'x-roltek': { remote: true, class: 'operate' } } },
+  'fan.speed': { title: { en: 'Fan speed', tr: 'Fan hızı' }, unit: '%', schema: { type: 'integer', minimum: 0, maximum: 100, 'x-roltek': { remote: true, class: 'operate' } } },
+  'modem.restart_mode': { title: { en: 'Modem restart', tr: 'Modem yeniden başlatma' }, schema: { type: 'string', enum: ['soft', 'hard'], 'x-roltek': { remote: true, class: 'dangerous' } } },
+  'uplink.rsrp': { title: { en: 'Signal (RSRP)' }, unit: 'dBm', schema: { type: 'number' } },
+};
+/** What the router reports for its points (its `getStatus`). */
+export const DEMO_POINT_VALUES: Record<string, unknown> = { 'relay.out1': false, 'fan.speed': 40, 'modem.restart_mode': 'soft', 'uplink.rsrp': -92 };
 
 const CLASS_RANK: SettingClass[] = ['read', 'operate', 'admin', 'dangerous'];
 function classAt(schema: SettingsSchemaNode, path: string): SettingClass {
@@ -133,7 +143,24 @@ export function createDemoSettingsAdapter(opts: { latencyMs?: number; applyMs?: 
     },
     async schema() {
       await sleep(latency);
-      return structuredClone(DEMO_SETTINGS_MANIFEST);
+      return { ...structuredClone(DEMO_SETTINGS_MANIFEST), points: structuredClone(DEMO_SETTINGS_POINTS) };
+    },
+    async writePoints(deviceId, input) {
+      await sleep(latency);
+      if (deviceId !== DEMO_SETTINGS_ROUTER) throw new SettingsApiError('This device does not take point writes.', 409, { reason: 'points_unsupported' });
+      const issues: Array<{ key: string; path: string; code: string }> = [];
+      let dangerous = false;
+      for (const [key, value] of Object.entries(input.values)) {
+        const p = DEMO_SETTINGS_POINTS[key];
+        if (!p) { issues.push({ key, path: '', code: 'unknown_point' }); continue; }
+        if (annotationsOf(p.schema).remote !== true) { issues.push({ key, path: '', code: 'remote_forbidden' }); continue; }
+        dangerous ||= annotationsOf(p.schema).class === 'dangerous';
+        for (const i of validateValues(p.schema, value)) issues.push({ ...i, key });
+      }
+      if (issues.length) throw new SettingsApiError('Some points cannot be written.', 422, { reason: 'invalid_values', issues });
+      if (dangerous && !input.confirm) throw new SettingsApiError('A dangerous point needs confirm: true.', 422, { reason: 'confirm_required' });
+      Object.assign(DEMO_POINT_VALUES, input.values);
+      return { rpcId: `rpc-demo-${++seq}`, status: 'QUEUED', keys: Object.keys(input.values) };
     },
     async history(_deviceId, q) {
       await sleep(latency);

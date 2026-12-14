@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPaperPlane, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { cn } from '@/libs/utils/cn';
@@ -34,6 +34,11 @@ import { rpcParamProblems, rpcParamsToSend, rpcVariantOf } from './rpc-params';
  * exactly as it is, sent once and never saved to the catalog; it is recorded under the `method` the JSON names (`rpcCustomMethodOf`).
  * Factory reset methods are never offered (OD-8). With `supported` false (OD-85) the panel is disabled with the reason.
  *
+ * "Write a value" (NB phase 88, owner 2026-12-14; protocol 15 §7): for a device that manages itself over mgmt/1 the host passes its form
+ * (`writeValue`, kui-react's `WriteValueForm`), the first choice and the one the panel opens on; it writes through the point writer or
+ * the settings path, never as a command of its own. A refusal that names what the device takes (`details.writable`, the point keys the
+ * viewer can write; `details.settingsKeys`, keys that are settings) lists them under the error, with a way to "Write a value".
+ *
  * NB 41-ui-fixes/23 still holds: masked parameters are typed in password fields and never filled back (1.1, 1.2, C1, C7); the host's
  * refusals are shown on their fields (1.19); every send carries a `requestKey`, kept when a send got no answer so a retry is not run
  * twice, renewed after an answer or a change (1.4).
@@ -54,11 +59,15 @@ export type RpcSendPanelProps = {
   onSend: (input: RpcSendInput) => Promise<unknown>;
   /** Pre-fill ("Send again" of an earlier request: `rpcPresetOf`). A new object applies again. */
   preset?: RpcPreset | null;
+  /** "Write a value": the host's form for a device that manages itself (offered first, and chosen when the panel opens). */
+  writeValue?: ReactNode;
   messages?: IotMessagesInput;
   className?: string;
 };
 
 const CUSTOM = '__custom__';
+const WRITE = '__write__';
+const strings = (v: unknown): string[] | null => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : null);
 const MASK = '***';
 /** What the custom payload box starts with: the envelope with the default method. */
 export const RPC_CUSTOM_PAYLOAD_START = `{\n  "method": "${RPC_DEFAULT_WIRE_METHOD}",\n  "params": {}\n}`;
@@ -113,11 +122,13 @@ export function rpcAskedParams(schema: Record<string, FieldSchema>, values: Reco
 }
 
 export function RpcSendPanel({
-  commands, canSendRaw = false, supported = true, unsupportedReason, deviceOnline, deviceName, isSecretParam, onSend, preset, messages, className,
+  commands, canSendRaw = false, supported = true, unsupportedReason, deviceOnline, deviceName, isSecretParam, onSend, preset, writeValue, messages, className,
 }: RpcSendPanelProps) {
   const { m } = useIotText(messages);
   const offered = useMemo(() => commands.filter((c) => !isRefusedRpcMethod(c.method)), [commands]);
-  const [method, setMethod] = useState('');
+  const [method, setMethod] = useState(writeValue ? WRITE : '');
+  // what a refusal said the device takes (the writable point keys, the keys that are settings)
+  const [refusal, setRefusal] = useState<{ writable: string[] | null; settingsKeys: string[] | null } | null>(null);
   const [values, setValues] = useState<Record<string, unknown>>({});
   const [json, setJson] = useState(RPC_CUSTOM_PAYLOAD_START);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -134,7 +145,7 @@ export function RpcSendPanel({
   const [presetFor, setPresetFor] = useState<RpcPreset | null | undefined>(null);
 
   /** Any change of the form makes it another command: a new key. */
-  const edited = () => { setRequestKey(newRpcRequestKey()); setSendError(null); };
+  const edited = () => { setRequestKey(newRpcRequestKey()); setSendError(null); setRefusal(null); };
 
   function pick(next: string, o: { values?: Record<string, unknown>; json?: string; reenter?: readonly string[] } = {}) {
     const c = offered.find((x) => x.method === next);
@@ -168,6 +179,7 @@ export function RpcSendPanel({
 
   const command = offered.find((c) => c.method === method) ?? null;
   const isCustom = method === CUSTOM;
+  const isWrite = method === WRITE && !!writeValue;
   const parsed = isCustom ? parsedJson(json) : null;
   const sendable = isCustom ? canSendRaw && !!json.trim() : !!command && command.sendable !== false;
   // the command's masked params and the names the host holds secret (C7)
@@ -232,6 +244,7 @@ export function RpcSendPanel({
     setBusy(true);
     setSendError(null);
     setConfirmError(null);
+    setRefusal(null);
     try {
       await onSend({ ...i, ...extra, requestKey });
       setConfirming(false);
@@ -245,6 +258,11 @@ export function RpcSendPanel({
       if (inDialog) setConfirmError(text);
       else setSendError(text);
       markFields(e);
+      if (e instanceof IotApiError && e.details) {
+        const writable = strings(e.details.writable);
+        const settingsKeys = strings(e.details.settingsKeys);
+        if (writable || settingsKeys?.length) setRefusal({ writable, settingsKeys: settingsKeys?.length ? settingsKeys : null });
+      }
     } finally {
       setBusy(false);
     }
@@ -261,6 +279,7 @@ export function RpcSendPanel({
 
   const options = [
     { value: '', label: m.rpc.chooseCommand },
+    ...(writeValue ? [{ value: WRITE, label: m.rpc.writeValue }] : []),
     ...offered.map((c) => ({ value: c.method, label: c.sendable === false ? `${c.label} — ${fill(m.rpc.notAllowed, { tier: tierLabel(c.tier) })}` : c.label })),
     ...(canSendRaw ? [{ value: CUSTOM, label: m.rpc.customPayload }] : []),
   ];
@@ -298,7 +317,7 @@ export function RpcSendPanel({
 
   return (
     <section className={cn('rounded-xl border border-border bg-surface-raised p-4 sm:p-5', className)} aria-label={m.rpc.title}>
-      {offered.length === 0 && !canSendRaw ? (
+      {offered.length === 0 && !canSendRaw && !writeValue ? (
         <p className="text-sm text-text-secondary">{m.rpc.noCommands}</p>
       ) : (
         <form className="space-y-4" noValidate onSubmit={(e) => { e.preventDefault(); start(); }}>
@@ -330,14 +349,27 @@ export function RpcSendPanel({
             </p>
           )}
           {sendError && <p role="alert" className="text-sm text-error">{sendError}</p>}
-          <div className="flex justify-end">
+          {refusal && (
+            <div role="note" className="space-y-1 text-xs text-text-secondary" data-testid="rpc-refusal-keys">
+              {refusal.writable && (
+                <p>{refusal.writable.length ? fill(m.rpc.writableKeys, { keys: refusal.writable.join(', ') }) : m.rpc.noWritableKeys}</p>
+              )}
+              {refusal.settingsKeys && <p>{fill(m.rpc.settingsKeysHint, { keys: refusal.settingsKeys.join(', ') })}</p>}
+              {writeValue && (
+                <Button type="button" variant="outline" size="sm" onClick={() => pick(WRITE)}>{m.rpc.writeValue}</Button>
+              )}
+            </div>
+          )}
+          {!isWrite && <div className="flex justify-end">
             <Button type="submit" variant="primary" size="sm" loading={busy && !confirming} disabled={!sendable || busy}
               iconLeft={<FontAwesomeIcon icon={faPaperPlane} className="h-3 w-3" aria-hidden="true" />}>
               {busy ? m.rpc.sending : m.rpc.send}
             </Button>
-          </div>
+          </div>}
         </form>
       )}
+      {/* outside the panel's form: the host's form has its own */}
+      {isWrite && supported && <div className="mt-4" data-testid="rpc-write-value">{writeValue}</div>}
 
       {/* outside the form: a submit inside the dialog must not reach the panel's form */}
       <ConfirmDialog

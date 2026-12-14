@@ -37,6 +37,9 @@ import { RpcSendPanel } from './RpcSendPanel';
  *
  * NB rpc-send-modal: the send panel is a modal opened by "Send a command" at the top right, beside the host's own `actions` (NB: the
  * "Command settings" link); a sent command closes it, a refused one keeps it open with the reason, and "Send again" opens it filled.
+ *
+ * NB phase 88 (owner 2026-12-14): `writeValue` is the host's "Write a value" form for a device that manages itself over mgmt/1, the
+ * modal's first choice (`RpcSendPanel.writeValue`); a value it wrote re-reads the history (a point write is a request of its own).
  */
 export type RpcConsoleViewProps = {
   deviceId?: string;
@@ -46,6 +49,8 @@ export type RpcConsoleViewProps = {
   deviceName?: string | null;
   /** The host's own buttons or links, at the right of "Send a command" (NB: "Command settings"). */
   actions?: ReactNode;
+  /** "Write a value" (a device that manages itself): the host's form, given a callback for each value written. */
+  writeValue?: (o: { onWritten: () => void }) => ReactNode;
   pageSize?: number;
   now?: number;
   className?: string;
@@ -72,7 +77,7 @@ function sentNotice(r: RpcRequest, m: IotMessages): IotNotice {
   return { tone: 'success', message: m.rpc.sent };
 }
 
-export function RpcConsoleView({ deviceId, deviceOnline, deviceName, actions, pageSize = 25, now, className }: RpcConsoleViewProps) {
+export function RpcConsoleView({ deviceId, deviceOnline, deviceName, actions, writeValue, pageSize = 25, now, className }: RpcConsoleViewProps) {
   const api = useIotAdapter().rpc;
   const caps = useIotCapabilities();
   const notify = useIotNotify();
@@ -289,6 +294,7 @@ export function RpcConsoleView({ deviceId, deviceOnline, deviceName, actions, pa
             isSecretParam={catalog.isSecretParam}
             preset={preset}
             onSend={send}
+            writeValue={writeValue?.({ onWritten: () => { first().catch(() => undefined); } })}
             className="rounded-none border-0 bg-transparent p-0 sm:p-0"
           />
         </Modal>

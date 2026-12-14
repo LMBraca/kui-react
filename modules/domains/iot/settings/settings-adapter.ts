@@ -2,7 +2,7 @@ import type {
   NewSettingsAssignment, SettingsAssignment,
   DeviceSettings, DeviceSettingsSchema, NewSettingsJob, SettingsBaseline, SettingsBaselineInput, SettingsDryRun, SettingsHistoryEntry, SettingsJob,
   SettingsJobPlan, SettingsJobState, SettingsJobTarget, SettingsJobView, SettingsModel, SettingsPage, SettingsTargetState, SettingsWriteInput,
-  SettingsWriteResult, SettingsModelOutcome,
+  SettingsWriteResult, SettingsModelOutcome, PointWriteInput, PointWriteResult,
 } from '../types/settings';
 
 /**
@@ -18,6 +18,11 @@ export interface DeviceSettingsAdapter {
   write(deviceId: string, section: string, input: SettingsWriteInput): Promise<SettingsWriteResult | SettingsDryRun>;
   /** Sends the desired document again (after a revert, a rejection, an expiry or a change made on the device). */
   reapply(deviceId: string, section: string, input: { ifMatch: number; confirm?: boolean }): Promise<SettingsWriteResult>;
+  /**
+   * Writes live points of a device that manages itself (protocol 15 §4.4; the "Write a value" form): the host checks each key against the
+   * profile (`remote: true`, the caller's classes, the schema) and sends one `setValue`. Optional: without it the form offers no points.
+   */
+  writePoints?(deviceId: string, input: PointWriteInput): Promise<PointWriteResult>;
 }
 
 export interface SettingsDeviceOption { deviceId: string; name: string; model: string | null }
