@@ -571,6 +571,10 @@ export type TelemetryExportQuery = { keys: string[]; from: number; to: number; r
 export type TelemetryExportFile = { blob: Blob; fileName: string; truncated: boolean };
 /** Whole UTC days `[from, to)`, epoch ms on UTC midnights (NB TQ-2: the host's hour and day aggregates cannot be cut inside a bucket). */
 export type TelemetryDayRange = { from: number; to: number };
+/** A reading entered by hand (NB 2026-12-14): key → number or text, at `ts` (epoch ms; absent: the host's now). */
+export type ManualTelemetryReading = { values: Record<string, number | string>; ts?: number };
+/** What the host stored: the time, the keys, and whether the same reading was already there (nothing changed). */
+export type ManualTelemetryResult = { ts: number; keys: string[]; duplicate: boolean };
 
 /**
  * A device's telemetry (NB `telemetry` + `iot_telemetry`): every key's latest value, and numeric series over a window. A host
@@ -593,6 +597,12 @@ export interface IotTelemetryApi {
    * Absent: the Telemetry tab offers no export.
    */
   exportSeries?(deviceId: string, query: TelemetryExportQuery): Promise<TelemetryExportFile>;
+  /**
+   * Store one reading of the device entered by hand (NB 2026-12-14: a value the device cannot send, such as its `lat` / `lng`), through
+   * the host's own write path and rules. A refusal is an `IotApiError` whose `details.reason` names the host's rule (`too_old`,
+   * `key_limit`, `key_reserved`, …). Absent: the Telemetry tab offers no "Add reading" (it also needs `canWriteTelemetry`).
+   */
+  write?(deviceId: string, reading: ManualTelemetryReading): Promise<ManualTelemetryResult>;
 }
 
 // ── restricted access (NB restricted IoT access) ─────────────────────────────────────────────────────────────────────
@@ -701,6 +711,8 @@ export type IotCapabilities = {
   canReadTelemetry: boolean;
   /** Delete a device's telemetry keys with their data (the Telemetry tab's delete; destructive, so its own capability). */
   canDeleteTelemetry: boolean;
+  /** Add a reading to a device's telemetry by hand (the Telemetry tab's "Add reading"). */
+  canWriteTelemetry: boolean;
   /** Pick a certificate of the host's certificate authority for an X.509 credential (the authority is there and the viewer may read it). */
   canAttachCertificates: boolean;
   /** Give and remove members' and groups' access to sites, assets and devices (an administrator who sees everything). */
@@ -733,6 +745,7 @@ export const NO_CAPABILITIES: IotCapabilities = {
   canReadDevices: false,
   canReadTelemetry: false,
   canDeleteTelemetry: false,
+  canWriteTelemetry: false,
   canAttachCertificates: false,
   canManageAccess: false,
 };

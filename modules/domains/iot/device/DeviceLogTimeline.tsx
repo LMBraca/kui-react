@@ -76,6 +76,7 @@ export const DEVICE_LOG_ACTIONS: Readonly<Record<string, Look & { title: LogKey 
   'iot_device.credential.revoked': { title: 'credentialRevoked', icon: faLock, tone: 'warning' },
   'iot_device.attributes.saved': { title: 'attributesSaved', icon: faSliders, tone: 'default' },
   'iot_device.attributes.deleted': { title: 'attributesDeleted', icon: faEraser, tone: 'default' },
+  'iot_device.telemetry.written': { title: 'telemetryWritten', icon: faPen, tone: 'default' },
   'iot_rpc.request.created': { title: 'rpcSent', icon: faTerminal, tone: 'info' },
   'iot_rpc.request.cancelled': { title: 'rpcCancelled', icon: faXmark, tone: 'default' },
   'iot_rpc.request.refused': { title: 'rpcRefused', icon: faCircleExclamation, tone: 'error' },

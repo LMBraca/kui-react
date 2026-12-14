@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChartLine, faCheck, faCopy, faEraser, faEye, faFileCsv, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { faChartLine, faCheck, faCopy, faEraser, faEye, faFileCsv, faPlus, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { cn } from '@/libs/utils/cn';
 import { DataTable } from '@/modules/ui/Table/DataTable';
 import type { Column } from '@/modules/ui/Table/types';
@@ -19,6 +19,7 @@ import type { IotMessagesInput } from '../messages';
 import { LineChart } from '@/modules/ui/Chart/charts/LineChart';
 import type { Series } from '@/modules/ui/Chart/types';
 import { TelemetryDeleteDrawer, TelemetryExportDrawer, type TelemetryKeyOption } from './TelemetryDataDrawers';
+import { TelemetryAddDrawer } from './TelemetryAddDrawer';
 
 /**
  * DeviceTelemetryView — the device page's Telemetry tab: every key the device sends with its latest value and when it came, live (a
@@ -34,7 +35,9 @@ import { TelemetryDeleteDrawer, TelemetryExportDrawer, type TelemetryKeyOption }
  *
  * Header buttons beside the window (NB iot-telemetry 03 §3.4): "Export CSV" (with the adapter's `exportSeries`) opens a drawer that downloads
  * some keys over a window at a resolution as one file; "Delete data" (with `deleteKeys` and `canDeleteTelemetry`) opens a drawer that deletes
- * some keys' values on whole UTC days, behind a confirmation, and reads the table again after.
+ * some keys' values on whole UTC days, behind a confirmation, and reads the table again after. "Add reading" (with `write` and
+ * `canWriteTelemetry`, NB 2026-12-14) opens a drawer that stores one reading entered by hand (`TelemetryAddDrawer`), also on a device
+ * that has sent nothing yet, and reads the table again after.
  */
 export type DeviceTelemetryViewProps = {
   deviceId: string;
@@ -155,7 +158,8 @@ function DeviceTelemetryBody({ deviceId, maxCharted = 4, locale, now, liveReread
   const notify = useIotNotify();
   const canDelete = !!api?.deleteKeys && caps.canDeleteTelemetry;
   const canExport = !!api?.exportSeries;
-  const [drawer, setDrawer] = useState<'export' | 'delete' | null>(null);
+  const canWrite = !!api?.write && caps.canWriteTelemetry;
+  const [drawer, setDrawer] = useState<'add' | 'export' | 'delete' | null>(null);
 
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -338,6 +342,12 @@ function DeviceTelemetryBody({ deviceId, maxCharted = 4, locale, now, liveReread
       <div className="flex flex-wrap items-end justify-between gap-3">
         <span className="text-xs text-text-secondary" aria-live="polite">{liveState === 'live' ? m.common.live : m.common.polling}</span>
         <div className="ml-auto flex flex-wrap items-end gap-2">
+          {canWrite && (
+            <Button variant="outline" size="sm" onClick={() => setDrawer('add')}
+              iconLeft={<FontAwesomeIcon icon={faPlus} className="h-3 w-3" aria-hidden="true" />}>
+              {t.add}
+            </Button>
+          )}
           {canExport && (
             <Button variant="outline" size="sm" disabled={!keyOptions.length} onClick={() => setDrawer('export')}
               iconLeft={<FontAwesomeIcon icon={faFileCsv} className="h-3 w-3" aria-hidden="true" />}>
@@ -398,6 +408,10 @@ function DeviceTelemetryBody({ deviceId, maxCharted = 4, locale, now, liveReread
           <TelemetryValueDialog row={viewed} kindLabel={kindLabel} onClose={() => setViewing(null)} t={t}
             common={{ copy: m.common.copy, copied: m.common.copied, close: m.common.close }} locale={lc} now={now} />
         </>
+      )}
+      {canWrite && (
+        <TelemetryAddDrawer open={drawer === 'add'} deviceId={deviceId} api={api} onClose={() => setDrawer(null)}
+          onWritten={() => { load(); setTick((n) => n + 1); }} now={now} />
       )}
       {canExport && (
         <TelemetryExportDrawer open={drawer === 'export'} deviceId={deviceId} api={api} keys={keyOptions} initialKeys={charted}
