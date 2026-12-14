@@ -23,6 +23,7 @@ import {
   validateValues, valueAt, type Path,
 } from './settings-schema';
 import { useSettingsText } from './SettingsText';
+import { kitIssueCode } from './settings-form-model';
 
 /**
  * SettingsForm — the generic editor of one settings section, drawn from the section's JSON Schema and its annotations (D64): plain fields
@@ -519,9 +520,11 @@ export function issueMessages(
   };
   for (const i of issues) {
     const label = pathLabel(m, section, schema, i.path, locale);
+    // a device's word for a bound is the kit's (`too_long` → `maxLength`, settings-form-model); `rule`, `bad_value` have their own words
+    const code = kitIssueCode(i.code);
     // the server names the rule, not its bound: the bound is the manifest's
-    const limit = i.limit ?? (LIMIT_OF[i.code] ? schemaAt(schema, pathOf(i.path))?.[LIMIT_OF[i.code]] as number | string | undefined : undefined);
-    const template = (m.issues as Record<string, string>)[i.code] ?? m.issues.other;
+    const limit = i.limit ?? (LIMIT_OF[code] ? schemaAt(schema, pathOf(i.path))?.[LIMIT_OF[code]] as number | string | undefined : undefined);
+    const template = (m.issues as Record<string, string>)[code] ?? m.issues.other;
     const text = fill(limit === undefined && template.includes('{limit}') ? m.issues.notAccepted : template, { field: label, limit: limit ?? '', code: i.code });
     byPath[i.path] ??= text;
     lines.push(text);

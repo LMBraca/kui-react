@@ -221,6 +221,8 @@ export { SettingsTextProvider, useSettingsText } from './settings/SettingsText';
 export { SETTINGS_MESSAGES, mergeSettingsMessages, settingsMessagesFrom, flattenSettingsMessages } from './settings/messages';
 export type { SettingsMessages, SettingsMessagesInput } from './settings/messages';
 export { SettingsApiError, isSettingsApiError } from './settings/settings-adapter';
+export { formModelOf, widgetOf, scalarWidgetOf, checksOf, issueField, kitIssueCode, ISSUE_MESSAGE_CODES } from './settings/settings-form-model';
+export type { FormModel, FormSection, FormField, FormWidget, FormModelOptions, DeviceIssue, IssueField } from './settings/settings-form-model';
 export type { DeviceSettingsAdapter, SettingsFleetAdapter, SettingsDeviceOption } from './settings/settings-adapter';
 
 // ── Firmware updates (docs/concepts/iot-platform/phases/06; next-boilerplate iot_ota 04): packages, signing keys, assignment, devices ────

@@ -1,0 +1,1332 @@
+{
+  "$comment": "Settings-form contract fixtures (protocol 15 §3 manifest 2; phase 88 MQ11.14, D88-44; CONTRACT_VERSION 13). Owned by next-boilerplate; kui-react (modules/domains/iot/settings/, its settings form model and SettingsForm) and roltek-openwrt-dev (roltek-ui-core kui-settings-form, MQ11.13; vendored to the ESP32 page by tools/sync_kui.py) copy this file with a test that pins its SHA-256 and replays every fixture. Each fixture: a manifest 2 that passes the platform's manifest ingest; the form model a renderer draws for it in the given locale for a viewer with the given classes (null = every class); pre-checks (section values and the issues the form shows before it asks the device; the device stays the judge); and the mapping of a device's setValue issues (15 §4.4) to a field and a message key.",
+  "contractVersion": 13,
+  "model": {
+    "section": "section (manifest key, manifest order), title (the section title in the locale, else the key in words), class (the section's x-roltek class, default admin), trial (x-roltek connectivity: a change is the device's own trial, 15 §4.5), confirmS and restarts when the manifest gives them, fields",
+    "field": "path (value path in the section, no list indexes), label (the node's title in the locale, else the property name in words: underscores, hyphens and camelCase to spaces, lower case, first letter capital), widget, class (inherited from the nearest annotated ancestor), required, readOnly (x-roltek remote false), locked (the viewer's classes lack class), writeOnly (x-roltek sensitive: never read back), type, unit (x-roltek unit), enum, minimum, maximum, minLength, maxLength, pattern, format, minItems, maxItems, default (never for a secret), choices and custom (choice), fields (group; table: one row's fields), discriminator and variants (variant). Members a field does not have are absent; properties with const are not fields.",
+    "widgets": "secret (sensitive) > readonly (remote false) > choice (oneOf of scalars: its constants and one free branch) > checkboxes (list of scalars with an enum of at most 24) | list (other lists of scalars) > group (object) > variant (oneOf of objects told apart by a constant property) > table (list of objects) > select (enum) | switch (boolean) | number (integer, number) | text (string) | json (anything else)",
+    "checks": "the form's pre-check: issues {path (with list indexes), code, limit?} in the order a depth-first walk of the values finds them; codes required, type, enum, const, minimum, maximum, minLength, maxLength, pattern, format, minItems, maxItems, unknown; a secret is judged by its length only, a readonly value never",
+    "issues": "a device issue {key: <section>.<value path>, code, min?, max?} → {section, path, messageKey, code, limit?}: messageKey issues.<code> for the codes the forms have words for (the check codes, rule, bad_value, remote_forbidden, secret_in_clear, secret_unavailable), a device's word for a bound mapped (too_long → maxLength, too_short → minLength, too_large → maximum, too_small → minimum, limit from max / min), anything else issues.other (which shows the code)"
+  },
+  "fixtures": [
+    {
+      "name": "agent-meter",
+      "why": "A router's generated manifest 2 for a Modbus field device (D88-41): template configuration points as settings with units and ranges, a value only the device sets, a section the viewer may operate but not administer.",
+      "locale": "en",
+      "classes": [
+        "read",
+        "operate"
+      ],
+      "manifest": {
+        "manifest": 2,
+        "model": "modbus-energy-meter",
+        "fw": "tpl-1.2",
+        "released": "2026-12-14",
+        "hash": "3b6b374cfbe5e7d754c17e960eef0347d7e73bacb9fd17b0c033f0748e073332",
+        "sections": {
+          "meter": {
+            "title": {
+              "en": "Meter",
+              "tr": "Sayaç"
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "modbus_address"
+              ],
+              "x-roltek": {
+                "class": "admin",
+                "restarts": "service:devices"
+              },
+              "properties": {
+                "modbus_address": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 247,
+                  "title": "Modbus address"
+                },
+                "ct_ratio": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000,
+                  "default": 100,
+                  "x-roltek": {
+                    "unit": "A/A"
+                  }
+                },
+                "nominal_voltage": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 480,
+                  "default": 230,
+                  "x-roltek": {
+                    "unit": "V"
+                  }
+                },
+                "wiring": {
+                  "type": "string",
+                  "enum": [
+                    "1p2w",
+                    "3p3w",
+                    "3p4w"
+                  ],
+                  "default": "3p4w"
+                },
+                "serial_number": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "x-roltek": {
+                    "remote": false
+                  }
+                }
+              }
+            }
+          },
+          "limits": {
+            "title": {
+              "en": "Limits",
+              "tr": "Sınırlar"
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "x-roltek": {
+                "class": "operate"
+              },
+              "properties": {
+                "max_power": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "x-roltek": {
+                    "unit": "kW"
+                  }
+                },
+                "alarm_on": {
+                  "type": "boolean",
+                  "default": true,
+                  "title": "Alarm when exceeded"
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "x-roltek": {
+                    "class": "admin"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "points": {
+          "meter.power": {
+            "unit": "kW",
+            "schema": {
+              "type": "number"
+            }
+          }
+        },
+        "commands": {},
+        "limits": {
+          "downlink_max_bytes": 4096,
+          "setvalue_max_keys": 16
+        }
+      },
+      "model": {
+        "sections": [
+          {
+            "section": "meter",
+            "title": "Meter",
+            "class": "admin",
+            "trial": false,
+            "fields": [
+              {
+                "path": "modbus_address",
+                "label": "Modbus address",
+                "widget": "number",
+                "class": "admin",
+                "required": true,
+                "locked": true,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 247
+              },
+              {
+                "path": "ct_ratio",
+                "label": "Ct ratio",
+                "widget": "number",
+                "class": "admin",
+                "locked": true,
+                "type": "integer",
+                "unit": "A/A",
+                "minimum": 1,
+                "maximum": 10000,
+                "default": 100
+              },
+              {
+                "path": "nominal_voltage",
+                "label": "Nominal voltage",
+                "widget": "number",
+                "class": "admin",
+                "locked": true,
+                "type": "number",
+                "unit": "V",
+                "minimum": 100,
+                "maximum": 480,
+                "default": 230
+              },
+              {
+                "path": "wiring",
+                "label": "Wiring",
+                "widget": "select",
+                "class": "admin",
+                "locked": true,
+                "type": "string",
+                "enum": [
+                  "1p2w",
+                  "3p3w",
+                  "3p4w"
+                ],
+                "default": "3p4w"
+              },
+              {
+                "path": "serial_number",
+                "label": "Serial number",
+                "widget": "readonly",
+                "class": "admin",
+                "readOnly": true,
+                "locked": true,
+                "type": "string",
+                "maxLength": 32
+              }
+            ],
+            "restarts": "service:devices"
+          },
+          {
+            "section": "limits",
+            "title": "Limits",
+            "class": "operate",
+            "trial": false,
+            "fields": [
+              {
+                "path": "max_power",
+                "label": "Max power",
+                "widget": "number",
+                "class": "operate",
+                "type": "number",
+                "unit": "kW",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              {
+                "path": "alarm_on",
+                "label": "Alarm when exceeded",
+                "widget": "switch",
+                "class": "operate",
+                "type": "boolean",
+                "default": true
+              },
+              {
+                "path": "note",
+                "label": "Note",
+                "widget": "text",
+                "class": "admin",
+                "locked": true,
+                "type": "string",
+                "maxLength": 64
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "section": "meter",
+          "values": {
+            "modbus_address": 248,
+            "ct_ratio": 100,
+            "wiring": "2p"
+          },
+          "issues": [
+            {
+              "path": "modbus_address",
+              "code": "maximum",
+              "limit": 247
+            },
+            {
+              "path": "wiring",
+              "code": "enum"
+            }
+          ]
+        },
+        {
+          "section": "meter",
+          "values": {
+            "ct_ratio": 0.5
+          },
+          "issues": [
+            {
+              "path": "modbus_address",
+              "code": "required"
+            },
+            {
+              "path": "ct_ratio",
+              "code": "type"
+            }
+          ]
+        },
+        {
+          "section": "limits",
+          "values": {
+            "max_power": 12.5,
+            "alarm_on": "yes",
+            "extra": 1
+          },
+          "issues": [
+            {
+              "path": "alarm_on",
+              "code": "type"
+            },
+            {
+              "path": "extra",
+              "code": "unknown"
+            }
+          ]
+        }
+      ],
+      "issues": [
+        {
+          "device": {
+            "key": "meter.ct_ratio",
+            "code": "rule",
+            "message": "ct_ratio and wiring disagree"
+          },
+          "field": {
+            "section": "meter",
+            "path": "ct_ratio",
+            "messageKey": "issues.rule",
+            "code": "rule"
+          }
+        },
+        {
+          "device": {
+            "key": "meter.wiring",
+            "code": "rule"
+          },
+          "field": {
+            "section": "meter",
+            "path": "wiring",
+            "messageKey": "issues.rule",
+            "code": "rule"
+          }
+        },
+        {
+          "device": {
+            "key": "meter.modbus_address",
+            "code": "bad_value"
+          },
+          "field": {
+            "section": "meter",
+            "path": "modbus_address",
+            "messageKey": "issues.bad_value",
+            "code": "bad_value"
+          }
+        },
+        {
+          "device": {
+            "key": "meter.serial_number",
+            "code": "remote_forbidden"
+          },
+          "field": {
+            "section": "meter",
+            "path": "serial_number",
+            "messageKey": "issues.remote_forbidden",
+            "code": "remote_forbidden"
+          }
+        },
+        {
+          "device": {
+            "key": "limits.max_power",
+            "code": "too_large",
+            "max": 1000
+          },
+          "field": {
+            "section": "limits",
+            "path": "max_power",
+            "messageKey": "issues.maximum",
+            "code": "too_large",
+            "limit": 1000
+          }
+        },
+        {
+          "device": {
+            "key": "limits.max_power",
+            "code": "maximum",
+            "max": 1000
+          },
+          "field": {
+            "section": "limits",
+            "path": "max_power",
+            "messageKey": "issues.maximum",
+            "code": "maximum",
+            "limit": 1000
+          }
+        }
+      ]
+    },
+    {
+      "name": "unit-network",
+      "why": "A unit's connectivity sections (15 §3, §6.0): a trial section with a write-only secret, a group (cloud.endpoint), a choice of a word or a number, checkboxes, a table of rows, full rights.",
+      "locale": "tr",
+      "classes": null,
+      "manifest": {
+        "manifest": 2,
+        "model": "roltek-dc620",
+        "fw": "26.12.1",
+        "released": "2026-12-14",
+        "hash": "70de65538041c2bdaf006b5436ec5bbe89df1e887d818a57c4702fdf2f54154e",
+        "sections": {
+          "net_cell": {
+            "title": {
+              "en": "Mobile network",
+              "tr": "Mobil ağ"
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "x-roltek": {
+                "class": "admin",
+                "connectivity": true,
+                "confirmS": 300,
+                "restarts": "network"
+              },
+              "properties": {
+                "apn": {
+                  "type": "string",
+                  "maxLength": 63,
+                  "default": "internet",
+                  "title": "APN"
+                },
+                "password": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "x-roltek": {
+                    "sensitive": true
+                  }
+                },
+                "roaming": {
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            }
+          },
+          "cloud": {
+            "title": {
+              "en": "Cloud connection",
+              "tr": "Bulut bağlantısı"
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "x-roltek": {
+                "class": "admin",
+                "connectivity": true,
+                "confirmS": 300,
+                "restarts": "network"
+              },
+              "properties": {
+                "endpoint": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "mode"
+                  ],
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "platform",
+                        "edge"
+                      ]
+                    },
+                    "host": {
+                      "type": "string",
+                      "maxLength": 128,
+                      "format": "hostname"
+                    },
+                    "port": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 65535,
+                      "default": 8883
+                    },
+                    "edgeId": {
+                      "type": "string",
+                      "maxLength": 64
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "wlan": {
+            "title": {
+              "en": "Wireless LAN",
+              "tr": "Kablosuz ağ"
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "x-roltek": {
+                "class": "admin",
+                "connectivity": true
+              },
+              "properties": {
+                "channel": {
+                  "oneOf": [
+                    {
+                      "const": "auto"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 13
+                    }
+                  ],
+                  "default": "auto"
+                },
+                "bands": {
+                  "type": "array",
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "2g",
+                      "5g"
+                    ]
+                  }
+                },
+                "dns": {
+                  "type": "array",
+                  "maxItems": 4,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 45,
+                    "format": "ipv4"
+                  }
+                },
+                "ssids": {
+                  "type": "array",
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "ssid"
+                    ],
+                    "properties": {
+                      "ssid": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                      },
+                      "key": {
+                        "type": "string",
+                        "minLength": 8,
+                        "maxLength": 63,
+                        "x-roltek": {
+                          "sensitive": true
+                        }
+                      },
+                      "hidden": {
+                        "type": "boolean",
+                        "default": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "commands": {},
+        "limits": {
+          "downlink_max_bytes": 4096
+        }
+      },
+      "model": {
+        "sections": [
+          {
+            "section": "net_cell",
+            "title": "Mobil ağ",
+            "class": "admin",
+            "trial": true,
+            "fields": [
+              {
+                "path": "apn",
+                "label": "APN",
+                "widget": "text",
+                "class": "admin",
+                "type": "string",
+                "maxLength": 63,
+                "default": "internet"
+              },
+              {
+                "path": "password",
+                "label": "Password",
+                "widget": "secret",
+                "class": "admin",
+                "writeOnly": true,
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "path": "roaming",
+                "label": "Roaming",
+                "widget": "switch",
+                "class": "admin",
+                "type": "boolean",
+                "default": false
+              }
+            ],
+            "confirmS": 300,
+            "restarts": "network"
+          },
+          {
+            "section": "cloud",
+            "title": "Bulut bağlantısı",
+            "class": "admin",
+            "trial": true,
+            "fields": [
+              {
+                "path": "endpoint",
+                "label": "Endpoint",
+                "widget": "group",
+                "class": "admin",
+                "type": "object",
+                "fields": [
+                  {
+                    "path": "endpoint.mode",
+                    "label": "Mode",
+                    "widget": "select",
+                    "class": "admin",
+                    "required": true,
+                    "type": "string",
+                    "enum": [
+                      "platform",
+                      "edge"
+                    ]
+                  },
+                  {
+                    "path": "endpoint.host",
+                    "label": "Host",
+                    "widget": "text",
+                    "class": "admin",
+                    "type": "string",
+                    "maxLength": 128,
+                    "format": "hostname"
+                  },
+                  {
+                    "path": "endpoint.port",
+                    "label": "Port",
+                    "widget": "number",
+                    "class": "admin",
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 65535,
+                    "default": 8883
+                  },
+                  {
+                    "path": "endpoint.edgeId",
+                    "label": "Edge id",
+                    "widget": "text",
+                    "class": "admin",
+                    "type": "string",
+                    "maxLength": 64
+                  }
+                ]
+              }
+            ],
+            "confirmS": 300,
+            "restarts": "network"
+          },
+          {
+            "section": "wlan",
+            "title": "Kablosuz ağ",
+            "class": "admin",
+            "trial": true,
+            "fields": [
+              {
+                "path": "channel",
+                "label": "Channel",
+                "widget": "choice",
+                "class": "admin",
+                "default": "auto",
+                "choices": [
+                  "auto"
+                ],
+                "custom": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 13
+                }
+              },
+              {
+                "path": "bands",
+                "label": "Bands",
+                "widget": "checkboxes",
+                "class": "admin",
+                "type": "string[]",
+                "maxItems": 2,
+                "enum": [
+                  "2g",
+                  "5g"
+                ]
+              },
+              {
+                "path": "dns",
+                "label": "Dns",
+                "widget": "list",
+                "class": "admin",
+                "type": "string[]",
+                "maxItems": 4
+              },
+              {
+                "path": "ssids",
+                "label": "Ssids",
+                "widget": "table",
+                "class": "admin",
+                "type": "array",
+                "maxItems": 4,
+                "fields": [
+                  {
+                    "path": "ssids.ssid",
+                    "label": "Ssid",
+                    "widget": "text",
+                    "class": "admin",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32
+                  },
+                  {
+                    "path": "ssids.key",
+                    "label": "Key",
+                    "widget": "secret",
+                    "class": "admin",
+                    "writeOnly": true,
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 63
+                  },
+                  {
+                    "path": "ssids.hidden",
+                    "label": "Hidden",
+                    "widget": "switch",
+                    "class": "admin",
+                    "type": "boolean",
+                    "default": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "section": "net_cell",
+          "values": {
+            "apn": "",
+            "password": "short",
+            "roaming": false
+          },
+          "issues": []
+        },
+        {
+          "section": "cloud",
+          "values": {
+            "endpoint": {
+              "host": "edge 1",
+              "port": 70000
+            }
+          },
+          "issues": [
+            {
+              "path": "endpoint.mode",
+              "code": "required"
+            },
+            {
+              "path": "endpoint.host",
+              "code": "format",
+              "limit": "hostname"
+            },
+            {
+              "path": "endpoint.port",
+              "code": "maximum",
+              "limit": 65535
+            }
+          ]
+        },
+        {
+          "section": "wlan",
+          "values": {
+            "channel": 14,
+            "bands": [
+              "2g",
+              "6g"
+            ],
+            "dns": [
+              "10.0.0.300"
+            ],
+            "ssids": [
+              {
+                "ssid": "",
+                "key": "1234"
+              }
+            ]
+          },
+          "issues": [
+            {
+              "path": "channel",
+              "code": "type"
+            },
+            {
+              "path": "bands.1",
+              "code": "enum"
+            },
+            {
+              "path": "dns.0",
+              "code": "format",
+              "limit": "ipv4"
+            },
+            {
+              "path": "ssids.0.ssid",
+              "code": "required"
+            },
+            {
+              "path": "ssids.0.ssid",
+              "code": "minLength",
+              "limit": 1
+            },
+            {
+              "path": "ssids.0.key",
+              "code": "minLength",
+              "limit": 8
+            }
+          ]
+        }
+      ],
+      "issues": [
+        {
+          "device": {
+            "key": "cloud.endpoint.host",
+            "code": "required"
+          },
+          "field": {
+            "section": "cloud",
+            "path": "endpoint.host",
+            "messageKey": "issues.required",
+            "code": "required"
+          }
+        },
+        {
+          "device": {
+            "key": "net_cell.apn",
+            "code": "too_long",
+            "max": 63
+          },
+          "field": {
+            "section": "net_cell",
+            "path": "apn",
+            "messageKey": "issues.maxLength",
+            "code": "too_long",
+            "limit": 63
+          }
+        },
+        {
+          "device": {
+            "key": "net_cell.password",
+            "code": "secret_unavailable"
+          },
+          "field": {
+            "section": "net_cell",
+            "path": "password",
+            "messageKey": "issues.secret_unavailable",
+            "code": "secret_unavailable"
+          }
+        },
+        {
+          "device": {
+            "key": "net_cell.password",
+            "code": "secret_in_clear"
+          },
+          "field": {
+            "section": "net_cell",
+            "path": "password",
+            "messageKey": "issues.secret_in_clear",
+            "code": "secret_in_clear"
+          }
+        },
+        {
+          "device": {
+            "key": "wlan.ssids.1.ssid",
+            "code": "bad_value"
+          },
+          "field": {
+            "section": "wlan",
+            "path": "ssids.1.ssid",
+            "messageKey": "issues.bad_value",
+            "code": "bad_value"
+          }
+        },
+        {
+          "device": {
+            "key": "wlan.channel",
+            "code": "radio_busy"
+          },
+          "field": {
+            "section": "wlan",
+            "path": "channel",
+            "messageKey": "issues.other",
+            "code": "radio_busy"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pump-control",
+      "why": "Kinds and classes (manifest annotations): a variant told apart by a constant, a dangerous setting inside an admin section, a read-only field and a table whose rows have a unit.",
+      "locale": "en",
+      "classes": [
+        "read",
+        "operate",
+        "admin"
+      ],
+      "manifest": {
+        "manifest": 2,
+        "model": "pump-drive",
+        "fw": "tpl-2.0",
+        "released": "2026-12-14",
+        "hash": "ee3df9b733440b786ca8a64585f83d0755ab08f4f5e9830058dcb7d88fb329a3",
+        "sections": {
+          "control": {
+            "title": {
+              "en": "Control"
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "x-roltek": {
+                "class": "admin"
+              },
+              "properties": {
+                "mode": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "setpoint"
+                      ],
+                      "title": "Pressure",
+                      "properties": {
+                        "kind": {
+                          "const": "pid"
+                        },
+                        "setpoint": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 16,
+                          "x-roltek": {
+                            "unit": "bar"
+                          }
+                        },
+                        "kp": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "speed"
+                      ],
+                      "title": "Fixed speed",
+                      "properties": {
+                        "kind": {
+                          "const": "fixed"
+                        },
+                        "speed": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100,
+                          "x-roltek": {
+                            "unit": "%"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "max_rpm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3600,
+                  "x-roltek": {
+                    "class": "dangerous",
+                    "unit": "rpm"
+                  }
+                },
+                "runtime_hours": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "x-roltek": {
+                    "remote": false,
+                    "unit": "h"
+                  }
+                }
+              }
+            }
+          },
+          "schedule": {
+            "title": {
+              "en": "Schedule"
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "x-roltek": {
+                "class": "operate"
+              },
+              "properties": {
+                "slots": {
+                  "type": "array",
+                  "maxItems": 8,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "start",
+                      "stop"
+                    ],
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "maxLength": 5,
+                        "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+                      },
+                      "stop": {
+                        "type": "string",
+                        "maxLength": 5,
+                        "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+                      },
+                      "flow": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 500,
+                        "x-roltek": {
+                          "unit": "m³/h"
+                        }
+                      },
+                      "days": {
+                        "type": "array",
+                        "maxItems": 7,
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "mon",
+                            "tue",
+                            "wed",
+                            "thu",
+                            "fri",
+                            "sat",
+                            "sun"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "commands": {},
+        "limits": {
+          "downlink_max_bytes": 4096
+        }
+      },
+      "model": {
+        "sections": [
+          {
+            "section": "control",
+            "title": "Control",
+            "class": "admin",
+            "trial": false,
+            "fields": [
+              {
+                "path": "mode",
+                "label": "Mode",
+                "widget": "variant",
+                "class": "admin",
+                "discriminator": "kind",
+                "variants": [
+                  {
+                    "value": "pid",
+                    "label": "Pressure",
+                    "fields": [
+                      {
+                        "path": "mode.setpoint",
+                        "label": "Setpoint",
+                        "widget": "number",
+                        "class": "admin",
+                        "required": true,
+                        "type": "number",
+                        "unit": "bar",
+                        "minimum": 0,
+                        "maximum": 16
+                      },
+                      {
+                        "path": "mode.kp",
+                        "label": "Kp",
+                        "widget": "number",
+                        "class": "admin",
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    ]
+                  },
+                  {
+                    "value": "fixed",
+                    "label": "Fixed speed",
+                    "fields": [
+                      {
+                        "path": "mode.speed",
+                        "label": "Speed",
+                        "widget": "number",
+                        "class": "admin",
+                        "required": true,
+                        "type": "integer",
+                        "unit": "%",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "path": "max_rpm",
+                "label": "Max rpm",
+                "widget": "number",
+                "class": "dangerous",
+                "locked": true,
+                "type": "integer",
+                "unit": "rpm",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              {
+                "path": "runtime_hours",
+                "label": "Runtime hours",
+                "widget": "readonly",
+                "class": "admin",
+                "readOnly": true,
+                "type": "integer",
+                "unit": "h",
+                "minimum": 0,
+                "maximum": 1000000
+              }
+            ]
+          },
+          {
+            "section": "schedule",
+            "title": "Schedule",
+            "class": "operate",
+            "trial": false,
+            "fields": [
+              {
+                "path": "slots",
+                "label": "Slots",
+                "widget": "table",
+                "class": "operate",
+                "type": "array",
+                "maxItems": 8,
+                "fields": [
+                  {
+                    "path": "slots.start",
+                    "label": "Start",
+                    "widget": "text",
+                    "class": "operate",
+                    "required": true,
+                    "type": "string",
+                    "maxLength": 5,
+                    "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+                  },
+                  {
+                    "path": "slots.stop",
+                    "label": "Stop",
+                    "widget": "text",
+                    "class": "operate",
+                    "required": true,
+                    "type": "string",
+                    "maxLength": 5,
+                    "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+                  },
+                  {
+                    "path": "slots.flow",
+                    "label": "Flow",
+                    "widget": "number",
+                    "class": "operate",
+                    "type": "number",
+                    "unit": "m³/h",
+                    "minimum": 0,
+                    "maximum": 500
+                  },
+                  {
+                    "path": "slots.days",
+                    "label": "Days",
+                    "widget": "checkboxes",
+                    "class": "operate",
+                    "type": "string[]",
+                    "maxItems": 7,
+                    "enum": [
+                      "mon",
+                      "tue",
+                      "wed",
+                      "thu",
+                      "fri",
+                      "sat",
+                      "sun"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "section": "control",
+          "values": {
+            "mode": {
+              "kind": "pid",
+              "setpoint": 20
+            },
+            "max_rpm": 4000
+          },
+          "issues": [
+            {
+              "path": "mode.setpoint",
+              "code": "maximum",
+              "limit": 16
+            },
+            {
+              "path": "max_rpm",
+              "code": "maximum",
+              "limit": 3600
+            }
+          ]
+        },
+        {
+          "section": "control",
+          "values": {
+            "mode": {
+              "kind": "fixed"
+            },
+            "runtime_hours": -1
+          },
+          "issues": [
+            {
+              "path": "mode.speed",
+              "code": "required"
+            }
+          ]
+        },
+        {
+          "section": "schedule",
+          "values": {
+            "slots": [
+              {
+                "start": "7:00",
+                "stop": "18:00",
+                "flow": 600,
+                "days": [
+                  "mon",
+                  "xyz"
+                ]
+              }
+            ]
+          },
+          "issues": [
+            {
+              "path": "slots.0.start",
+              "code": "pattern"
+            },
+            {
+              "path": "slots.0.flow",
+              "code": "maximum",
+              "limit": 500
+            },
+            {
+              "path": "slots.0.days.1",
+              "code": "enum"
+            }
+          ]
+        }
+      ],
+      "issues": [
+        {
+          "device": {
+            "key": "control.mode.setpoint",
+            "code": "rule"
+          },
+          "field": {
+            "section": "control",
+            "path": "mode.setpoint",
+            "messageKey": "issues.rule",
+            "code": "rule"
+          }
+        },
+        {
+          "device": {
+            "key": "control.max_rpm",
+            "code": "too_large",
+            "max": 3600
+          },
+          "field": {
+            "section": "control",
+            "path": "max_rpm",
+            "messageKey": "issues.maximum",
+            "code": "too_large",
+            "limit": 3600
+          }
+        },
+        {
+          "device": {
+            "key": "schedule.slots.0.stop",
+            "code": "bad_value",
+            "message": "stop before start"
+          },
+          "field": {
+            "section": "schedule",
+            "path": "slots.0.stop",
+            "messageKey": "issues.bad_value",
+            "code": "bad_value"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -24,6 +24,8 @@ export interface SettingsAnnotations {
   restarts?: string;
   apply?: string;
   path?: string;
+  /** The unit a number is shown with (protocol contract 13, NB phase 88 MQ11.14): display only, never part of the value. */
+  unit?: string;
   [k: string]: unknown;
 }
 
