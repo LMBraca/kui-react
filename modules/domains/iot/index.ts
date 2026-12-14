@@ -250,11 +250,19 @@ export {
   EdgeConnectionBadge, AttachToEdgeDialog, DetachFromEdgeDialog, EdgeMoveProgress, EdgeUnitsTable, EdgeAttachAction, useEdgeAttach,
   EdgeTextProvider, EdgeApiError, isEdgeApiError, createDemoEdgeAdapter, demoEdgeUnitRows, DEMO_EDGES,
   EDGE_MESSAGES, mergeEdgeMessages, flattenEdgeMessages, edgeMessagesFrom, EDGE_DEFAULT_PORT, EDGE_CONFIRM_WINDOW_S, isValidHost, parsePort,
+  // phase 88 MQ11.2: site endpoints (an Edge or a router that announces `edge`), the Site tab and an agent child's page bits
+  AttachToSiteEndpointDrawer, SiteEndpointView, ManagedByEndpointMark, SettingsTrialBanner, AgentChildCards, SiteEndpointAttachAction,
+  useSiteEndpointAttach, SiteEndpointConnectionBadge, DetachFromSiteEndpointDialog, SiteEndpointMoveProgress, EDGE_MESSAGES_TR,
+  DEMO_SITE_ENDPOINTS, demoSiteRows, DEMO_SITE_OVERVIEW, demoSiteChanges, sortSiteEndpoints,
 } from './edge';
 export type {
   EdgeConnectionBadgeProps, AttachToEdgeDialogProps, DetachFromEdgeDialogProps, EdgeMoveProgressProps, EdgeUnitsTableProps, EdgeAttachActionProps,
   UseEdgeAttach, UseEdgeAttachOptions, EdgeAdapter, EdgeMessages, EdgeMessagesInput, EdgeLink, EdgeSummary, EdgeMove, EdgeMoveState,
   EdgeMoveDirection, EdgeUnitState, EdgeAttachInput, EdgeUnitRow, EdgeUnitRowState, DemoEdgeOptions,
+  AttachToSiteEndpointDrawerProps, SiteEndpointViewProps, ManagedByEndpointMarkProps, SettingsTrialBannerProps, AgentChildCardsProps,
+  SiteEndpointAttachActionProps, SiteEndpointKind, SiteEndpointSummary, SiteEndpointLink, SiteEndpointMove, SiteEndpointUnitState,
+  SiteEndpointAttachInput, SiteEndpointOverview, SiteChildRow, SiteChildKind, SiteChildSettings, SiteChildFirmware, SiteChildOwnPage,
+  SiteChildStatus, SiteChildAgent, SiteSettingsTrial, SiteChildChange,
 } from './edge';
 
 // ── Rate limits (next-boilerplate iot-gateway 06 §6.4, W8G-6): the device page's "Rate limits" header button and drawer (read-only) ──────

@@ -52,7 +52,7 @@ describe('EdgeConnectionBadge', () => {
     const { rerender, container } = render(<EdgeConnectionBadge link={{ via: 'direct' }} />);
     expect(screen.getByText(M.badge.direct)).toBeTruthy();
     rerender(<EdgeConnectionBadge link={{ via: 'edge', edgeId: 'e', edgeName: 'North tank Edge', edgeOnline: true }} />);
-    expect(screen.getByText('Via Edge · North tank Edge')).toBeTruthy();
+    expect(screen.getByText('Via North tank Edge')).toBeTruthy();
     expect(screen.queryByText(M.badge.edgeOffline)).toBeNull();
     rerender(<EdgeConnectionBadge link={{ via: 'edge', edgeId: 'e', edgeName: 'North tank Edge', edgeOnline: false }} unitOnline={false} />);
     expect(screen.getByText(M.badge.edgeOffline)).toBeTruthy();
@@ -64,18 +64,20 @@ describe('AttachToEdgeDialog', () => {
   it('lists same-site first, prefills the address from the chosen Edge, follows the choice and submits the payload', async () => {
     const onSubmit = vi.fn().mockResolvedValue(undefined);
     render(<AttachToEdgeDialog open unitName="Tank level 4" edges={DEMO_EDGES} onSubmit={onSubmit} onCancel={() => {}} />);
-    expect(screen.getByRole('dialog', { name: 'Attach Tank level 4 to an Edge' })).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: M.attach.title })).toBeTruthy();
+    expect(screen.getByText('Unit Tank level 4 will reach the cloud through this device.')).toBeTruthy();
     const radios = screen.getAllByRole('radio') as HTMLInputElement[];
     expect(radios.map((r) => r.value)).toEqual(['edge-1', 'edge-3', 'edge-2']);
     expect(radios[0].checked).toBe(true);
-    expect(screen.getByText('Same site as the unit · 3 units attached')).toBeTruthy();
+    expect(screen.getByText('Same site as the unit · edge-north.local:8883 · 3 units attached')).toBeTruthy();
     expect(screen.getAllByText(M.attach.offline)).toHaveLength(1);
-    expect(screen.getByText('Another site · Riverside pumping station · 1 unit attached · Offline (you can still choose it)')).toBeTruthy();
+    expect(screen.getByText('Another site · Riverside pumping station · edge-pumps.local:8883 · 1 unit attached · Offline (you can still choose it)')).toBeTruthy();
     const host = screen.getByLabelText(new RegExp(M.attach.host)) as HTMLInputElement;
     const port = screen.getByLabelText(new RegExp(`^${M.attach.port}`)) as HTMLInputElement;
     expect(host.value).toBe('edge-north.local');
     expect(port.value).toBe('8883');
-    expect(screen.getByText(/returns to connecting directly by itself/).textContent).toContain('5 minutes');
+    expect(screen.getByText(/goes back to its previous connection by itself/).textContent).toContain('5 minutes');
+    expect(screen.getByText("North tank Edge adds this unit's serial to its accept list.")).toBeTruthy();
 
     // an offline Edge can be chosen; the address and its own port follow
     await userEvent.click(radios[1]);
@@ -119,7 +121,7 @@ describe('AttachToEdgeDialog', () => {
     expect(await screen.findByText(M.errors.device_offline)).toBeTruthy();
   });
 
-  it('says when there is no Edge', () => {
+  it('says when there is no site endpoint', () => {
     render(<AttachToEdgeDialog open unitName="U" edges={[]} onSubmit={() => {}} onCancel={() => {}} />);
     expect(screen.getByText(M.attach.noEdges)).toBeTruthy();
   });
@@ -146,7 +148,7 @@ describe('EdgeMoveProgress', () => {
     render(<EdgeMoveProgress move={{ ...MOVE, state: 'attached' }} unitName="Tank level 4" now={NOW} onClose={onClose} />);
     expect(screen.getByText('Tank level 4 is attached to North tank Edge')).toBeTruthy();
     expect(screen.getByText(/More now offers Detach/)).toBeTruthy();
-    expect(screen.getByText('Via Edge · North tank Edge')).toBeTruthy();
+    expect(screen.getByText('Via North tank Edge')).toBeTruthy();
     expect(screen.queryByRole('progressbar')).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: M.common.close }));
     expect(onClose).toHaveBeenCalled();
@@ -173,7 +175,7 @@ describe('EdgeMoveProgress', () => {
     expect(screen.queryByText(M.progress.stepAccept)).toBeNull();
     rerender(<EdgeMoveProgress move={{ ...detach, state: 'reverted' }} unitName="U" now={NOW} />);
     expect(screen.getByText(/so it stays on North tank Edge/)).toBeTruthy();
-    expect(screen.getByText('Via Edge · North tank Edge')).toBeTruthy();
+    expect(screen.getByText('Via North tank Edge')).toBeTruthy();
     rerender(<EdgeMoveProgress move={{ ...detach, state: 'detached' }} unitName="U" now={NOW} />);
     expect(screen.getByText('U connects directly again')).toBeTruthy();
     expect(screen.getByText(M.badge.direct)).toBeTruthy();
@@ -208,7 +210,7 @@ describe('DetachFromEdgeDialog', () => {
     render(<DetachFromEdgeDialog open unitName="Tank level 1" onConfirm={onConfirm} onCancel={() => {}} />);
     expect(screen.getByText('Detach Tank level 1?')).toBeTruthy();
     expect(screen.getByText(/needs its own internet access/)).toBeTruthy();
-    expect(screen.getByText(/within 5 minutes, it stays on the Edge/)).toBeTruthy();
+    expect(screen.getByText(/within 5 minutes, it stays on its site endpoint/)).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: M.detach.confirm }));
     expect(onConfirm).toHaveBeenCalled();
   });
@@ -240,7 +242,8 @@ describe('EdgeAttachAction', () => {
     await userEvent.click(await screen.findByText(M.action.attach));
     const submit = await screen.findByRole('button', { name: 'Attach to North tank Edge' });
     await userEvent.click(submit);
-    const dialog = await screen.findByRole('dialog', { name: 'Connection of Tank level 4' });
+    // the move runs in the same drawer, as its Trial step
+    const dialog = await screen.findByRole('dialog', { name: M.attach.title });
     expect(within(dialog).getByText('Moving Tank level 4 to North tank Edge')).toBeTruthy();
     t = NOW + 5000;
     expect(await within(dialog).findByText('Tank level 4 is attached to North tank Edge')).toBeTruthy();

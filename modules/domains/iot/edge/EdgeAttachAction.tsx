@@ -6,7 +6,7 @@ import { Button } from '@/modules/ui/Button';
 import { DropdownMenu, type DropdownItem, type DropdownMenuItem } from '@/modules/ui/DropdownMenu';
 import { Modal } from '@/modules/ui/Modal';
 import { fill } from '../format';
-import { AttachToEdgeDialog } from './AttachToEdgeDialog';
+import { AttachToSiteEndpointDrawer } from './AttachToSiteEndpointDrawer';
 import { DetachFromEdgeDialog } from './DetachFromEdgeDialog';
 import type { EdgeAdapter } from './edge-adapter';
 import { EdgeMoveProgress } from './EdgeMoveProgress';
@@ -20,6 +20,8 @@ export type UseEdgeAttachOptions = {
   unitName: string;
   /** The viewer may move this unit (and it can be managed). Without it there is no menu item at all. */
   canAttach: boolean;
+  /** The platform's address the drawer's "Platform directly" option names. */
+  platformHost?: string;
   /** The confirm window the dialogs speak of, in seconds. Default 300. */
   confirmWindowSeconds?: number;
   /** How often a running move is read again. Default 2000 ms. */
@@ -40,17 +42,20 @@ export type UseEdgeAttach = {
 
 /**
  * The attach / detach flow of one unit, for a host that has its own More menu: merge `item` into it and render `dialogs`. Reads the
- * unit's link through the adapter, opens the attach dialog (the Edges load as it opens) or the detach confirmation, starts the move and
+ * unit's link through the adapter, opens the attach drawer (the site endpoints load as it opens; the move then runs in the same drawer as
+ * its Trial and Permanent steps) or the detach confirmation, starts the move and
  * shows its progress, reading it again every `pollMs` while it runs. `EdgeAttachAction` is the same with its own More button.
  */
 export function useEdgeAttach({
-  adapter, unitId, unitName, canAttach, confirmWindowSeconds = EDGE_CONFIRM_WINDOW_S, pollMs = 2000, onChange, messages, locale,
+  adapter, unitId, unitName, canAttach, platformHost, confirmWindowSeconds = EDGE_CONFIRM_WINDOW_S, pollMs = 2000, onChange, messages, locale,
 }: UseEdgeAttachOptions): UseEdgeAttach {
   const { m, locale: lang } = useEdgeText(messages, locale);
   const [state, setState] = useState<EdgeUnitState | null>(null);
   const [dialog, setDialog] = useState<'attach' | 'detach' | 'progress' | null>(null);
   const [edges, setEdges] = useState<{ list: EdgeSummary[]; loading: boolean; error: string | null }>({ list: [], loading: false, error: null });
   const [again, setAgain] = useState<Partial<EdgeAttachInput>>({});
+  // the attach drawer shows the running move as its Trial / Permanent steps
+  const [drawerMove, setDrawerMove] = useState(false);
 
   // the latest onChange without making it a dependency (an inline callback would restart the reads on every render)
   const onChangeRef = useRef(onChange);
@@ -79,6 +84,7 @@ export function useEdgeAttach({
 
   const openAttach = useCallback((prefill: Partial<EdgeAttachInput> = {}) => {
     setAgain(prefill);
+    setDrawerMove(false);
     setEdges({ list: [], loading: true, error: null });
     setDialog('attach');
     adapter.listEdges(unitId).then(
@@ -90,7 +96,7 @@ export function useEdgeAttach({
   const submitAttach = async (input: EdgeAttachInput) => {
     const move = await adapter.attach(unitId, input);
     take({ link: state?.link ?? { via: 'direct' }, move });
-    setDialog('progress');
+    setDrawerMove(true);
   };
   const confirmDetach = async () => {
     const move = await adapter.detach(unitId);
@@ -103,7 +109,10 @@ export function useEdgeAttach({
   if (canAttach && state) {
     const onEdge = state.link.via === 'edge';
     item = moving
-      ? { id: 'edge-attach', label: m.action.moving, icon: <FontAwesomeIcon icon={faCircleNodes} aria-hidden="true" />, onClick: () => setDialog('progress') }
+      ? {
+          id: 'edge-attach', label: m.action.moving, icon: <FontAwesomeIcon icon={faCircleNodes} aria-hidden="true" />,
+          onClick: () => { if (state.move?.direction === 'attach') { setDrawerMove(true); setDialog('attach'); } else setDialog('progress'); },
+        }
       : onEdge
         ? { id: 'edge-attach', label: m.action.detach, icon: <FontAwesomeIcon icon={faCloud} aria-hidden="true" />, onClick: () => setDialog('detach') }
         : { id: 'edge-attach', label: m.action.attach, icon: <FontAwesomeIcon icon={faCircleNodes} aria-hidden="true" />, onClick: () => openAttach() };
@@ -112,7 +121,7 @@ export function useEdgeAttach({
   const close = () => setDialog(null);
   const dialogs = canAttach ? (
     <>
-      <AttachToEdgeDialog
+      <AttachToSiteEndpointDrawer
         open={dialog === 'attach'}
         unitName={unitName}
         edges={edges.list}
@@ -124,6 +133,11 @@ export function useEdgeAttach({
         defaultPort={again.port}
         onSubmit={submitAttach}
         onCancel={close}
+        currentLink={state?.link}
+        platformHost={platformHost}
+        move={drawerMove ? move : null}
+        moveLink={state?.link}
+        onTryAgain={move?.direction === 'attach' ? () => openAttach({ edgeId: move.edgeId, host: move.host, port: move.port }) : undefined}
         messages={m}
         locale={lang}
       />
@@ -167,8 +181,8 @@ export type EdgeAttachActionProps = UseEdgeAttachOptions & {
 };
 
 /**
- * EdgeAttachAction — a unit page's More menu with "Attach to Edge…" (a direct unit) or "Detach from Edge…" (a unit behind an Edge),
- * wired to `AttachToEdgeDialog`, `DetachFromEdgeDialog` and `EdgeMoveProgress` through an `EdgeAdapter`. Without `canAttach` the item is
+ * EdgeAttachAction — a unit page's More menu with "Attach to a site endpoint…" (a direct unit) or "Detach from the site endpoint…" (a
+ * unit behind an Edge or a router), wired to `AttachToSiteEndpointDrawer`, `DetachFromEdgeDialog` and `EdgeMoveProgress` through an `EdgeAdapter`. Without `canAttach` the item is
  * left out (hidden, never disabled); with no other entry either, nothing is drawn.
  */
 export function EdgeAttachAction({ items = [], trigger, align = 'right', ...opts }: EdgeAttachActionProps) {

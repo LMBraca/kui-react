@@ -1,11 +1,42 @@
 import { EdgeApiError, type EdgeAdapter } from './edge-adapter';
-import { EDGE_CONFIRM_WINDOW_S, type EdgeLink, type EdgeMove, type EdgeSummary, type EdgeUnitRow } from './types';
+import {
+  EDGE_CONFIRM_WINDOW_S, type EdgeLink, type EdgeMove, type EdgeSummary, type EdgeUnitRow, type SiteChildChange, type SiteChildRow,
+  type SiteEndpointOverview,
+} from './types';
 
 export const DEMO_EDGES: EdgeSummary[] = [
-  { id: 'edge-2', name: 'Pump hall Edge', sameSite: false, siteName: 'Riverside pumping station', localName: 'edge-pumps.local', units: 1, online: false },
-  { id: 'edge-1', name: 'North tank Edge', sameSite: true, localName: 'edge-north.local', units: 3, online: true },
+  { id: 'edge-2', name: 'Pump hall Edge', kind: 'edge', sameSite: false, siteName: 'Riverside pumping station', localName: 'edge-pumps.local', units: 1, online: false },
+  { id: 'edge-1', name: 'North tank Edge', kind: 'edge', sameSite: true, localName: 'edge-north.local', units: 3, online: true },
   { id: 'edge-3', name: 'Office Edge', sameSite: false, localName: '192.168.10.2', port: 18883, units: 0, online: true },
 ];
+
+/** Site endpoints with a router seen on the unit's network (the Attach drawer's MQ11.2 demo). */
+export const DEMO_SITE_ENDPOINTS: EdgeSummary[] = [
+  { id: 'rt-1', name: 'RT420-2612-000001', kind: 'router', sameSite: true, sameNetwork: true, siteName: 'Pump station 2', localName: '192.168.1.1', units: 2, online: true },
+  { id: 'edge-1', name: 'Site Edge 1', kind: 'edge', sameSite: false, siteName: 'Treatment plant', localName: 'edge-site1.local', units: 11, online: true },
+];
+
+/** A router's Site tab: two units and three field devices it manages for them; times are offsets from `now`. */
+export function demoSiteRows(now: number = Date.UTC(2026, 11, 11, 9, 0, 0)): SiteChildRow[] {
+  return [
+    { deviceId: 'u-1', name: 'DC620-2612-000001', serial: 'DC620-2612-000001', detail: 'dc620-dual · 0.1.0', kind: 'unit', connection: 'Wi-Fi · LAN', settings: { state: 'managed' }, firmware: 'wave', ownPage: 'open', status: 'online' },
+    { deviceId: 'u-2', name: 'DC620-2612-000014', serial: 'DC620-2612-000014', detail: 'dc620-dual · trial connection', kind: 'unit', connection: 'LAN', settings: { state: 'awaiting', deadline: now + 252_000 }, firmware: 'none', ownPage: 'none', status: 'moving' },
+    { deviceId: 'f-1', name: 'Pump drive P-3', detail: 'Modbus RTU · unit 3', kind: 'field', connection: 'RS-485', settings: { state: 'via_endpoint' }, firmware: 'no_updater', ownPage: 'open', status: 'online' },
+    { deviceId: 'f-2', name: 'Energy analyser EA-1', detail: 'Modbus TCP · 192.168.1.40', kind: 'field', connection: 'Ethernet', settings: { state: 'via_endpoint' }, firmware: 'no_updater', ownPage: 'not_registered', status: 'online' },
+    { deviceId: 'f-3', name: 'Water meter WM-12', detail: 'LoRaWAN · 70B3…9A1F', kind: 'field', connection: 'LoRaWAN', settings: { state: 'via_endpoint' }, firmware: 'no_updater', ownPage: 'none', status: 'offline', lastSeenAt: now - 18 * 60_000 },
+  ];
+}
+
+export const DEMO_SITE_OVERVIEW: SiteEndpointOverview = { units: 2, fieldDevices: 3, local: { state: 'open', address: '192.168.1.1:8883', certDaysLeft: 61 } };
+
+/** A field device's recent settings changes. */
+export function demoSiteChanges(now: number = Date.UTC(2026, 11, 11, 9, 0, 0)): SiteChildChange[] {
+  return [
+    { id: 'c-1', label: 'Target pressure 4.2', state: 'trial' },
+    { id: 'c-2', label: 'Ramp time 8 s', state: 'applied', at: now - 86_400_000 },
+    { id: 'c-3', label: 'Max. frequency 50 Hz', state: 'local', at: now - 2 * 86_400_000 },
+  ];
+}
 
 /** Rows for an Edge page's Units tab; times are offsets from `now`. */
 export function demoEdgeUnitRows(now: number = Date.UTC(2026, 11, 11, 9, 0, 0)): EdgeUnitRow[] {

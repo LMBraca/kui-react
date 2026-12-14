@@ -41,7 +41,12 @@ import { DetachFromEdgeDialog } from '@/modules/domains/iot/edge/DetachFromEdgeD
 import { EdgeMoveProgress } from '@/modules/domains/iot/edge/EdgeMoveProgress';
 import { EdgeUnitsTable } from '@/modules/domains/iot/edge/EdgeUnitsTable';
 import { EdgeAttachAction } from '@/modules/domains/iot/edge/EdgeAttachAction';
-import { createDemoEdgeAdapter, demoEdgeUnitRows, DEMO_EDGES } from '@/modules/domains/iot/edge/demo-edge';
+import { createDemoEdgeAdapter, demoEdgeUnitRows, DEMO_EDGES, DEMO_SITE_ENDPOINTS, DEMO_SITE_OVERVIEW, demoSiteChanges, demoSiteRows } from '@/modules/domains/iot/edge/demo-edge';
+import { AttachToSiteEndpointDrawer } from '@/modules/domains/iot/edge/AttachToSiteEndpointDrawer';
+import { SiteEndpointView } from '@/modules/domains/iot/edge/SiteEndpointView';
+import { AgentChildCards, ManagedByEndpointMark, SettingsTrialBanner } from '@/modules/domains/iot/edge/SiteChildPanels';
+import { EdgeTextProvider } from '@/modules/domains/iot/edge/EdgeText';
+import { EDGE_MESSAGES_TR } from '@/modules/domains/iot/edge/messages.tr';
 import type { EdgeMove } from '@/modules/domains/iot/edge/types';
 import type { RpcCatalogCommand, RpcCommand, RpcRequest } from '@/modules/domains/iot/types/rpc';
 import { DeviceProfileCard } from '@/modules/domains/iot/profile/DeviceProfileCard';
@@ -611,6 +616,41 @@ function EdgeUnitsTableDemo({ empty = false }: { empty?: boolean }) {
   return <EdgeUnitsTable rows={rows} unitHref={(r) => `#unit-${r.unitId}`} onDetach={() => {}} />;
 }
 
+function SiteEndpointViewDemo({ tr = false }: { tr?: boolean }) {
+  const [rows] = useState(() => demoSiteRows(Date.now()));
+  const view = <SiteEndpointView overview={DEMO_SITE_OVERVIEW} rows={rows} endpointKind="router" deviceHref={(r) => `#device-${r.deviceId}`} onOpenPage={() => {}} onAttach={() => {}} onDetach={() => {}} />;
+  return tr ? <EdgeTextProvider messages={EDGE_MESSAGES_TR} locale="tr">{view}</EdgeTextProvider> : view;
+}
+
+function AttachToSiteEndpointDemo({ initiallyOpen = false }: { initiallyOpen?: boolean }) {
+  const [open, setOpen] = useState(initiallyOpen);
+  return (
+    <Fixture>
+      <Button variant="outline" size="sm" onClick={() => setOpen(true)}>Attach to a site endpoint…</Button>
+      <AttachToSiteEndpointDrawer
+        open={open} unitName="DC620-2612-000014" edges={DEMO_SITE_ENDPOINTS} currentLink={{ via: 'direct' }} platformHost="acme.example.com"
+        onSubmit={() => wait().then(() => setOpen(false))} onCancel={() => setOpen(false)}
+      />
+    </Fixture>
+  );
+}
+
+function AgentChildDemo() {
+  const [deadline] = useState(() => Date.now() + 161_000);
+  const [changes] = useState(() => demoSiteChanges(Date.now()));
+  return (
+    <div className="space-y-4">
+      <ManagedByEndpointMark agent={{ endpointId: 'rt-1', endpointName: 'RT420-2612-000001', endpointKind: 'router' }} endpointHref="#device-rt-1" />
+      <div className="flex flex-wrap items-start gap-4">
+        <div className="min-w-0 flex-[999_1_420px]">
+          <SettingsTrialBanner trial={{ deadline, summary: 'Target pressure 4.0 → 4.2 bar' }} endpointName="RT420-2612-000001" onConfirm={() => wait()} onRevert={() => wait()} />
+        </div>
+        <AgentChildCards className="flex-[1_1_260px]" ownPage={{ registered: true, address: 'http · 192.168.1.50:80' }} onOpenRemotely={() => {}} firmware="no_updater" changes={changes} />
+      </div>
+    </div>
+  );
+}
+
 function AttachToEdgeDemo() {
   const [open, setOpen] = useState(false);
   return (
@@ -1091,6 +1131,43 @@ export function buildIoTPlatformEntries(): ShowcaseComponent[] {
       variants: [
         { title: 'The unit comes back through the Edge', layout: 'side', preview: <EdgeAttachActionDemo outcome="confirm" />, code: '<EdgeAttachAction adapter={adapter} unitId={id} unitName={name} canAttach />' },
         { title: 'The unit never comes back (20 s window)', layout: 'side', preview: <EdgeAttachActionDemo outcome="revert" />, code: '<EdgeAttachAction adapter={adapter} unitId={id} unitName={name} canAttach confirmWindowSeconds={20} />' },
+      ],
+    }),
+    entry({
+      id: 'iot-site-endpoint-view',
+      title: 'SiteEndpointView',
+      abbr: 'SE',
+      since: '2026-12',
+      description: 'A site endpoint\'s Site tab (an Edge or a router that announces edge): attached units, field devices it manages for them and its local endpoint as cards, then one DataTable of everything managed through it: device with its model line, kind, connection, settings (Managed, Via the router, Awaiting confirmation with the countdown), firmware, own page and status; search, Kind and Status filters, sortable columns, columns, selection and pages.',
+      filePath: 'modules/domains/iot/edge/SiteEndpointView.tsx',
+      usage: `<SiteEndpointView overview={site.overview} rows={site.rows} endpointKind="router" deviceHref={(r) => \`/iot/devices/\${r.deviceId}\`} onOpenPage={openRemote} onDetach={openDetach} />`,
+      variants: [
+        { title: 'A router with units and field devices', layout: 'stack', preview: <SiteEndpointViewDemo />, code: '<SiteEndpointView overview={overview} rows={rows} endpointKind="router" />' },
+        { title: 'In Turkish', layout: 'stack', preview: <SiteEndpointViewDemo tr />, code: '<EdgeTextProvider messages={EDGE_MESSAGES_TR} locale="tr"><SiteEndpointView … /></EdgeTextProvider>' },
+      ],
+    }),
+    entry({
+      id: 'iot-attach-to-site-endpoint-drawer',
+      title: 'AttachToSiteEndpointDrawer',
+      abbr: 'SA',
+      since: '2026-12',
+      description: 'Attach a unit to a site endpoint in a drawer, Endpoint → Trial → Permanent: the endpoints as radio cards (Router / Edge, site, address, attached units, Seen on the same network) and Platform directly, the address and port, and What will happen (accept list, reconnect, the revert after the window). The move then runs in the same drawer. AttachToEdgeDialog is its MQ8.7 name.',
+      filePath: 'modules/domains/iot/edge/AttachToSiteEndpointDrawer.tsx',
+      usage: `<AttachToSiteEndpointDrawer open={open} unitName={unit.serial} edges={endpoints} currentLink={state.link} move={state.move} onSubmit={attach} onDetach={detach} onCancel={close} />`,
+      variants: [
+        { title: 'Open it', layout: 'side', preview: <AttachToSiteEndpointDemo />, code: '<AttachToSiteEndpointDrawer open unitName="DC620-2612-000014" edges={endpoints} currentLink={{ via: \'direct\' }} onSubmit={attach} onCancel={close} />' },
+      ],
+    }),
+    entry({
+      id: 'iot-agent-child-bits',
+      title: 'ManagedByEndpointMark · SettingsTrialBanner · AgentChildCards',
+      abbr: 'SC',
+      since: '2026-12',
+      description: 'A field device\'s page when its router manages it: the "Managed by its router" mark with a link to the router, the settings trial banner (countdown, what changed, Confirm / Revert when the host offers them) and the side cards (own page with Open remotely, firmware without an updater, recent changes).',
+      filePath: 'modules/domains/iot/edge/SiteChildPanels.tsx',
+      usage: `<ManagedByEndpointMark agent={agent} endpointHref={href} />\n<SettingsTrialBanner trial={trial} endpointName={agent.endpointName} />\n<AgentChildCards ownPage={page} onOpenRemotely={open} firmware="no_updater" changes={changes} />`,
+      variants: [
+        { title: 'A Modbus drive behind a router', layout: 'stack', preview: <AgentChildDemo />, code: '<AgentChildCards ownPage={{ registered: true, address }} firmware="no_updater" changes={changes} />' },
       ],
     }),
     entry({
