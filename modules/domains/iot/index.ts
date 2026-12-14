@@ -59,6 +59,8 @@ export { DeviceConnectionBadge } from './device/DeviceConnectionBadge';
 export { DeviceDetailHeader } from './device/DeviceDetailHeader';
 export { DeviceCredentialPanel, IssuedSecretNotice, useLeaveGuard } from './device/DeviceCredentialPanel';
 export { DeviceAttributeTable } from './device/DeviceAttributeTable';
+export { AttributeAddDrawer, parseAttributeObject, ATTRIBUTE_MAX_KEYS } from './device/AttributeAddDrawer';
+export type { AttributeAddDrawerProps, AttributeAddMode, AttributeWriteScope } from './device/AttributeAddDrawer';
 export { DeviceTelemetryView, kindOf, showValue, type DeviceTelemetryViewProps } from './device/DeviceTelemetryView';
 export { DesiredReportedBadge } from './device/DesiredReportedBadge';
 export { DeviceConnectionTimeline } from './device/DeviceConnectionTimeline';

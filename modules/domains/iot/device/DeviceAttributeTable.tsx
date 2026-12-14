@@ -4,40 +4,45 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLock, faPen, faPlus, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { cn } from '@/libs/utils/cn';
 import { Button } from '@/modules/ui/Button';
-import { Input } from '@/modules/ui/Input';
 import { DataTable } from '@/modules/ui/Table/DataTable';
 import type { Column, DataTableFilterField } from '@/modules/ui/Table/types';
 import { LIST_PAGE_SIZES } from '../api/list-table';
 import { confirmDialog } from '@/modules/ui/ConfirmDialog';
 import { TabGroup } from '@/modules/ui/TabGroup';
-import { Textarea } from '@/modules/ui/Textarea';
-import { errorMessage, IotApiError } from '../api/adapter';
 import { useIotText } from '../api/IotAdapterProvider';
 import { fill, formatDateTime, formatRelative } from '../format';
 import { ATTRIBUTE_SCOPES, DESIRED_REPORTED_STATES, type AttributeEntry, type AttributeScope } from '../types/device';
 import type { IotMessagesInput } from '../messages';
 import { DesiredReportedBadge } from './DesiredReportedBadge';
+import { AttributeAddDrawer, type AttributeAddMode, type AttributeWriteScope } from './AttributeAddDrawer';
 
 /**
  * DeviceAttributeTable — a device's attributes in three scope tabs: Server (platform-only), Shared (sent to the device, with
  * the desired/reported sync badge per key when the host sends one) and Client (reported by the device, read-only). Server and
- * Shared values are edited inline as JSON (validated before any request) and added or deleted when `canWrite`; a secret key
- * is write-only and never shown. Values are saved one key at a time through `onSave`.
+ * Shared values are added, edited and deleted when `canWrite`; a secret key is write-only and never shown.
+ *
+ * "Add attribute" and a row's pencil open `AttributeAddDrawer` (NB, owner 2026-12-14): a side drawer with the scope (preselected from the
+ * open tab) and three ways to add, Single, Multiple (rows of key and value) and From JSON (a pasted object); the pencil opens it in Single
+ * mode with the key read only. All keys of one save go in ONE request through `onSaveMany(scope, values)`; a host that gives only the
+ * one-key `onSave` gets Single mode only. After a save to the other scope its tab is opened.
  *
  * Each scope is a full list on the DataTable's own toolbar, in the browser (the host holds the scope's keys): search (key, value),
  * sortable key, sync and updated columns, the Shared tab's sync filter, rows per page and paging. The sync column and filter show only
  * when some key of the scope has a sync state; "Updated" carries the exact time as its title.
  *
- * A new key is checked here against the host's key rules (`attributeKeyProblem`) before any request, and a key the scope already holds
- * asks before its value is replaced (a shared one is sent to the device). A save that fails says why, or that it failed (NB
- * 41-ui-fixes/22 2.4, 4.3, 6.4, 6.6).
+ * A new key is checked in the drawer against the host's key rules (`attributeKeyProblem`) before any request, and a key the scope already
+ * holds asks before its value is replaced (a shared one is sent to the device). A save that fails says why, or that it failed, in the
+ * drawer (NB 41-ui-fixes/22 2.4, 4.3, 6.4, 6.6).
  */
 export type DeviceAttributeTableProps = {
   entries: Partial<Record<AttributeScope, readonly AttributeEntry[]>>;
   loading?: Partial<Record<AttributeScope, boolean>>;
   errors?: Partial<Record<AttributeScope, string | null>>;
   canWrite?: boolean;
+  /** Saves one key (the drawer then offers Single mode only). Prefer `onSaveMany`. */
   onSave?: (scope: Exclude<AttributeScope, 'CLIENT'>, key: string, value: unknown) => Promise<void>;
+  /** Saves every key of one drawer save in one request (a map of key to value). Used over `onSave` when both are given. */
+  onSaveMany?: (scope: Exclude<AttributeScope, 'CLIENT'>, values: Record<string, unknown>) => Promise<void>;
   onDelete?: (scope: Exclude<AttributeScope, 'CLIENT'>, key: string) => Promise<void>;
   /** Called when a scope tab is opened (load it lazily). */
   onScopeOpen?: (scope: AttributeScope) => void;
@@ -113,15 +118,26 @@ export function parseValue(text: string): { ok: true; value: unknown } | { ok: f
 }
 
 export function DeviceAttributeTable({
-  entries, loading = {}, errors = {}, canWrite = false, onSave, onDelete, onScopeOpen, onRetry, stale = {}, defaultScope = 'SERVER',
+  entries, loading = {}, errors = {}, canWrite = false, onSave, onSaveMany, onDelete, onScopeOpen, onRetry, stale = {}, defaultScope = 'SERVER',
   locale, now, messages, className,
 }: DeviceAttributeTableProps) {
   const { m } = useIotText(messages, locale);
+  const [openScope, setOpenScope] = useState<AttributeScope>(defaultScope);
+  const [drawer, setDrawer] = useState<{ open: boolean; scope: AttributeWriteScope; edit: AttributeEntry | null }>({ open: false, scope: 'SERVER', edit: null });
+  // all keys in one request when the host can; a one-key host saves Single mode only
+  const save = onSaveMany ?? (onSave ? (scope: AttributeWriteScope, values: Record<string, unknown>) => {
+    const [key, value] = Object.entries(values)[0];
+    return onSave(scope, key, value);
+  } : undefined);
+  const modes: readonly AttributeAddMode[] | undefined = onSaveMany ? undefined : ['single'];
+  const writable = canWrite && !!save;
+  const held = { SERVER: (entries.SERVER ?? []).map((e) => e.key), SHARED: (entries.SHARED ?? []).map((e) => e.key) };
   return (
     <div className={cn('space-y-3', className)}>
       <TabGroup
         label={m.detail.attributes}
-        defaultTab={defaultScope}
+        activeTab={openScope}
+        onTabChange={(id) => setOpenScope(id as AttributeScope)}
         lazy
         tabs={ATTRIBUTE_SCOPES.map((scope) => ({
           id: scope,
@@ -134,8 +150,9 @@ export function DeviceAttributeTable({
               loading={!!loading[scope]}
               error={errors[scope] ?? null}
               stale={stale[scope] ?? null}
-              canWrite={canWrite && scope !== 'CLIENT' && !!onSave}
-              onSave={onSave}
+              canWrite={writable && scope !== 'CLIENT'}
+              onAdd={(s) => setDrawer({ open: true, scope: s, edit: null })}
+              onEdit={(s, e) => setDrawer({ open: true, scope: s, edit: e })}
               onDelete={onDelete}
               onOpen={onScopeOpen}
               onRetry={onRetry}
@@ -146,18 +163,36 @@ export function DeviceAttributeTable({
           ),
         }))}
       />
+      {writable && save && (
+        <AttributeAddDrawer
+          open={drawer.open}
+          scope={drawer.scope}
+          edit={drawer.edit ? { key: drawer.edit.key, value: drawer.edit.value, secret: drawer.edit.secret } : null}
+          held={held}
+          modes={modes}
+          onSave={async (scope, values) => {
+            await save(scope, values);
+            // the saved scope is the one shown afterwards
+            setOpenScope(scope);
+          }}
+          onClose={() => setDrawer((d) => ({ ...d, open: false }))}
+          messages={messages}
+          locale={locale}
+        />
+      )}
     </div>
   );
 }
 
-function ScopePanel({ scope, rows, loading, error, stale, canWrite, onSave, onDelete, onOpen, onRetry, locale, now, messages }: {
+function ScopePanel({ scope, rows, loading, error, stale, canWrite, onAdd, onEdit, onDelete, onOpen, onRetry, locale, now, messages }: {
   scope: AttributeScope;
   rows: readonly AttributeEntry[];
   loading: boolean;
   error: string | null;
   stale: string | null;
   canWrite: boolean;
-  onSave?: DeviceAttributeTableProps['onSave'];
+  onAdd: (scope: AttributeWriteScope) => void;
+  onEdit: (scope: AttributeWriteScope, entry: AttributeEntry) => void;
   onDelete?: DeviceAttributeTableProps['onDelete'];
   onOpen?: (scope: AttributeScope) => void;
   onRetry?: (scope: AttributeScope) => void;
@@ -166,84 +201,11 @@ function ScopePanel({ scope, rows, loading, error, stale, canWrite, onSave, onDe
   messages?: IotMessagesInput;
 }) {
   const { m, locale: lang, timeZone } = useIotText(messages, locale);
-  const [editing, setEditing] = useState<string | null>(null);
-  const [draft, setDraft] = useState('');
-  const [draftKey, setDraftKey] = useState('');
-  const [fieldError, setFieldError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
   const writable = scope === 'CLIENT' ? null : scope;
 
   // the tabs mount lazily, so mounting a panel is opening its scope (once)
   const openRef = useRef(onOpen);
   useEffect(() => { openRef.current?.(scope); }, [scope]);
-
-  function startEdit(e: AttributeEntry) {
-    setEditing(e.key);
-    setDraft(e.secret ? '' : valueToText(e.value));
-    setFieldError(null);
-  }
-
-  function startAdd() {
-    setEditing('');
-    setDraftKey('');
-    setDraft('');
-    setFieldError(null);
-  }
-
-  async function commit() {
-    if (!writable || !onSave || editing === null || busy) return;
-    const adding = editing === '';
-    const key = adding ? draftKey.trim() : editing;
-    if (!key) { setFieldError(m.attribute.keyRequired); return; }
-    if (adding) {
-      const problem = attributeKeyProblem(key, writable, m);
-      if (problem) { setFieldError(problem); return; }
-    }
-    const parsed = parseValue(draft);
-    if (!parsed.ok) { setFieldError(m.attribute.invalidJson); return; }
-    // the host's nesting limit (NB MAX_VALUE_DEPTH, 41-ui-fixes/22 C8)
-    if (jsonDepth(parsed.value) > MAX_VALUE_DEPTH) { setFieldError(fill(m.attribute.valueTooDeep, { max: MAX_VALUE_DEPTH })); return; }
-    // a new key the scope already holds would replace its value (and a shared one goes to the device): ask first
-    if (adding && rows.some((r) => r.key === key)) {
-      const ok = await confirmDialog({
-        title: fill(m.attribute.existsConfirm, { key }), message: writable === 'SHARED' ? m.attribute.existsHintShared : m.attribute.existsHint,
-        tone: 'warning', confirmLabel: m.attribute.replace, cancelLabel: m.common.cancel,
-      });
-      if (!ok) return;
-    }
-    setBusy(true);
-    try {
-      await onSave(writable, key, parsed.value);
-      setEditing(null);
-    } catch (e) {
-      // the host's word for this key when it marks one, else its message, else that the save failed (a request with no answer)
-      const marked = e instanceof IotApiError && e.fieldErrors ? (e.fieldErrors[key] ?? e.fieldErrors.key ?? e.fieldErrors.value) : undefined;
-      setFieldError(marked ?? errorMessage(e, m.attribute.saveFailed));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const editor = (key: string | null) => (
-    <div className="space-y-2">
-      {key === null && (
-        <Input id={`attr-${scope}-new-key`} label={m.attribute.newKey} maxLength={128} spellCheck={false} value={draftKey} onChange={(e) => { setDraftKey(e.target.value); setFieldError(null); }} />
-      )}
-      <Textarea
-        id={`attr-${scope}-${key ?? 'new'}-value`}
-        label={m.attribute.value}
-        rows={3}
-        className="font-mono"
-        value={draft}
-        error={fieldError ?? undefined}
-        onChange={(e) => { setDraft(e.target.value); setFieldError(null); }}
-      />
-      <div className="flex gap-2">
-        <Button variant="primary" size="xs" loading={busy} disabled={busy} onClick={() => void commit()}>{m.common.save}</Button>
-        <Button variant="ghost" size="xs" onClick={() => setEditing(null)} disabled={busy}>{m.common.cancel}</Button>
-      </div>
-    </div>
-  );
 
   // the sync column and filter only when the host sends a sync state for some key of the scope
   const hasSync = scope === 'SHARED' && rows.some((r) => !!r.sync);
@@ -254,7 +216,7 @@ function ScopePanel({ scope, rows, loading, error, stale, canWrite, onSave, onDe
       header: m.attribute.value,
       // a secret is never searched by its value
       searchValue: (e) => (e.secret ? '' : valueToText(e.value)),
-      render: (e) => (editing === e.key ? editor(e.key) : e.secret ? (
+      render: (e) => (e.secret ? (
         <span className="inline-flex items-center gap-1 text-xs text-text-secondary">
           <FontAwesomeIcon icon={faLock} className="h-3 w-3" aria-hidden="true" />{m.attribute.secret}
         </span>
@@ -282,12 +244,12 @@ function ScopePanel({ scope, rows, loading, error, stale, canWrite, onSave, onDe
       header: <span className="sr-only">{m.attribute.actions}</span>,
       align: 'right' as const,
       searchable: false,
-      render: (e: AttributeEntry) => (editing === e.key ? null : (
+      render: (e: AttributeEntry) => (!writable ? null : (
         <div className="flex justify-end gap-1">
-          <Button variant="ghost" size="xs" iconOnly aria-label={`${m.attribute.edit} ${e.key}`} onClick={() => startEdit(e)}>
+          <Button variant="ghost" size="xs" iconOnly aria-label={`${m.attribute.edit} ${e.key}`} onClick={() => onEdit(writable, e)}>
             <FontAwesomeIcon icon={faPen} className="h-3 w-3" aria-hidden="true" />
           </Button>
-          {onDelete && writable && (
+          {onDelete && (
             <Button onClick={() => { void confirmDialog({ title: fill(m.attribute.deleteConfirm, { key: e.key }), tone: 'danger', confirmLabel: m.attribute.delete, cancelLabel: m.common.cancel }).then((ok) => { if (ok) void onDelete(writable, e.key); }); }} variant="ghost" size="xs" iconOnly aria-label={`${m.attribute.delete} ${e.key}`}>
                   <FontAwesomeIcon icon={faTrash} className="h-3 w-3" aria-hidden="true" />
                 </Button>
@@ -331,13 +293,11 @@ function ScopePanel({ scope, rows, loading, error, stale, canWrite, onSave, onDe
         pageSizeOptions={LIST_PAGE_SIZES}
         keyboardNavigation
       />
-      {canWrite && (editing === '' ? (
-        <div className="rounded-lg border border-border p-3">{editor(null)}</div>
-      ) : (
-        <Button variant="outline" size="sm" onClick={startAdd} iconLeft={<FontAwesomeIcon icon={faPlus} className="h-3 w-3" aria-hidden="true" />}>
+      {canWrite && writable && (
+        <Button variant="outline" size="sm" onClick={() => onAdd(writable)} iconLeft={<FontAwesomeIcon icon={faPlus} className="h-3 w-3" aria-hidden="true" />}>
           {m.attribute.add}
         </Button>
-      ))}
+      )}
     </div>
   );
 }

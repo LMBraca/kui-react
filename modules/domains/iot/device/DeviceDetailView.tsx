@@ -397,9 +397,11 @@ function AttributesTab({ deviceId, now }: { deviceId: string; now?: number }) {
       canWrite={caps.canWriteAttributes}
       onScopeOpen={(s) => void read(s)}
       onRetry={(s) => void read(s)}
-      onSave={async (scope, key, value) => {
-        await api.save(deviceId, scope, { [key]: value });
-        notify({ tone: 'success', message: m.attribute.saved });
+      onSaveMany={async (scope, values) => {
+        // every key of one drawer save in one request
+        await api.save(deviceId, scope, values);
+        const count = Object.keys(values).length;
+        notify({ tone: 'success', message: count === 1 ? m.attribute.saved : fill(m.attribute.savedMany, { count }) });
         await read(scope);
       }}
       onDelete={async (scope, key) => {

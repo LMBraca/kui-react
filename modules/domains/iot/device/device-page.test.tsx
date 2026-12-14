@@ -363,13 +363,13 @@ describe('attributes (2.4, 4.3, 6.4, 6.6)', () => {
     const onSave = vi.fn().mockRejectedValueOnce(new Error('')).mockResolvedValue(undefined);
     wrap(<DeviceAttributeTable entries={entries([{ key: 'mode', value: 'eco', updatedAt: Date.UTC(2026, 10, 5, 9, 30, 15) }])} canWrite onSave={onSave} />);
     await user.click(screen.getByRole('button', { name: 'Add attribute' }));
-    await user.type(screen.getByLabelText('New key'), '_secret');
+    await user.type(screen.getByLabelText('Key'), '_secret');
     await user.type(screen.getByLabelText('Value'), '1');
     await user.click(screen.getByRole('button', { name: 'Save' }));
     expect(screen.getByText(m.attribute.keyReserved)).toBeInTheDocument();
     expect(onSave).not.toHaveBeenCalled();
-    await user.clear(screen.getByLabelText('New key'));
-    await user.type(screen.getByLabelText('New key'), 'mode');
+    await user.clear(screen.getByLabelText('Key'));
+    await user.type(screen.getByLabelText('Key'), 'mode');
     await user.click(screen.getByRole('button', { name: 'Save' }));
     const ask = await screen.findByRole('dialog', { name: 'mode already has a value. Replace it?' });
     await user.click(within(ask).getByRole('button', { name: 'Cancel' }));
@@ -488,7 +488,7 @@ describe('review fixes (NB 41-ui-fixes/22 C2, C3, C8–C12)', () => {
     const onSave = vi.fn();
     wrap(<DeviceAttributeTable entries={{ SERVER: [], SHARED: [], CLIENT: [] }} canWrite onSave={onSave} />);
     await user.click(screen.getByRole('button', { name: 'Add attribute' }));
-    await user.type(screen.getByLabelText('New key'), 'deep');
+    await user.type(screen.getByLabelText('Key'), 'deep');
     const deep = '[[[[[[[[[1]]]]]]]]]';
     await user.click(screen.getByLabelText('Value'));
     await user.paste(deep);
