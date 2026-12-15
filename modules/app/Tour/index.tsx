@@ -40,7 +40,8 @@ const loadDriver = (): Promise<DriverFactory> => import('driver.js').then((m) =>
  * HTML. Driver.js is loaded only when a tour opens. Renders nothing itself.
  *
  * Keyboard: Next / Previous / Close buttons (focus starts on Next), → and ← on the popover or the bare page (mirrored in RTL;
- * a focused field, list or canvas keeps its own arrows), Escape stops.
+ * a focused field, list or canvas keeps its own arrows), Escape stops. A step that waits for a click (`advanceOn: 'click'`)
+ * has no Next button and → does not skip it; focus starts on the highlighted element instead.
  */
 export function Tour({
   steps,

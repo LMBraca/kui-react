@@ -550,10 +550,10 @@ const [open, setOpen] = useState(false);
         ariaPatterns: ['role="dialog"', 'aria-describedby'],
         keyboardInteractions: [
           { keys: 'Enter / Click', action: 'Next / Previous / Close' },
-          { keys: '→ / ←', action: 'Next / previous step, on the popover or the bare page (mirrored in RTL); a focused field, list or canvas keeps its own arrows' },
+          { keys: '→ / ←', action: 'Next / previous step, on the popover or the bare page (mirrored in RTL); a focused field, list or canvas keeps its own arrows; a step that waits for a click is not skipped' },
           { keys: 'Escape', action: 'Stop the tour' },
         ],
-        notes: 'Focus moves to the step\'s Next button on every step and returns to where it was when the tour ends. A step inside an open modal dialog (aria-modal) puts the popover and the overlay into that dialog, so its focus trap lets the keyboard reach the tour; a transformed dialog and a native <dialog> are left to Driver.js (container overrides it).',
+        notes: 'Focus moves to the step\'s Next button on every step and returns to where it was when the tour ends. A step that waits for a click (advanceOn: \'click\') has no Next button and → does not skip it: focus moves to the highlighted element instead, so Enter or Space does the action, and its text describes that element while the step shows. A step inside an open modal dialog (aria-modal) puts the popover and the overlay into that dialog, so its focus trap lets the keyboard reach the tour; a transformed dialog and a native <dialog> are left to Driver.js (container overrides it).',
       },
     },
   ];
@@ -563,7 +563,7 @@ function TourDemo({ dir = 'ltr' }: { dir?: 'ltr' | 'rtl' }) {
   const [open, setOpen] = useState(false);
   const scope = dir === 'rtl' ? 'demo-rtl' : 'demo';
   const steps: TourStep[] = [
-    { id: 'new', target: `[data-tour="${scope}.new"]`, title: 'New rule', text: 'Start a rule here. Clicking it also moves the tour on.', placement: 'right', advanceOn: 'click' },
+    { id: 'new', target: `[data-tour="${scope}.new"]`, title: 'New rule', text: 'Start a rule here: click it to go on.', placement: 'right', advanceOn: 'click' },
     { id: 'filter', target: `[data-tour="${scope}.filter"]`, title: 'Filter', text: 'Narrow the list to what you need.', placement: 'bottom' },
     { id: 'done', title: 'All set', text: 'Open the tour again whenever you like.' },
   ];

@@ -16,7 +16,11 @@ export type TourStep = {
   /** Side of the target the popover opens on. `center` (or no target) centres it. Mirrored left/right in RTL. */
   placement?: TourPlacement;
   align?: TourAlign;
-  /** `click`: clicking the highlighted element also moves on (the Next button stays). Default `next`. */
+  /**
+   * `click`: the step waits for the reader to click the highlighted element, which moves the tour on. Such a step has no
+   * Next button and → does not skip it (Previous, ← and Close still work); focus lands on the element, so Enter or Space
+   * does it. When the element never appears, the step is centred and keeps Next. Default `next`.
+   */
   advanceOn?: 'next' | 'click';
   /** Milliseconds to wait for the target to appear (content that loads late). Default 3000; then the step is centred. */
   waitFor?: number;

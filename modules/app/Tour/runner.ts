@@ -193,6 +193,7 @@ export class TourRunner {
       this.finish('dismissed');
     } else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && this.arrowsAreOurs(e.target)) {
       const forward = (e.key === 'ArrowRight') !== (this.opts.dir === 'rtl');
+      if (forward && this.awaitsAction) return; // the step waits for its click (TourStep.advanceOn)
       e.preventDefault();
       void (forward ? this.next() : this.previous());
     }
@@ -285,6 +286,8 @@ export class TourRunner {
   };
 
   private interactive = false;
+  /** The step shows its target and waits for the reader to click it: no Next button, → does not skip it. */
+  private awaitsAction = false;
 
   private async ensureDriver(): Promise<Driver> {
     if (this.driver) return this.driver;
@@ -321,6 +324,8 @@ export class TourRunner {
     this.index = i;
     const placement = step.placement && step.placement !== 'center' && element ? step.placement : undefined;
     const side = placement && this.opts.dir === 'rtl' ? MIRROR[placement] ?? placement : placement;
+    // A click step whose element never came is centred: it keeps Next, or the reader could not go on.
+    this.awaitsAction = Boolean(element) && step.advanceOn === 'click';
     const drive: DriveStep = {
       element: element ?? undefined,
       popover: {
@@ -333,7 +338,7 @@ export class TourRunner {
         progressText: '',
         side,
         align: step.align,
-        showButtons: ['next', 'previous', 'close'],
+        showButtons: this.awaitsAction ? ['previous', 'close'] : ['next', 'previous', 'close'],
         disableButtons: i === 0 ? ['previous'] : [],
         onNextClick: () => void this.next(),
         onPrevClick: () => void this.previous(),
@@ -350,10 +355,17 @@ export class TourRunner {
     if (events?.onKeydown) this.doc.defaultView?.removeEventListener('keydown', events.onKeydown);
     this.placeLayers(); // the overlay may only exist once the first highlight made it
 
-    if (element && step.advanceOn === 'click') {
+    if (element && this.awaitsAction) {
       const onTargetClick = () => void this.next();
       element.addEventListener('click', onTargetClick, { once: true });
-      this.stepCleanup.push(() => element.removeEventListener('click', onTargetClick));
+      // focus lands on the element (render): a screen reader reads the step's text with it
+      const describedBy = element.getAttribute('aria-describedby');
+      element.setAttribute('aria-describedby', [describedBy, this.ids.text].filter(Boolean).join(' '));
+      this.stepCleanup.push(() => {
+        element.removeEventListener('click', onTargetClick);
+        if (describedBy === null) element.removeAttribute('aria-describedby');
+        else element.setAttribute('aria-describedby', describedBy);
+      });
     }
     this.opts.onStepChange?.(i, step);
   }
@@ -389,8 +401,17 @@ export class TourRunner {
 
     this.placeLayers();
 
-    // Keyboard and screen-reader users land on the step: focus its primary action.
-    const focus = () => dom.nextButton.focus({ preventScroll: true });
+    // Keyboard and screen-reader users land on the step: focus its primary action. On a step that waits for a click that is
+    // the highlighted element (Enter or Space does it), or the popover itself when the element takes no focus.
+    let primary: HTMLElement = dom.nextButton;
+    if (this.awaitsAction) {
+      if (this.target instanceof HTMLElement && this.target.matches(FOCUSABLE)) primary = this.target;
+      else {
+        wrapper.setAttribute('tabindex', '-1');
+        primary = wrapper;
+      }
+    }
+    const focus = () => primary.focus({ preventScroll: true });
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(focus);
     else focus();
   }

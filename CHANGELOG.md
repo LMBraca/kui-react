@@ -12,6 +12,10 @@ All notable changes to this project will be documented here. Format follows [Kee
   Tour close button, cart and product placeholders, RulesetEditor select chevron and JSON tree caret, and the showcase
   demos and code samples. Keyboard keys, emoji content and arrows inside sentences stay text. Parity golden updated:
   kui-ejs and KUInative must draw the vendored `ICON_*` drawings and the chip's `icon` when they vendor this change.
+- Tour: a step that waits for a click (`advanceOn: 'click'`) has no Next (or Done) button any more, and → (← in RTL) does not
+  skip it; Previous, ← and Close still work. Focus lands on the highlighted element (Enter or Space does the action), or on the
+  popover when the element takes no focus, and the step's text describes the element while it shows. A click step whose
+  element never appears is centred and keeps Next. kui-ejs `Tour` does the same.
 
 ### Added
 - IoT LoRaWAN `LoraStationSetup`: a note under the steps that the gateway's network must allow outbound TCP on the LNS port (the port of

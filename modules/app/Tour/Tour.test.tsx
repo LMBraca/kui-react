@@ -112,6 +112,50 @@ describe('TourRunner', () => {
     expect(runner.activeIndex).toBe(2);
   });
 
+  it('a step that waits for a click has no Next button and → does not skip it; ← and the click still move', async () => {
+    const { fake, runner } = makeRunner();
+    await runner.start();
+    expect(fake.calls.highlights[0].popover?.showButtons).toEqual(['next', 'previous', 'close']);
+    await runner.next();
+    expect(fake.calls.highlights[1].popover?.showButtons).toEqual(['previous', 'close']);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await flush();
+    expect(runner.activeIndex).toBe(1);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    await flush();
+    expect(runner.activeIndex).toBe(0);
+    await runner.next();
+    (document.querySelector('[data-tour="two"]') as HTMLButtonElement).click();
+    await flush();
+    expect(runner.activeIndex).toBe(2);
+    expect(fake.calls.highlights.at(-1)?.popover?.showButtons).toEqual(['next', 'previous', 'close']);
+  });
+
+  it('a click step whose element never appears is centred and keeps Next', async () => {
+    const { fake, runner } = makeRunner({ steps: [{ id: 'x', target: '[data-tour="missing"]', text: 't', advanceOn: 'click', waitFor: 20 }] });
+    await runner.start();
+    expect(fake.calls.highlights[0].element).toBeUndefined();
+    expect(fake.calls.highlights[0].popover?.showButtons).toEqual(['next', 'previous', 'close']);
+  });
+
+  it('a click step describes its element with the step text while it shows', async () => {
+    const two = document.querySelector('[data-tour="two"]') as HTMLButtonElement;
+    two.setAttribute('aria-describedby', 'own-hint');
+    const { fake, runner } = makeRunner();
+    await runner.start(1);
+    const textId = fake.calls.doms[0].description.id;
+    expect(two.getAttribute('aria-describedby')).toBe(`own-hint ${textId}`);
+    two.click();
+    await flush();
+    expect(two.getAttribute('aria-describedby')).toBe('own-hint');
+    const one = document.querySelector('[data-tour="one"]') as HTMLButtonElement;
+    await runner.previous();
+    await runner.previous();
+    expect(one.hasAttribute('aria-describedby')).toBe(false);
+    runner.finish('dismissed');
+    expect(two.getAttribute('aria-describedby')).toBe('own-hint');
+  });
+
   it('Escape dismisses; arrows move, but not while typing in a field', async () => {
     const { onClose, runner } = makeRunner();
     await runner.start();
@@ -141,14 +185,20 @@ describe('TourRunner', () => {
     expect(runner.activeIndex).toBe(1);
   });
 
-  it('mirrors placement and arrow keys in RTL', async () => {
+  it('mirrors placement and arrow keys in RTL (← is forward, which a click step ignores)', async () => {
     const { fake, runner } = makeRunner({ dir: 'rtl' });
     await runner.start(1);
     expect(fake.calls.highlights[0].popover?.side).toBe('right');
     expect(fake.calls.doms[0].wrapper.getAttribute('dir')).toBe('rtl');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
     await flush();
-    expect(runner.activeIndex).toBe(2);
+    expect(runner.activeIndex).toBe(1);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await flush();
+    expect(runner.activeIndex).toBe(0);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    await flush();
+    expect(runner.activeIndex).toBe(1);
   });
 
   it('awaits beforeStep (a page change) and then waits for the target to appear', async () => {
@@ -224,6 +274,32 @@ describe('the keyboard on a step (NB 41-ui-fixes/38 T5.1)', () => {
     document.body.prepend(dom.wrapper);
     await new Promise((r) => requestAnimationFrame(() => r(null)));
   }
+
+  it('focus lands on Next, and on a click step on the element to click (Enter does it)', async () => {
+    const { fake, runner } = makeRunner();
+    await runner.start();
+    await popoverOnPage(fake.calls.doms[0]);
+    expect(document.activeElement).toBe(fake.calls.doms[0].nextButton);
+    await runner.next();
+    await popoverOnPage(fake.calls.doms[1]);
+    const two = document.querySelector('[data-tour="two"]') as HTMLButtonElement;
+    expect(document.activeElement).toBe(two);
+    await userEvent.setup().keyboard('{Enter}');
+    await flush();
+    expect(runner.activeIndex).toBe(2);
+    runner.finish('dismissed');
+  });
+
+  it('a click step whose element takes no focus puts focus on the popover', async () => {
+    document.body.insertAdjacentHTML('beforeend', '<div data-tour="list"><span>row</span></div>');
+    const { fake, runner } = makeRunner({ steps: [{ id: 'pick', target: '[data-tour="list"]', text: 'Pick one.', advanceOn: 'click' }] });
+    await runner.start();
+    const dom = fake.calls.doms[0];
+    await popoverOnPage(dom);
+    expect(document.activeElement).toBe(dom.wrapper);
+    expect(dom.wrapper.getAttribute('tabindex')).toBe('-1');
+    runner.finish('dismissed');
+  });
 
   it('on an interactive step Tab goes from the popover on to the page', async () => {
     const { fake, runner } = makeRunner({ steps: [{ id: 'work', target: '[data-tour="one"]', text: 'Fill it in.', interactive: true }] });
