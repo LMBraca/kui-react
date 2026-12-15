@@ -44,7 +44,7 @@ export const OTA_MESSAGES = {
     DOWNLOADING: 'The device is downloading the image.',
     DOWNLOADED: 'The image is on the device.',
     VERIFIED: 'The device checked the image and its signature.',
-    UPDATING: 'The device is installing the image and will restart.',
+    UPDATING: 'The device is installing the image and restarts. It counts as updated once the device itself confirms the new version.',
     UPDATED: 'The device runs the new version.',
     FAILED: 'The device could not finish the update.',
     TIMEOUT: 'The device stopped answering during the update.',
