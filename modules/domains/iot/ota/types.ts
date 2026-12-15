@@ -25,11 +25,12 @@ export type OtaPackageStatus = (typeof OTA_PACKAGE_STATUSES)[number];
 export const OTA_PACKAGE_TYPES = ['FIRMWARE', 'SOFTWARE'] as const;
 export type OtaPackageType = (typeof OTA_PACKAGE_TYPES)[number];
 
-/** How an image is signed: usign (OpenWrt), ESP32 Secure Boot V2, or not at all (only where a profile allows it). */
+/**
+ * Where an image's signature is, as the host recognised it: a `.sig` file sent with it, inside the image (ESP32 Secure Boot V2), or none.
+ * The host only carries it: the device checks it against its manufacturer's key (next-boilerplate, owner 2026-12-15).
+ */
 export const OTA_SIGNATURE_SCHEMES = ['usign-ed25519', 'esp32-secure-boot-v2', 'none'] as const;
 export type OtaSignatureScheme = (typeof OTA_SIGNATURE_SCHEMES)[number];
-export const OTA_KEY_SCHEMES = ['usign-ed25519', 'esp32-secure-boot-v2'] as const;
-export type OtaKeyScheme = (typeof OTA_KEY_SCHEMES)[number];
 
 export interface OtaPackage {
   packageId: string;
@@ -44,8 +45,6 @@ export interface OtaPackage {
   checksumAlgorithm: string;
   checksum: string;
   signatureScheme: OtaSignatureScheme;
-  /** The registered key the signature verified against (null: unsigned). */
-  signingKeyId: string | null;
   status: OtaPackageStatus;
   rejectReason: string | null;
   releaseNotes: string | null;
@@ -62,19 +61,9 @@ export interface OtaPackageMeta {
   hardwareModels?: string[];
   minFromVersion?: string | null;
   checksum: string;
-  signatureScheme: OtaSignatureScheme;
-  /** usign: the `.sig` file's text. */
+  /** The text of the manufacturer's `.sig` file, when there is one; handed to the device as it is. */
   signature?: string;
   releaseNotes?: string;
-}
-
-export interface OtaSigningKey {
-  keyId: string;
-  scheme: OtaKeyScheme;
-  fingerprint: string;
-  label: string;
-  createdAt: string;
-  revokedAt: string | null;
 }
 
 export type OtaTargetType = 'PROFILE' | 'GROUP' | 'DEVICE';
@@ -119,14 +108,11 @@ export type OtaAssignTarget =
 
 /** Why a device would not take the package (it is SKIPPED). */
 export const OTA_BLOCK_REASONS = [
-  'package_not_ready', 'profile_mismatch', 'hardware_mismatch', 'version_unknown', 'version_too_old', 'ota_disabled', 'unsigned_not_allowed',
-  'signature_required',
+  'package_not_ready', 'profile_mismatch', 'hardware_mismatch', 'version_unknown', 'version_too_old', 'ota_disabled',
   // NB phase 88 MQ11.4: a gateway child outside a site endpoint, or a unit behind one without firmware over MQTT; a field device whose
   // router has no updater for its model (D88-42)
   'ota_unsupported', 'no_updater',
 ] as const;
-/** NB W8P-12 (DS-Q11): the signature schemes a profile may require; absent or null = any. */
-export const OTA_REQUIRED_SIGNATURES = ['usign-ed25519', 'esp32-secure-boot-v2'] as const;
 export type OtaBlockReason = (typeof OTA_BLOCK_REASONS)[number];
 
 /** The counts an assignment's confirmation shows (a dry run; nothing is written). */
@@ -184,9 +170,6 @@ export interface OtaDeviceView {
 export interface OtaProfileSettings {
   otaEnabled: boolean;
   allowMetered: boolean;
-  allowUnsigned: boolean;
-  /** NB W8P-12: the only scheme the profile's devices take (the Roltek router templates: usign); null = any. */
-  requiredSignature?: string | null;
   downloadTimeoutMin: number;
   updateTimeoutMin: number;
   maxAttempts: number;
@@ -216,10 +199,6 @@ export interface OtaAbilities {
    * gives `assign` without this.
    */
   assignFleet?: boolean;
-  /** Register and revoke signing public keys. */
-  manageKeys?: boolean;
-  /** Revoke a signing key (it cancels attempts across the fleet). Absent: the same as `manageKeys`. */
-  revokeKeys?: boolean;
 }
 
 // ── rollouts in waves (NB iot_ota 03) ────────────────────────────────────────────────────────────────────────────────────────────

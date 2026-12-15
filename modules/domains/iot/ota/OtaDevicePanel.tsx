@@ -144,7 +144,7 @@ export function OtaDevicePanel({ adapter, deviceId, deviceName, can = {}, packag
           {can.assign && <Button variant="primary" onClick={() => setAssigning(true)}>{m.device.assign}</Button>}
         </div>
       </header>
-      {attempt?.fwError && attempt.state !== 'SKIPPED' && <Callout variant="danger">{fill(m.device.error, { code: attempt.fwError })}</Callout>}
+      {attempt?.fwError && attempt.state !== 'SKIPPED' && <Callout variant="danger">{fill(m.device.error, { code: (m.block as Record<string, string>)[attempt.fwError] ?? attempt.fwError })}</Callout>}
       {attempt?.state === 'SKIPPED' && attempt.fwError && <Callout variant="note">{(m.block as Record<string, string>)[attempt.fwError] ?? attempt.fwError}</Callout>}
       {notice && <Callout variant="tip">{notice}</Callout>}
       {error && <Callout variant="danger" role="alert">{error}</Callout>}

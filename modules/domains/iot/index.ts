@@ -233,10 +233,10 @@ export { writeTargetsOf, searchWriteTargets, writeValueOf, writeValueIssues, wri
 export type { WriteTarget, WriteWidget, WriteBlock, WriteTargetOptions } from './settings/write-value-model';
 export { WRITE_VALUE_MESSAGES_TR } from './settings/write-value.messages.tr';
 
-// ── Firmware updates (docs/concepts/iot-platform/phases/06; next-boilerplate iot_ota 04): packages, signing keys, assignment, devices ────
+// ── Firmware updates (docs/concepts/iot-platform/phases/06; next-boilerplate iot_ota 04): packages, assignment, devices ────
 export {
   FirmwareListView, FirmwareDetailView, FirmwareUploadDrawer, OtaAssignDrawer, OtaRolloutView, OtaStateBar, OtaDevicePanel, OtaProfilePanel,
-  SigningKeysDrawer, OtaStateBadge, OtaPackageStatusBadge, OtaTextProvider, OtaApiError, isOtaApiError, OTA_MESSAGES, mergeOtaMessages,
+  OtaStateBadge, OtaPackageStatusBadge, OtaTextProvider, OtaApiError, isOtaApiError, OTA_MESSAGES, mergeOtaMessages,
   otaMessagesFrom, flattenOtaMessages,
 } from './ota';
 export type { OtaAdapter, OtaMessages, OtaMessagesInput } from './ota';

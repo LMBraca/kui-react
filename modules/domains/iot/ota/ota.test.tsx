@@ -3,7 +3,6 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createDemoOtaAdapter } from './demo-ota';
 import { FirmwareDetailView } from './FirmwareDetailView';
-import { SigningKeysDrawer } from './SigningKeysDrawer';
 import { FirmwareListView } from './FirmwareListView';
 import { compareOtaVersions } from './FirmwareUploadDrawer';
 import { OTA_MESSAGES, flattenOtaMessages, otaMessagesFrom } from './messages';
@@ -14,7 +13,7 @@ import { mergeOtaAttempts, shownRollouts } from './OtaRolloutView';
 import { OtaRolloutPanel } from './OtaRolloutPanel';
 import { defaultOtaWaves, otaWavesProblem, otaWavesForApi } from './OtaWavesEditor';
 
-const CAN = { managePackages: true, assign: true, manageKeys: true };
+const CAN = { managePackages: true, assign: true };
 
 describe('OTA views (iot-platform 06)', () => {
   it('shows WAITING as a neutral badge with the reason in words, never as an error', () => {
@@ -43,13 +42,16 @@ describe('OTA views (iot-platform 06)', () => {
     expect(m.wait.approval).toBe('T:wait.approval');
   });
 
-  it('lists the packages with their status and opens upload and signing keys from the header', async () => {
+  it('lists the packages with their status and opens the upload from the header; no signing keys (the device checks a signature)', async () => {
     const adapter = createDemoOtaAdapter({ delayMs: 0 });
     render(<FirmwareListView adapter={adapter} can={CAN} packageHref={(id) => `/p/${id}`} />);
     expect(await screen.findByText('24.10.1-r1234')).toBeTruthy();
     expect(screen.getAllByText(OTA_MESSAGES.status.READY).length).toBeGreaterThan(0);
-    await userEvent.click(screen.getByRole('button', { name: OTA_MESSAGES.list.keys }));
-    expect(await screen.findByText('Roltek build 2026')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /signing keys/i })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: OTA_MESSAGES.list.upload }));
+    // the manufacturer's .sig file is optional and nothing asks how the image is signed
+    const sig = await screen.findByLabelText(new RegExp(OTA_MESSAGES.upload.signature.replace(/[()]/g, '\\$&')));
+    expect(sig.hasAttribute('required')).toBe(false);
   });
 
   it('assigns a package through a dry run and the ConfirmDialog', async () => {
@@ -126,13 +128,6 @@ describe('OTA views (iot-platform 06)', () => {
     const drawer = await screen.findByRole('dialog');
     const to = within(drawer).getByLabelText(OTA_MESSAGES.assign.to) as HTMLSelectElement;
     expect([...to.options].map((o) => o.value)).toEqual(['DEVICE']);
-  });
-
-  it('without revokeKeys the signing keys can be added but not revoked', async () => {
-    const adapter = createDemoOtaAdapter({ delayMs: 0 });
-    render(<SigningKeysDrawer open onClose={() => {}} adapter={adapter} canManage canRevoke={false} />);
-    expect(await screen.findByRole('region', { name: OTA_MESSAGES.keys.add })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: OTA_MESSAGES.keys.revoke })).toBeNull();
   });
 
   it('keeps an LTE device waiting until updates over LTE are allowed for it, asking first (OD-7)', async () => {
@@ -226,23 +221,15 @@ describe('rollouts in waves (NB iot_ota 03)', () => {
   });
 });
 
-describe('NB W8P-12: a profile that requires a signature kind', () => {
-  it('offers the required signature, turns unsigned off and sends both on save', async () => {
+describe('the profile tab (owner 2026-12-15: no signature settings)', () => {
+  it('offers no signature setting and sends none', async () => {
     const { OtaProfilePanel } = await import('./OtaProfilePanel');
     const demo = createDemoOtaAdapter({ delayMs: 0 });
     const [profile] = await demo.profiles();
-    await demo.settings.put('profile', profile!.id, { otaEnabled: true, allowUnsigned: true });
-    const sent: unknown[] = [];
-    const adapter = { ...demo, settings: { ...demo.settings, put: async (t: 'profile' | 'device', id: string, input: Record<string, unknown>) => { sent.push(input); return demo.settings.put(t, id, input); } } };
-    render(<OtaProfilePanel adapter={adapter as never} profileId={profile!.id} profileName={profile!.name} can={{ assign: true }} />);
-    const select = await screen.findByLabelText(OTA_MESSAGES.profile.requiredSignature);
-    await userEvent.selectOptions(select, 'usign-ed25519');
-    const unsigned = document.getElementById(`ota-unsigned-${profile!.id}`) as HTMLInputElement | HTMLButtonElement;
-    expect(unsigned.getAttribute('aria-checked') ?? String((unsigned as HTMLInputElement).checked)).toBe('false');
-    expect(unsigned.hasAttribute('disabled')).toBe(true);
-    await userEvent.click(screen.getByRole('button', { name: OTA_MESSAGES.common.save }));
-    await waitFor(() => expect(sent).toEqual([expect.objectContaining({ requiredSignature: 'usign-ed25519', allowUnsigned: false })]));
-    expect(OTA_MESSAGES.block.signature_required).toBeTruthy();
+    await demo.settings.put('profile', profile!.id, { otaEnabled: true });
+    render(<OtaProfilePanel adapter={demo} profileId={profile!.id} profileName={profile!.name} can={{ assign: true }} />);
+    expect(await screen.findByLabelText(OTA_MESSAGES.profile.enabled)).toBeTruthy();
+    expect(screen.queryByText(/signature|unsigned/i)).toBeNull();
     expect(OTA_MESSAGES.block.no_updater).toBeTruthy();
     expect(OTA_MESSAGES.block.ota_unsupported).toBeTruthy();
   });

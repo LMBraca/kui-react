@@ -17,7 +17,7 @@ import { OtaAssignDrawer } from './OtaAssignDrawer';
 import { OtaRolloutView } from './OtaRolloutView';
 import { OtaPackageStatusBadge } from './OtaStateBadge';
 import { otaErrorText, useOtaText } from './OtaText';
-import type { OtaAbilities, OtaAssignment, OtaOption, OtaPackage, OtaSigningKey, OtaState } from './types';
+import type { OtaAbilities, OtaAssignment, OtaOption, OtaPackage, OtaState } from './types';
 
 type AssignmentRow = OtaAssignment & Record<string, unknown>;
 type Ask = 'retire' | 'revoke' | 'delete' | { remove: OtaAssignment } | null;
@@ -36,7 +36,7 @@ export interface FirmwareDetailViewProps {
 }
 
 /**
- * FirmwareDetailView — one package: its status, details (type, size, SHA-256, the signature and the key it verified with, the profile,
+ * FirmwareDetailView — one package: its status, details (type, size, SHA-256, where its signature is, the profile,
  * hardware models, the lowest version it updates from), release notes (editable), where it is assigned (a DataTable; Remove behind a
  * ConfirmDialog) and its devices (`OtaRolloutView`). The header holds Assign (a drawer), Retire / Offer again, Revoke and Delete, each
  * asked through the ConfirmDialog in words that say what happens.
@@ -47,7 +47,6 @@ export function FirmwareDetailView({ adapter, packageId, can = {}, backHref, dev
   const [counts, setCounts] = useState<Partial<Record<OtaState, number>>>({});
   const [assignments, setAssignments] = useState<OtaAssignment[] | null>(null);
   const [profiles, setProfiles] = useState<OtaOption[]>([]);
-  const [keys, setKeys] = useState<OtaSigningKey[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
   const [assigning, setAssigning] = useState(false);
@@ -66,7 +65,6 @@ export function FirmwareDetailView({ adapter, packageId, can = {}, backHref, dev
   useEffect(() => {
     const ac = new AbortController();
     adapter.profiles(ac.signal).then(setProfiles, () => setProfiles([]));
-    adapter.keys.list(ac.signal).then(setKeys, () => setKeys([]));
     return () => ac.abort();
   }, [adapter]);
 
@@ -91,9 +89,8 @@ export function FirmwareDetailView({ adapter, packageId, can = {}, backHref, dev
       : <div className={cn('flex justify-center p-6', className)} role="status" aria-label={m.common.loading}><Spinner label={null} /></div>;
   }
 
-  const key = keys.find((k) => k.keyId === pkg.signingKeyId);
   const signature = pkg.signatureScheme === 'none' ? m.detail.unsigned
-    : `${m.scheme[pkg.signatureScheme]} · ${key ? fill(m.detail.verifiedWith, { key: key.label }) : m.detail.verifiedWithUnknown}`;
+    : fill(m.detail.checkedByDevice, { signature: m.scheme[pkg.signatureScheme] ?? pkg.signatureScheme });
   const profileName = pkg.profileId ? profiles.find((p) => p.id === pkg.profileId)?.name ?? m.common.none : m.common.anyProfile;
   const facts: Array<[string, React.ReactNode]> = [
     [m.detail.type, m.type[pkg.type]],

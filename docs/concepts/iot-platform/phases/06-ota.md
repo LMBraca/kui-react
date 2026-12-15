@@ -45,10 +45,11 @@ New Domain entries: `FirmwareListView`, `FirmwareUploadDialog`, `OtaAssignDialog
 `modules/domains/iot/ota/` (demo: `/theme/iot/firmware`, `/theme/iot/firmware/package?id=`), read through its own `OtaAdapter`
 (`ota-adapter.ts`, the settings views' pattern) rather than `IotAdapter.ota`, so a host can hand-port the folder alone:
 
-- `FirmwareListView` (one DataTable: sort, filters by status, type, profile and signature; header: "Signing keys" and "Upload firmware",
-  both drawers), `FirmwareUploadDrawer` (SHA-256 in the browser shown before the upload, version check against the same name, usign `.sig`
-  file / ESP32 signature inside / unsigned, progress), `SigningKeysDrawer` (public keys only; Revoke behind the ConfirmDialog).
-- `FirmwareDetailView`: details with the signature and the key it verified with, release notes, assignments (DataTable, Remove confirmed),
+- `FirmwareListView` (one DataTable: sort, filters by status, type, profile and signature; header: "Upload firmware", a drawer),
+  `FirmwareUploadDrawer` (SHA-256 in the browser shown before the upload, version check against the same name, the manufacturer's
+  optional `.sig` file, progress). There is no signing key screen and no signature policy (owner, 2026-12-15): the manufacturer signs,
+  the host carries the signature as it is, and the device checks it.
+- `FirmwareDetailView`: details with where the signature is, release notes, assignments (DataTable, Remove confirmed),
   Assign / Retire / Offer again / Revoke / Delete (each confirmed), and `OtaRolloutView` (stacked state bar + per-device DataTable with
   "Try again"; live through `adapter.watch` when the host has one, else polling while a device is on its way).
 - `OtaAssignDrawer`: profile, some devices (picked, or a profile's devices frozen now: NB's GROUP target) or one device; "Check" is a dry

@@ -12,7 +12,7 @@ import { fill } from '../format';
 import type { OtaMessagesInput } from './messages';
 import { formatBytes, sha256Hex, type OtaAdapter } from './ota-adapter';
 import { otaErrorText, useOtaText } from './OtaText';
-import { OTA_PACKAGE_TYPES, OTA_SIGNATURE_SCHEMES, type OtaOption, type OtaPackage, type OtaPackageType, type OtaSignatureScheme } from './types';
+import { OTA_PACKAGE_TYPES, type OtaOption, type OtaPackage, type OtaPackageType } from './types';
 
 const TITLE_RE = /^[A-Za-z0-9._+-]{1,128}$/;
 const VERSION_RE = /^[A-Za-z0-9._+~-]{1,64}$/;
@@ -50,8 +50,8 @@ export interface FirmwareUploadDrawerProps {
 /**
  * FirmwareUploadDrawer — one firmware image with its details: the file (its SHA-256 worked out in the browser and shown before anything
  * is sent; the server checks it again), name and version (a version already used by the same name is refused before upload), type, the
- * profile it is for, hardware models, the lowest version it updates from, how it is signed (a usign `.sig` file, an ESP32 image with its
- * signature inside, or unsigned) and release notes. The upload shows its progress; a refusal is put into plain words.
+ * profile it is for, hardware models, the lowest version it updates from, the manufacturer's `.sig` file when there is one (handed to the
+ * device as it is; the host checks no signature) and release notes. The upload shows its progress; a refusal is put into plain words.
  */
 export function FirmwareUploadDrawer({ open, onClose, adapter, existing, profiles, onUploaded, messages, locale }: FirmwareUploadDrawerProps) {
   const { m } = useOtaText(messages, locale);
@@ -64,7 +64,6 @@ export function FirmwareUploadDrawer({ open, onClose, adapter, existing, profile
   const [profileId, setProfileId] = useState('');
   const [hardware, setHardware] = useState('');
   const [minFrom, setMinFrom] = useState('');
-  const [scheme, setScheme] = useState<OtaSignatureScheme>('usign-ed25519');
   const [sigFile, setSigFile] = useState<File | null>(null);
   const [notes, setNotes] = useState('');
   const [progress, setProgress] = useState<number | null>(null);
@@ -73,7 +72,7 @@ export function FirmwareUploadDrawer({ open, onClose, adapter, existing, profile
 
   const reset = () => {
     setFile(null); setChecksum(null); setHashing(false); setTitle(''); setVersion(''); setType('FIRMWARE'); setProfileId(''); setHardware(''); setMinFrom('');
-    setScheme('usign-ed25519'); setSigFile(null); setNotes(''); setProgress(null); setError(null); setTried(false);
+    setSigFile(null); setNotes(''); setProgress(null); setError(null); setTried(false);
   };
   const close = () => { reset(); onClose(); };
   const pick = (f: File | null) => {
@@ -97,15 +96,14 @@ export function FirmwareUploadDrawer({ open, onClose, adapter, existing, profile
     setTried(true);
     setError(null);
     if (!file) { setError(m.upload.needFile); return; }
-    if (scheme === 'usign-ed25519' && !sigFile) { setError(m.upload.needSignature); return; }
     if (!TITLE_RE.test(title.trim()) || !VERSION_RE.test(version.trim()) || taken || minFromError || !checksum) return;
     setProgress(0);
     try {
-      const signature = scheme === 'usign-ed25519' && sigFile ? (await sigFile.text()).trim() : undefined;
+      const signature = sigFile ? (await sigFile.text()).trim() : undefined;
       const pkg = await adapter.packages.upload(file, {
         title: title.trim(), version: version.trim(), type, profileId: profileId || null,
         hardwareModels: hardware.split(',').map((s) => s.trim()).filter(Boolean),
-        minFromVersion: minFrom.trim() || null, checksum, signatureScheme: scheme, ...(signature ? { signature } : {}),
+        minFromVersion: minFrom.trim() || null, checksum, ...(signature ? { signature } : {}),
         ...(notes.trim() ? { releaseNotes: notes.trim() } : {}),
       }, (f) => setProgress(Math.round(f * 100)));
       reset();
@@ -160,13 +158,7 @@ export function FirmwareUploadDrawer({ open, onClose, adapter, existing, profile
           <Input id="ota-upload-hw" label={m.upload.hardware} hint={m.upload.hardwareHint} value={hardware} onChange={(e) => setHardware(e.target.value)} disabled={busy} />
           <Input id="ota-upload-min" label={m.upload.minFrom} hint={m.upload.minFromHint} value={minFrom} onChange={(e) => setMinFrom(e.target.value)} error={minFromError} disabled={busy} maxLength={64} />
         </div>
-        <Select
-          id="ota-upload-scheme" label={m.upload.scheme} value={scheme} onChange={(e) => setScheme(e.target.value as OtaSignatureScheme)} disabled={busy}
-          options={OTA_SIGNATURE_SCHEMES.map((s) => ({ value: s, label: m.scheme[s] }))}
-        />
-        {scheme === 'usign-ed25519' && <FileInput id="ota-upload-sig" label={m.upload.signature} hint={m.upload.signatureHint} accept=".sig,text/plain" required onFiles={(fs) => setSigFile(fs[0] ?? null)} disabled={busy} />}
-        {scheme === 'esp32-secure-boot-v2' && <p className="text-sm text-text-secondary">{m.upload.esp32Hint}</p>}
-        {scheme === 'none' && <Callout variant="warning">{m.upload.unsignedHint}</Callout>}
+        <FileInput id="ota-upload-sig" label={m.upload.signature} hint={m.upload.signatureHint} accept=".sig,text/plain" onFiles={(fs) => setSigFile(fs[0] ?? null)} disabled={busy} />
         <Textarea id="ota-upload-notes" label={m.upload.notes} value={notes} onChange={(e) => setNotes(e.target.value)} rows={4} maxLength={4000} disabled={busy} />
         {progress !== null && (
           <div aria-live="polite">

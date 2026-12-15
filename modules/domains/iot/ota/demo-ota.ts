@@ -1,6 +1,6 @@
 import { OtaApiError, type OtaAdapter } from './ota-adapter';
 import type {
-  OtaAssignment, OtaAttempt, OtaEvent, OtaOption, OtaPackage, OtaProfileSettings, OtaRollout, OtaSettingsInput, OtaSigningKey, OtaState,
+  OtaAssignment, OtaAttempt, OtaEvent, OtaOption, OtaPackage, OtaProfileSettings, OtaRollout, OtaSettingsInput, OtaState,
   OtaWatchHandlers, OtaWaveSpec,
 } from './types';
 
@@ -36,12 +36,11 @@ export function createDemoOtaAdapter(opts: { delayMs?: number } = {}): DemoOtaAd
   const wait = <T,>(v: T): Promise<T> => new Promise((r) => setTimeout(() => r(structuredClone(v)), opts.delayMs ?? 120));
   let seq = 10;
   const id = (p: string) => `${p}-${++seq}`;
-  const keys: OtaSigningKey[] = [{ keyId: 'k-1', scheme: 'usign-ed25519', fingerprint: 'RWQ2c3VzaWduX2RlbW8', label: 'Roltek build 2026', createdAt: iso(40 * 86_400_000), revokedAt: null }];
   const base = { type: 'FIRMWARE' as const, hardwareModels: [], minFromVersion: null, checksumAlgorithm: 'SHA256', rejectReason: null };
   const packages: OtaPackage[] = [
-    { ...base, packageId: 'pkg-1', title: 'roltek-rut-fw', version: '24.10.0-r1100', profileId: 'p-rut', size: 14_200_000, checksum: 'a3f1c2'.padEnd(64, '0'), signatureScheme: 'usign-ed25519', signingKeyId: 'k-1', status: 'DEPRECATED', releaseNotes: 'Spring release.', createdAt: iso(30 * 86_400_000), readyAt: iso(30 * 86_400_000) },
-    { ...base, packageId: 'pkg-2', title: 'roltek-rut-fw', version: '24.10.1-r1234', profileId: 'p-rut', size: 14_450_112, checksum: '9b2e7d'.padEnd(64, '1'), signatureScheme: 'usign-ed25519', signingKeyId: 'k-1', status: 'READY', releaseNotes: 'Security fixes for the web panel.\nFaster LTE reconnect.', createdAt: iso(2 * 86_400_000), readyAt: iso(2 * 86_400_000) },
-    { ...base, packageId: 'pkg-3', title: 'dc620-fw', version: '1.5.0', profileId: 'p-esp', size: 1_310_720, checksum: '44aa01'.padEnd(64, '2'), signatureScheme: 'esp32-secure-boot-v2', signingKeyId: null, status: 'DRAFT', releaseNotes: null, createdAt: iso(600_000), readyAt: null },
+    { ...base, packageId: 'pkg-1', title: 'roltek-rut-fw', version: '24.10.0-r1100', profileId: 'p-rut', size: 14_200_000, checksum: 'a3f1c2'.padEnd(64, '0'), signatureScheme: 'usign-ed25519', status: 'DEPRECATED', releaseNotes: 'Spring release.', createdAt: iso(30 * 86_400_000), readyAt: iso(30 * 86_400_000) },
+    { ...base, packageId: 'pkg-2', title: 'roltek-rut-fw', version: '24.10.1-r1234', profileId: 'p-rut', size: 14_450_112, checksum: '9b2e7d'.padEnd(64, '1'), signatureScheme: 'usign-ed25519', status: 'READY', releaseNotes: 'Security fixes for the web panel.\nFaster LTE reconnect.', createdAt: iso(2 * 86_400_000), readyAt: iso(2 * 86_400_000) },
+    { ...base, packageId: 'pkg-3', title: 'dc620-fw', version: '1.5.0', profileId: 'p-esp', size: 1_310_720, checksum: '44aa01'.padEnd(64, '2'), signatureScheme: 'esp32-secure-boot-v2', status: 'DRAFT', releaseNotes: null, createdAt: iso(600_000), readyAt: null },
   ];
   const assignments: OtaAssignment[] = [{ assignmentId: 'a-1', targetType: 'PROFILE', targetId: 'p-rut', targetName: 'Roltek RUT routers', packageId: 'pkg-2', deviceCount: null, createdAt: iso(3_600_000) }];
   const settings = new Map<string, OtaSettingsInput>([['profile:p-rut', { otaEnabled: true }]]);
@@ -110,7 +109,7 @@ export function createDemoOtaAdapter(opts: { delayMs?: number } = {}): DemoOtaAd
   };
 
   const profileSettings = (profileId: string): OtaProfileSettings => ({
-    otaEnabled: false, allowMetered: false, allowUnsigned: false, downloadTimeoutMin: 60, updateTimeoutMin: 20, maxAttempts: 3,
+    otaEnabled: false, allowMetered: false, downloadTimeoutMin: 60, updateTimeoutMin: 20, maxAttempts: 3,
     ...(settings.get(`profile:${profileId}`) as Partial<OtaProfileSettings> | undefined),
   });
   const meteredOk = (d: (typeof DEVICES)[number]) => {
@@ -184,11 +183,10 @@ export function createDemoOtaAdapter(opts: { delayMs?: number } = {}): DemoOtaAd
       async upload(file, meta, onProgress) {
         for (const f of [0.25, 0.5, 0.75, 1]) { await new Promise((r) => setTimeout(r, 120)); onProgress?.(f); }
         if (packages.some((p) => p.title === meta.title && p.version === meta.version)) throw new OtaApiError('exists', 409, { reason: 'package_exists' });
-        if (meta.signatureScheme === 'usign-ed25519' && !meta.signature?.trim()) throw new OtaApiError('bad signature', 422, { reason: 'signature_malformed' });
         const pkg: OtaPackage = {
           ...base, packageId: id('pkg'), type: meta.type ?? 'FIRMWARE', title: meta.title, version: meta.version, profileId: meta.profileId ?? null, size: file.size,
-          hardwareModels: meta.hardwareModels ?? [], minFromVersion: meta.minFromVersion ?? null, checksum: meta.checksum, signatureScheme: meta.signatureScheme,
-          signingKeyId: meta.signatureScheme === 'usign-ed25519' ? 'k-1' : null, status: 'READY', releaseNotes: meta.releaseNotes ?? null,
+          hardwareModels: meta.hardwareModels ?? [], minFromVersion: meta.minFromVersion ?? null, checksum: meta.checksum, signatureScheme: meta.signature ? 'usign-ed25519' : 'none',
+          status: 'READY', releaseNotes: meta.releaseNotes ?? null,
           createdAt: new Date().toISOString(), readyAt: new Date().toISOString(),
         };
         packages.unshift(pkg);
@@ -207,22 +205,6 @@ export function createDemoOtaAdapter(opts: { delayMs?: number } = {}): DemoOtaAd
         }
         packages.splice(packages.findIndex((p) => p.packageId === packageId), 1);
         return wait(undefined);
-      },
-    },
-    keys: {
-      list: () => wait(keys),
-      add: (input) => {
-        if (input.scheme === 'esp32-secure-boot-v2' && !/^[0-9a-f]{64}$/i.test(input.publicKey)) return Promise.reject(new OtaApiError('invalid', 422, { reason: 'key_invalid' }));
-        const k: OtaSigningKey = { keyId: id('k'), scheme: input.scheme, fingerprint: input.publicKey.replace(/\s+/g, '').slice(-19), label: input.label, createdAt: new Date().toISOString(), revokedAt: null };
-        keys.unshift(k);
-        return wait(k);
-      },
-      revoke: (keyId) => {
-        const k = keys.find((x) => x.keyId === keyId)!;
-        k.revokedAt = new Date().toISOString();
-        let revokedPackages = 0;
-        for (const p of packages) if (p.signingKeyId === keyId && p.status !== 'REVOKED') { p.status = 'REVOKED'; revokedPackages += 1; }
-        return wait({ revokedPackages, cancelled: 0 });
       },
     },
     assignments: {

@@ -1,6 +1,6 @@
 import type {
-  OtaAssignPreview, OtaAssignTarget, OtaAssignment, OtaAttempt, OtaDeviceView, OtaKeyScheme, OtaOption, OtaPackage, OtaPackageMeta,
-  OtaRollout, OtaRolloutAction, OtaRolloutStatus, OtaSettingsInput, OtaSettingsView, OtaSigningKey, OtaState, OtaTargetType, OtaWatchHandlers,
+  OtaAssignPreview, OtaAssignTarget, OtaAssignment, OtaAttempt, OtaDeviceView, OtaOption, OtaPackage, OtaPackageMeta,
+  OtaRollout, OtaRolloutAction, OtaRolloutStatus, OtaSettingsInput, OtaSettingsView, OtaState, OtaTargetType, OtaWatchHandlers,
   OtaWaveSpec,
 } from './types';
 
@@ -21,13 +21,6 @@ export interface OtaAdapter {
     update(packageId: string, input: { status?: 'READY' | 'DEPRECATED' | 'REVOKED'; releaseNotes?: string | null }): Promise<OtaPackage>;
     /** Only when nothing references it (a `package_referenced` refusal otherwise). */
     remove(packageId: string): Promise<void>;
-  };
-  keys: {
-    list(signal?: AbortSignal): Promise<OtaSigningKey[]>;
-    /** A PUBLIC key: usign `.pub` text, or an ESP32 key digest (64 hex). */
-    add(input: { scheme: OtaKeyScheme; publicKey: string; label: string }): Promise<OtaSigningKey>;
-    /** Revoking a key revokes its packages and cancels their updates that have not started installing. */
-    revoke(keyId: string): Promise<{ revokedPackages: number; cancelled: number }>;
   };
   assignments: {
     list(q: { packageId?: string; targetType?: OtaTargetType; targetId?: string }, signal?: AbortSignal): Promise<OtaAssignment[]>;

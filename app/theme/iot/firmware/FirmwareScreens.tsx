@@ -11,7 +11,7 @@ import type { OtaAbilities } from '@/modules/domains/iot/ota/types';
 
 const BASE = '/theme/iot/firmware';
 const packageHref = (id: string) => `${BASE}/package?id=${encodeURIComponent(id)}`;
-const CAN: OtaAbilities = { managePackages: true, assign: true, manageKeys: true };
+const CAN: OtaAbilities = { managePackages: true, assign: true };
 
 let shared: DemoOtaAdapter | null = null;
 /** One demo fleet for the firmware pages; it moves one step every 2 s while a page is open. */

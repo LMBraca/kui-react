@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faKey, faUpload } from '@fortawesome/free-solid-svg-icons';
+import { faUpload } from '@fortawesome/free-solid-svg-icons';
 import { cn } from '@/libs/utils/cn';
 import { Button } from '@/modules/ui/Button';
 import { Callout } from '@/modules/ui/Callout';
@@ -13,7 +13,6 @@ import type { OtaMessagesInput } from './messages';
 import { formatBytes, type OtaAdapter } from './ota-adapter';
 import { OtaPackageStatusBadge } from './OtaStateBadge';
 import { otaErrorText, useOtaText } from './OtaText';
-import { SigningKeysDrawer } from './SigningKeysDrawer';
 import { OTA_PACKAGE_STATUSES, OTA_PACKAGE_TYPES, OTA_SIGNATURE_SCHEMES, type OtaAbilities, type OtaOption, type OtaPackage } from './types';
 
 type Row = OtaPackage & { profileName: string } & Record<string, unknown>;
@@ -32,7 +31,7 @@ export interface FirmwareListViewProps {
 /**
  * FirmwareListView — the account's firmware packages in one DataTable: name, version, type, profile, size, SHA-256 (short), signature,
  * status and upload time, sortable, with filters by status, type, profile and signature and a search over name and version. The header
- * holds "Signing keys" (a drawer) and "Upload firmware" (a drawer); a row opens the package's page.
+ * holds "Upload firmware" (a drawer); a row opens the package's page.
  */
 export function FirmwareListView({ adapter, can = {}, packageHref, onOpenPackage, messages, locale, className }: FirmwareListViewProps) {
   const { m, locale: lang } = useOtaText(messages, locale);
@@ -41,7 +40,6 @@ export function FirmwareListView({ adapter, can = {}, packageHref, onOpenPackage
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
-  const [keysOpen, setKeysOpen] = useState(false);
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
@@ -92,7 +90,6 @@ export function FirmwareListView({ adapter, can = {}, packageHref, onOpenPackage
           <p className="text-sm text-text-secondary">{m.list.subtitle}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" iconLeft={<FontAwesomeIcon icon={faKey} />} onClick={() => setKeysOpen(true)}>{m.list.keys}</Button>
           {can.managePackages && <Button variant="primary" iconLeft={<FontAwesomeIcon icon={faUpload} />} onClick={() => setUploading(true)}>{m.list.upload}</Button>}
         </div>
       </header>
@@ -125,7 +122,6 @@ export function FirmwareListView({ adapter, can = {}, packageHref, onOpenPackage
         messages={m}
         onUploaded={(p) => { setUploading(false); setNotice(fill(m.list.uploadedNotice, { title: p.title, version: p.version })); setTick((t) => t + 1); }}
       />
-      <SigningKeysDrawer open={keysOpen} onClose={() => setKeysOpen(false)} adapter={adapter} canManage={can.manageKeys} canRevoke={can.revokeKeys ?? can.manageKeys} messages={m} />
     </div>
   );
 }

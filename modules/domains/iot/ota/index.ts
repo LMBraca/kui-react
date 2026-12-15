@@ -7,7 +7,6 @@ export { OtaRolloutPanel, otaRolloutReason, type OtaRolloutPanelProps } from './
 export { OtaWavesEditor, OTA_MAX_WAVES, defaultOtaWaves, otaWavesProblem, otaWavesForApi, type OtaWavesEditorProps } from './OtaWavesEditor';
 export { OtaDevicePanel, type OtaDevicePanelProps } from './OtaDevicePanel';
 export { OtaProfilePanel, type OtaProfilePanelProps } from './OtaProfilePanel';
-export { SigningKeysDrawer, type SigningKeysDrawerProps } from './SigningKeysDrawer';
 export { OtaStateBadge, OtaPackageStatusBadge, otaStateLabel, otaStateHint, type OtaStateBadgeProps } from './OtaStateBadge';
 export { OtaTextProvider, useOtaText, otaErrorText } from './OtaText';
 export { OtaApiError, isOtaApiError, sha256Hex, formatBytes, type OtaAdapter } from './ota-adapter';
