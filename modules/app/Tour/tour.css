@@ -71,6 +71,8 @@
 .kui-tour .driver-popover-next-btn { color: var(--primary-fg); background-color: var(--primary); border-color: var(--primary); }
 .kui-tour .driver-popover-next-btn:hover { background-color: var(--primary-hover); border-color: var(--primary-hover); }
 .kui-tour .driver-popover-footer .driver-popover-btn-disabled { opacity: 0.5; pointer-events: none; cursor: not-allowed; }
+/* An `advanceOn: 'filled'` step whose field is still empty: no Next yet (runner.ts). */
+.kui-tour.kui-tour-wait .driver-popover-next-btn { display: none; }
 .kui-tour .driver-popover-footer-btn:focus-visible,
 .kui-tour .driver-popover-close-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface-raised), 0 0 0 4px var(--border-focus); }
 

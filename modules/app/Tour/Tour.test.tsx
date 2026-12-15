@@ -156,6 +156,86 @@ describe('TourRunner', () => {
     expect(two.getAttribute('aria-describedby')).toBe('own-hint');
   });
 
+  describe("a step that waits for a value (advanceOn: 'filled')", () => {
+    const filledSteps: TourStep[] = [
+      { id: 'name', target: '#name', text: 'Type a name.', advanceOn: 'filled' },
+      { id: 'after', text: 'Done.' },
+    ];
+    const type = (input: HTMLInputElement, value: string) => {
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+
+    it('hides Next until its field has a value; → waits too, and works once it is filled', async () => {
+      document.body.insertAdjacentHTML('beforeend', '<input id="name" />');
+      const input = document.getElementById('name') as HTMLInputElement;
+      const { fake, runner } = makeRunner({ steps: filledSteps });
+      await runner.start();
+      const { wrapper } = fake.calls.doms[0];
+      expect(fake.calls.highlights[0].popover?.showButtons).toEqual(['next', 'previous', 'close']);
+      expect(wrapper.classList.contains('kui-tour-wait')).toBe(true);
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+      await flush();
+      expect(runner.activeIndex).toBe(0);
+      type(input, '   ');
+      expect(wrapper.classList.contains('kui-tour-wait')).toBe(true); // spaces are no name
+      type(input, 'Line 1');
+      expect(wrapper.classList.contains('kui-tour-wait')).toBe(false);
+      type(input, '');
+      expect(wrapper.classList.contains('kui-tour-wait')).toBe(true);
+      type(input, 'Line 1');
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+      await flush();
+      expect(runner.activeIndex).toBe(1);
+      expect(fake.calls.doms[1].wrapper.classList.contains('kui-tour-wait')).toBe(false);
+      // the field no longer drives the popover
+      type(input, '');
+      expect(fake.calls.doms[1].wrapper.classList.contains('kui-tour-wait')).toBe(false);
+    });
+
+    it('a field filled before the step shows Next at once', async () => {
+      document.body.insertAdjacentHTML('beforeend', '<input id="name" value="From the template" />');
+      const { fake, runner } = makeRunner({ steps: filledSteps });
+      await runner.start();
+      expect(fake.calls.doms[0].wrapper.classList.contains('kui-tour-wait')).toBe(false);
+    });
+
+    it('waits on the first field inside its element, which takes the focus and is described by the step', async () => {
+      document.body.insertAdjacentHTML('beforeend', '<div id="name"><label for="inner">Name</label><input id="inner" /></div>');
+      const inner = document.getElementById('inner') as HTMLInputElement;
+      const { fake, runner } = makeRunner({ steps: filledSteps });
+      await runner.start();
+      const dom = fake.calls.doms[0];
+      expect(dom.wrapper.classList.contains('kui-tour-wait')).toBe(true);
+      expect(inner.getAttribute('aria-describedby')).toBe(dom.description.id);
+      await new Promise((r) => requestAnimationFrame(() => r(null)));
+      expect(document.activeElement).toBe(inner);
+      type(inner, 'Line 1');
+      expect(dom.wrapper.classList.contains('kui-tour-wait')).toBe(false);
+      runner.finish('dismissed');
+      expect(inner.hasAttribute('aria-describedby')).toBe(false);
+    });
+
+    it('an element with no field in it, or one that never appears, waits on nothing', async () => {
+      document.body.insertAdjacentHTML('beforeend', '<div id="name">No field here</div>');
+      const { fake, runner } = makeRunner({ steps: filledSteps });
+      await runner.start();
+      expect(fake.calls.doms[0].wrapper.classList.contains('kui-tour-wait')).toBe(false);
+      runner.finish('dismissed');
+      document.body.innerHTML = '';
+      const missing = makeRunner({ steps: [{ id: 'x', target: '#gone', text: 't', advanceOn: 'filled', waitFor: 20 }] });
+      await missing.runner.start();
+      expect(missing.fake.calls.doms[0].wrapper.classList.contains('kui-tour-wait')).toBe(false);
+    });
+
+    it('the stylesheet hides Next while the field is empty', async () => {
+      const { readFileSync } = await import('node:fs');
+      const { join } = await import('node:path');
+      const css = readFileSync(join(process.cwd(), 'modules/app/Tour/tour.css'), 'utf8');
+      expect(css).toContain('.kui-tour.kui-tour-wait .driver-popover-next-btn { display: none; }');
+    });
+  });
+
   it('Escape dismisses; arrows move, but not while typing in a field', async () => {
     const { onClose, runner } = makeRunner();
     await runner.start();

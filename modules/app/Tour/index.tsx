@@ -6,7 +6,7 @@ import './tour.css';
 
 export type { TourStep, TourLabels, TourCloseReason, TourPlacement, TourAlign } from './types';
 export { DEFAULT_TOUR_LABELS } from './types';
-export { TourRunner, waitForElement, modalHostFor, shiftsFixedChildren } from './runner';
+export { TourRunner, waitForElement, modalHostFor, shiftsFixedChildren, fieldOf, hasValue } from './runner';
 
 export type TourProps = {
   /** The steps, in order. Each step's target is a CSS selector (`[data-tour="…"]`); a step without one is centred. */
@@ -41,7 +41,8 @@ const loadDriver = (): Promise<DriverFactory> => import('driver.js').then((m) =>
  *
  * Keyboard: Next / Previous / Close buttons (focus starts on Next), → and ← on the popover or the bare page (mirrored in RTL;
  * a focused field, list or canvas keeps its own arrows), Escape stops. A step that waits for a click (`advanceOn: 'click'`)
- * has no Next button and → does not skip it; focus starts on the highlighted element instead.
+ * has no Next button and → does not skip it; focus starts on the highlighted element instead. A step that waits for a value
+ * (`advanceOn: 'filled'`) shows Next once its field is not empty; focus starts in the field.
  */
 export function Tour({
   steps,

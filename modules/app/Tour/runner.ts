@@ -76,6 +76,20 @@ function isTyping(target: EventTarget | null): boolean {
   return Boolean(el && (el.isContentEditable || /^(input|textarea|select)$/i.test(el.tagName)));
 }
 
+/** The field an `advanceOn: 'filled'` step waits on: its element when that is a field, else the first field inside it. */
+const FIELD = 'input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), textarea, select, [contenteditable=""], [contenteditable="true"]';
+
+export function fieldOf(el: Element): HTMLElement | null {
+  if (el.matches(FIELD)) return el as HTMLElement;
+  return el.querySelector<HTMLElement>(FIELD);
+}
+
+/** A field with something in it (spaces do not count). */
+export function hasValue(field: HTMLElement): boolean {
+  const v = field.isContentEditable ? field.textContent : (field as HTMLInputElement).value;
+  return (v ?? '').trim() !== '';
+}
+
 const shown = (v: string | null | undefined) => Boolean(v) && v !== 'none' && v !== 'normal' && v !== 'auto';
 
 /** An element that makes `position: fixed` children relative to itself (a transform, a filter, containment…), or one of its ancestors does. */
@@ -193,7 +207,7 @@ export class TourRunner {
       this.finish('dismissed');
     } else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && this.arrowsAreOurs(e.target)) {
       const forward = (e.key === 'ArrowRight') !== (this.opts.dir === 'rtl');
-      if (forward && this.awaitsAction) return; // the step waits for its click (TourStep.advanceOn)
+      if (forward && this.nextBlocked()) return; // the step waits for its click or its field (TourStep.advanceOn)
       e.preventDefault();
       void (forward ? this.next() : this.previous());
     }
@@ -288,6 +302,22 @@ export class TourRunner {
   private interactive = false;
   /** The step shows its target and waits for the reader to click it: no Next button, → does not skip it. */
   private awaitsAction = false;
+  /** The field an `advanceOn: 'filled'` step waits on: Next shows (and → works) once it has a value. */
+  private field: HTMLElement | null = null;
+
+  private nextBlocked(): boolean {
+    return this.awaitsAction || (this.field !== null && !hasValue(this.field));
+  }
+
+  /** The step's text describes `el` while the step shows (focus lands on it, so a screen reader reads the two together). */
+  private describe(el: Element): () => void {
+    const before = el.getAttribute('aria-describedby');
+    el.setAttribute('aria-describedby', [before, this.ids.text].filter(Boolean).join(' '));
+    return () => {
+      if (before === null) el.removeAttribute('aria-describedby');
+      else el.setAttribute('aria-describedby', before);
+    };
+  }
 
   private async ensureDriver(): Promise<Driver> {
     if (this.driver) return this.driver;
@@ -326,6 +356,8 @@ export class TourRunner {
     const side = placement && this.opts.dir === 'rtl' ? MIRROR[placement] ?? placement : placement;
     // A click step whose element never came is centred: it keeps Next, or the reader could not go on.
     this.awaitsAction = Boolean(element) && step.advanceOn === 'click';
+    // A filled step whose element holds no field waits on nothing.
+    this.field = element && step.advanceOn === 'filled' ? fieldOf(element) : null;
     const drive: DriveStep = {
       element: element ?? undefined,
       popover: {
@@ -358,13 +390,23 @@ export class TourRunner {
     if (element && this.awaitsAction) {
       const onTargetClick = () => void this.next();
       element.addEventListener('click', onTargetClick, { once: true });
-      // focus lands on the element (render): a screen reader reads the step's text with it
-      const describedBy = element.getAttribute('aria-describedby');
-      element.setAttribute('aria-describedby', [describedBy, this.ids.text].filter(Boolean).join(' '));
+      const undescribe = this.describe(element);
       this.stepCleanup.push(() => {
         element.removeEventListener('click', onTargetClick);
-        if (describedBy === null) element.removeAttribute('aria-describedby');
-        else element.setAttribute('aria-describedby', describedBy);
+        undescribe();
+      });
+    }
+    const field = this.field;
+    if (field) {
+      const onInput = () => this.popover?.classList.toggle('kui-tour-wait', !hasValue(field));
+      field.addEventListener('input', onInput);
+      field.addEventListener('change', onInput);
+      const undescribe = this.describe(field);
+      this.stepCleanup.push(() => {
+        field.removeEventListener('input', onInput);
+        field.removeEventListener('change', onInput);
+        undescribe();
+        this.field = null;
       });
     }
     this.opts.onStepChange?.(i, step);
@@ -401,10 +443,13 @@ export class TourRunner {
 
     this.placeLayers();
 
-    // Keyboard and screen-reader users land on the step: focus its primary action. On a step that waits for a click that is
-    // the highlighted element (Enter or Space does it), or the popover itself when the element takes no focus.
+    // A filled step hides Next (tour.css) until its field has a value.
+    wrapper.classList.toggle('kui-tour-wait', this.field !== null && !hasValue(this.field));
+    // Keyboard and screen-reader users land on the step: focus its primary action. That is the field of a filled step; on a
+    // step that waits for a click the highlighted element (Enter or Space does it), or the popover when it takes no focus.
     let primary: HTMLElement = dom.nextButton;
-    if (this.awaitsAction) {
+    if (this.field) primary = this.field;
+    else if (this.awaitsAction) {
       if (this.target instanceof HTMLElement && this.target.matches(FOCUSABLE)) primary = this.target;
       else {
         wrapper.setAttribute('tabindex', '-1');

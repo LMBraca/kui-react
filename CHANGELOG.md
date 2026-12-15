@@ -16,6 +16,10 @@ All notable changes to this project will be documented here. Format follows [Kee
   skip it; Previous, ← and Close still work. Focus lands on the highlighted element (Enter or Space does the action), or on the
   popover when the element takes no focus, and the step's text describes the element while it shows. A click step whose
   element never appears is centred and keeps Next. kui-ejs `Tour` does the same.
+- Tour: `advanceOn: 'filled'`, a step that waits for a value in its field (the highlighted element, or the first text
+  field, textarea, select or editable element in it): Next is hidden (`kui-tour-wait` on the popover, tour.css) and → waits
+  until the field is not empty; focus lands in the field and the step's text describes it. An element with no field, or
+  one that never appears, waits on nothing. `fieldOf` and `hasValue` exported. kui-ejs `Tour` does the same.
 
 ### Added
 - IoT LoRaWAN `LoraStationSetup`: a note under the steps that the gateway's network must allow outbound TCP on the LNS port (the port of

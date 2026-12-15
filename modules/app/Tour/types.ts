@@ -19,9 +19,12 @@ export type TourStep = {
   /**
    * `click`: the step waits for the reader to click the highlighted element, which moves the tour on. Such a step has no
    * Next button and → does not skip it (Previous, ← and Close still work); focus lands on the element, so Enter or Space
-   * does it. When the element never appears, the step is centred and keeps Next. Default `next`.
+   * does it. When the element never appears, the step is centred and keeps Next.
+   * `filled`: the step waits for a value in the highlighted field (the element itself, or the first text field, textarea,
+   * select or editable element in it): Next shows, and → works, once the field is not empty; focus lands on the field. An
+   * element with no field in it, or one that never appears, waits on nothing. Default `next`.
    */
-  advanceOn?: 'next' | 'click';
+  advanceOn?: 'next' | 'click' | 'filled';
   /** Milliseconds to wait for the target to appear (content that loads late). Default 3000; then the step is centred. */
   waitFor?: number;
   /**
