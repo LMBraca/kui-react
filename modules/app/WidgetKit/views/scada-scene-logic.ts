@@ -257,8 +257,12 @@ export function routeLink(a: Pt, sideA: SceneSide, b: Pt, sideB: SceneSide, mid?
 }
 
 /** A polyline as a path with rounded corners of at most `radius`. */
-export function roundedPath(points: Pt[], radius: number): string {
-  if (points.length < 2) return '';
+export function roundedPath(input: Pt[], radius: number): string {
+  if (input.length < 2) return '';
+  // Two equal points in a row make a leg of length 0, and the corner's 0 / 0 drew `NaN` into the path while a symbol was dragged
+  // (next-boilerplate editors audit F8: `simplify` can leave them after its collinear pass). They are dropped first; one point stays a dot.
+  const points = input.filter((p, i) => i === 0 || Math.hypot(p.x - input[i - 1].x, p.y - input[i - 1].y) > 1e-9);
+  if (points.length < 2) return `M${r2(input[0].x)} ${r2(input[0].y)} L${r2(input[0].x)} ${r2(input[0].y)}`;
   let d = `M${r2(points[0].x)} ${r2(points[0].y)}`;
   for (let i = 1; i < points.length - 1; i += 1) {
     const p = points[i]; const prev = points[i - 1]; const next = points[i + 1];
