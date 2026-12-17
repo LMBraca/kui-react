@@ -173,6 +173,8 @@ describe('the keyboard map', () => {
     expect(keyCommand({ key: 'Z', ctrlKey: true, shiftKey: true }, outside)).toEqual({ type: 'redo' });
     expect(keyCommand({ key: 'y', ctrlKey: true }, outside)).toEqual({ type: 'redo' });
     expect(keyCommand({ key: 'c', ctrlKey: true }, outside)).toEqual({ type: 'copy' });
+    expect(keyCommand({ key: 'x', ctrlKey: true }, canvas)).toEqual({ type: 'cut' });
+    expect(keyCommand({ key: 'x', ctrlKey: true }, outside)).toBeNull();
     expect(keyCommand({ key: 'v', metaKey: true }, outside)).toEqual({ type: 'paste' });
     expect(keyCommand({ key: 'd', ctrlKey: true }, outside)).toEqual({ type: 'duplicate' });
     expect(keyCommand({ key: 'Delete' }, canvas)).toEqual({ type: 'delete' });

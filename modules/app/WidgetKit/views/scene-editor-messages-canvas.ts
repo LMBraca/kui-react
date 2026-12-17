@@ -40,7 +40,7 @@ export interface SceneEditorMessages {
   renamed: string; refused: string; copied: string; pasted: string; duplicated: string; selectedOne: string; selectedMany: string; selectedNone: string;
   undone: string; redone: string; resized: string; reconnected: string; midMoved: string; alignedMsg: string; distributedMsg: string;
   assemblySaved: string; assemblyInserted: string; locked: string; unlocked: string; hidden: string; shown: string;
-  notDiagramPiece: string; nothingToCopy: string; pasteRefused: string; tool: string;
+  notDiagramPiece: string; nothingToCopy: string; pasteRefused: string; tool: string; cutMsg: string; resizeSymbolHint: string;
   /** The connect tool, said when it is chosen (how to join two symbols: two clicks, or a drag between ports), after the first click, and when the second lands on nothing. */
   connectHint: string; connectFirst: string; connectCancelled: string;
 }
@@ -84,7 +84,8 @@ export const SCENE_EDITOR_MESSAGES: SceneEditorMessages = {
   alignedMsg: 'Aligned {count} items', distributedMsg: 'Distributed {count} items',
   assemblySaved: 'Saved {name} in this browser', assemblyInserted: 'Inserted {name}', locked: 'Locked {count} items', unlocked: 'Unlocked {count} items',
   hidden: 'Hid {count} items', shown: 'Showed {count} items',
-  notDiagramPiece: 'This is not a diagram piece.', nothingToCopy: 'Select something to copy first.', pasteRefused: 'The clipboard could not be read.',
+  notDiagramPiece: 'This is not a diagram piece.', nothingToCopy: 'Select something to copy first.', cutMsg: 'Cut {count} items',
+  resizeSymbolHint: 'Alt and the arrows resize a zone or a divider; ] and [ make a symbol bigger or smaller.', pasteRefused: 'The clipboard could not be read.',
   tool: '{tool} tool',
   connectHint: 'Connect tool: click a symbol, then the symbol to join it to. Or drag from a port circle to another one.',
   connectFirst: 'Now click the symbol to join {name} to (Escape cancels)',

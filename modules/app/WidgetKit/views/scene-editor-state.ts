@@ -229,7 +229,7 @@ export function pinch(a0: Pt, b0: Pt, a1: Pt, b1: Pt): { factor: number; dx: num
 // ─── The keyboard map ────────────────────────────────────────────────────────
 
 export type KeyCommand =
-  | { type: 'undo' } | { type: 'redo' } | { type: 'copy' } | { type: 'paste' } | { type: 'duplicate' } | { type: 'delete' }
+  | { type: 'undo' } | { type: 'redo' } | { type: 'copy' } | { type: 'cut' } | { type: 'paste' } | { type: 'duplicate' } | { type: 'delete' }
   | { type: 'selectAll' } | { type: 'escape' } | { type: 'zoomIn' } | { type: 'zoomOut' } | { type: 'fit' } | { type: 'rename' }
   | { type: 'nudge'; dx: number; dy: number } | { type: 'resize'; dx: number; dy: number } | { type: 'tool'; tool: Tool }
   | { type: 'connectSelected' } | { type: 'scale'; factor: number } | { type: 'front' } | { type: 'back' };
@@ -249,6 +249,8 @@ export function keyCommand(e: KeyInput, where: { canvas: boolean }): KeyCommand 
     if (key === 'z') return e.shiftKey ? { type: 'redo' } : { type: 'undo' };
     if (key === 'y') return { type: 'redo' };
     if (key === 'c') return { type: 'copy' };
+    // a cut is a copy then a delete (next-boilerplate editors audit F17: the editor had copy and paste but no cut)
+    if (key === 'x') return where.canvas ? { type: 'cut' } : null;
     if (key === 'v') return { type: 'paste' };
     if (key === 'd') return { type: 'duplicate' };
     if (key === 'a') return where.canvas ? { type: 'selectAll' } : null;

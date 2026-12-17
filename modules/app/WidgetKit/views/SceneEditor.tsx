@@ -247,8 +247,9 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
     say(count === 1 && first && firstId ? fill(m.movedOne, { name: firstId, x: Math.round(first.x ?? 0), y: Math.round(first.y ?? 0) }) : fill(m.movedMany, { count }));
   };
 
-  /** Alt+arrow: a zone grows or shrinks, a divider gets longer or shorter. */
+  /** Alt+arrow: a zone grows or shrinks, a divider gets longer or shorter. On symbols it says which keys size them (F17: it was silent). */
   const doResize = (dx: number, dy: number) => {
+    if (selectedElements.length > 0 && !selection.shapes?.length) { say(m.resizeSymbolHint); return; }
     if (selection.shapes?.length !== 1 || selectionCount(selection) !== 1) return;
     const index = selection.shapes[0];
     const shape = shapesOf(settings)[index] as { kind?: string; w?: number; h?: number } | undefined;
@@ -317,14 +318,24 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
   const doOrder = (mode: ReorderMode) => { refusal(apply((s) => reorder(s, selection, mode))); };
 
   // ─── Clipboard and the library ───────────────────────────────────────────
-  const copySelection = () => {
+  const copySelection = (): boolean => {
     const a = captureAssembly(settings, selection);
-    if (!a) { say(m.nothingToCopy); return; }
+    if (!a) { say(m.nothingToCopy); return false; }
     const text = serialize(a);
     memory.current = text;
     pastes.current = 0;
     try { void navigator.clipboard?.writeText(text).catch(() => undefined); } catch { /* the system clipboard refused: the in-editor copy stays */ }
     say(fill(m.copied, { count: a.elements.length + a.shapes.length }));
+    return true;
+  };
+  /** Ctrl+X: the selection to the clipboard, then away; one undo step brings it back. */
+  const doCut = () => {
+    const count = selectionCount(selection);
+    if (!copySelection()) return;
+    const r = apply((s) => deleteSelection(s, selection));
+    if (refusal(r)) return;
+    setSelection({ elements: [], shapes: [], links: [] });
+    say(fill(m.cutMsg, { count }));
   };
 
   const insertText = (text: string): string | null => {
@@ -413,6 +424,7 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
       case 'undo': doUndo(); break;
       case 'redo': doRedo(); break;
       case 'copy': copySelection(); break;
+      case 'cut': doCut(); break;
       case 'paste': break; // the browser's paste event delivers the text
       case 'duplicate': doDuplicate(); break;
       case 'delete': doDelete(); break;

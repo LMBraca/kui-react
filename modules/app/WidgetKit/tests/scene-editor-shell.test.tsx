@@ -211,6 +211,24 @@ describe('the clipboard', () => {
     expect(screen.getByTestId('editor-apply')).toBeDisabled();
   });
 
+  it('cuts the selection with Ctrl+X: on the clipboard and away, one undo brings it back (editors audit F17)', async () => {
+    const api = clipboard();
+    const { svg, canvas, said, applied } = mount();
+    click(svg, { x: B.pump1.cx, y: B.pump1.cy });
+    key(canvas, 'x', { ctrlKey: true });
+    expect(api.writeText).toHaveBeenCalledTimes(1);
+    expect(said()).toBe('Cut 1 items');
+    expect(elements(await applied()).map((e) => e.id)).toEqual(['tank1', 'valve1']);
+  });
+
+  it('says which keys size a symbol when Alt+arrow has nothing to resize (editors audit F17)', () => {
+    const { svg, canvas, said } = mount();
+    click(svg, { x: B.pump1.cx, y: B.pump1.cy });
+    key(canvas, 'ArrowRight', { altKey: true });
+    expect(said()).toBe('Alt and the arrows resize a zone or a divider; ] and [ make a symbol bigger or smaller.');
+    expect(screen.getByTestId('editor-apply')).toBeDisabled();
+  });
+
   it('says so instead of copying nothing', () => {
     const api = clipboard();
     const { canvas, said } = mount();
