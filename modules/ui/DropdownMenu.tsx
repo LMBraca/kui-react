@@ -409,6 +409,32 @@ export function DropdownMenu({
   };
 
   const floating = portal && portalTarget !== null && anchor !== null;
+  // A portalled menu that hangs below a trigger near the bottom of the window ran off-screen, where nothing could reach it (a
+  // DataTable's last row menu; next-boilerplate editors audit F6). Measured once it is drawn (the way useKeepInViewport corrects the
+  // other axis): when it does not fit below and there is more room above, it is lifted above the trigger and capped to the space
+  // there; when neither side holds it, it is capped to the space below. Either way it scrolls inside.
+  useLayoutEffect(() => {
+    const el = menuRef.current;
+    if (!el || !open || !floating || placement === 'top' || !anchor) return;
+    el.style.marginTop = '';
+    el.style.maxHeight = '';
+    el.style.overflowY = '';
+    el.removeAttribute('data-flipped');
+    const height = el.scrollHeight;
+    const below = document.documentElement.clientHeight - anchor.bottom - MENU_GAP - MENU_EDGE;
+    const above = anchor.top - MENU_GAP - MENU_EDGE;
+    // a panel that could not be measured (no layout) is left where it hangs
+    if (height === 0 || height <= below) return;
+    el.style.overflowY = 'auto';
+    if (above > below) {
+      const shown = Math.min(height, Math.max(0, above));
+      el.style.maxHeight = `${shown}px`;
+      el.style.marginTop = `${-(shown + (anchor.bottom - anchor.top) + 2 * MENU_GAP)}px`;
+      el.setAttribute('data-flipped', 'top');
+    } else {
+      el.style.maxHeight = `${Math.max(0, below)}px`;
+    }
+  }, [open, floating, placement, anchor]);
   // With a search box or a footer the panel is a plain container and the entries sit in their
   // own role="menu" list (a menu may only own items); otherwise the panel is the menu, as before.
   const split = searching || present(footer);

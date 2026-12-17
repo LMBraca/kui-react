@@ -252,6 +252,58 @@ describe('DropdownMenu', () => {
       spy.mockRestore();
     });
 
+    describe('a portalled menu low in the window (next-boilerplate editors audit F6)', () => {
+      const layout = (menuHeight: number, viewport: number) => {
+        const h = vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(menuHeight);
+        const v = vi.spyOn(document.documentElement, 'clientHeight', 'get').mockReturnValue(viewport);
+        return () => { h.mockRestore(); v.mockRestore(); };
+      };
+
+      it('opens upward when it does not fit below and there is more room above, capped to the space above', async () => {
+        const spy = rect({ top: 1000, bottom: 1024, left: 300, right: 332 });
+        const restore = layout(150, 1050);
+        const user = userEvent.setup();
+        render(<DropdownMenu portal align="right" trigger={<button>Options</button>} items={ITEMS} />);
+        await user.click(screen.getByText('Options'));
+        const menu = screen.getByRole('menu');
+        // lifted above the trigger: its whole height, the trigger's and both gaps
+        await waitFor(() => expect(menu).toHaveAttribute('data-flipped', 'top'));
+        expect(menu.style.top).toBe('1028px');
+        expect(menu.style.marginTop).toBe(`${-(150 + 24 + 8)}px`);
+        expect(menu.style.maxHeight).toBe('150px');
+        expect(menu.style.overflowY).toBe('auto');
+        restore(); spy.mockRestore();
+      });
+
+      it('stays below and is capped to the space below when neither side holds it', async () => {
+        const spy = rect({ top: 300, bottom: 330, left: 10, right: 50 });
+        const restore = layout(900, 700);
+        const user = userEvent.setup();
+        render(<DropdownMenu portal trigger={<button>Options</button>} items={ITEMS} />);
+        await user.click(screen.getByText('Options'));
+        const menu = screen.getByRole('menu');
+        await waitFor(() => expect(menu.style.maxHeight).toBe(`${700 - 330 - 4 - 8}px`));
+        expect(menu).not.toHaveAttribute('data-flipped');
+        expect(menu.style.top).toBe('334px');
+        expect(menu.style.marginTop).toBe('');
+        expect(menu.style.overflowY).toBe('auto');
+        restore(); spy.mockRestore();
+      });
+
+      it('a menu that fits below hangs below as before', async () => {
+        const spy = rect({ top: 10, bottom: 40, left: 10, right: 50 });
+        const restore = layout(150, 1050);
+        const user = userEvent.setup();
+        render(<DropdownMenu portal trigger={<button>Options</button>} items={ITEMS} />);
+        await user.click(screen.getByText('Options'));
+        const menu = screen.getByRole('menu');
+        expect(menu).not.toHaveAttribute('data-flipped');
+        expect(menu.style.top).toBe('44px');
+        expect(menu.style.maxHeight).toBe('');
+        restore(); spy.mockRestore();
+      });
+    });
+
     it('keyboard: Enter opens an upward menu, arrows wrap, Escape closes and returns focus to the trigger', async () => {
       const user = userEvent.setup();
       render(<DropdownMenu placement="top" portal trigger={<button>Options</button>} items={[{ label: 'One' }, { label: 'Two' }]} />);
