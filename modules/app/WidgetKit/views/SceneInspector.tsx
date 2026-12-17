@@ -55,6 +55,7 @@ const nameOfSymbol = (row: Rec | undefined): string => {
 
 export function SceneInspector({ ctx, messages, rulesMessages, tab, onTabChange, tabs: offered, showTabs = true, className }: SceneInspectorProps) {
   const m = useMemo(() => mergeMessages<InspectorMessages>(DEFAULT_INSPECTOR_MESSAGES, messages), [messages]);
+  const formMessages = useKitMessages().form;
   const base = useId();
   const [own, setOwn] = useState<InspectorTab>('properties');
   const [status, setStatus] = useState('');
@@ -96,7 +97,9 @@ export function SceneInspector({ ctx, messages, rulesMessages, tab, onTabChange,
         tabIndex={showTabs ? 0 : undefined} className="min-h-0 flex-1 overflow-y-auto pr-1 focus-visible:outline-none"
       >
         {current === 'properties' && <Properties key={JSON.stringify(target)} ctx={ctx} m={m} announce={setStatus} />}
-        {current === 'rules' && <SceneRulesEditor ctx={ctx} messages={rulesMessages} />}
+        {/* the rule form's colour pickers are the form's fields: their words come from the kit too ("Colour: pick a colour" stayed
+            English in a translated editor, next-boilerplate editors audit F54) */}
+        {current === 'rules' && <SchemaFormMessagesProvider value={formMessages}><SceneRulesEditor ctx={ctx} messages={rulesMessages} /></SchemaFormMessagesProvider>}
         {current === 'actions' && (
           target.kind === 'elements' && target.ids.length === 1
             ? ctx.host.renderActions?.(target.ids[0]) ?? <p className="text-xs text-text-secondary">{m.actionsMissing}</p>

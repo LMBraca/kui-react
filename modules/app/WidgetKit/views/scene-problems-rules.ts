@@ -5,10 +5,14 @@
 import type { SlotData } from '../kind';
 import type { EditorHost } from './scene-editor-types';
 import type { Problem, ProblemCheck } from './scene-edit-problems';
-import { isRec, targetNames } from './scene-edit-core';
+import { elementIds, isRec, linkIds, targetNames } from './scene-edit-core';
 import { rulesOf } from './scene-rules-edit';
 import { rowsById, type SceneSettings } from './scada-scene-logic';
-import { THINGS_TARGET } from './scene-rules-logic';
+import { THINGS_TARGET, validateRules, type RuleIssueCode } from './scene-rules-logic';
+import { thingIdsOf } from './scene-editor-state';
+
+/** The rule form's codes this list already says in its own words (the target and the row a rule reads). */
+const SAID_HERE = new Set<RuleIssueCode>(['target-row', 'target-missing', 'target-unknown', 'of-unknown']);
 
 type Rec = Record<string, unknown>;
 const text = (v: unknown): string => (typeof v === 'string' ? v.trim() : typeof v === 'number' && Number.isFinite(v) ? String(v) : '');
@@ -49,6 +53,21 @@ export function ruleProblems(host: Pick<EditorHost, 'params' | 'columns'> = {}):
     const known = (id: string) => names.has(id) || !!things?.has(id);
     const add = (severity: Problem['severity'], code: string, i: number, message: string) => out.push({ severity, code, id: `rule:${i}`, message });
     const live: Array<{ i: number; r: Rec }> = [];
+
+    // What the rule form marks under its fields (an empty limit, a word where a number goes) is a problem here too: the Rules
+    // tab said "1 rule, 1 problem" while this list said nothing was wrong (next-boilerplate editors audit F54). One per rule.
+    const unfinished = new Set<number>();
+    for (const issue of validateRules(list, { elementIds: elementIds(s), linkIds: linkIds(s), thingIds: thingIdsOf(data, s), things: !!data.things })) {
+      const hit = /^rules\.(\d+)\./.exec(issue.path);
+      if (!hit || (issue.ruleCode && SAID_HERE.has(issue.ruleCode))) continue;
+      const i = Number(hit[1]);
+      if (unfinished.has(i)) continue;
+      unfinished.add(i);
+      out.push({
+        severity: 'error', code: 'rule-incomplete', id: `rule:${i}`, message: `Rule ${i + 1} is not finished: ${issue.message}`,
+        ...(issue.ruleCode ? { issue: issue.ruleCode } : {}), ...(issue.n !== undefined ? { issueN: issue.n } : {}),
+      });
+    }
 
     list.forEach((raw, i) => {
       if (!isRec(raw)) return;

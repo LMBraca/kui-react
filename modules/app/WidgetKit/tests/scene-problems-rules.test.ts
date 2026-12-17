@@ -24,12 +24,23 @@ describe('rule problems', () => {
     expect(p.every((x) => x.severity === 'error')).toBe(true);
     expect(p[0].message).toBe('Rule 1 targets ghost, which is not in the diagram');
   });
+  it('lists a rule the form marks as unfinished, once per rule, with the form\'s code (editors audit F54)', () => {
+    const p = run([
+      { target: 'pump1', key: 'value', op: 'gt', state: 'critical' },
+      { target: 'pump1', key: 'value', op: 'gt', value: 'lots', op2: 'eq', key2: 'v', state: 'idle' },
+    ]);
+    expect(codes(p)).toEqual(['rule-incomplete@rule:0', 'rule-incomplete@rule:1']);
+    expect(p[0]).toMatchObject({ severity: 'error', issue: 'value-missing', message: 'Rule 1 is not finished: This operator needs a value' });
+    expect(p[1].issue).toBe('value-number');
+  });
   it('accepts a connection id as a target', () => {
     expect(run([{ target: 'line1', state: 'idle' }])).toEqual([]);
   });
   it('flags a row (of, of2) that names nothing, even in a disabled rule', () => {
     const p = run([{ target: 'pump1', of: 'ghost', key: 'v', op: 'set' }, { target: 'pump1', op2: 'set', key2: 'v', of2: 'nowhere', enabled: false }]);
-    expect(codes(p)).toEqual(['rule-of-missing@rule:0', 'rule-of-missing@rule:1']);
+    expect(codes(p).filter((c) => c.startsWith('rule-of-missing'))).toEqual(['rule-of-missing@rule:0', 'rule-of-missing@rule:1']);
+    // the second has a second condition and no first: unfinished as the form says, disabled or not (F54)
+    expect(p.find((x) => x.code === 'rule-incomplete')).toMatchObject({ id: 'rule:1', issue: 'first-missing' });
   });
   it('flags a parameter the board does not have, only when the host says which it has', () => {
     const rules = [{ target: 'pump1', source: 'param', key: 'mode', op: 'eq', value: 'a', state: 'idle' }];

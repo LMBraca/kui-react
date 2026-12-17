@@ -15,6 +15,9 @@ export interface Problem {
   /** What it is about: a symbol id, `link:<index>`, `shape:<index>`, or `scene`. */
   id: string;
   message: string;
+  /** `rule-incomplete`: the rule form's own code for what is missing (a host words it with `RulesMessages.issues`), and the number that names. */
+  issue?: string;
+  issueN?: number;
 }
 
 /** A check the host adds: scene settings and the bound data in, problems out. */

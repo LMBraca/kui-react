@@ -481,7 +481,7 @@ export interface ProblemsMessages {
   /** Names a clickable item for a screen reader ("Select pump1: ..."). */
   select: (id: string, message: string) => string;
   /** A host's own text for a problem (by its code and id), or undefined for the English one. */
-  text?: (problem: { severity: string; code: string; id: string; message: string }) => string | undefined;
+  text?: (problem: { severity: string; code: string; id: string; message: string; issue?: string; issueN?: number }) => string | undefined;
 }
 
 export const DEFAULT_PROBLEMS_MESSAGES: ProblemsMessages = {
