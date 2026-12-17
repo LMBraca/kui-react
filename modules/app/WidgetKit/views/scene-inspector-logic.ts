@@ -93,6 +93,8 @@ export function fieldVisible(scope: FieldScope, key: string, rows: readonly Rec[
     if (key === 'mediumColor') return any((r) => r.medium === 'custom');
   }
   if (scope === 'link' && key === 'mediumColor') return any((r) => r.medium === 'custom');
+  // a thin line always draws its arrow (`linkNodes`): the switch would change nothing there (next-boilerplate editors audit F50)
+  if (scope === 'link' && key === 'arrows') return any((r) => r.kind !== 'line');
   // The things table: the metres mapping only for metres, the symbol column only when no fixed symbol is set.
   if (scope === 'scene') {
     if (key === 'thingsScale' || key === 'thingsOriginX' || key === 'thingsOriginY') return any((r) => r.thingsUnits === 'metres');

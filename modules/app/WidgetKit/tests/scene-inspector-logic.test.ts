@@ -66,6 +66,10 @@ describe('fieldVisible', () => {
     expect(fieldVisible('element', 'mediumColor', [{ medium: 'custom' }])).toBe(true);
     expect(fieldVisible('link', 'mediumColor', [{}])).toBe(false);
     expect(fieldVisible('link', 'mediumColor', [{ medium: 'custom' }])).toBe(true);
+    // a thin line always draws its arrow: no switch for it (F50); pipes and mixed selections keep it
+    expect(fieldVisible('link', 'arrows', [{ kind: 'line' }])).toBe(false);
+    expect(fieldVisible('link', 'arrows', [{ kind: 'pipe' }])).toBe(true);
+    expect(fieldVisible('link', 'arrows', [{ kind: 'line' }, { kind: 'pipe' }])).toBe(true);
   });
   it('shows a shape the fields its kind uses', () => {
     expect(fieldVisible('shape', 'size', [{ kind: 'text' }])).toBe(true);
