@@ -3,7 +3,7 @@
 // (align, distribute, order, duplicate, delete, copy, paste), the library of saved pieces, layers (session-only lock and
 // hide) and the count of problems. It holds no diagram state; the shell passes what to show and what each button does.
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faAnglesDown, faAnglesUp, faArrowDown, faArrowPointer, faArrowsLeftRight, faArrowsUpDown, faArrowUp, faBookmark, faCopy, faClone, faDiagramProject, faExpand,
@@ -75,6 +75,28 @@ function Menu({ label, icon, disabled, children, testId, wide }: { label: string
     return () => document.removeEventListener('pointerdown', down);
   }, [open]);
   const close = () => setOpen(false);
+  // Kept on screen (next-boilerplate editors audit F60: on a phone Align and Order opened past the right edge and the "save as a piece"
+  // form's Save was out of reach; on a tablet Order showed 39 px). Measured once drawn and on a resize: shifted back inside the window
+  // with `translate` and never wider than it, as useKeepInViewport does for the kit's other menus.
+  const panel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = panel.current;
+    if (!open || !el) return undefined;
+    const MARGIN = 8;
+    const fit = () => {
+      const width = document.documentElement.clientWidth;
+      el.style.translate = '';
+      el.style.maxWidth = `${Math.max(0, width - 2 * MARGIN)}px`;
+      const r = el.getBoundingClientRect();
+      let dx = 0;
+      if (r.right > width - MARGIN) dx = width - MARGIN - r.right;
+      if (r.left + dx < MARGIN) dx = MARGIN - r.left;
+      if (dx !== 0) el.style.translate = `${Math.round(dx)}px 0`;
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [open]);
   return (
     <div
       ref={root}
@@ -85,7 +107,7 @@ function Menu({ label, icon, disabled, children, testId, wide }: { label: string
         <FontAwesomeIcon icon={icon} fixedWidth aria-hidden="true" />
       </Button>
       {open && (
-        <div id={id} role="group" aria-label={label} className={cn('absolute left-0 top-full z-30 mt-1 rounded-md border border-border bg-surface-raised p-1 shadow-lg', wide ? 'w-72' : 'min-w-52')}>
+        <div ref={panel} id={id} role="group" aria-label={label} className={cn('absolute left-0 top-full z-30 mt-1 rounded-md border border-border bg-surface-raised p-1 shadow-lg', wide ? 'w-72' : 'min-w-52')}>
           {children(close)}
         </div>
       )}
