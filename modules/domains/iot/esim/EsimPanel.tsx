@@ -18,7 +18,7 @@ import { EsimOperationBadge, esimStateWord } from './EsimOperationBadge';
 import type { EsimMessagesInput } from './messages';
 import { esimErrorText, esimReasonText, useEsimText } from './EsimText';
 import {
-  ESIM_IN_FLIGHT, ESIM_OPERATION_KINDS, esimConfirmText, esimMayBeOnlyUplink,
+  ESIM_IN_FLIGHT, ESIM_OPERATION_KINDS, esimChipUnreadable, esimConfirmText, esimMayBeOnlyUplink,
   type EsimAbilities, type EsimDeviceView, type EsimOperation, type EsimProfile,
 } from './types';
 
@@ -95,6 +95,14 @@ export function EsimPanel({ adapter, deviceId, can = {}, inDrawer = false, pollM
   }, [pollMs, live, watching]);
 
   const reload = useCallback(() => setTick((t) => t + 1), []);
+  // after "Read the chip again" the router reports what it found a moment later: read the view again for a minute, until the chip is there
+  const [askedAt, setAskedAt] = useState<number | null>(null);
+  const chipThere = !!view?.supported;
+  useEffect(() => {
+    if (!pollMs || askedAt === null || chipThere) return;
+    const id = setInterval(() => { if (Date.now() - askedAt > 60_000) setAskedAt(null); else setTick((t) => t + 1); }, pollMs);
+    return () => clearInterval(id);
+  }, [pollMs, askedAt, chipThere]);
   const nameOf = useCallback((p: Pick<EsimProfile, 'iccid' | 'nickname' | 'operator'>) => p.nickname || p.operator || `…${esimConfirmText(p.iccid)}`, []);
 
   async function start(input: Parameters<EsimAdapter['start']>[1], after?: string) {
@@ -121,13 +129,27 @@ export function EsimPanel({ adapter, deviceId, can = {}, inDrawer = false, pollM
       : <div className={cn('flex justify-center p-6', className)} role="status" aria-label={m.common.loading}><Spinner label={null} /></div>;
   }
   if (!view.supported) {
+    // a router that manages eSIM but could not read its chip: only reading it again is offered (never a dead end)
+    const unreadable = esimChipUnreadable(view);
+    const readBlocked = !view.online ? m.profiles.offline : live ? m.profiles.busy : undefined;
     return (
-      <EmptyState
-        className={className}
-        icon={<FontAwesomeIcon icon={faSimCard} aria-hidden="true" />}
-        title={m.unsupported.title}
-        description={m.unsupported[view.reason ?? 'unsupported']}
-      />
+      <div className={cn('space-y-3', className)}>
+        {notice && <Callout variant="tip">{notice}</Callout>}
+        {error && <Callout variant="danger" role="alert">{error}</Callout>}
+        <EmptyState
+          icon={<FontAwesomeIcon icon={faSimCard} aria-hidden="true" />}
+          title={unreadable ? m.unsupported.unreadableTitle : m.unsupported.title}
+          description={m.unsupported[view.reason ?? 'unsupported']}
+          action={unreadable ? (
+            <Button
+              size="sm" variant="outline" disabled={!!readBlocked || busy} title={readBlocked}
+              onClick={() => { setAskedAt(Date.now()); void start({ kind: 'refresh' }, m.unsupported.asked); }}
+            >
+              <FontAwesomeIcon icon={faRotate} className="mr-1.5" aria-hidden="true" />{m.unsupported.readAgain}
+            </Button>
+          ) : undefined}
+        />
+      </div>
     );
   }
   if (adding && inDrawer) {

@@ -42,9 +42,13 @@ export const ESIM_MESSAGES = {
   },
   unsupported: {
     title: 'No eSIM on this router',
+    unreadableTitle: 'The eSIM chip could not be read',
     no_capability: 'This router\'s software does not manage eSIM profiles.',
-    not_reported: 'The router has not reported its eSIM chip yet. It does so when it connects.',
-    unsupported: 'This router\'s modem has no eSIM chip the platform can manage.',
+    mgmt_required: 'This router\'s software is too old to manage eSIM profiles. Update it first.',
+    not_reported: 'The router has not reported its eSIM chip yet. Read the chip again, or wait until it connects.',
+    unsupported: 'The router could not read an eSIM chip in its modem. If one is fitted, read the chip again.',
+    readAgain: 'Read the chip again',
+    asked: 'The router was asked to read its chip again. This view updates when it reports.',
   },
   profiles: {
     title: 'Profiles',

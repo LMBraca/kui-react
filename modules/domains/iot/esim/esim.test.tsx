@@ -6,7 +6,7 @@ import { EsimDeviceAction } from './EsimDeviceAction';
 import { EsimOperationBadge, esimStateWord } from './EsimOperationBadge';
 import { EsimPanel } from './EsimPanel';
 import { ESIM_MESSAGES, esimMessagesFrom, flattenEsimMessages } from './messages';
-import { esimConfirmText, esimMayBeOnlyUplink, readActivationCode, type EsimOperation, type EsimWatchHandlers } from './types';
+import { esimActionShown, esimChipUnreadable, esimConfirmText, esimMayBeOnlyUplink, readActivationCode, type EsimOperation, type EsimWatchHandlers } from './types';
 
 const CAN = { manage: true };
 const M = ESIM_MESSAGES;
@@ -45,7 +45,8 @@ describe('eSIM views (NB iot_esim 01)', () => {
   });
 
   it('draws no device button for a router without eSIM, and opens the panel from the button otherwise', async () => {
-    const { container } = render(<EsimDeviceAction adapter={createDemoEsimAdapter({ supported: false })} deviceId="d-1" can={CAN} />);
+    const none = createDemoEsimAdapter({ supported: false });
+    const { container } = render(<EsimDeviceAction adapter={{ ...none, device: async (id: string) => ({ ...(await none.device(id)), reason: 'no_capability' as const }) }} deviceId="d-1" can={CAN} />);
     await act(async () => { await Promise.resolve(); });
     expect(container.querySelector('[data-esim-action]')).toBeNull();
 
@@ -54,6 +55,33 @@ describe('eSIM views (NB iot_esim 01)', () => {
     const drawer = await screen.findByRole('dialog');
     expect(await within(drawer).findByText('Main line')).toBeTruthy();
     expect(within(drawer).getByText('89049032000001000000123456789012')).toBeTruthy();
+  });
+
+  it('a chip the router could not read keeps the button, and its drawer offers only to read the chip again', async () => {
+    const adapter = createDemoEsimAdapter({ supported: false });
+    const start = vi.spyOn(adapter, 'start');
+    render(<EsimDeviceAction adapter={adapter} deviceId="d-1" can={CAN} />);
+    await userEvent.click(await screen.findByRole('button', { name: M.action.open }));
+    const drawer = await screen.findByRole('dialog');
+    expect(await within(drawer).findByText(M.unsupported.unreadableTitle)).toBeTruthy();
+    expect(within(drawer).getByText(M.unsupported.unsupported)).toBeTruthy();
+    expect(within(drawer).queryByRole('button', { name: M.profiles.add })).toBeNull();
+    await userEvent.click(within(drawer).getByRole('button', { name: M.unsupported.readAgain }));
+    expect(start).toHaveBeenCalledWith('d-1', { kind: 'refresh' });
+    expect(await within(drawer).findByText(M.unsupported.asked)).toBeTruthy();
+  });
+
+  it('a router that does not manage eSIM, or has no mgmt/1, gets no button', async () => {
+    for (const reason of ['no_capability', 'mgmt_required'] as const) {
+      const base = createDemoEsimAdapter({ supported: false });
+      const adapter = { ...base, device: async (id: string) => ({ ...(await base.device(id)), reason }) };
+      const { container, unmount } = render(<EsimDeviceAction adapter={adapter} deviceId="d-1" can={CAN} />);
+      await act(async () => { await Promise.resolve(); });
+      expect(container.querySelector('[data-esim-action]'), reason).toBeNull();
+      unmount();
+    }
+    expect(esimActionShown({ supported: false, reason: 'not_reported' })).toBe(true);
+    expect(esimChipUnreadable({ supported: true, reason: null })).toBe(false);
   });
 
   it('switches only after the ICCID digits are typed, and shows the switch as running', async () => {

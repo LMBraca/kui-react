@@ -8,7 +8,7 @@ import type { EsimAdapter } from './esim-adapter';
 import type { EsimMessagesInput } from './messages';
 import { EsimPanel } from './EsimPanel';
 import { useEsimText } from './EsimText';
-import { ESIM_IN_FLIGHT, type EsimAbilities, type EsimDeviceView } from './types';
+import { ESIM_IN_FLIGHT, esimActionShown, type EsimAbilities, type EsimDeviceView } from './types';
 
 export interface EsimDeviceActionProps {
   adapter: EsimAdapter;
@@ -22,8 +22,9 @@ export interface EsimDeviceActionProps {
 
 /**
  * EsimDeviceAction — the device page's "eSIM" header button and its drawer (NB iot_esim D468: a header button with a drawer, never a
- * tab). It draws NOTHING for a device whose router does not manage an eSIM chip (no `esim` capability, no chip reported, or a chip the
- * router cannot drive): the button exists only where an operation could work. While an operation is on its way the button says so.
+ * tab). It draws NOTHING for a device whose router does not manage eSIM (no `esim` capability, or no mgmt/1). A router that manages eSIM
+ * but could not read its chip (or has not reported it yet) keeps the button: its drawer says why and offers to read the chip again, so a
+ * read that failed once is never a dead end. While an operation is on its way the button says so.
  */
 export function EsimDeviceAction({ adapter, deviceId, can, defaultOpen = false, messages, locale }: EsimDeviceActionProps) {
   const { m, locale: lang } = useEsimText(messages, locale);
@@ -38,7 +39,7 @@ export function EsimDeviceAction({ adapter, deviceId, can, defaultOpen = false, 
   }, [adapter, deviceId, open]);
   const follow = useCallback((v: EsimDeviceView) => setView(v), []);
 
-  if (!open && !view?.supported) return null;
+  if (!open && !(view && esimActionShown(view))) return null;
   const working = !!view?.inFlight && ESIM_IN_FLIGHT.has(view.inFlight.state);
   return (
     <>

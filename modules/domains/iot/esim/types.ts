@@ -51,10 +51,21 @@ export interface EsimOperation {
   finishedAt: string | null;
 }
 
+/**
+ * The router manages eSIM, but its chip is not readable now (not reported yet, or a read that failed: a modem that was busy at boot).
+ * Only reading it again is offered; every change waits for a chip the router can drive. Pure.
+ */
+export const esimChipUnreadable = (v: Pick<EsimDeviceView, 'supported' | 'reason'>): boolean =>
+  !v.supported && (v.reason === 'unsupported' || v.reason === 'not_reported');
+
+/** Whether the device page offers the eSIM button: a chip the router drives, or one it should read again. Pure. */
+export const esimActionShown = (v: Pick<EsimDeviceView, 'supported' | 'reason'>): boolean => v.supported || esimChipUnreadable(v);
+
 export interface EsimDeviceView {
   deviceId: string;
   supported: boolean;
-  reason: 'no_capability' | 'not_reported' | 'unsupported' | null;
+  /** Why not: no `esim` capability, a router without mgmt/1, no chip reported yet, or a chip the router could not read. */
+  reason: 'no_capability' | 'mgmt_required' | 'not_reported' | 'unsupported' | null;
   capability: EsimChip | null;
   profiles: EsimProfile[];
   profilesAt: string | null;

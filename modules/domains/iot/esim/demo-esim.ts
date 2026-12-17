@@ -46,7 +46,8 @@ export function createDemoEsimAdapter(o: { deviceId?: string; supported?: boolea
     },
     async start(id, input: EsimStartInput) {
       if (id !== deviceId) refuse('device_not_found', 404);
-      if (o.supported === false) refuse('esim_unsupported');
+      // a chip the router could not read can still be read again
+      if (o.supported === false && input.kind !== 'refresh') refuse('esim_unsupported');
       if (view().inFlight) refuse('operation_in_flight');
       const target = input.iccid ? profiles.find((p) => p.iccid === input.iccid) : undefined;
       let smdpHost: string | null = null;
