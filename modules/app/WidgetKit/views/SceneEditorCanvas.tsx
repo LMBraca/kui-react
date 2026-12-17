@@ -552,7 +552,9 @@ export const SceneEditorCanvas = forwardRef<CanvasHandle, SceneEditorCanvasProps
   // ─── Space pans, drag and drop from the palette ──────────────────────────
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === ' ' && e.target === wrapRef.current) { space.current = true; e.preventDefault(); }
+    // also with a symbol, a shape or a connection focused, which selecting one does (next-boilerplate editors audit F13: Space then did nothing)
+    const onThing = e.target instanceof Element && wrapRef.current?.contains(e.target) && !!e.target.closest('[data-element], [data-shape], [data-link]');
+    if (e.key === ' ' && (e.target === wrapRef.current || onThing)) { space.current = true; e.preventDefault(); }
   };
   const onKeyUp = (e: React.KeyboardEvent) => { if (e.key === ' ') space.current = false; };
 
@@ -569,7 +571,9 @@ export const SceneEditorCanvas = forwardRef<CanvasHandle, SceneEditorCanvasProps
     e.preventDefault();
     const symbol = e.dataTransfer.getData('text/x-scada-symbol') || p.paletteDrag?.symbol || '';
     if (!isScadaSymbol(symbol)) return;
-    const pt = toScene(e);
+    // a drop on the grey margin lands inside the drawing, not outside it where nothing is drawn (next-boilerplate editors audit F12)
+    const raw = toScene(e);
+    const pt = { x: Math.min(num(settings.width, 1200), Math.max(0, raw.x)), y: Math.min(num(settings.height, 700), Math.max(0, raw.y)) };
     p.onDropSymbol(symbol, grid && !e.altKey ? snapPoint(pt, { grid: 10, guides: false }) : pt);
   };
 

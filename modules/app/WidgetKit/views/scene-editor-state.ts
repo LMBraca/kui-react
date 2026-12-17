@@ -215,7 +215,9 @@ export const panBy = (vp: Viewport, base: ViewBox, dx: number, dy: number): View
 export const centerOn = (vp: Viewport, base: ViewBox, point: Pt): Viewport => clampViewport({ ...vp, cx: point.x, cy: point.y }, base);
 
 /** The zoom a wheel step means: one notch is a tenth. */
-export const wheelFactor = (deltaY: number, ctrl = false): number => Math.exp(-clamp(deltaY, -200, 200) * (ctrl ? 0.01 : 0.0015));
+// With Ctrl the rate is a trackpad pinch's (a few px a step); a mouse notch with Ctrl held is about 100 px and zoomed ×2.7 at once
+// (next-boilerplate editors audit F9), so a Ctrl step is held to 25 px: a pinch is untouched, a notch zooms ×1.28.
+export const wheelFactor = (deltaY: number, ctrl = false): number => Math.exp(-(ctrl ? clamp(deltaY, -25, 25) : clamp(deltaY, -200, 200)) * (ctrl ? 0.01 : 0.0015));
 
 /** Two pointers: the zoom factor and the move of their middle (client pixels) between two readings. */
 export function pinch(a0: Pt, b0: Pt, a1: Pt, b1: Pt): { factor: number; dx: number; dy: number; mid: Pt } {

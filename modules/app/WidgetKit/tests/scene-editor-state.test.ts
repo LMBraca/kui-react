@@ -105,6 +105,9 @@ describe('the viewport', () => {
     expect(wheelFactor(0)).toBe(1);
     expect(wheelFactor(-50, true)).toBeGreaterThan(wheelFactor(-50, false));
     expect(wheelFactor(-1e9)).toBe(wheelFactor(-200));
+    // a pinch arrives as a Ctrl wheel with big steps: one step is capped so a pinch never leaps (editors audit F9)
+    expect(wheelFactor(-100, true)).toBeCloseTo(Math.exp(0.25), 6);
+    expect(wheelFactor(-1e9, true)).toBe(wheelFactor(-25, true));
   });
 
   it('reads a two-finger pinch as a zoom and a move of the middle', () => {

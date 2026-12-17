@@ -492,6 +492,21 @@ describe('zoom and pan of the editor viewport', () => {
     fireEvent.keyUp(canvas, { key: ' ' });
   });
 
+  it('pans while Space is held with a symbol focused (editors audit F13)', () => {
+    const { svg, canvas } = mount();
+    key(canvas, '+');
+    const x0 = viewBox(svg).x;
+    const sym = canvas.querySelector('[data-element]') as SVGGElement;
+    const press = key(sym, ' ');
+    expect(press).toBe(false); // default prevented: the page does not scroll
+    fireEvent.pointerDown(svg, { pointerId: 1, button: 0, clientX: 400, clientY: 250 });
+    fireEvent.pointerMove(svg, { pointerId: 1, clientX: 360, clientY: 250 });
+    fireEvent.pointerUp(svg, { pointerId: 1, button: 0, clientX: 360, clientY: 250 });
+    expect(viewBox(svg).x).toBeGreaterThan(x0);
+    fireEvent.keyUp(sym, { key: ' ' });
+    expect(screen.getByTestId('editor-apply')).toBeDisabled();
+  });
+
   it('zooms and pans with a two-finger pinch', () => {
     const { svg } = mount();
     const w0 = viewBox(svg).w;
@@ -518,6 +533,14 @@ describe('dropping a symbol from the palette', () => {
     expect(elements(s)).toHaveLength(4);
     expect(elements(s)[3]).toMatchObject({ id: 'router1', symbol: 'home.router', x: 730, y: 420 });
     expect(document.body.querySelector('[data-selected="router1"]')).not.toBeNull();
+  });
+
+  it('lands a drop on the margin inside the drawing (editors audit F12)', async () => {
+    const { svg, canvas, applied } = mount();
+    dragEvent('drop', canvas, svg, { x: 400, y: -60 }, 'home.router');
+    const v = elements(await applied())[3] as { x: number; y: number };
+    expect(v.y).toBe(0);
+    expect(v.x).toBe(400);
   });
 
   it('ignores a drop of something that is not a library symbol', () => {
