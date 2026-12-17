@@ -250,7 +250,7 @@ export function SceneWhatIf({ ctx, value, onChange, messages, ruleWords = DEFAUL
               );
               return (
                 <li key={id} data-sample={id} className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-surface-raised px-2 py-1.5">
-                  <span className="min-w-0 flex-1 truncate text-sm text-text-primary">{id}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm text-text-primary" title={id}>{id}</span>
                   {num(cols.x, m.sampleX)}
                   {num(cols.y, m.sampleY)}
                   <select

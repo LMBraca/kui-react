@@ -136,7 +136,7 @@ export function WidgetCard({
           <div className="min-w-0 flex-1">
             {showTitle && (
               <div className="flex min-w-0 items-center gap-1.5">
-                <h3 className="truncate text-sm font-semibold" style={fontStyle(card.titleFont, card.titleColor)}>{title}</h3>
+                <h3 className="truncate text-sm font-semibold" style={fontStyle(card.titleFont, card.titleColor)} title={title}>{title}</h3>
                 {card.titleTooltip && (
                   <Tooltip content={card.titleTooltip}>
                     <button type="button" aria-label={m.about(title ?? "")} className={cn(iconBtn, 'h-5 w-5')}>
@@ -151,7 +151,7 @@ export function WidgetCard({
               </div>
             )}
             {showTitle && card.subtitle && (
-              <p className="truncate text-xs text-text-secondary" style={{ color: cssColor(card.subtitleColor) }}>{card.subtitle}</p>
+              <p className="truncate text-xs text-text-secondary" style={{ color: cssColor(card.subtitleColor) }} title={card.subtitle}>{card.subtitle}</p>
             )}
             {/* Without the title row, the badges still show where it would be (the header is kept for them). */}
             {!showTitle && badges && <div className="flex min-w-0 items-center gap-1.5">{badges}</div>}

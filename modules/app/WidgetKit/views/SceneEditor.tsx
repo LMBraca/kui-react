@@ -577,7 +577,7 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
       onPaste={onPaste}
     >
       <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
-        <h2 className="min-w-0 flex-1 truncate text-sm font-semibold">{props.title ?? m.title}</h2>
+        <h2 className="min-w-0 flex-1 truncate text-sm font-semibold" title={props.title ?? m.title}>{props.title ?? m.title}</h2>
         {applyFailed && <p role="alert" className="text-xs text-error">{m.applyFailed}</p>}
         {/* the host's own actions (next-boilerplate phase 50: "Make a 3D view of this drawing"); told whether there are unsaved changes */}
         {props.menuItems && props.menuItems.length > 0 && (

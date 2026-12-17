@@ -231,7 +231,7 @@ export function SceneEditorToolbar(p: SceneEditorToolbarProps) {
           <ul className="max-h-64 overflow-auto">
             {p.library.map((item) => (
               <li key={item.name} className="flex items-center gap-1">
-                <button type="button" onClick={() => { p.onInsertAssembly(item); close(); }} className="flex-1 truncate rounded px-2 py-1.5 text-left text-sm text-text-primary hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">{item.name}</button>
+                <button type="button" onClick={() => { p.onInsertAssembly(item); close(); }} className="flex-1 truncate rounded px-2 py-1.5 text-left text-sm text-text-primary hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus" title={item.name}>{item.name}</button>
                 <button type="button" aria-label={fill(m.libraryRemove, { name: item.name })} onClick={() => p.onRemoveAssembly(item.name)} className="rounded p-1.5 text-text-secondary hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
                   <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
                 </button>
@@ -248,7 +248,7 @@ export function SceneEditorToolbar(p: SceneEditorToolbarProps) {
             <ul className="max-h-64 overflow-auto">
               {layers.map((l) => (
                 <li key={l.id} className="flex items-center gap-1 text-sm text-text-primary">
-                  <span className={cn('flex-1 truncate px-2', l.hidden && 'text-text-disabled line-through')}>{l.label}</span>
+                  <span className={cn('flex-1 truncate px-2', l.hidden && 'text-text-disabled line-through')} title={l.label}>{l.label}</span>
                   <button type="button" aria-pressed={l.locked} aria-label={`${l.locked ? m.unlock : m.lock} ${l.label}`} onClick={() => p.onToggleLock(l.id)} className="rounded p-1.5 hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
                     <FontAwesomeIcon icon={l.locked ? faLock : faLockOpen} aria-hidden="true" className={l.locked ? 'text-primary' : 'text-text-secondary'} />
                   </button>
