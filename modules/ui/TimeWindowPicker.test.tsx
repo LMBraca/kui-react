@@ -13,6 +13,14 @@ describe('TimeWindowPicker', () => {
     await userEvent.setup().click(screen.getByRole('radio', { name: '7d' }));
     expect(onChange).toHaveBeenCalledWith({ mode: 'relative', last: '7d', interval: '5m', aggregation: undefined, timezone: undefined });
   });
+  it('words the presets with the short units when the host gives them, and emits the code', async () => {
+    const onChange = vi.fn();
+    render(<TimeWindowPicker value={{ mode: 'relative', last: '24h' }} onChange={onChange} messages={{ shortUnits: { m: ' dk', h: ' sa', d: ' gün' } }} />);
+    expect(screen.getByRole('radio', { name: '24 sa' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('radio', { name: '15 dk' })).toBeInTheDocument();
+    await userEvent.setup().click(screen.getByRole('radio', { name: '7 gün' }));
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ mode: 'relative', last: '7d' }));
+  });
   it('Custom emits an absolute 24h window and reveals the two date inputs', async () => {
     const onChange = vi.fn();
     render(<TimeWindowPicker value={{ mode: 'relative', last: '1h' }} onChange={onChange} />);

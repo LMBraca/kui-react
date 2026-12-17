@@ -229,8 +229,15 @@ describe('TimeWindowSelect helpers', () => {
     // a code the host gave no word for stays as it is
     expect(summarize({ ...w, aggregation: 'sum', interval: '15s' }, tr)).toBe('Realtime · Today · sum 15s');
     const user = userEvent.setup();
-    render(<TimeWindowSelect value={{ mode: 'relative', last: '24h' }} onChange={() => {}} aggregations={['avg', 'max']} showTimezone={false} messages={tr} />);
+    const onChange = vi.fn();
+    render(<TimeWindowSelect value={{ mode: 'relative', last: '24h' }} onChange={onChange} aggregations={['avg', 'max']} showTimezone={false} messages={tr} />);
     await user.click(screen.getByRole('button'));
     expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(expect.arrayContaining(['Aggregate: ortalama', 'Aggregate: en yüksek']));
+    // the quick choices read like the button, and still store the code
+    expect(screen.getByRole('radio', { name: '24 sa' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.queryByRole('radio', { name: '7d' })).toBeNull();
+    await user.click(screen.getByRole('radio', { name: '7 gün' }));
+    await user.click(screen.getByRole('button', { name: 'Update' }));
+    expect(onChange).toHaveBeenCalledWith({ mode: 'relative', last: '7d' });
   });
 });

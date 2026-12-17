@@ -330,7 +330,7 @@ export function TimeWindowSelect({
                   return (
                     <button key={p} type="button" role="radio" aria-checked={active} className={chip(active)}
                       onClick={() => { setRtKind('last'); const d = DURATION.exec(p); if (d) { setAmount(d[1]); setUnit(d[2]); } put({ mode: 'relative', last: p }); }}>
-                      {p}
+                      {durationText(p, m)}
                     </button>
                   );
                 })}

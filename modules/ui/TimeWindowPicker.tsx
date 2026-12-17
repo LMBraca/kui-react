@@ -66,7 +66,7 @@ export type TimeWindowMessages = {
   aggregationValue: string;
   /** Words for the aggregation codes (`avg` → "average"); a code without a word is shown as it is. */
   aggregationNames?: Record<string, string>;
-  /** Short unit words for an interval or a window length in a compact text (`5m` → "5 min"); a unit without one is shown as it is. */
+  /** Short unit words for a preset, an interval or a window length in a compact text (`5m` → "5 min"); a unit without one is shown as it is. */
   shortUnits?: { m?: string; h?: string; d?: string };
   calendar: string;
   calendarPeriod: string;
@@ -202,7 +202,7 @@ export function TimeWindowPicker({
               onClick={() => { setPanel('preset'); onChange({ mode: 'relative', last: p, ...extras } as TimeWindowValue); }}
               className={segment(active)}
             >
-              {p}
+              {durationText(p, m)}
             </button>
           );
         })}
