@@ -7,7 +7,7 @@
 - **status:** stable
 - **since:** 2025-03
 
-Full-screen layout wrapper with logo, sidebar and topbar slots. Sidebar renders as an aside on desktop and opens via a drawer on mobile.
+Full-screen layout wrapper with logo, sidebar and topbar slots. Sidebar renders as an aside on desktop and opens via a drawer on mobile. Printing prints the content alone: the sidebar, topbar and drawer are print-hidden and the height and scroll limits are lifted, so a long page runs over several sheets.
 
 ## Design tokens consumed
 

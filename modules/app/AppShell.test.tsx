@@ -1,0 +1,16 @@
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { AppShell } from './AppShell';
+
+describe('AppShell', () => {
+  it('printing prints the page alone: the side menu and the top bar are print-hidden and the height and scroll limits are lifted', () => {
+    const { container } = render(
+      <AppShell sidebar={<nav>side</nav>} topbar={<div>top</div>} logo={<span>Logo</span>}>body</AppShell>,
+    );
+    expect(container.querySelector('aside')).toHaveClass('print:hidden');
+    expect(container.querySelector('header')).toHaveClass('print:hidden');
+    expect(container.firstElementChild).toHaveClass('print:h-auto', 'print:overflow-visible');
+    expect(screen.getByRole('main')).toHaveClass('print:overflow-visible');
+    expect(screen.getByRole('main')).toHaveTextContent('body');
+  });
+});

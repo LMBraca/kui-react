@@ -321,7 +321,7 @@ export function buildAppShellData(): ShowcaseComponent[] {
       title: 'AppShell',
       category: 'App',
       abbr: 'AS',
-      description: 'Full-screen layout wrapper with logo, sidebar and topbar slots. Sidebar renders as an aside on desktop and opens via a drawer on mobile.',
+      description: 'Full-screen layout wrapper with logo, sidebar and topbar slots. Sidebar renders as an aside on desktop and opens via a drawer on mobile. Printing prints the content alone: the sidebar, topbar and drawer are print-hidden and the height and scroll limits are lifted, so a long page runs over several sheets.',
       filePath: 'modules/app/AppShell.tsx',
       sourceCode: `'use client';
 import { cn } from '@/libs/utils/cn';

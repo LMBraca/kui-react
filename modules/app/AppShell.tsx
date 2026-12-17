@@ -42,10 +42,12 @@ export function AppShell({
 
   // `relative`: an absolutely placed element with no positioned ancestor (an sr-only label in a scrolling table) is
   // clipped here instead of widening the page, which on a phone shifted every fixed menu.
+  // Printing prints the page, not the app around it: the side menu, the top bar and the mobile drawer stay on screen, and the height and
+  // scroll limits are lifted so a long page runs over several sheets instead of being cut at one.
   return (
-    <div className={cn('relative flex h-screen overflow-hidden bg-surface-base', className)} {...rest}>
+    <div className={cn('relative flex h-screen overflow-hidden bg-surface-base print:block print:h-auto print:overflow-visible print:bg-transparent', className)} {...rest}>
       {sidebar && (
-        <aside className={cn('relative hidden lg:flex flex-col h-full min-h-0 shrink-0 border-r border-border bg-surface-raised', asideClassName)}>
+        <aside className={cn('relative hidden lg:flex flex-col h-full min-h-0 shrink-0 border-r border-border bg-surface-raised print:hidden', asideClassName)}>
           {logoContent && (
             <div className={cn(
               'absolute inset-x-0 top-0 z-10 flex items-center h-14 border-b border-border bg-surface-raised overflow-hidden',
@@ -59,9 +61,9 @@ export function AppShell({
           </div>
         </aside>
       )}
-      <div className="flex flex-1 flex-col min-w-0 min-h-0">
+      <div className="flex flex-1 flex-col min-w-0 min-h-0 print:block">
         {topbar && (
-          <header className={cn('sticky top-0 z-30 flex items-center h-14 px-4 border-b border-border bg-surface-raised/90 backdrop-blur shrink-0', headerClassName)}>
+          <header className={cn('sticky top-0 z-30 flex items-center h-14 px-4 border-b border-border bg-surface-raised/90 backdrop-blur shrink-0 print:hidden', headerClassName)}>
             {sidebar && (
               <button
                 type="button"
@@ -75,13 +77,13 @@ export function AppShell({
             <div className="flex min-w-0 flex-1">{topbar}</div>
           </header>
         )}
-        <main id="main-content" className={cn('flex-1 overflow-y-auto p-4 sm:p-6', mainClassName)}>
+        <main id="main-content" className={cn('flex-1 overflow-y-auto p-4 sm:p-6 print:overflow-visible print:p-0', mainClassName)}>
           {children}
         </main>
       </div>
 
       {sidebar && (
-        <div className="lg:hidden">
+        <div className="lg:hidden print:hidden">
           <Drawer
             open={mobileSidebarOpen}
             onClose={() => setMobileSidebarOpen(false)}
