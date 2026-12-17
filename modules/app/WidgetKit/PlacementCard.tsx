@@ -16,6 +16,15 @@ import type { ControlRequest, SlotData, SlotSpec, WidgetKindView, WidgetViewProp
 import { useKitMessages, useWidgetKit } from './WidgetKitContext';
 import { useNow } from './useNow';
 
+/**
+ * A card's title as a file name: letters with marks (ü, ş, ç, ğ, ö, é…) lose them, the dotless ı becomes i, and whatever is left that a file
+ * name should not hold becomes a dash ("Tüp istasyonları" gives "Tup-istasyonlari"; it gave "T-p-istasyonlar-", next-boilerplate editors
+ * audit F63).
+ */
+export function fileSafeName(text: string): string {
+  return text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^\w.-]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '') || 'data';
+}
+
 export interface PlacementCardProps {
   title?: string;
   template: SettingsTemplate;
@@ -160,7 +169,7 @@ function PlacementCardBody({
     ? <view.View {...viewProps} settings={r.settings} format={r.format} data={emptyShapeData(data)} locale={locale} stale={false} title={title}
       titleShown={r.card.showTitle !== false && !!title} onControl={undefined} renderLink={renderLink ?? viewProps?.renderLink} />
     : undefined;
-  const exportName = (ext: string) => `${(title || template.label).replace(/[^\w.-]+/g, '-')}-${new Date().toISOString().slice(0, 10)}.${ext}`;
+  const exportName = (ext: string) => `${fileSafeName(title || template.label)}-${new Date().toISOString().slice(0, 10)}.${ext}`;
   const exportRows = async (): Promise<string[][] | null> => {
     try { return view.toCsv!(exportData ? await exportData() : data, r.settings, r.format); } catch { return null; }
   };
