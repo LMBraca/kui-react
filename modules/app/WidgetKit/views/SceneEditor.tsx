@@ -547,6 +547,25 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
     requestAnimationFrame(() => document.getElementById(`scene-tab-${t.id}`)?.focus());
   };
 
+  // Clicking Undo (or Redo) until its history is empty disables it under the pointer, the browser drops the focus to the page, and the
+  // keys (Ctrl+Y, Ctrl+Z, the arrows) did nothing until a click inside the editor (next-boilerplate editors audit F16): the canvas takes the
+  // focus back after the browser's own focus fix-up, which runs with the next frame.
+  const undoable = canUndo(history);
+  const redoable = canRedo(history);
+  const historyButtons = useRef({ undoable, redoable });
+  useEffect(() => {
+    const was = historyButtons.current;
+    historyButtons.current = { undoable, redoable };
+    if (!((was.undoable && !undoable) || (was.redoable && !redoable))) return undefined;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        const at = document.activeElement as (HTMLElement & { disabled?: boolean }) | null;
+        if (!at || at === document.body || at.disabled === true) canvasRef.current?.focus();
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [undoable, redoable]);
+
   return (
     <div
       ref={setRoot}
@@ -578,7 +597,7 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
       <SceneEditorToolbar
         // the connect tool says how it is used (next-boilerplate e2e round 4, M-R4-04: "Connect tool" alone left a person guessing)
         m={m} tool={tool} onTool={(t) => { setTool(t); say(t === 'connect' ? m.connectHint : fill(m.tool, { tool: m[TOOL_LABEL[t]] })); }}
-        canUndo={canUndo(history)} canRedo={canRedo(history)} onUndo={doUndo} onRedo={doRedo}
+        canUndo={undoable} canRedo={redoable} onUndo={doUndo} onRedo={doRedo}
         zoomPercent={Math.round(effective.zoom * 100)} onZoomIn={() => zoomBy(ZOOM_STEP)} onZoomOut={() => zoomBy(1 / ZOOM_STEP)} onFit={fit}
         grid={grid} guides={guides} onGrid={() => setGrid((v) => !v)} onGuides={() => setGuides((v) => !v)}
         linkKind={linkKind} onLinkKind={setLinkKind}
