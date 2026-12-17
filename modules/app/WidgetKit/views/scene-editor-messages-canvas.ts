@@ -13,7 +13,7 @@ export interface SceneEditorMessages {
   toolSelect: string; toolConnect: string; toolPan: string; toolText: string; toolZone: string; toolDivider: string;
   // Toolbar
   undo: string; redo: string; zoomIn: string; zoomOut: string; zoomFit: string; zoomLevel: string;
-  grid: string; guides: string; align: string; distribute: string; order: string;
+  grid: string; guides: string; additive: string; additiveOn: string; additiveOff: string; align: string; distribute: string; order: string;
   alignLeft: string; alignCenter: string; alignRight: string; alignTop: string; alignMiddle: string; alignBottom: string;
   distributeH: string; distributeV: string;
   toFront: string; toBack: string; forward: string; backward: string;
@@ -54,7 +54,9 @@ export const SCENE_EDITOR_MESSAGES: SceneEditorMessages = {
   canvasHint: 'Arrow keys move the selection, Delete removes it, F2 renames it.',
   toolSelect: 'Select', toolConnect: 'Connect', toolPan: 'Pan', toolText: 'Title', toolZone: 'Zone', toolDivider: 'Divider',
   undo: 'Undo', redo: 'Redo', zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomFit: 'Fit to view', zoomLevel: 'Zoom {percent}%',
-  grid: 'Grid', guides: 'Guides', align: 'Align', distribute: 'Distribute', order: 'Order',
+  grid: 'Grid', guides: 'Guides', additive: 'Add to the selection by tapping',
+  additiveOn: 'A tap now adds to the selection or takes away from it', additiveOff: 'A tap now selects one thing',
+  align: 'Align', distribute: 'Distribute', order: 'Order',
   alignLeft: 'Align left', alignCenter: 'Align centres', alignRight: 'Align right', alignTop: 'Align top', alignMiddle: 'Align middles', alignBottom: 'Align bottom',
   distributeH: 'Distribute horizontally', distributeV: 'Distribute vertically',
   toFront: 'Bring to front', toBack: 'Send to back', forward: 'Bring forward', backward: 'Send backward',

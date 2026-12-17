@@ -56,6 +56,8 @@ export interface SceneEditorCanvasProps {
   onSize: (size: Size) => void;
   grid: boolean;
   guides: boolean;
+  /** A tap adds to the selection or takes away from it, as Shift-click does (next-boilerplate editors audit F51: a finger had no Shift). */
+  additive?: boolean;
   linkKind: string;
   locked: ReadonlySet<string>;
   hidden: ReadonlySet<string>;
@@ -289,7 +291,8 @@ export const SceneEditorCanvas = forwardRef<CanvasHandle, SceneEditorCanvasProps
       return;
     }
 
-    // The select tool. Handles of the single selected thing come first.
+    // The select tool. Handles of the single selected thing come first. Shift, or the toolbar's add-to-selection switch, adds.
+    const adding = e.shiftKey || p.additive === true;
     const handle = handleAt(pt);
     if (handle) { startHandleDrag(handle, pt, client); return; }
 
@@ -305,15 +308,15 @@ export const SceneEditorCanvas = forwardRef<CanvasHandle, SceneEditorCanvasProps
         : hit.kind === 'link' ? ({ kind: 'link', index: hit.index as number } as const) : null;
     if (!item) {
       // A thing from data is never selected or moved: a click on one only shows it in the inspector.
-      const thing = !e.shiftKey && p.things?.length ? thingAt({ hits: [...p.things] }, pt) : null;
+      const thing = !adding && p.things?.length ? thingAt({ hits: [...p.things] }, pt) : null;
       p.onInspectThing?.(thing);
       if (thing) { setSelection({ elements: [], shapes: [], links: [] }); return; }
-      drag.current = { kind: 'marquee', start: pt, additive: e.shiftKey, before: selection };
-      if (!e.shiftKey) setSelection({ elements: [], shapes: [], links: [] });
+      drag.current = { kind: 'marquee', start: pt, additive: adding, before: selection };
+      if (!adding) setSelection({ elements: [], shapes: [], links: [] });
       return;
     }
     if (p.inspectedThing) p.onInspectThing?.(null);
-    if (e.shiftKey) { setSelection(toggleItem(selection, item)); return; }
+    if (adding) { setSelection(toggleItem(selection, item)); return; }
     if (item.kind === 'link') { setSelection(only(item)); return; }
     const already = hasItem(selection, item);
     const sel = already ? selection : only(item);

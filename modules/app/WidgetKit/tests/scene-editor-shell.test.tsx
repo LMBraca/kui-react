@@ -430,6 +430,24 @@ describe('the toolbar', () => {
     expect(screen.getByTestId('connect-selected')).not.toBeDisabled();
   });
 
+  it('the add-to-selection switch makes a click add or take away, as Shift-click does (editors audit F51)', () => {
+    const { svg, said } = mount();
+    const sw = screen.getByTestId('toggle-additive');
+    expect(sw).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(sw);
+    expect(sw).toHaveAttribute('aria-pressed', 'true');
+    expect(said()).toBe('A tap now adds to the selection or takes away from it');
+    click(svg, { x: B.pump1.cx, y: B.pump1.cy });
+    click(svg, { x: B.tank1.cx, y: B.tank1.cy });
+    expect(selected(document.body).sort()).toEqual(['pump1', 'tank1']);
+    click(svg, { x: B.pump1.cx, y: B.pump1.cy });
+    expect(selected(document.body)).toEqual(['tank1']);
+    fireEvent.click(sw);
+    expect(said()).toBe('A tap now selects one thing');
+    click(svg, { x: B.pump1.cx, y: B.pump1.cy });
+    expect(selected(document.body)).toEqual(['pump1']);
+  });
+
   it('toggles the grid and the guides and shows the zoom level', () => {
     mount();
     expect(screen.getByTestId('toggle-grid')).toHaveAttribute('aria-pressed', 'true');

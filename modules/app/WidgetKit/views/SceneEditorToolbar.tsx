@@ -27,6 +27,8 @@ export interface SceneEditorToolbarProps {
   canUndo: boolean; canRedo: boolean; onUndo: () => void; onRedo: () => void;
   zoomPercent: number; onZoomIn: () => void; onZoomOut: () => void; onFit: () => void;
   grid: boolean; guides: boolean; onGrid: () => void; onGuides: () => void;
+  /** The add-to-selection switch (F51): absent, no switch. */
+  additive?: boolean; onAdditive?: () => void;
   linkKind: string; onLinkKind: (kind: string) => void;
   /** How many things are selected, and how many of them are symbols. */
   selected: number; selectedElements: number;
@@ -177,6 +179,7 @@ export function SceneEditorToolbar(p: SceneEditorToolbarProps) {
       <IconButton icon={faExpand} label={m.zoomFit} hint="0" onClick={p.onFit} testId="zoom-fit" />
       <IconButton icon={faTableCells} label={m.grid} selected={p.grid} onClick={p.onGrid} testId="toggle-grid" />
       <IconButton icon={faRulerCombined} label={m.guides} selected={p.guides} onClick={p.onGuides} testId="toggle-guides" />
+      {p.onAdditive && <IconButton icon={faObjectGroup} label={m.additive} selected={p.additive === true} onClick={p.onAdditive} testId="toggle-additive" />}
       <Divider />
       <IconButton icon={faClone} label={m.duplicate} hint="Ctrl+D" onClick={p.onDuplicate} disabled={!some} testId="duplicate" />
       <IconButton icon={faCopy} label={m.copy} hint="Ctrl+C" onClick={p.onCopy} disabled={!some} testId="copy" />

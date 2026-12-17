@@ -100,6 +100,8 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
   const [tool, setTool] = useState<Tool>('select');
   const [grid, setGrid] = useState(true);
   const [guides, setGuides] = useState(true);
+  // F51: a finger has no Shift; this switch makes a tap add to the selection or take away from it
+  const [additive, setAdditive] = useState(false);
   const [linkKind, setLinkKind] = useState('pipe');
   const [whatIf, setWhatIf] = useState<WhatIfState>(NO_WHAT_IF);
   const [locked, setLocked] = useState<ReadonlySet<string>>(NO_SET);
@@ -612,6 +614,7 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
         canUndo={undoable} canRedo={redoable} onUndo={doUndo} onRedo={doRedo}
         zoomPercent={Math.round(effective.zoom * 100)} onZoomIn={() => zoomBy(ZOOM_STEP)} onZoomOut={() => zoomBy(1 / ZOOM_STEP)} onFit={fit}
         grid={grid} guides={guides} onGrid={() => setGrid((v) => !v)} onGuides={() => setGuides((v) => !v)}
+        additive={additive} onAdditive={() => { say(additive ? m.additiveOff : m.additiveOn); setAdditive((v) => !v); }}
         linkKind={linkKind} onLinkKind={setLinkKind}
         selected={selectionCount(selection)} selectedElements={selectedElements.length}
         onDuplicate={doDuplicate} onDelete={doDelete} onCopy={copySelection} onPaste={() => { void pasteFromClipboard(); }} onConnectSelected={doConnectSelected}
@@ -641,7 +644,7 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
             selection={selection} setSelection={setSelection} apply={apply}
             tool={tool} setTool={setTool}
             viewport={effective} base={base} size={size} onViewport={setViewport} onSize={setSize}
-            grid={grid} guides={guides} linkKind={linkKind}
+            grid={grid} guides={guides} additive={additive} linkKind={linkKind}
             locked={locked} hidden={hidden} actionIds={host.actionIds}
             m={m} announce={say}
             onDropSymbol={(symbol, at) => addSymbol(symbol, at)}
