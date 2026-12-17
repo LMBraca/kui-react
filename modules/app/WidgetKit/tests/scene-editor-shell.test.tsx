@@ -328,7 +328,7 @@ describe('saved pieces (a small local library)', () => {
     fireEvent.click(screen.getByTestId('menu-save'));
     fireEvent.change(screen.getByLabelText('Name of the piece'), { target: { value: 'My pump' } });
     fireEvent.click(screen.getByTestId('save-assembly'));
-    expect(m.said()).toBe('Saved My pump to the library');
+    expect(m.said()).toBe('Saved My pump in this browser');
     const stored = JSON.parse(window.localStorage.getItem('kui.scada.editor.library') as string);
     expect(stored).toHaveLength(1);
     expect(stored[0].name).toBe('My pump');
@@ -339,7 +339,7 @@ describe('saved pieces (a small local library)', () => {
     expect(elements(await m.applied())).toHaveLength(4);
     fireEvent.click(screen.getByTestId('menu-insert'));
     fireEvent.click(screen.getByRole('button', { name: 'Remove My pump from the library' }));
-    expect(screen.getByText('No saved pieces yet.')).toBeInTheDocument();
+    expect(screen.getByText('No pieces saved in this browser yet.')).toBeInTheDocument();
     expect(JSON.parse(window.localStorage.getItem('kui.scada.editor.library') as string)).toEqual([]);
   });
 
@@ -370,18 +370,18 @@ describe('saved pieces (a small local library)', () => {
     window.localStorage.setItem('kui.scada.editor.library', '{"broken":');
     mount();
     fireEvent.click(screen.getByTestId('menu-insert'));
-    expect(screen.getByText('No saved pieces yet.')).toBeInTheDocument();
+    expect(screen.getByText('No pieces saved in this browser yet.')).toBeInTheDocument();
   });
 
   it('closes a menu with Escape and with a click elsewhere', () => {
     mount();
     fireEvent.click(screen.getByTestId('menu-insert'));
-    expect(screen.getByText('No saved pieces yet.')).toBeInTheDocument();
-    key(screen.getByText('No saved pieces yet.'), 'Escape');
-    expect(screen.queryByText('No saved pieces yet.')).toBeNull();
+    expect(screen.getByText('No pieces saved in this browser yet.')).toBeInTheDocument();
+    key(screen.getByText('No pieces saved in this browser yet.'), 'Escape');
+    expect(screen.queryByText('No pieces saved in this browser yet.')).toBeNull();
     fireEvent.click(screen.getByTestId('menu-insert'));
     fireEvent.pointerDown(document.body);
-    expect(screen.queryByText('No saved pieces yet.')).toBeNull();
+    expect(screen.queryByText('No pieces saved in this browser yet.')).toBeNull();
   });
 });
 
