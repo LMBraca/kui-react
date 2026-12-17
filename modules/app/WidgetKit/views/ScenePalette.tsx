@@ -143,6 +143,7 @@ export function ScenePalette({ onAdd, onDragStart, recent, locale, addOn = 'clic
   return (
     <section aria-label={m.title} className={cn('flex min-h-0 flex-col gap-2', className)} data-panel="palette">
       <div className="relative">
+        {/* the browser's own × is hidden: the clear button below is the one (next-boilerplate editors audit F18: two × side by side) */}
         <input
           ref={search} type="search" value={query} aria-label={m.search} placeholder={m.searchPlaceholder} autoComplete="off" spellCheck={false}
           onChange={(e) => setQuery(e.target.value)}
@@ -151,7 +152,7 @@ export function ScenePalette({ onAdd, onDragStart, recent, locale, addOn = 'clic
             else if (e.key === 'Escape' && query) { e.stopPropagation(); setQuery(''); }
             else if (e.key === 'Enter' && total) { e.preventDefault(); onAdd(sections.results[0]); }
           }}
-          className="w-full rounded-md border border-border bg-surface-raised px-3 py-2 pr-9 text-sm text-text-primary placeholder:text-text-disabled focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+          className="w-full rounded-md border border-border bg-surface-raised px-3 py-2 pr-9 text-sm text-text-primary placeholder:text-text-disabled focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus [&::-webkit-search-cancel-button]:appearance-none"
         />
         {query && (
           <button type="button" aria-label={m.clearSearch} onClick={() => { setQuery(''); search.current?.focus(); }}
