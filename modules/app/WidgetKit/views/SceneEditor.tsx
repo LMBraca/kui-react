@@ -625,7 +625,9 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
         problems={problemList.length} onProblems={() => { setTab('problems'); setOpen((o) => ({ ...o, inspector: true })); }}
       />
 
-      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+      {/* stacked below lg (canvas, palette, inspector), the editor scrolls: on a phone the inspector's fields were below the screen with
+          no way to reach them (next-boilerplate editors audit F37); side by side from lg, nothing scrolls here */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-visible" data-part="body">
         <Panel title={m.panelPalette} side="left" open={open.palette} onToggle={() => setOpen((o) => ({ ...o, palette: !o.palette }))} m={m} className="order-2 lg:order-1" testId="panel-palette">
           <ScenePalette
             onAdd={(symbol) => addSymbol(symbol)}

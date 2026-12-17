@@ -448,6 +448,13 @@ describe('the toolbar', () => {
     expect(selected(document.body)).toEqual(['pump1']);
   });
 
+  it('stacked on a narrow screen, the editor body scrolls so the inspector can be reached (editors audit F37)', () => {
+    mount();
+    const body = document.querySelector('[data-part="body"]') as HTMLElement;
+    expect(body.className).toMatch(/\boverflow-y-auto\b/);
+    expect(body.className).toMatch(/\blg:overflow-visible\b/);
+  });
+
   it('toggles the grid and the guides and shows the zoom level', () => {
     mount();
     expect(screen.getByTestId('toggle-grid')).toHaveAttribute('aria-pressed', 'true');
