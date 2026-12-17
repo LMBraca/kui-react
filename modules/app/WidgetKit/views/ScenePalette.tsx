@@ -197,7 +197,8 @@ export function ScenePalette({ onAdd, onDragStart, recent, locale, addOn = 'clic
                 </div>
               </div>
             )}
-            <div role="group" aria-label={m.list}>
+            {/* a group only beside the recent ones: alone it repeated the list's own name (next-boilerplate editors audit F15) */}
+            <div {...(sections.recent.length > 0 ? { role: 'group', 'aria-label': m.list } : {})}>
               <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
                 {sections.results.map((k, i) => tile(k, 1, i))}
               </div>

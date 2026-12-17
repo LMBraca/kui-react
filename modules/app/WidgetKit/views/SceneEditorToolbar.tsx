@@ -57,7 +57,8 @@ const LINK_KIND_NAMES: Record<(typeof SCENE_LINK_KINDS)[number], keyof SceneEdit
 
 function IconButton({ icon, label, onClick, disabled, selected, testId, hint }: { icon: IconDefinition; label: string; onClick: () => void; disabled?: boolean; selected?: boolean; testId?: string; hint?: string }) {
   return (
-    <Button variant="ghost" size="sm" iconOnly selected={selected} disabled={disabled} onClick={onClick} aria-label={label} title={hint ? `${label} (${hint})` : label} data-testid={testId}>
+    // a toggle says "not pressed" too, so it stays announced as a toggle when off (next-boilerplate editors audit F10)
+    <Button variant="ghost" size="sm" iconOnly selected={selected} aria-pressed={selected} disabled={disabled} onClick={onClick} aria-label={label} title={hint ? `${label} (${hint})` : label} data-testid={testId}>
       <FontAwesomeIcon icon={icon} fixedWidth aria-hidden="true" />
     </Button>
   );
@@ -103,7 +104,7 @@ function Menu({ label, icon, disabled, children, testId, wide }: { label: string
       className="relative"
       onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen(false); root.current?.querySelector('button')?.focus(); } }}
     >
-      <Button variant="ghost" size="sm" iconOnly disabled={disabled} aria-label={label} title={label} aria-haspopup="true" aria-expanded={open} aria-controls={open ? id : undefined} data-testid={testId} onClick={() => setOpen((v) => !v)} selected={open}>
+      <Button variant="ghost" size="sm" iconOnly disabled={disabled} aria-label={label} title={label} aria-expanded={open} aria-pressed={undefined} aria-controls={open ? id : undefined} data-testid={testId} onClick={() => setOpen((v) => !v)} selected={open}>
         <FontAwesomeIcon icon={icon} fixedWidth aria-hidden="true" />
       </Button>
       {open && (

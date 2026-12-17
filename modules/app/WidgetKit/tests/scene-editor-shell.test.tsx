@@ -416,9 +416,10 @@ describe('the toolbar', () => {
     mount();
     expect(screen.getByTestId('toggle-grid')).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByTestId('toggle-grid'));
-    expect(screen.getByTestId('toggle-grid')).not.toHaveAttribute('aria-pressed');
+    // off is said too, so the button stays a toggle to a screen reader (editors audit F10)
+    expect(screen.getByTestId('toggle-grid')).toHaveAttribute('aria-pressed', 'false');
     fireEvent.click(screen.getByTestId('toggle-guides'));
-    expect(screen.getByTestId('toggle-guides')).not.toHaveAttribute('aria-pressed');
+    expect(screen.getByTestId('toggle-guides')).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByTestId('zoom-level')).toHaveTextContent('Zoom 100%');
   });
 

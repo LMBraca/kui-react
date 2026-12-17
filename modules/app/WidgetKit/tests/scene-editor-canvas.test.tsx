@@ -23,7 +23,7 @@ describe('tools and selection on the canvas', () => {
     expect(screen.getByTestId('scene-tool-select')).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByTestId('scene-tool-connect'));
     expect(screen.getByTestId('scene-tool-connect')).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByTestId('scene-tool-select')).not.toHaveAttribute('aria-pressed');
+    expect(screen.getByTestId('scene-tool-select')).toHaveAttribute('aria-pressed', 'false');
     key(canvas, 'h');
     expect(screen.getByTestId('scene-tool-pan')).toHaveAttribute('aria-pressed', 'true');
     key(canvas, 'Escape');

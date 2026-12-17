@@ -10,7 +10,8 @@ describe('scene editor toolbar menus stay on screen', () => {
     mockLayout();
     mount();
     vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(390);
-    const menuButton = document.querySelector('[aria-haspopup="true"]:not([disabled])') as HTMLButtonElement;
+    // a disclosure (aria-expanded + aria-controls), not a menu: it opens a group of plain buttons (editors audit F10)
+    const menuButton = document.querySelector('[aria-expanded="false"]:not([disabled]):not([aria-haspopup]):not([aria-pressed])') as HTMLButtonElement;
     const rect = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ left: 315, right: 513, top: 0, bottom: 0, width: 198, height: 100, x: 315, y: 0, toJSON() {} } as DOMRect);
     fireEvent.click(menuButton);
     const panel = screen.getByRole('group', { name: menuButton.getAttribute('aria-label')! });
