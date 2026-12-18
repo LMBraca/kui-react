@@ -6,6 +6,7 @@ import { metaFormat, metaLabel, metaScale, metaScaleDefaults, metaValue, primary
 import type { SlotData } from '../kind';
 import { STAT_VALUE, STAT_VALUE_KIND } from '../templates/stat-value';
 import { DATA_TABLE, DATA_TABLE_KIND } from '../templates/data-table';
+import { CONTENT_LINKS } from '../templates/content-links';
 import { STAT_VALUE_VIEW, comparison } from '../views/StatValueView';
 import { DATA_TABLE_VIEW, tableColumns, csvCell, csvHeader } from '../views/DataTableView';
 import { evaluateState } from '../views/StateView';
@@ -87,7 +88,9 @@ describe('resolvePlacement with a source', () => {
     expect(resolvePlacement({ ...input, settings: {} }).settings.increaseIs).toBe('neutral');
   });
   it('a template that prints no numbers is untouched', () => {
-    expect(resolvePlacement({ template: STATE, slotCount: 1, settings: {}, sourceMeta: { unit: '%' } }).format).toEqual({});
+    expect(resolvePlacement({ template: CONTENT_LINKS, slotCount: 1, settings: {}, sourceMeta: { unit: '%' } }).format).toEqual({});
+    // the state card prints its value with the source's unit since the widget settings sweep (W6)
+    expect(resolvePlacement({ template: STATE, slotCount: 1, settings: {}, sourceMeta: { unit: '%' } }).format).toMatchObject({ unit: '%' });
   });
   it('the stat comparison colours a change by the source direction', () => {
     const r = resolvePlacement({ ...input, settings: {}, sourceMeta: { direction: 'lowerIsBetter' } });

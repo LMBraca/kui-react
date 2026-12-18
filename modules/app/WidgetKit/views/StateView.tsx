@@ -17,10 +17,10 @@ export * from './state-logic';
  * (label top-left, the state's icon top-right, the state where Stat's number sits, meta under it).
  * "Since" is the time this view first saw the state (seeded with the data's fetch time).
  */
-export function StateView({ settings, data, stale, title, titleShown, locale }: WidgetViewProps) {
+export function StateView({ settings, data, stale, title, titleShown, locale, format }: WidgetViewProps) {
   const s = settings as S;
   const m = useKitMessages().stat;
-  const { out, layout, center, iconSize, bg, pulse, fetched, showSince, showValue, valueText } = stateModel(s, data, !!stale, m.unknown, { on: m.on, off: m.off }, locale);
+  const { out, layout, center, iconSize, bg, pulse, fetched, showSince, showValue, valueText } = stateModel(s, data, !!stale, m.unknown, { on: m.on, off: m.off }, locale, format);
   const now = useNow(30_000);
   const [seen, setSeen] = useState(() => ({ key: out.label, at: Number.isFinite(fetched) ? fetched : now }));
   if (seen.key !== out.label) setSeen({ key: out.label, at: now });

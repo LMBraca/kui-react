@@ -2,7 +2,7 @@
 // "for 12 min" text. `StateView.tsx` draws it; kui-ejs and KUInative vendor this file.
 
 import type { FontValue } from '../../SchemaForm/types';
-import { cssColor, formatDateTimeText, tint } from '../settings/style';
+import { cssColor, formatDateTimeText, formatValue, tint, type ValueFormat } from '../settings/style';
 import type { Sparse } from '../settings/types';
 import type { ColumnMeta, SlotData } from '../kind';
 import { metaValue } from '../settings/source-meta';
@@ -159,6 +159,7 @@ export function stateModel(
   unknownText: string,
   words?: OnOffWords,
   locale?: string,
+  format?: ValueFormat,
 ) {
   const raw = data.value?.value;
   const out = evaluateState(raw, s as Sparse, stale, unknownText, data.value?.meta, words, locale);
@@ -173,7 +174,11 @@ export function stateModel(
     fetched,
     showSince: !!s.showSince && !out.unknown,
     showValue: !!s.showValue && !isBlank(raw) && !out.unknown,
-    /** The raw value as the "raw value" part shows it (`stateValueText`). */
-    valueText: isBlank(raw) ? '' : stateValueText(raw, locale),
+    /**
+     * The raw value as the "raw value" part shows it: a number in the card's value format (unit, decimals, notation), as every other
+     * card that prints a reading (next-boilerplate widget settings sweep W6: the state card printed it raw, with no unit or decimals);
+     * a date and time or words as `stateValueText` says them.
+     */
+    valueText: isBlank(raw) ? '' : typeof raw === 'number' && Number.isFinite(raw) && format ? formatValue(raw, format, {}, locale) : stateValueText(raw, locale),
   };
 }

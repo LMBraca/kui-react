@@ -52,6 +52,17 @@ describe('a State card', () => {
     expect(container.textContent).not.toContain(ISO);
     expect(stateModel(effective(STATE, { showValue: true }) as never, scalar(42), false, 'Unknown', undefined, 'en').valueText).toBe('42');
   });
+
+  it('prints a number under the state in the card\'s value format, unit and decimals (widget settings sweep W6)', () => {
+    expect(STATE.format).toBe(true);
+    // the value's font and colour are offered only while the value shows (W8)
+    expect((STATE.fields.valueFont as { showIf?: unknown }).showIf).toEqual({ showValue: true });
+    expect((STATE.fields.valueColor as { showIf?: unknown }).showIf).toEqual({ showValue: true });
+    const m = stateModel(effective(STATE, { showValue: true }) as never, scalar(21.456), false, 'Unknown', undefined, 'en', { unit: '°C', decimals: 1 });
+    expect(m.valueText).toMatch(/^21\.5\s?°C$/);
+    // a date and time sent as text, or words, as before
+    expect(stateModel(effective(STATE, { showValue: true }) as never, scalar(ISO), false, 'Unknown', undefined, 'en', { unit: '°C' }).valueText).toBe(shown('en'));
+  });
 });
 
 describe('a Stat card', () => {

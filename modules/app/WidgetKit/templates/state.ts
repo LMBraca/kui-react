@@ -8,7 +8,8 @@ export const STATE: SettingsTemplate = {
   version: 1,
   namespace: '',
   label: 'State',
-  format: false,
+  // the value under the state is a reading too: unit, decimals and notation as every card that prints one (widget settings sweep W6)
+  format: true,
   exportable: false,
   groups: [
     { id: 'layout', label: 'Layout', tab: 'Display', since: 1 },
@@ -70,6 +71,10 @@ export const STATE: SettingsTemplate = {
   }),
   migrations: [],
 };
+
+// The value's font and colour apply to the value under the state, which shows only with "The raw value" on: offered then only
+// (widget settings sweep W8: changing them with the value off changed nothing).
+for (const k of ['valueFont', 'valueColor'] as const) STATE.fields[k] = { ...STATE.fields[k], showIf: { showValue: true } };
 
 export const STATE_KIND: BuiltinKindSpec = {
   type: 'state',

@@ -64,7 +64,8 @@ describe('rules', () => {
     expect(STAT_SPARKLINE.formatDefaults).toEqual({ decimals: 0 });
     expect(STAT_ATTRIBUTES.formatDefaults).toEqual({});
     expect(GAUGE.formatDefaults).toEqual({ decimals: 0 });
-    expect(STATE.format).toBe(false);
+    // the value under a state is a reading: it takes the value format (widget settings sweep W6)
+    expect(STATE.format).toBe(true);
   });
 });
 
