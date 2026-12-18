@@ -28,7 +28,7 @@ export function createDemoMgmtAdapter(o: { management?: MgmtAvailability; canCan
     async status(): Promise<MgmtStatus> {
       await wait(); guard();
       return {
-        points: { 'ai1.value': 3.2, 'do1.state': false, 'sys.mem_available_b': 81234 },
+        points: { 'io.ai1': 3.2, 'io.do1': false, 'sys.mem_available_b': 81234 },
         alarms: [{ id: 'ai1_open_loop', since_s: 42, arg: 'AI1' }],
         jobs: jobs.map((j) => ({ ...j })),
       };
