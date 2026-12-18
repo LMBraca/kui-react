@@ -140,7 +140,6 @@ export function LicensedProfilesSection({ onOpen, onPresence, className }: Licen
               <Badge variant={t.mqttTransport === 'PLAINTEXT_ALLOWED' ? 'warning' : 'success'} size="sm">
                 {t.mqttTransport === 'PLAINTEXT_ALLOWED' ? m.newProfile.licensedPlain : m.newProfile.licensedTls}
               </Badge>
-              {t.plaintextAllCommands && <Badge variant="warning" size="sm">{m.newProfile.licensedPlainAll}</Badge>}
             </div>
             <div className="mt-auto flex justify-end">
               {t.copyProfileId

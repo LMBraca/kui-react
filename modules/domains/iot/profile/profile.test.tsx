@@ -108,47 +108,24 @@ describe('plaintext commands (OD-160, gateway 12 §10)', () => {
     }
     const base: TransportPolicyValue = { transportType: 'MQTT', mqttTransport: 'TLS_REQUIRED', allowTokenInUrl: false, allowedNetworks: [], plaintextRpcMethods: [] };
     const { unmount } = render(<Host start={base} />);
-    expect(screen.queryByLabelText('Commands allowed without TLS')).toBeNull();
+    expect(screen.queryByLabelText('Certificate, remote access and eSIM commands in clear')).toBeNull();
     unmount();
     render(<Host start={{ ...base, mqttTransport: 'PLAINTEXT_ALLOWED' }} />);
-    const input = screen.getByLabelText('Commands allowed without TLS');
-    await user.type(input, 'fan.set{Enter}');
-    expect(screen.getByText('fan.set')).toBeTruthy();
+    const input = screen.getByLabelText('Certificate, remote access and eSIM commands in clear');
+    await user.type(input, 'tunnel.open{Enter}');
+    expect(screen.getByText('tunnel.open')).toBeTruthy();
     expect(screen.getByText(/Firmware updates and device settings are never sent in clear/)).toBeTruthy();
   });
 
-  it('every command without TLS (NB LD-2): shown with plain MQTT only, turned on only through the confirmation, off at once', async () => {
-    const user = userEvent.setup();
-    const seen: Array<Partial<TransportPolicyValue>> = [];
-    function Host({ start }: { start: TransportPolicyValue }) {
-      const [v, setV] = useState(start);
-      return <TransportPolicyCard value={v} onChange={(p) => { seen.push(p); setV((x) => ({ ...x, ...p })); }} />;
-    }
+  it('NB D-RC1 (2026-12-18): with plain MQTT every command goes in clear, said in a warning; no switch, no confirmation', () => {
     const base: TransportPolicyValue = { transportType: 'MQTT', mqttTransport: 'TLS_REQUIRED', allowTokenInUrl: false, allowedNetworks: [], plaintextRpcMethods: [] };
-    const { unmount } = render(<Host start={base} />);
-    expect(screen.queryByRole('switch', { name: 'Allow every command without TLS' })).toBeNull();
+    const { unmount } = render(<TransportPolicyCard value={base} />);
+    expect(screen.queryByText(/every command of this profile goes to its devices in clear/)).toBeNull();
     unmount();
-    render(<Host start={{ ...base, mqttTransport: 'PLAINTEXT_ALLOWED' }} />);
-    const toggle = () => screen.getByRole('switch', { name: 'Allow every command without TLS' });
-    expect(toggle()).not.toBeChecked();
-    // cancelled: nothing changes
-    await user.click(toggle());
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Cancel' }));
-    expect(seen).toEqual([]);
-    expect(toggle()).not.toBeChecked();
-    // confirmed: on, with the warning, and the list now asks only for the secret-carrying families
-    await user.click(toggle());
-    await user.click(screen.getByRole('button', { name: 'Allow every command' }));
-    expect(seen).toEqual([{ plaintextAllCommands: true }]);
-    expect(toggle()).toBeChecked();
-    expect(screen.getByText(/can be read and changed by anyone on the network/)).toBeInTheDocument();
+    render(<TransportPolicyCard value={{ ...base, mqttTransport: 'PLAINTEXT_ALLOWED' }} />);
+    expect(screen.getByText(/every command of this profile goes to its devices in clear/)).toBeInTheDocument();
     expect(screen.getByText(/Name here only the certificate \(cert\.\*\)/)).toBeInTheDocument();
-    // off: at once, no question
-    await user.click(toggle());
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(seen).toEqual([{ plaintextAllCommands: true }, { plaintextAllCommands: false }]);
-    expect(screen.queryByText(/can be read and changed by anyone on the network/)).toBeNull();
+    expect(screen.queryByRole('switch', { name: /every command without TLS/i })).toBeNull();
   });
 
   it('draftOf reads the switch as off unless the host says exactly true; a change to it is an admission field', () => {
@@ -441,7 +418,8 @@ describe('Licensed device profiles in the new profile drawer (NB 63-licensed-dev
     expect(screen.getByText('Licensed device profiles')).toBeInTheDocument();
     expect(screen.getByText('Or start an empty profile')).toBeInTheDocument();
     expect(screen.getByText('Version 3')).toBeInTheDocument();
-    expect(screen.getByText('Every command without TLS')).toBeInTheDocument();
+    // NB D-RC1: no "every command without TLS" badge any more (plain MQTT sends every command); the transport badge says plain or TLS
+    expect(screen.queryByText('Every command without TLS')).toBeNull();
     expect(screen.getByText('TLS only')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Use' }));
     await waitFor(() => expect(created).toHaveBeenCalledWith(expect.objectContaining({ profileId: 'p9' })));
