@@ -51,3 +51,24 @@ font size, colour, spacing or chip. Settings may override a part (a font, a colo
   focus stroke dashed around the one the inspector shows, never a handle or a keyboard stop. A drawing the diagram
   cannot draw (an unknown or locked symbol key) is the placeholder: a dashed `--text-secondary` box on
   `--surface-sunken` with a question mark, the size of a symbol box.
+
+## Naming a setting
+
+One vocabulary across the kinds (next-boilerplate widget settings audit W1–W5, 2026-12-18; `tests/settings-naming.test.ts` keeps it):
+
+- **Stored keys are never renamed to tidy them.** A rename migrates every board in three kits and two next-boilerplate copies for a
+  cosmetic gain. The keys that are a different control in different kinds today (`background`, `columns`, `legend`, `pointSize`,
+  `scale`, `ticks`, `zoom`) and the legacy synonyms (`roundedCaps`, `openExternalInNewTab`, `thing*Column`, `tickMarks`, `showRange`,
+  `barRadius`, `borderRadius`, `animation`) stay where they are; the test lets the lists shrink, never grow.
+- **A new template uses the preferred key:** `roundedEnds`, `openInNewTab`, `things*Column`, `ticks`, `showMinMax`, `radius`,
+  `animate`; and a new key means one control everywhere.
+- **One idea, one label.** `showValue` is "Show the value" (the state card's own "Show the raw value", the set point's "Show the
+  current value"); `showMinMax` "Show minimum and maximum"; `valueLabelFont` / `valueLabelColor` "Value label font / colour"; a
+  scale's ends "Minimum" / "Maximum" inside their group; a tooltip heading switch "Show … as the heading".
+- **The shared group ids have one title and one tab:** `axis` "Axes", `value` "Value", `colour` "Colours", `cells`, `description`,
+  `lines` on Display. Animation is the `motion` group "Animation" on Display; a kind's own group on the Behaviour tab never takes the
+  card's title "Behaviour" (the tab shows one form per template, so two "Behaviour" headings would stand one above the other).
+- **A kind's setting that shares a card setting's name says where it acts** ("Background behind the picture", "Button colour",
+  "Show "Updated … ago" beside the value"): the card's one draws the frame, the kind's one the content, and both apply.
+- **A number that is a value in the data's own unit has no bounds** (axis and scale ends, a control's range); its description says
+  so and the template's `minBelowMax` rule keeps the ends in order.

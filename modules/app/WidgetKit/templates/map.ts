@@ -32,7 +32,7 @@ export const MAP: SettingsTemplate = {
     { id: 'kind', label: 'Map kind', tab: 'Display', since: 1 },
     { id: 'columns', label: 'Columns', tab: 'Data', since: 1 },
     { id: 'markers', label: 'Markers', tab: 'Display', since: 1 },
-    { id: 'colour', label: 'Marker colour', tab: 'Display', since: 1 },
+    { id: 'colour', label: 'Colours', tab: 'Display', since: 1 },
     { id: 'legend', label: 'Legend', tab: 'Display', since: 1 },
     { id: 'tooltip', label: 'Labels and tooltips', tab: 'Display', since: 1 },
     { id: 'view', label: 'View', tab: 'Display', since: 1 },

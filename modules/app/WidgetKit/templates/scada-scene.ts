@@ -47,7 +47,7 @@ export const SCADA_SCENE: SettingsTemplate = {
     height: { label: 'Canvas height', type: 'number', display: 'input', min: 200, max: 4000, value: 700, group: 'canvas' },
     scale: { label: 'Symbol size', type: 'number', display: 'input', min: 0.2, max: 2, step: 0.05, value: 0.6, group: 'canvas', description: 'A symbol box is 100 units high at 1; connections are drawn at the same size, so a pipe matches the port it leaves.' },
     background: {
-      label: 'Background', type: 'select', display: 'segmented', value: 'none', group: 'canvas', required: true,
+      label: 'Canvas background', type: 'select', display: 'segmented', value: 'none', group: 'canvas', required: true,
       options: [opt('none', 'None'), opt('dots', 'Dots'), opt('panel', 'Panel')],
     },
     fit: {
@@ -92,7 +92,7 @@ export const SCADA_SCENE: SettingsTemplate = {
         mediumColor: { label: 'Medium colour', type: 'color', value: 'var(--info)', description: 'For the medium "A colour of my own".' },
         min: { label: 'Minimum', type: 'number', nullable: true, display: 'input', placeholder: '0' },
         max: { label: 'Maximum', type: 'number', nullable: true, display: 'input', placeholder: '100' },
-        showValue: { label: 'Show the number', type: 'boolean', value: true },
+        showValue: { label: 'Show the value', type: 'boolean', value: true },
         fillColor: { label: 'Liquid colour', type: 'color', description: 'Empty = the symbol\'s own.' },
         idleColor: { label: 'Idle colour', type: 'color', description: 'Empty = the scene\'s.' },
         runningColor: { label: 'Running colour', type: 'color', description: 'Empty = the scene\'s.' },

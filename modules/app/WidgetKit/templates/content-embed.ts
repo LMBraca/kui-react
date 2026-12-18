@@ -16,7 +16,7 @@ export const CONTENT_EMBED: SettingsTemplate = {
     { id: 'embed', label: 'Embedded page', tab: 'Display', since: 1 },
     { id: 'frame', label: 'Frame', tab: 'Display', since: 1 },
     { id: 'toolbar', label: 'Address bar', tab: 'Display', since: 1 },
-    { id: 'behaviour', label: 'Refresh and permissions', tab: 'Behaviour', since: 1 },
+    { id: 'refresh', label: 'Refresh and permissions', tab: 'Behaviour', since: 1 },
   ],
   fields: since(1, {
     url: {
@@ -33,8 +33,8 @@ export const CONTENT_EMBED: SettingsTemplate = {
       description: 'Below 100 shows more of the page in a small card.',
     },
     border: { label: 'Border around the page', type: 'boolean', value: false, group: 'frame' },
-    borderColor: colorField('Border colour', 'frame', 'var(--border)', { advanced: true, showIf: { border: true } }),
-    radius: { label: 'Corner radius (px)', type: 'number', min: 0, max: 32, value: 0, group: 'frame', advanced: true },
+    borderColor: colorField('Frame border colour', 'frame', 'var(--border)', { advanced: true, showIf: { border: true } }),
+    radius: { label: 'Frame corner radius (px)', type: 'number', min: 0, max: 32, value: 0, group: 'frame', advanced: true },
     background: colorField('Background behind the page', 'frame', 'var(--surface-base)', {
       advanced: true, description: 'Shows while the page loads and around a page with a fixed shape.',
     }),
@@ -54,12 +54,12 @@ export const CONTENT_EMBED: SettingsTemplate = {
     openLabel: { label: 'Open link text', type: 'text', maxLength: 30, placeholder: 'Open', group: 'toolbar', advanced: true,
       showIf: { showToolbar: true } },
     refreshSeconds: {
-      label: 'Reload every (seconds)', type: 'number', nullable: true, display: 'input', min: 10, max: 86400, group: 'behaviour',
+      label: 'Reload every (seconds)', type: 'number', nullable: true, display: 'input', min: 10, max: 86400, group: 'refresh',
       placeholder: 'Never', description: 'Reloads the page on a timer, for status pages without their own refresh.',
     },
-    allowFullscreen: { label: 'Allow the page to go full screen', type: 'boolean', value: true, group: 'behaviour', advanced: true },
+    allowFullscreen: { label: 'Allow the page to go full screen', type: 'boolean', value: true, group: 'refresh', advanced: true },
     sandboxAllow: {
-      label: 'The page may', type: 'multi-select', group: 'behaviour', advanced: true,
+      label: 'The page may', type: 'multi-select', group: 'refresh', advanced: true,
       value: ['scripts', 'forms', 'popups', 'presentation'],
       options: [opt('scripts', 'Run scripts'), opt('forms', 'Submit forms'), opt('popups', 'Open new windows'), opt('presentation', 'Present')],
       description: 'Switch permissions off for a stricter frame. The page can never reach this app, its cookies or its storage '

@@ -19,7 +19,7 @@ export const CHART_PIE: SettingsTemplate = {
     { id: 'labels', label: 'Slice labels', tab: 'Display', since: 1 },
     { id: 'legend', label: 'Legend', tab: 'Display', since: 1 },
     { id: 'tooltip', label: 'Tooltip', tab: 'Display', since: 1 },
-    { id: 'behaviour', label: 'Animation', tab: 'Display', since: 1 },
+    { id: 'motion', label: 'Animation', tab: 'Display', since: 1 },
   ],
   fields: since(1, {
     labelColumn: { label: 'Label column', type: 'data-key', slot: 'slices', value: 'label', placeholder: 'label', group: 'data', required: true },
@@ -68,7 +68,7 @@ export const CHART_PIE: SettingsTemplate = {
       label: 'Tooltip shows', type: 'select', display: 'segmented', value: 'both', group: 'tooltip', required: true, showIf: { showTooltip: true },
       options: [opt('both', 'Value and share'), opt('value', 'Value'), opt('percent', 'Share')],
     },
-    animate: { label: 'Animate on load', type: 'boolean', value: true, group: 'behaviour' },
+    animate: { label: 'Animate on load', type: 'boolean', value: true, group: 'motion' },
   }),
   migrations: [],
 };

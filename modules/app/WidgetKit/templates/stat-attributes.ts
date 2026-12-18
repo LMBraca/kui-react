@@ -17,7 +17,7 @@ export const STAT_ATTRIBUTES: SettingsTemplate = {
     { id: 'layout', label: 'Layout', tab: 'Display', since: 1 },
     { id: 'fields', label: 'Fields', tab: 'Data', since: 1 },
     { id: 'label', label: 'Labels', tab: 'Display', since: 1 },
-    { id: 'value', label: 'Values', tab: 'Display', since: 1 },
+    { id: 'value', label: 'Value', tab: 'Display', since: 1 },
     { id: 'rows', label: 'Rows', tab: 'Display', since: 1 },
   ],
   fields: since(1, {

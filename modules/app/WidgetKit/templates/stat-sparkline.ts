@@ -18,7 +18,7 @@ export const STAT_SPARKLINE: SettingsTemplate = {
     { id: 'label', label: 'Label', tab: 'Display', since: 1 },
     { id: 'icon', label: 'Icon', tab: 'Display', since: 1 },
     { id: 'trend', label: 'Trend line', tab: 'Display', since: 1 },
-    { id: 'colour', label: 'Colour ranges', tab: 'Display', since: 1 },
+    { id: 'colour', label: 'Colours', tab: 'Display', since: 1 },
     { id: 'change', label: 'Change', tab: 'Display', since: 1 },
   ],
   fields: since(1, {
@@ -79,7 +79,7 @@ export const STAT_SPARKLINE: SettingsTemplate = {
       label: 'Comparison label', type: 'text', maxLength: 40, placeholder: 'vs previous period', group: 'change', advanced: true,
       description: 'Shown instead of the time span when a "Compare with" value is bound.',
     },
-    showUpdated: { label: 'Show "Updated … ago"', type: 'boolean', value: false, group: 'change', advanced: true },
+    showUpdated: { label: 'Show "Updated … ago" beside the value', type: 'boolean', value: false, group: 'change', advanced: true },
   }),
   migrations: [],
 };

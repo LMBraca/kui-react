@@ -18,7 +18,7 @@ export const CONTENT_LINKS: SettingsTemplate = {
     { id: 'items', label: 'Items', tab: 'Display', since: 1 },
     { id: 'style', label: 'Text', tab: 'Display', since: 1 },
     { id: 'icons', label: 'Icons', tab: 'Display', since: 1 },
-    { id: 'behaviour', label: 'Behaviour', tab: 'Display', since: 1 },
+    { id: 'opening', label: 'Opening links', tab: 'Display', since: 1 },
   ],
   fields: since(1, {
     layout: layoutField([
@@ -53,7 +53,7 @@ export const CONTENT_LINKS: SettingsTemplate = {
     accentColor: colorField('Accent colour', 'items', 'var(--primary)', {
       description: 'Buttons are filled with it; cards, tiles and rows show it on hover. A link may set its own.',
     }),
-    radius: { label: 'Corner radius (px)', type: 'number', nullable: true, display: 'input', min: 0, max: 32,
+    radius: { label: 'Link corner radius (px)', type: 'number', nullable: true, display: 'input', min: 0, max: 32,
       placeholder: 'Theme', group: 'items', advanced: true },
     labelFont: fontField('Label font', 'style', { advanced: true }),
     labelColor: colorField('Label colour', 'style', 'var(--text-primary)'),
@@ -66,8 +66,8 @@ export const CONTENT_LINKS: SettingsTemplate = {
     },
     iconColor: colorField('Icon colour', 'icons', 'var(--primary)', { description: 'A link may set its own.' }),
     iconSize: { label: 'Icon size (px)', type: 'number', min: 8, max: 64, value: 16, group: 'icons', advanced: true },
-    externalMark: { label: 'Mark external links with ↗', type: 'boolean', value: true, group: 'behaviour' },
-    openExternalInNewTab: { label: 'Open external links in a new tab', type: 'boolean', value: true, group: 'behaviour' },
+    externalMark: { label: 'Mark external links with ↗', type: 'boolean', value: true, group: 'opening' },
+    openExternalInNewTab: { label: 'Open external links in a new tab', type: 'boolean', value: true, group: 'opening' },
   }),
   rules: [safeRowLinksRule('links', 'href')],
   migrations: [],

@@ -54,7 +54,7 @@ export const CONTENT_MARKDOWN: SettingsTemplate = {
       options: [opt('sm', 'Small'), opt('md', 'Medium'), opt('lg', 'Large')],
     },
     textFont: fontField('Text font', 'text', { advanced: true, description: 'A size here overrides the text size above.' }),
-    textColor: colorField('Text colour', 'text', 'var(--text-primary)'),
+    textColor: colorField('Content text colour', 'text', 'var(--text-primary)'),
     headingFont: fontField('Heading font', 'text', { advanced: true }),
     headingColor: colorField('Heading colour', 'text', undefined, { advanced: true, description: 'Empty = the text colour.' }),
     linkColor: colorField('Link colour', 'text', 'var(--primary)', { advanced: true }),
@@ -62,7 +62,7 @@ export const CONTENT_MARKDOWN: SettingsTemplate = {
       label: 'Underline links', type: 'select', display: 'segmented', value: 'hover', group: 'text', required: true, advanced: true,
       options: [opt('hover', 'On hover'), opt('always', 'Always')],
     },
-    padding: { label: 'Inner padding (px)', type: 'number', min: 0, max: 48, value: 0, group: 'text', advanced: true },
+    padding: { label: 'Content padding (px)', type: 'number', min: 0, max: 48, value: 0, group: 'text', advanced: true },
     overflow: {
       label: 'When the text is longer than the card', type: 'select', display: 'segmented', value: 'scroll', group: 'overflow', required: true,
       options: [opt('scroll', 'Scroll'), opt('clamp', 'Cut off after some lines')],

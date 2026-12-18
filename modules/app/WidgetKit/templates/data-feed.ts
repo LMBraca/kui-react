@@ -22,8 +22,8 @@ export const DATA_FEED: SettingsTemplate = {
     { id: 'time', label: 'Time', tab: 'Display', since: 1 },
     { id: 'marker', label: 'Marker', tab: 'Look', since: 1 },
     { id: 'title', label: 'Title', tab: 'Look', since: 1 },
-    { id: 'description', label: 'Description', tab: 'Look', since: 1 },
-    { id: 'lines', label: 'Lines', tab: 'Look', since: 1 },
+    { id: 'description', label: 'Description', tab: 'Display', since: 1 },
+    { id: 'lines', label: 'Lines', tab: 'Display', since: 1 },
   ],
   fields: since(1, {
     timeColumn: { label: 'Time column', type: 'data-key', slot: 'events', value: 'time', required: true, group: 'columns' },
@@ -82,8 +82,8 @@ export const DATA_FEED: SettingsTemplate = {
       description: 'Used when the row has no severity of its own.',
     }),
     icon: { label: 'Default icon', type: 'icon', group: 'marker', placeholder: 'By severity', advanced: true },
-    titleFont: fontField('Title font', 'title', { advanced: true }),
-    titleColor: colorField('Title colour', 'title', 'var(--text-primary)'),
+    titleFont: fontField('Item title font', 'title', { advanced: true }),
+    titleColor: colorField('Item title colour', 'title', 'var(--text-primary)'),
     descriptionFont: fontField('Description font', 'description', { advanced: true }),
     descriptionColor: colorField('Description colour', 'description', 'var(--text-secondary)'),
     descriptionLines: {

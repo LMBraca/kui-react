@@ -78,12 +78,12 @@ const groupsFor = (preset: SeriesPreset): TemplateGroup[] => [
     : preset === 'bar' ? { id: 'bars', label: 'Bars', tab: 'Display', since: 1 }
       : { id: 'area', label: 'Area', tab: 'Display', since: 1 },
   { id: 'labels', label: 'Value labels', tab: 'Display', since: 1 },
-  { id: 'axis', label: 'Axis', tab: 'Display', since: 1 },
+  { id: 'axis', label: 'Axes', tab: 'Display', since: 1 },
   { id: 'rightAxis', label: 'Right axis', tab: 'Display', since: 1 },
   { id: 'legend', label: 'Legend', tab: 'Display', since: 1 },
   { id: 'tooltip', label: 'Tooltip', tab: 'Display', since: 1 },
   { id: 'thresholds', label: 'Thresholds', tab: 'Display', since: 1 },
-  { id: 'behaviour', label: 'Animation and zoom', tab: 'Display', since: 1 },
+  { id: 'motion', label: 'Animation', tab: 'Display', since: 1 },
 ];
 
 type Pack = Record<string, Omit<TemplateField, 'since'>>;
@@ -101,8 +101,8 @@ const labelFields = (preset: SeriesPreset): Pack => ({
       ? { value: 'outside', options: [opt('outside', 'Past the end'), opt('inside', 'Inside the end'), opt('center', 'Centre')] }
       : { value: 'top', options: [opt('top', 'Above'), opt('bottom', 'Below')] }),
   },
-  valueLabelFont: fontField('Label font', 'labels', { advanced: true, showIf: { valueLabels: 'value' } }),
-  valueLabelColor: colorField('Label colour', 'labels', undefined, { advanced: true, showIf: { valueLabels: 'value' } }),
+  valueLabelFont: fontField('Value label font', 'labels', { advanced: true, showIf: { valueLabels: 'value' } }),
+  valueLabelColor: colorField('Value label colour', 'labels', undefined, { advanced: true, showIf: { valueLabels: 'value' } }),
 });
 
 const presetFields = (preset: SeriesPreset): Pack => {
@@ -175,13 +175,13 @@ const axisExtraFields = (preset: SeriesPreset): Pack => ({
 /** The right value axis (used by series set to the right axis). */
 const rightAxisFields = (): Pack => ({
   y2Label: { label: 'Right axis title', type: 'text', maxLength: 40, group: 'rightAxis', description: 'The right axis appears when a series is set to it (Series → Value axis).' },
-  y2Min: { label: 'Right axis minimum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', group: 'rightAxis', advanced: true },
-  y2Max: { label: 'Right axis maximum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', group: 'rightAxis', advanced: true },
+  y2Min: { label: 'Right axis minimum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', description: 'In the values\' own unit. Empty fits it to the data.', group: 'rightAxis', advanced: true },
+  y2Max: { label: 'Right axis maximum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', description: 'In the values\' own unit. Empty fits it to the data.', group: 'rightAxis', advanced: true },
 });
 
 /** Tooltip details beyond the mode. */
 const tooltipExtraFields = (preset: SeriesPreset): Pack => ({
-  tooltipTime: { label: 'Show the time or category', type: 'boolean', value: true, group: 'tooltip', advanced: true },
+  tooltipTime: { label: 'Show the time or category as the heading', type: 'boolean', value: true, group: 'tooltip', advanced: true },
   tooltipDecimals: { label: 'Decimals in the tooltip', type: 'number', nullable: true, display: 'input', min: 0, max: 10, placeholder: 'As the series', group: 'tooltip', advanced: true },
   ...(preset !== 'line' ? {
     tooltipTotal: { label: 'Total row for stacked series', type: 'boolean', value: false, group: 'tooltip', advanced: true } as Omit<TemplateField, 'since'>,
@@ -204,10 +204,10 @@ const thresholdFields = (): Pack => {
 };
 
 const behaviourFields = (preset: SeriesPreset): Pack => ({
-  animate: { label: 'Animate on load', type: 'boolean', value: true, group: 'behaviour' },
+  animate: { label: 'Animate on load', type: 'boolean', value: true, group: 'motion' },
   ...(preset !== 'bar' ? {
     zoom: {
-      label: 'Drag to zoom the time axis', type: 'boolean', value: true, group: 'behaviour',
+      label: 'Drag to zoom the time axis', type: 'boolean', value: true, group: 'axis',
       description: 'Only for this viewer; double-click or "Reset zoom" leaves it. The board window does not change.',
     } as Omit<TemplateField, 'since'>,
   } : {}),

@@ -47,8 +47,8 @@ export const CONTROL_BUTTON: SettingsTemplate = {
     mainColor: colorField('Main colour', 'appearance', 'var(--primary)', {
       description: 'Fill of a filled button; text and border of the others.',
     }),
-    textColor: colorField('Text colour', 'appearance', undefined, { advanced: true, description: 'Empty = from the style.' }),
-    backgroundColor: colorField('Background colour', 'appearance', undefined, { advanced: true, description: 'Empty = from the style.' }),
+    textColor: colorField('Button text colour', 'appearance', undefined, { advanced: true, description: 'Empty = from the style.' }),
+    backgroundColor: colorField('Button colour', 'appearance', undefined, { advanced: true, description: 'Empty = from the style.' }),
     borderRadius: { label: 'Corner radius (px)', type: 'number', nullable: true, display: 'input', min: 0, max: 64,
       placeholder: 'Theme', group: 'appearance', advanced: true },
     size: {

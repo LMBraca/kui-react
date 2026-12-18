@@ -58,8 +58,8 @@ export const DATA_TABLE: SettingsTemplate = {
     { id: 'look', label: 'Look', tab: 'Look', since: 1 },
     { id: 'rowColour', label: 'Row colour', tab: 'Look', since: 1 },
     { id: 'header', label: 'Header', tab: 'Look', since: 1 },
-    { id: 'cells', label: 'Cells', tab: 'Look', since: 1 },
-    { id: 'colour', label: 'Colour ranges', tab: 'Look', since: 1 },
+    { id: 'cells', label: 'Cells', tab: 'Display', since: 1 },
+    { id: 'colour', label: 'Colours', tab: 'Display', since: 1 },
   ],
   fields: since(1, {
     columns: {

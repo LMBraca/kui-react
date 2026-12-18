@@ -127,7 +127,7 @@ describe('SceneInspector: the diagram', () => {
     const { probe } = mount();
     fireEvent.change(ctl('Canvas width'), { target: { value: '1400' } });
     expect(probe.current!.ctx.settings.width).toBe(1400);
-    fireEvent.click(within(screen.getByRole('radiogroup', { name: 'Background' })).getByRole('radio', { name: 'Dots' }));
+    fireEvent.click(within(screen.getByRole('radiogroup', { name: 'Canvas background' })).getByRole('radio', { name: 'Dots' }));
     expect(probe.current!.ctx.settings.background).toBe('dots');
     fireEvent.click(within(screen.getByRole('radiogroup', { name: 'View' })).getByRole('radio', { name: 'The whole canvas' }));
     expect(probe.current!.ctx.settings.fit).toBe('canvas');
@@ -187,7 +187,7 @@ describe('SceneInspector: a symbol', () => {
   });
   it('shows the scale, the number and the length only where the symbol has them', () => {
     const a = mount({ selection: { elements: ['pump1'] } });
-    for (const label of ['Minimum', 'Maximum', 'Show the number', 'Number position', 'Length (cells)']) expect(screen.queryAllByLabelText(label)).toHaveLength(0);
+    for (const label of ['Minimum', 'Maximum', 'Show the value', 'Number position', 'Length (cells)']) expect(screen.queryAllByLabelText(label)).toHaveLength(0);
     a.unmount();
     mount({ selection: { elements: ['tank1'] } });
     for (const label of ['Minimum', 'Maximum', 'Number position']) expect(ctl(label)).toBeInTheDocument();

@@ -16,9 +16,9 @@ export const PROGRESS: SettingsTemplate = {
     { id: 'target', label: 'Target', tab: 'Data', since: 1 },
     { id: 'label', label: 'Label', tab: 'Display', since: 1 },
     { id: 'icon', label: 'Icon', tab: 'Display', since: 1 },
-    { id: 'value', label: 'Value text', tab: 'Display', since: 1 },
+    { id: 'value', label: 'Value', tab: 'Display', since: 1 },
     { id: 'bar', label: 'Bar', tab: 'Display', since: 1 },
-    { id: 'colour', label: 'Colour ranges', tab: 'Display', since: 1 },
+    { id: 'colour', label: 'Colours', tab: 'Display', since: 1 },
     { id: 'ticks', label: 'Scale and marker', tab: 'Display', since: 1 },
   ],
   fields: since(1, {

@@ -17,7 +17,7 @@ export const STATE: SettingsTemplate = {
     { id: 'states', label: 'States', tab: 'Display', since: 1 },
     { id: 'fallback', label: 'Otherwise', tab: 'Display', since: 1 },
     { id: 'text', label: 'State text', tab: 'Display', since: 1 },
-    { id: 'value', label: 'Under the state', tab: 'Display', since: 1 },
+    { id: 'value', label: 'Value', tab: 'Display', since: 1 },
     { id: 'stale', label: 'Old data', tab: 'Data', since: 1 },
   ],
   fields: since(1, {
@@ -61,7 +61,7 @@ export const STATE: SettingsTemplate = {
     fallbackIcon: { label: 'Icon', type: 'icon', group: 'fallback', advanced: true },
     stateFont: fontField('State font', 'text', { description: 'Empty = sized to the card.' }),
     showSince: { label: 'How long it has been in this state', type: 'boolean', value: true, group: 'value' },
-    showValue: { label: 'The raw value', type: 'boolean', value: false, group: 'value' },
+    showValue: { label: 'Show the raw value', type: 'boolean', value: false, group: 'value' },
     ...valueStyleFields('value', 'var(--text-secondary)'),
     staleAsUnknown: {
       label: 'Show "unknown" when the data is old', type: 'boolean', value: true, group: 'stale',

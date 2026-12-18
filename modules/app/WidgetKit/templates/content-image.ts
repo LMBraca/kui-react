@@ -39,12 +39,12 @@ export const CONTENT_IMAGE: SettingsTemplate = {
         opt('top left', 'Top left'), opt('top right', 'Top right'), opt('bottom left', 'Bottom left'), opt('bottom right', 'Bottom right'),
       ],
     },
-    radius: { label: 'Corner radius (px)', type: 'number', min: 0, max: 48, value: 0, group: 'display', advanced: true },
-    background: colorField('Background', 'display', undefined, {
+    radius: { label: 'Picture corner radius (px)', type: 'number', min: 0, max: 48, value: 0, group: 'display', advanced: true },
+    background: colorField('Background behind the picture', 'display', undefined, {
       advanced: true, description: 'Behind an image that does not fill the card (Contain, Original size). Empty = none.',
     }),
     zoomOnHover: { label: 'Zoom in on hover', type: 'boolean', value: false, group: 'effects' },
-    overlayColor: colorField('Overlay colour', 'effects', undefined, {
+    overlayColor: colorField('Colour over the picture', 'effects', undefined, {
       description: 'A colour laid over the image, e.g. to make a caption readable. Empty = none.',
     }),
     overlayOpacity: { label: 'Overlay strength (%)', type: 'number', min: 0, max: 100, step: 5, value: 30, group: 'effects',

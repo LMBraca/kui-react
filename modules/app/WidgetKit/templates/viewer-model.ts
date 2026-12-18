@@ -25,7 +25,7 @@ export const VIEWER_MODEL: SettingsTemplate = {
     { id: 'things', label: 'Things', tab: 'Data', since: 2 },
     { id: 'rules', label: 'Rules', tab: 'Data', since: 2 },
     { id: 'markers', label: 'Sensor markers', tab: 'Display', since: 1 },
-    { id: 'colour', label: 'Marker and thing colour', tab: 'Display', since: 1 },
+    { id: 'colour', label: 'Colours', tab: 'Display', since: 1 },
     { id: 'legend', label: 'Legend', tab: 'Display', since: 1 },
     { id: 'tooltip', label: 'Labels and tooltips', tab: 'Display', since: 1 },
     { id: 'scene', label: 'Scene', tab: 'Display', since: 1 },
@@ -108,7 +108,7 @@ export const VIEWER_MODEL: SettingsTemplate = {
       label: 'Tooltip fields', type: 'data-key', slot: 'sensors', multiple: true, max: 6, value: [], group: 'tooltip',
       description: 'Shown as label / value rows under the reading, titled and formatted as the query declares them.',
     },
-    background: colorField('Background', 'scene', undefined, {
+    background: colorField('Background behind the model', 'scene', undefined, {
       description: 'Behind the model. Empty = follows the theme (light or dark with the app).',
     }),
     showNavCube: { label: 'Show the view cube', type: 'boolean', value: true, group: 'scene', description: 'Click a face to look from that side.' },

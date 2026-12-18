@@ -41,9 +41,9 @@ export const CONTROL_SLIDER: SettingsTemplate = {
       description: 'What the slider sets. Empty = none (the card title often says it).' },
     labelFont: fontField('Label font', 'label', { advanced: true }),
     labelColor: colorField('Label colour', 'label', 'var(--text-secondary)', { advanced: true }),
-    min: { label: 'Minimum', type: 'number', display: 'input', value: 0, group: 'range' },
-    max: { label: 'Maximum', type: 'number', display: 'input', value: 100, group: 'range' },
-    step: { label: 'Step', type: 'number', display: 'input', min: 0, value: 1, group: 'range' },
+    min: { label: 'Minimum', type: 'number', display: 'input', value: 0, description: 'In the controlled value\'s own unit: the control does not go past it.', group: 'range' },
+    max: { label: 'Maximum', type: 'number', display: 'input', value: 100, description: 'In the controlled value\'s own unit: the control does not go past it.', group: 'range' },
+    step: { label: 'Step', type: 'number', display: 'input', min: 0, value: 1, description: 'How much one step changes the value; 0 lets any value through.', group: 'range' },
     showValue: { label: 'Show the value', type: 'boolean', value: true, group: 'value' },
     valuePosition: {
       label: 'Value position', type: 'select', display: 'segmented', value: 'top', group: 'value', required: true,

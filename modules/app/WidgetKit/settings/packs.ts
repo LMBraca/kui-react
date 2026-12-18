@@ -76,12 +76,12 @@ export const legendFields = (group = 'legend', value = 'auto', withValues = true
 export const axisFields = (group = 'axis', withX = false): Pack => ({
   showGrid: { label: 'Grid lines', type: 'boolean', value: true, group },
   gridColor: colorField('Grid colour', group, undefined, { advanced: true, showIf: { showGrid: true } }),
-  yMin: { label: 'Y minimum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', group, advanced: true },
-  yMax: { label: 'Y maximum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', group, advanced: true },
+  yMin: { label: 'Y minimum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', description: 'In the values\' own unit. Empty fits it to the data.', group, advanced: true },
+  yMax: { label: 'Y maximum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', description: 'In the values\' own unit. Empty fits it to the data.', group, advanced: true },
   yLabel: { label: 'Y axis title', type: 'text', maxLength: 40, group, advanced: true },
   ...(withX ? {
-    xMin: { label: 'X minimum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', group, advanced: true } as F,
-    xMax: { label: 'X maximum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', group, advanced: true } as F,
+    xMin: { label: 'X minimum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', description: 'In the values\' own unit. Empty fits it to the data.', group, advanced: true } as F,
+    xMax: { label: 'X maximum', type: 'number', nullable: true, display: 'input', placeholder: 'From the data', description: 'In the values\' own unit. Empty fits it to the data.', group, advanced: true } as F,
     xLabel: { label: 'X axis title', type: 'text', maxLength: 40, group, advanced: true } as F,
   } : {}),
   tickFont: fontField('Axis label font', group, { advanced: true }),
