@@ -28,7 +28,7 @@ describe('eSIM views (NB iot_esim 01)', () => {
 
   it('asks for the last six digits of an ICCID and treats anything but Ethernet or Wi-Fi as a possible only uplink', () => {
     expect(esimConfirmText('8990011234567890123')).toBe('890123');
-    expect(esimMayBeOnlyUplink('lte')).toBe(true);
+    expect(esimMayBeOnlyUplink('mobile')).toBe(true);
     expect(esimMayBeOnlyUplink(null)).toBe(true);
     expect(esimMayBeOnlyUplink('ethernet')).toBe(false);
   });
@@ -97,7 +97,7 @@ describe('eSIM views (NB iot_esim 01)', () => {
   });
 
   it('asks to confirm a second uplink before turning off the profile in use on a mobile-only router', async () => {
-    render(<EsimPanel adapter={createDemoEsimAdapter({ uplink: 'lte' })} deviceId="d-1" can={CAN} pollMs={0} />);
+    render(<EsimPanel adapter={createDemoEsimAdapter({ uplink: 'mobile' })} deviceId="d-1" can={CAN} pollMs={0} />);
     await openRowAction('Main line', M.profiles.disable);
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText(M.confirm.secondUplink)).toBeTruthy();

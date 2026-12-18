@@ -36,7 +36,7 @@ export const ESIM_MESSAGES = {
   uplink: {
     ethernet: 'Ethernet',
     wifi: 'Wi-Fi',
-    lte: 'Mobile network',
+    mobile: 'Mobile network',
     other: 'Another connection',
     unknown: 'Unknown',
   },

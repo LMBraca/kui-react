@@ -28,7 +28,7 @@ export function createDemoMgmtAdapter(o: { management?: MgmtAvailability; canCan
     async status(): Promise<MgmtStatus> {
       await wait(); guard();
       return {
-        points: { 'ai1.value': 3.2, 'do1.state': false, 'sys.heap_free': 81234 },
+        points: { 'ai1.value': 3.2, 'do1.state': false, 'sys.mem_available_b': 81234 },
         alarms: [{ id: 'ai1_open_loop', since_s: 42, arg: 'AI1' }],
         jobs: jobs.map((j) => ({ ...j })),
       };
@@ -44,7 +44,9 @@ export function createDemoMgmtAdapter(o: { management?: MgmtAvailability; canCan
     },
     async diag() {
       await wait(); guard();
-      return { reset_reason: 'power_on', heap_free: 81234, heap_min: 60112, tasks: 23, uplink: { kind: 'lte', rsrp: -98, operator: '28601' } };
+      // the shared members of mgmt/1's common vocabulary (protocol 15 §3.1, §4.10), then this device's own
+      return { uptime_s: 86412, resetReason: 'power_on', memTotalB: 327680, memAvailableB: 81234, memMinB: 60112, storageOk: true, tasks: 23,
+        uplink: { kind: 'mobile', rsrp: -98, operator: '28601' } };
     },
     async job(_d, jobId) {
       await wait(); guard();

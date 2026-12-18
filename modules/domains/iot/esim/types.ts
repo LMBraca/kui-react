@@ -12,7 +12,8 @@ export const ESIM_IN_FLIGHT: ReadonlySet<EsimOperationState> = new Set(['sent', 
 
 export type EsimProfileState = 'enabled' | 'disabled';
 export type EsimProfileClass = 'operational' | 'test' | 'provisioning';
-export type EsimUplink = 'ethernet' | 'wifi' | 'lte' | 'other';
+/** The medium the router's cloud session uses now: mgmt/1's `net.uplink` (protocol 15 §3.1, VOC-1). */
+export type EsimUplink = 'ethernet' | 'wifi' | 'mobile' | 'other';
 
 export interface EsimProfile {
   iccid: string;

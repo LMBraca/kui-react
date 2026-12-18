@@ -30,7 +30,7 @@ export function createDemoEsimAdapter(o: { deviceId?: string; supported?: boolea
     profiles: o.supported === false ? [] : profiles.map((p) => ({ ...p })),
     profilesAt: iso(now() - 60_000),
     online: true,
-    uplink: o.uplink ?? 'lte',
+    uplink: o.uplink ?? 'mobile',
     canDownload: o.supported !== false,
     inFlight: ops.find((x) => x.state === 'sent' || x.state === 'running') ?? null,
   });
@@ -60,7 +60,7 @@ export function createDemoEsimAdapter(o: { deviceId?: string; supported?: boolea
       } else if (input.kind !== 'refresh') {
         if (!target) refuse('profile_not_found', 404);
         if (input.kind === 'enable' && target!.state === 'enabled') refuse('already_enabled');
-        if (input.kind === 'disable' && esimMayBeOnlyUplink(o.uplink ?? 'lte') && !input.confirmSecondUplink) refuse('only_uplink');
+        if (input.kind === 'disable' && esimMayBeOnlyUplink(o.uplink ?? 'mobile') && !input.confirmSecondUplink) refuse('only_uplink');
         if (input.kind === 'delete' && target!.state === 'enabled') refuse('profile_enabled');
       }
       if (input.kind !== 'refresh' && input.kind !== 'nickname') {

@@ -12,8 +12,8 @@ const M = MGMT_MESSAGES;
 
 describe('device management (NB phase 88 MQ1.9)', () => {
   it('flattens diagnostics, words values and keeps each log line once, oldest first', () => {
-    expect(flattenDiag({ heap: 1, uplink: { kind: 'lte', rsrp: -98 }, list: [1, 2] })).toEqual([
-      { key: 'heap', value: '1' }, { key: 'uplink.kind', value: 'lte' }, { key: 'uplink.rsrp', value: '-98' }, { key: 'list', value: '[1,2]' },
+    expect(flattenDiag({ heap: 1, uplink: { kind: 'mobile', rsrp: -98 }, list: [1, 2] })).toEqual([
+      { key: 'heap', value: '1' }, { key: 'uplink.kind', value: 'mobile' }, { key: 'uplink.rsrp', value: '-98' }, { key: 'list', value: '[1,2]' },
     ]);
     expect(valueText(false)).toBe('false');
     expect(valueText(null)).toBe('');
