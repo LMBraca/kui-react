@@ -455,6 +455,16 @@ describe('the toolbar', () => {
     expect(body.className).toMatch(/\blg:overflow-visible\b/);
   });
 
+  it('the canvas keeps room: 60% of the height when stacked, and narrower panels side by side at 1024 px (editors audit F37)', () => {
+    mount();
+    const canvas = document.querySelector('[data-part="body"] > .relative') as HTMLElement;
+    expect(canvas.className).toMatch(/\bh-\[60vh\]/);
+    expect(canvas.className).toMatch(/\blg:flex-1\b/);
+    const palette = screen.getByTestId('panel-palette');
+    expect(palette.className).toMatch(/\blg:w-56\b/);
+    expect(palette.className).toMatch(/\bxl:w-72\b/);
+  });
+
   it('toggles the grid and the guides and shows the zoom level', () => {
     mount();
     expect(screen.getByTestId('toggle-grid')).toHaveAttribute('aria-pressed', 'true');
