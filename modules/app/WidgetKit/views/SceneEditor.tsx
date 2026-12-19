@@ -97,6 +97,16 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
   // ─── What the user sees and does ─────────────────────────────────────────
   const [rawSelection, setSelection] = useState<Selection>({ elements: [], shapes: [], links: [] });
   const selection = useMemo(() => pruneSelection(rawSelection, settings), [rawSelection, settings]);
+  // An undo or a redo that took the selected part away (a duplicate taken back) emptied the selection while the focus stayed on a symbol:
+  // Ctrl+X, Delete or Ctrl+C there then did nothing (next-boilerplate demo retest, 2026-12-19). The focused symbol is selected again; a
+  // selection the author cleared themselves (Escape) is not pruned, so it is left empty.
+  useEffect(() => {
+    const before = rawSelection.elements.length + rawSelection.shapes.length + rawSelection.links.length;
+    const after = selection.elements.length + selection.shapes.length + selection.links.length;
+    if (after > 0 || before === after || typeof document === 'undefined') return;
+    const id = (document.activeElement as Element | null)?.closest?.('[data-element]')?.getAttribute('data-element');
+    if (id) setSelection(only({ kind: 'element', id }));
+  }, [rawSelection, selection]);
   const [tool, setTool] = useState<Tool>('select');
   const [grid, setGrid] = useState(true);
   const [guides, setGuides] = useState(true);

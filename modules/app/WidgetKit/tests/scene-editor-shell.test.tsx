@@ -221,6 +221,20 @@ describe('the clipboard', () => {
     expect(elements(await applied()).map((e) => e.id)).toEqual(['tank1', 'valve1']);
   });
 
+  it('after a duplicate is taken back, the symbol that kept the focus is selected again, so Ctrl+X still cuts it (next-boilerplate demo retest 2026-12-19)', async () => {
+    clipboard();
+    const { canvas, said } = mount();
+    const symbol = document.querySelector('[data-element="pump1"]') as HTMLElement;
+    act(() => { symbol.focus(); });
+    key(canvas, 'd', { ctrlKey: true });
+    await waitFor(() => expect(document.querySelectorAll('[data-element]').length).toBe(4));
+    key(canvas, 'z', { ctrlKey: true });
+    await waitFor(() => expect(document.querySelectorAll('[data-element]').length).toBe(3));
+    expect(document.activeElement).toBe(symbol);
+    key(canvas, 'x', { ctrlKey: true });
+    await waitFor(() => expect(said()).toBe('Cut 1 items'));
+  });
+
   it('says which keys size a symbol when Alt+arrow has nothing to resize (editors audit F17)', () => {
     const { svg, canvas, said } = mount();
     click(svg, { x: B.pump1.cx, y: B.pump1.cy });
