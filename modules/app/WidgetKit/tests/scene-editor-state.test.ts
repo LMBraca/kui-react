@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { sceneModel } from '../views/scada-scene-logic';
 import { addElement, captureAssembly, type Selection } from '../views/scene-edit-logic';
 import {
-  addToLibrary, baseBox, centerOn, clampViewport, clientToScene, connectFacing, contentBox, elementAt, facingSides, fitViewport, fromMarquee, hasItem, isTextTarget, keyCommand, loadLibrary, loadRecent,
+  addToLibrary, baseBox, centerOn, dropPoint, clampViewport, clientToScene, connectFacing, contentBox, elementAt, facingSides, fitViewport, fromMarquee, hasItem, isTextTarget, keyCommand, loadLibrary, loadRecent,
   fitContentViewport, ownSizeFromDrag, overlayData, overlayParams, only, panBy, pinch, pixelsPerUnit, pruneSelection, pushRecent, saveLibrary, saveRecent, selectAll, selectionBox, selectionCount,
   sceneToLocal, shapeHandles, sizeFromHandle, thingAt, thingHits, thingIdsOf, toggleItem, viewBoxFor, wheelFactor, withoutThings, withSessionHidden, zoomAt,
   LIBRARY_CAP, MAX_ZOOM, MIN_ZOOM, RECENT_CAP,
@@ -437,5 +437,26 @@ describe('Fit to view frames the symbols (e2e round 2: three small symbols staye
     const huge = { x: -5000, y: -5000, w: 20000, h: 20000 };
     expect(fitContentViewport(base, huge, SIZE).zoom).toBeGreaterThanOrEqual(MIN_ZOOM);
     expect(fitContentViewport(base, huge, SIZE).zoom).toBeLessThan(1);
+  });
+});
+
+describe('where a palette drop lands (editors audit F12, demo retest 2026-12-19)', () => {
+  it('keeps a drop inside the drawing where it was dropped, even right at the edge', () => {
+    expect(dropPoint({ x: 3, y: 697 }, { width: 1200, height: 700 })).toEqual({ x: 3, y: 697 });
+    expect(dropPoint({ x: 0, y: 0 }, { width: 1200, height: 700 })).toEqual({ x: 0, y: 0 });
+  });
+  it('brings a margin drop in far enough that the whole symbol is inside, on every side and at the corners', () => {
+    const d = { width: 1200, height: 700 };
+    expect(dropPoint({ x: -40, y: -40 }, d)).toEqual({ x: 60, y: 60 });
+    expect(dropPoint({ x: 1300, y: 800 }, d)).toEqual({ x: 1140, y: 640 });
+    expect(dropPoint({ x: 500, y: -5 }, d)).toEqual({ x: 500, y: 60 });
+    expect(dropPoint({ x: -1, y: 350 }, d)).toEqual({ x: 60, y: 350 });
+  });
+  it('uses a quarter of a small drawing as the inset, so the point never crosses the middle', () => {
+    expect(dropPoint({ x: -10, y: 500 }, { width: 100, height: 80 })).toEqual({ x: 25, y: 60 });
+  });
+  it('falls back to the default drawing size when the settings carry none', () => {
+    expect(dropPoint({ x: 1500, y: -9 }, {})).toEqual({ x: 1140, y: 60 });
+    expect(dropPoint({ x: 1500, y: -9 }, { width: 'x', height: Number.NaN })).toEqual({ x: 1140, y: 60 });
   });
 });

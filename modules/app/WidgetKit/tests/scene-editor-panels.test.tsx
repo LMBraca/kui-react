@@ -214,7 +214,7 @@ describe('the palette', () => {
     fireEvent.pointerDown(screen.getByTestId('palette-drag'), { pointerId: 5, button: 0 });
     fireEvent.pointerUp(window, { pointerId: 5, ...at(m.svg, { x: 400, y: -30 }) });
     const v = elements(await m.applied())[3] as { x: number; y: number };
-    expect(v.y).toBe(0);
+    expect(v.y).toBe(60);
     expect(v.x).toBe(400);
   });
 

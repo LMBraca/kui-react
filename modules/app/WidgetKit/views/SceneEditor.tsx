@@ -23,7 +23,7 @@ import {
 import { elementBoxes, shapeBounds, shapesOf, type Pt } from './scene-edit-geometry';
 import { fill, mergeEditorMessages, type SceneEditorMessages } from './scene-editor-messages-canvas';
 import {
-  addToLibrary, baseBox, browserStorage, centerOn, clientToScene, connectFacing, contentBox, sameData, fitContentViewport, fitViewport, isEmptySelection, isTextTarget, keyCommand, loadLibrary, loadRecent, only, overlayData,
+  addToLibrary, baseBox, browserStorage, dropPoint, centerOn, clientToScene, connectFacing, contentBox, sameData, fitContentViewport, fitViewport, isEmptySelection, isTextTarget, keyCommand, loadLibrary, loadRecent, only, overlayData,
   overlayParams, pruneSelection, pushRecent, removeFromLibrary, saveLibrary, saveRecent, selectAll, selectionCount, thingHits, viewBoxFor, withoutThings, withSessionHidden, zoomAt,
   DEFAULT_SIZE, type KeyCommand, type SavedAssembly, type Size, type Tool, type ViewBox, type Viewport,
 } from './scene-editor-state';
@@ -237,6 +237,8 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
     const r = apply((s) => deleteSelection(s, selection));
     if (refusal(r)) return;
     setSelection({ elements: [], shapes: [], links: [] });
+    // the focused symbol is gone: the canvas keeps the focus, so the next key (a paste, an undo) still reaches the editor (demo retest 2026-12-19)
+    canvasRef.current?.focus();
     say(label ? fill(m.deleted, { name: label }) : fill(m.deletedMany, { count }));
   };
 
@@ -347,6 +349,8 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
     const r = apply((s) => deleteSelection(s, selection));
     if (refusal(r)) return;
     setSelection({ elements: [], shapes: [], links: [] });
+    // the cut symbol held the focus: the canvas keeps it, so Ctrl+V right after still pastes (next-boilerplate demo retest 2026-12-19)
+    canvasRef.current?.focus();
     say(fill(m.cutMsg, { count }));
   };
 
@@ -497,9 +501,7 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
         const raw = clientToScene({ x: e.clientX, y: e.clientY }, { left: r.left, top: r.top, width: r.width, height: r.height }, view);
         // a drop on the grey margin lands inside the drawing, as a mouse drop does (next-boilerplate editors audit F12; a finger or a pen
         // drop went outside it, where nothing is drawn: demo retest 2026-12-19)
-        const dw = typeof settings.width === 'number' && Number.isFinite(settings.width) ? settings.width : 1200;
-        const dh = typeof settings.height === 'number' && Number.isFinite(settings.height) ? settings.height : 700;
-        const pt = { x: Math.min(dw, Math.max(0, raw.x)), y: Math.min(dh, Math.max(0, raw.y)) };
+        const pt = dropPoint(raw, settings);
         addSymbol(paletteDrag.symbol, snapPoint(pt, { grid: grid ? 10 : false, guides: false }));
       }
       end();

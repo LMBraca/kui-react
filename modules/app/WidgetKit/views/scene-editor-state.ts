@@ -26,6 +26,21 @@ export const selectionCount = (s: Selection): number => (s.elements?.length ?? 0
 export const isEmptySelection = (s: Selection): boolean => selectionCount(s) === 0;
 
 /** A selection holding only `item`. */
+/**
+ * Where a palette symbol dropped at `raw` (scene units) is placed: as dropped inside the drawing; a drop on the grey margin is brought in,
+ * far enough from the edge that the symbol (placed by its centre, up to ~120 units wide) stays inside the drawing (next-boilerplate editors
+ * audit F12: it landed outside; the first fix put its centre on the edge, so half of it hung off; demo retest 2026-12-19).
+ */
+export function dropPoint(raw: { x: number; y: number }, drawing: { width?: unknown; height?: unknown }): { x: number; y: number } {
+  const w = typeof drawing.width === 'number' && Number.isFinite(drawing.width) ? drawing.width : 1200;
+  const h = typeof drawing.height === 'number' && Number.isFinite(drawing.height) ? drawing.height : 700;
+  const inside = raw.x >= 0 && raw.x <= w && raw.y >= 0 && raw.y <= h;
+  if (inside) return raw;
+  const ix = Math.min(60, w / 4);
+  const iy = Math.min(60, h / 4);
+  return { x: Math.min(w - ix, Math.max(ix, raw.x)), y: Math.min(h - iy, Math.max(iy, raw.y)) };
+}
+
 export function only(item: SelectItem): Selection {
   return item.kind === 'element' ? { elements: [item.id], shapes: [], links: [] }
     : item.kind === 'shape' ? { elements: [], shapes: [item.index], links: [] } : { elements: [], shapes: [], links: [item.index] };

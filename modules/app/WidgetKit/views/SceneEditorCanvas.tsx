@@ -16,7 +16,7 @@ import {
   type Box, type LinkLeg, type PortHit, type Pt,
 } from './scene-edit-geometry';
 import { fill, type SceneEditorMessages } from './scene-editor-messages-canvas';
-import {
+import { dropPoint,
   clientToScene, elementAt, fromMarquee, only, ownSizeFromDrag, panBy, pinch, pixelsPerUnit, sceneToLocal, selectionBox, shapeHandles, sizeFromHandle, toggleItem,
   hasItem, thingAt, viewBoxFor, wheelFactor, zoomAt, DEFAULT_SIZE, type ShapeHandle, type Size, type Tool, type ViewBox, type Viewport,
 } from './scene-editor-state';
@@ -576,7 +576,7 @@ export const SceneEditorCanvas = forwardRef<CanvasHandle, SceneEditorCanvasProps
     if (!isScadaSymbol(symbol)) return;
     // a drop on the grey margin lands inside the drawing, not outside it where nothing is drawn (next-boilerplate editors audit F12)
     const raw = toScene(e);
-    const pt = { x: Math.min(num(settings.width, 1200), Math.max(0, raw.x)), y: Math.min(num(settings.height, 700), Math.max(0, raw.y)) };
+    const pt = dropPoint(raw, settings);
     p.onDropSymbol(symbol, grid && !e.altKey ? snapPoint(pt, { grid: 10, guides: false }) : pt);
   };
 

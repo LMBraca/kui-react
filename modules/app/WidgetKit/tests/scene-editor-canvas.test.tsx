@@ -535,11 +535,11 @@ describe('dropping a symbol from the palette', () => {
     expect(document.body.querySelector('[data-selected="router1"]')).not.toBeNull();
   });
 
-  it('lands a drop on the margin inside the drawing (editors audit F12)', async () => {
+  it('lands a drop on the margin inside the drawing, the whole symbol and not only its centre (editors audit F12, demo retest 2026-12-19)', async () => {
     const { svg, canvas, applied } = mount();
     dragEvent('drop', canvas, svg, { x: 400, y: -60 }, 'home.router');
     const v = elements(await applied())[3] as { x: number; y: number };
-    expect(v.y).toBe(0);
+    expect(v.y).toBe(60);
     expect(v.x).toBe(400);
   });
 

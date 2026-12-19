@@ -235,6 +235,21 @@ describe('the clipboard', () => {
     await waitFor(() => expect(said()).toBe('Cut 1 items'));
   });
 
+  it.each([
+    ['a cut', 'x', { ctrlKey: true }],
+    ['a delete', 'Delete', {}],
+  ])('after %s of the focused symbol the canvas keeps the focus, so the next key still reaches the editor (next-boilerplate demo retest 2026-12-19)', async (_what, k, mods) => {
+    clipboard();
+    const { canvas } = mount();
+    const symbol = document.querySelector('[data-element="pump1"]') as HTMLElement;
+    act(() => { symbol.focus(); });
+    key(canvas, k, mods);
+    await waitFor(() => expect(document.querySelector('[data-element="pump1"]')).toBeNull());
+    const at = document.activeElement as HTMLElement;
+    expect(at === canvas || canvas.contains(at)).toBe(true);
+    expect(at).not.toBe(document.body);
+  });
+
   it('says which keys size a symbol when Alt+arrow has nothing to resize (editors audit F17)', () => {
     const { svg, canvas, said } = mount();
     click(svg, { x: B.pump1.cx, y: B.pump1.cy });
