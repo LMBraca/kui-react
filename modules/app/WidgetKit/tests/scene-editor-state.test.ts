@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { sceneModel } from '../views/scada-scene-logic';
 import { addElement, captureAssembly, type Selection } from '../views/scene-edit-logic';
 import {
-  addToLibrary, baseBox, centerOn, dropPoint, clampViewport, clientToScene, connectFacing, contentBox, elementAt, facingSides, fitViewport, fromMarquee, hasItem, isTextTarget, keyCommand, loadLibrary, loadRecent,
+  addToLibrary, baseBox, centerOn, dropPoint, keepInside, clampViewport, clientToScene, connectFacing, contentBox, elementAt, facingSides, fitViewport, fromMarquee, hasItem, isTextTarget, keyCommand, loadLibrary, loadRecent,
   fitContentViewport, ownSizeFromDrag, overlayData, overlayParams, only, panBy, pinch, pixelsPerUnit, pruneSelection, pushRecent, saveLibrary, saveRecent, selectAll, selectionBox, selectionCount,
   sceneToLocal, shapeHandles, sizeFromHandle, thingAt, thingHits, thingIdsOf, toggleItem, viewBoxFor, wheelFactor, withoutThings, withSessionHidden, zoomAt,
   LIBRARY_CAP, MAX_ZOOM, MIN_ZOOM, RECENT_CAP,
@@ -458,5 +458,15 @@ describe('where a palette drop lands (editors audit F12, demo retest 2026-12-19)
   it('falls back to the default drawing size when the settings carry none', () => {
     expect(dropPoint({ x: 1500, y: -9 }, {})).toEqual({ x: 1140, y: 60 });
     expect(dropPoint({ x: 1500, y: -9 }, { width: 'x', height: Number.NaN })).toEqual({ x: 1140, y: 60 });
+  });
+});
+
+describe('a new symbol is kept wholly inside the drawing (demo retest 2026-12-19)', () => {
+  it('leaves a point well inside alone and brings a point near or past an edge in by the inset', () => {
+    const d = { width: 1200, height: 700 };
+    expect(keepInside({ x: 600, y: 350 }, d)).toEqual({ x: 600, y: 350 });
+    expect(keepInside({ x: 1180, y: 20 }, d)).toEqual({ x: 1140, y: 60 });
+    expect(keepInside({ x: 1500, y: 900 }, d)).toEqual({ x: 1140, y: 640 });
+    expect(keepInside({ x: 60, y: 640 }, d)).toEqual({ x: 60, y: 640 });
   });
 });

@@ -12,6 +12,7 @@ import { mergeMessages, DEFAULT_PALETTE_MESSAGES, type DeepPartial, type Palette
 import { moveInGrid, paletteSections, symbolThumb, type GridKey, type GridPos } from './scene-palette-logic';
 import { SvgTree } from './SvgTree';
 import { CONTROL, SMALL_BUTTON } from './scene-panel-ui';
+import { usePaletteLongPress } from './palette-long-press';
 
 /** The data type the canvas reads from a dragged tile. */
 export const SYMBOL_DRAG_TYPE = 'text/x-scada-symbol';
@@ -100,7 +101,11 @@ export function ScenePalette({ onAdd, onDragStart, recent, locale, addOn = 'clic
     }
   };
 
+  // a finger or a pen: a long press on a tile starts the drag; a quick swipe scrolls (next-boilerplate demo retest 2026-12-19)
+  const longPress = usePaletteLongPress((key, e) => onDragStart?.(key, e));
+
   const onDrag = (e: DragEvent<HTMLDivElement>, key: string) => {
+    longPress.cancel();
     e.dataTransfer.setData(SYMBOL_DRAG_TYPE, key);
     e.dataTransfer.effectAllowed = 'copy';
     onDragStart?.(key, e);
@@ -119,15 +124,19 @@ export function ScenePalette({ onAdd, onDragStart, recent, locale, addOn = 'clic
         draggable
         data-symbol={key}
         onFocus={() => setActive({ section, index })}
-        onClick={addOn === 'click' ? () => onAdd(key) : () => setActive({ section, index })}
+        onClick={addOn === 'click' ? () => { if (!longPress.swallow()) onAdd(key); } : () => setActive({ section, index })}
+        onPointerDown={(e) => longPress.onPointerDown(e, key)}
+        onContextMenu={(e) => { if (longPress.swallow()) e.preventDefault(); }}
+        data-dragging={longPress.armed === key ? 'true' : undefined}
         onDoubleClick={addOn === 'doubleClick' ? () => onAdd(key) : undefined}
         onKeyDown={(e) => onTileKey(e, key, { section, index })}
         onDragStart={(e) => onDrag(e, key)}
         title={`${nameOf(key)} (${key})`}
         className={cn(
-          'flex cursor-pointer select-none flex-col items-center gap-1 rounded-lg border bg-surface-raised p-1.5 text-center',
+          'flex cursor-pointer select-none flex-col items-center gap-1 rounded-lg border bg-surface-raised p-1.5 text-center [-webkit-touch-callout:none]',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
           on ? 'border-primary' : 'border-border hover:border-border-strong',
+          longPress.armed === key && 'ring-2 ring-primary',
         )}
         // Tiles far off screen are not laid out or painted until they scroll near.
         style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 96px' }}

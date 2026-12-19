@@ -26,19 +26,31 @@ export const selectionCount = (s: Selection): number => (s.elements?.length ?? 0
 export const isEmptySelection = (s: Selection): boolean => selectionCount(s) === 0;
 
 /** A selection holding only `item`. */
+const drawingSize = (drawing: { width?: unknown; height?: unknown }) => ({
+  w: typeof drawing.width === 'number' && Number.isFinite(drawing.width) ? drawing.width : 1200,
+  h: typeof drawing.height === 'number' && Number.isFinite(drawing.height) ? drawing.height : 700,
+});
+
 /**
- * Where a palette symbol dropped at `raw` (scene units) is placed: as dropped inside the drawing; a drop on the grey margin is brought in,
- * far enough from the edge that the symbol (placed by its centre, up to ~120 units wide) stays inside the drawing (next-boilerplate editors
- * audit F12: it landed outside; the first fix put its centre on the edge, so half of it hung off; demo retest 2026-12-19).
+ * A point at which a new symbol (placed by its centre, up to ~120 units wide) is wholly inside the drawing: kept off each edge by
+ * 60 units, or a quarter of a small drawing, so it never crosses the middle.
  */
-export function dropPoint(raw: { x: number; y: number }, drawing: { width?: unknown; height?: unknown }): { x: number; y: number } {
-  const w = typeof drawing.width === 'number' && Number.isFinite(drawing.width) ? drawing.width : 1200;
-  const h = typeof drawing.height === 'number' && Number.isFinite(drawing.height) ? drawing.height : 700;
-  const inside = raw.x >= 0 && raw.x <= w && raw.y >= 0 && raw.y <= h;
-  if (inside) return raw;
+export function keepInside(pt: { x: number; y: number }, drawing: { width?: unknown; height?: unknown }): { x: number; y: number } {
+  const { w, h } = drawingSize(drawing);
   const ix = Math.min(60, w / 4);
   const iy = Math.min(60, h / 4);
-  return { x: Math.min(w - ix, Math.max(ix, raw.x)), y: Math.min(h - iy, Math.max(iy, raw.y)) };
+  return { x: Math.min(w - ix, Math.max(ix, pt.x)), y: Math.min(h - iy, Math.max(iy, pt.y)) };
+}
+
+/**
+ * Where a palette symbol dropped at `raw` (scene units) is placed: as dropped inside the drawing; a drop on the grey margin is brought in,
+ * far enough from the edge that the symbol stays inside the drawing (next-boilerplate editors audit F12: it landed outside; the first fix
+ * put its centre on the edge, so half of it hung off; demo retest 2026-12-19).
+ */
+export function dropPoint(raw: { x: number; y: number }, drawing: { width?: unknown; height?: unknown }): { x: number; y: number } {
+  const { w, h } = drawingSize(drawing);
+  const inside = raw.x >= 0 && raw.x <= w && raw.y >= 0 && raw.y <= h;
+  return inside ? raw : keepInside(raw, drawing);
 }
 
 export function only(item: SelectItem): Selection {

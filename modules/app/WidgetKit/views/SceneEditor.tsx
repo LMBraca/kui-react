@@ -23,7 +23,7 @@ import {
 import { elementBoxes, shapeBounds, shapesOf, type Pt } from './scene-edit-geometry';
 import { fill, mergeEditorMessages, type SceneEditorMessages } from './scene-editor-messages-canvas';
 import {
-  addToLibrary, baseBox, browserStorage, dropPoint, centerOn, clientToScene, connectFacing, contentBox, sameData, fitContentViewport, fitViewport, isEmptySelection, isTextTarget, keyCommand, loadLibrary, loadRecent, only, overlayData,
+  addToLibrary, baseBox, browserStorage, dropPoint, keepInside, centerOn, clientToScene, connectFacing, contentBox, sameData, fitContentViewport, fitViewport, isEmptySelection, isTextTarget, keyCommand, loadLibrary, loadRecent, only, overlayData,
   overlayParams, pruneSelection, pushRecent, removeFromLibrary, saveLibrary, saveRecent, selectAll, selectionCount, thingHits, viewBoxFor, withoutThings, withSessionHidden, zoomAt,
   DEFAULT_SIZE, type KeyCommand, type SavedAssembly, type Size, type Tool, type ViewBox, type Viewport,
 } from './scene-editor-state';
@@ -210,7 +210,9 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
       const below = { x: at.x, y: hit.y + hit.h + hit.h / 2 + gap };
       at = snapPoint(right.x + hit.w / 2 <= width ? right : below, { grid: grid ? 10 : false, guides: false });
     }
-    return at;
+    // the free-spot steps measure by the neighbour, not the new symbol, and may run past the edge: the new one stays wholly inside the
+    // drawing (next-boilerplate demo retest 2026-12-19: a symbol tapped in on a phone hung over the drawing's right edge)
+    return snapPoint(keepInside(at, settings), { grid: grid ? 10 : false, guides: false });
   };
 
   const addSymbol = (symbol: string, at?: Pt) => {
@@ -509,7 +511,9 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
     window.addEventListener('dragend', end);
     window.addEventListener('drop', end);
     window.addEventListener('pointerup', up);
-    return () => { window.removeEventListener('dragend', end); window.removeEventListener('drop', end); window.removeEventListener('pointerup', up); };
+    // a finger's drag the browser took over (a scroll, its own drag) ends here: a later tap on the canvas must not drop the symbol
+    window.addEventListener('pointercancel', end);
+    return () => { window.removeEventListener('dragend', end); window.removeEventListener('drop', end); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', end); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paletteDrag, view.x, view.y, view.w, view.h, grid]);
 

@@ -218,6 +218,14 @@ describe('the palette', () => {
     expect(v.x).toBe(400);
   });
 
+  it('a finger drag the browser cancels ends there: a later tap on the canvas drops nothing (demo retest 2026-12-19)', () => {
+    const m = mount();
+    fireEvent.pointerDown(screen.getByTestId('palette-drag'), { pointerId: 5, button: 0 });
+    fireEvent.pointerCancel(window, { pointerId: 5 });
+    fireEvent.pointerUp(window, { pointerId: 6, ...at(m.svg, { x: 600, y: 300 }) });
+    expect(screen.getByTestId('editor-apply')).toBeDisabled();
+  });
+
   it('adds nothing when the pointer drag ends outside the canvas', () => {
     mount();
     fireEvent.pointerDown(screen.getByTestId('palette-drag'), { pointerId: 5, button: 0 });

@@ -1,5 +1,6 @@
-import { describe, it, expect, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { LONG_PRESS_MS, LONG_PRESS_SLOP_PX } from '../views/palette-long-press';
 import { ScenePalette, SYMBOL_DRAG_TYPE } from '../views/ScenePalette';
 import { moveInGrid, paletteSections, RECENT_MAX, symbolThumb } from '../views/scene-palette-logic';
 import { SCADA_SYMBOLS } from '../views/scada-logic';
@@ -196,5 +197,108 @@ describe('ScenePalette', () => {
     expect(within(sec).getByRole('option', { name: 'Every sector' })).toBeInTheDocument();
     expect(within(sec).getByRole('option', { name: 'Telecoms' })).toBeInTheDocument();
     expect(within(sec).getByRole('option', { name: 'Energy' })).toBeInTheDocument();
+  });
+});
+
+describe('a long press drags a tile for a finger or a pen (next-boilerplate demo retest 2026-12-19)', () => {
+  const setup = () => {
+    const onDragStart = vi.fn();
+    const onAdd = vi.fn();
+    const { container } = render(<ScenePalette onAdd={onAdd} onDragStart={onDragStart} />);
+    const tile = container.querySelector<HTMLElement>('[data-symbol="home.tv"]')!;
+    return { onDragStart, onAdd, tile };
+  };
+  const press = (tile: HTMLElement, pointerType: string, at = { clientX: 50, clientY: 50 }) => fireEvent.pointerDown(tile, { pointerId: 3, pointerType, button: 0, ...at });
+  const wait = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
+
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it.each(['touch', 'pen'])('a %s held still for the long-press time starts the drag and marks the tile', (pointerType) => {
+    const { onDragStart, tile } = setup();
+    press(tile, pointerType);
+    wait(LONG_PRESS_MS - 10);
+    expect(onDragStart).not.toHaveBeenCalled();
+    wait(20);
+    expect(onDragStart).toHaveBeenCalledWith('home.tv', expect.anything());
+    expect(tile.getAttribute('data-dragging')).toBe('true');
+  });
+
+  it('a mouse press is left to the native drag', () => {
+    const { onDragStart, tile } = setup();
+    press(tile, 'mouse');
+    wait(LONG_PRESS_MS * 2);
+    expect(onDragStart).not.toHaveBeenCalled();
+  });
+
+  it('a finger that moves before the long-press time is a scroll: no drag', () => {
+    const { onDragStart, tile } = setup();
+    press(tile, 'touch');
+    fireEvent.pointerMove(window, { pointerId: 3, clientX: 50, clientY: 50 + LONG_PRESS_SLOP_PX + 2 });
+    wait(LONG_PRESS_MS * 2);
+    expect(onDragStart).not.toHaveBeenCalled();
+  });
+
+  it('a jitter inside the slop still drags', () => {
+    const { onDragStart, tile } = setup();
+    press(tile, 'touch');
+    fireEvent.pointerMove(window, { pointerId: 3, clientX: 53, clientY: 52 });
+    wait(LONG_PRESS_MS + 10);
+    expect(onDragStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('a quick tap is an add, not a drag', () => {
+    const { onDragStart, onAdd, tile } = setup();
+    press(tile, 'touch');
+    wait(100);
+    fireEvent.pointerUp(window, { pointerId: 3 });
+    fireEvent.click(tile);
+    wait(LONG_PRESS_MS * 2);
+    expect(onDragStart).not.toHaveBeenCalled();
+    expect(onAdd).toHaveBeenCalledWith('home.tv');
+  });
+
+  it('the click and the context menu that follow a long-press drag add nothing', () => {
+    const { onAdd, tile } = setup();
+    press(tile, 'touch');
+    wait(LONG_PRESS_MS + 10);
+    const menu = fireEvent.contextMenu(tile);
+    fireEvent.pointerUp(window, { pointerId: 3 });
+    fireEvent.click(tile);
+    expect(onAdd).not.toHaveBeenCalled();
+    expect(menu).toBe(false);
+    expect(tile.getAttribute('data-dragging')).toBeNull();
+    wait(1000);
+    fireEvent.click(tile);
+    expect(onAdd).toHaveBeenCalledTimes(1);
+  });
+
+  it('a press the browser cancels (it began a scroll) starts nothing', () => {
+    const { onDragStart, tile } = setup();
+    press(tile, 'touch');
+    fireEvent.pointerCancel(window, { pointerId: 3 });
+    wait(LONG_PRESS_MS * 2);
+    expect(onDragStart).not.toHaveBeenCalled();
+  });
+
+  it('the browser\'s own drag taking over ends the press, so the shell is told once', () => {
+    const { onDragStart, tile } = setup();
+    press(tile, 'touch');
+    fireEvent.dragStart(tile, { dataTransfer: { setData: () => {}, effectAllowed: '' } });
+    wait(LONG_PRESS_MS * 2);
+    expect(onDragStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('once armed, the finger\'s moves do not scroll the page', () => {
+    const { tile } = setup();
+    press(tile, 'touch');
+    wait(LONG_PRESS_MS + 10);
+    const ev = new Event('touchmove', { cancelable: true });
+    window.dispatchEvent(ev);
+    expect(ev.defaultPrevented).toBe(true);
+    fireEvent.pointerUp(window, { pointerId: 3 });
+    const later = new Event('touchmove', { cancelable: true });
+    window.dispatchEvent(later);
+    expect(later.defaultPrevented).toBe(false);
   });
 });
