@@ -494,6 +494,17 @@ describe('the toolbar', () => {
     expect(palette.className).toMatch(/\bxl:w-72\b/);
   });
 
+  it('stacked, a panel never shrinks: the body scrolls, so the palette keeps room for its symbols (next-boilerplate demo retest 2026-12-19)', () => {
+    mount();
+    for (const id of ['panel-palette', 'panel-inspector']) {
+      const panel = screen.getByTestId(id);
+      expect(panel.className).toMatch(/(^|\s)shrink-0(\s|$)/);
+      expect(panel.className).toMatch(/\blg:shrink(\s|$)/);
+      expect(panel.className).toMatch(/max-h-\[70vh\]/);
+      expect(panel.className).toMatch(/\blg:max-h-none\b/);
+    }
+  });
+
   it('toggles the grid and the guides and shows the zoom level', () => {
     mount();
     expect(screen.getByTestId('toggle-grid')).toHaveAttribute('aria-pressed', 'true');
