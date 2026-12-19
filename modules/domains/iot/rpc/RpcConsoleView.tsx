@@ -74,7 +74,24 @@ function sentNotice(r: RpcRequest, m: IotMessages): IotNotice {
     return { tone: 'info', message: fill(m.rpc.sentEnded, { status: m.rpc[r.status] ?? r.status }) };
   }
   if (r.status === 'QUEUED' && r.persistent) return { tone: 'info', message: m.rpc.sentQueued };
+  // on its way is not done (next-boilerplate CP-4, 2026-12-19: every command the 2026-12-18 incident withheld showed "Command sent")
+  if (WAITING.has(r.status)) return { tone: 'info', message: m.rpc.sentWaiting };
   return { tone: 'success', message: m.rpc.sent };
+}
+
+const WAITING = new Set(['QUEUED', 'SENT', 'DELIVERED']);
+
+/** The end of a request this console sent and followed (CP-4): done, or what stopped it, said once. Null while it is on its way. */
+export function endNotice(r: RpcRequest, m: IotMessages): IotNotice | null {
+  if (WAITING.has(r.status)) return null;
+  if (r.status === 'SUCCESSFUL') return { tone: 'success', message: fill(m.rpc.endedDone, { method: r.method }) };
+  if (r.status === 'FAILED') {
+    const known = r.errorReason ? (m.rpcError as Record<string, string>)[r.errorReason] : undefined;
+    return { tone: 'error', message: fill(m.rpc.endedFailed, { method: r.method, reason: known ?? rpcErrorText(r, m) ?? m.rpc.FAILED }) };
+  }
+  const status = (m.rpc as Record<string, string>)[r.status] ?? r.status;
+  const known = r.errorReason ? (m.rpcError as Record<string, string>)[r.errorReason] : undefined;
+  return { tone: 'error', message: known ? fill(m.rpc.endedFailed, { method: r.method, reason: known }) : fill(m.rpc.endedNot, { method: r.method, status }) };
 }
 
 export function RpcConsoleView({ deviceId, deviceOnline, deviceName, actions, writeValue, pageSize = 25, now, className }: RpcConsoleViewProps) {
@@ -100,6 +117,8 @@ export function RpcConsoleView({ deviceId, deviceOnline, deviceName, actions, wr
   // the request whose full read (params, answer) arrived: "Send again" waits for it (C12)
   const [fullFor, setFullFor] = useState<string | null>(null);
   const openRef = useRef<string | null>(null);
+  // the requests this console sent that are still on their way: their end is said once, whichever way it arrives (live, snapshot, poll)
+  const watching = useRef(new Set<string>());
   useEffect(() => { openRef.current = openId; }, [openId]);
 
   /** The table's query as the adapter's: a 1-based page, the method search, one sort, the status and source lists. */
@@ -183,6 +202,17 @@ export function RpcConsoleView({ deviceId, deviceOnline, deviceName, actions, wr
     }).catch(() => undefined);
   }, [api]);
 
+  useEffect(() => {
+    if (!watching.current.size) return;
+    for (const r of items) {
+      if (!watching.current.has(r.rpcId)) continue;
+      const end = endNotice(r, m);
+      if (!end) continue;
+      watching.current.delete(r.rpcId);
+      notify(end);
+    }
+  }, [items, m, notify]);
+
   const liveState = useLiveOrPoll({
     key: deviceId ?? '*',
     subscribe: api ? (live) => live.subscribe({
@@ -208,6 +238,7 @@ export function RpcConsoleView({ deviceId, deviceOnline, deviceName, actions, wr
     if (!api || !deviceId) return;
     try {
       const r = await api.send(deviceId, input);
+      if (WAITING.has(r.status) && !r.persistent) watching.current.add(r.rpcId);
       upsert(r, true);
       notify(sentNotice(r, m));
       // the host answered: the modal closes and the history shows the request (a refusal throws below and keeps it open)

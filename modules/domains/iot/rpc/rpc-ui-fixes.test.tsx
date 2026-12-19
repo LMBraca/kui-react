@@ -226,6 +226,28 @@ await user.click(await screen.findByRole('button', { name: 'Send a command' }));
     await waitFor(() => expect(notify).toHaveBeenCalledWith({ tone: 'error', message: 'The device is offline, so the command was not sent.' }));
   });
 
+  it('a send still on its way is waiting, not "sent"; its end is said once when it arrives (next-boilerplate CP-4)', async () => {
+    for (const [end, words, tone] of [['EXPIRED', 'sys.ping did not go through: Expired.', 'error'], ['SUCCESSFUL', 'sys.ping: done.', 'success']] as const) {
+      const user = userEvent.setup();
+      const notify = vi.fn();
+      const { live, adapter } = fakes();
+      (adapter.rpc!.send as ReturnType<typeof vi.fn>).mockResolvedValue(req('new', { status: 'QUEUED', method: 'sys.ping' }));
+      const { unmount } = render(<IotAdapterProvider adapter={adapter} live={live} notify={notify}><RpcConsoleView deviceId="d1" deviceOnline /></IotAdapterProvider>);
+      await user.click(await screen.findByRole('button', { name: 'Send a command' }));
+      await user.selectOptions(await screen.findByLabelText('Command'), 'sys.ping');
+      await user.type(screen.getByLabelText(/Host/), 'h');
+      await user.click(screen.getByRole('button', { name: 'Send' }));
+      await waitFor(() => expect(notify).toHaveBeenCalledWith({ tone: 'info', message: 'Sent; waiting for the device.' }));
+      expect(notify).not.toHaveBeenCalledWith(expect.objectContaining({ message: 'Command sent' }));
+      act(() => { live.emit({ request: req('new', { status: 'SENT', method: 'sys.ping' }) }); });
+      act(() => { live.emit({ request: req('new', { status: end, method: 'sys.ping' }) }); });
+      await waitFor(() => expect(notify).toHaveBeenCalledWith({ tone, message: words }));
+      act(() => { live.emit({ request: req('new', { status: end, method: 'sys.ping' }) }); });
+      expect(notify.mock.calls.filter(([n]) => n.message === words)).toHaveLength(1);
+      unmount();
+    }
+  });
+
   it('reads the history again at once when a send got no answer', async () => {
     const user = userEvent.setup();
     const { live, adapter } = fakes();
