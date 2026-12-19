@@ -95,7 +95,7 @@ describe('plaintext commands (OD-160, gateway 12 §10)', () => {
     const d = blankProfileDraft('x');
     expect(d.plaintextRpcMethods).toEqual([]);
     expect(profileDraftIssues({ ...d, plaintextRpcMethods: ['fan.set', 'sys.info'] }).plaintextRpcMethods).toBeUndefined();
-    for (const bad of ['fan.*', 'sys.factory_reset', 'a b', '']) expect(profileDraftIssues({ ...d, plaintextRpcMethods: [bad] }).plaintextRpcMethods, bad).toBe('invalid_method');
+    for (const bad of ['fan.*', 'sys.factory_reset', 'SYS.Factory_Reset', 'a b', '']) expect(profileDraftIssues({ ...d, plaintextRpcMethods: [bad] }).plaintextRpcMethods, bad).toBe('invalid_method');
     expect(profileDraftIssues({ ...d, plaintextRpcMethods: ['a', 'a'] }).plaintextRpcMethods).toBe('duplicate_method');
     expect(profileDraftIssues({ ...d, plaintextRpcMethods: Array.from({ length: 33 }, (_, i) => `m${i}`) }).plaintextRpcMethods).toBe('too_many_methods');
   });

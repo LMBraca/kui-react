@@ -259,9 +259,9 @@ export const MAX_ALLOWED_NETWORKS = 64;
 /** OD-160 (gateway 12 §10): at most this many methods in `plaintextRpcMethods`, each an exact wire name (the host's pattern). */
 export const MAX_PLAINTEXT_RPC_METHODS = 32;
 export const PLAINTEXT_RPC_METHOD_RE = /^[A-Za-z0-9_.:-]{1,64}$/;
-/** OD-8: never sent at all, so never on the plaintext list. */
+/** OD-8: never sent at all, so never on the plaintext list; in any case, as the host compares it (next-boilerplate CP-27). */
 export const NEVER_IN_CLEAR_METHODS: readonly string[] = ['sys.factory_reset'];
-export const isPlaintextRpcMethod = (m: string): boolean => PLAINTEXT_RPC_METHOD_RE.test(m) && !NEVER_IN_CLEAR_METHODS.includes(m);
+export const isPlaintextRpcMethod = (m: string): boolean => PLAINTEXT_RPC_METHOD_RE.test(m) && !NEVER_IN_CLEAR_METHODS.includes(m.toLowerCase());
 
 /**
  * One fallback telemetry key (01 §1.1; used when the firmware's `profile.json` is unknown, P-4). A host may store more on a key than
