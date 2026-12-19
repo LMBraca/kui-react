@@ -101,8 +101,8 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
   // Ctrl+X, Delete or Ctrl+C there then did nothing (next-boilerplate demo retest, 2026-12-19). The focused symbol is selected again; a
   // selection the author cleared themselves (Escape) is not pruned, so it is left empty.
   useEffect(() => {
-    const before = rawSelection.elements.length + rawSelection.shapes.length + rawSelection.links.length;
-    const after = selection.elements.length + selection.shapes.length + selection.links.length;
+    const before = (rawSelection.elements?.length ?? 0) + (rawSelection.shapes?.length ?? 0) + (rawSelection.links?.length ?? 0);
+    const after = (selection.elements?.length ?? 0) + (selection.shapes?.length ?? 0) + (selection.links?.length ?? 0);
     if (after > 0 || before === after || typeof document === 'undefined') return;
     const id = (document.activeElement as Element | null)?.closest?.('[data-element]')?.getAttribute('data-element');
     if (id) setSelection(only({ kind: 'element', id }));
