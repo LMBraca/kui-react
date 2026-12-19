@@ -960,6 +960,9 @@ export const IOT_MESSAGES = {
   },
   rpcError: {
     device_offline: 'The device is offline, so the command was not sent.',
+    withheld_plaintext: 'The device never took the command: it is connected without TLS and this command is sent over TLS only.',
+    not_taken_online: 'The device was connected but never took the command: it may be sent over TLS only, or the device does not listen for commands.',
+    not_taken_offline: 'The device never took the command: it was not connected until the command expired.',
     queue_full: 'The device has too many commands waiting, so the command was not queued.',
     payload_too_large: 'The command is larger than the device accepts.',
     not_queued: 'The command could not be queued: try again.',
