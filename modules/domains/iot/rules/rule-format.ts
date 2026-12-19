@@ -3,15 +3,21 @@ import { fill } from '../format';
 import type { IotMessages } from '../messages';
 
 /** Words for the Rules card, pure: the status of a rule, a clock time, the "until" of Manual. */
-export type RuleRunState = 'off' | 'attention' | 'manual' | 'paused' | 'waiting' | 'running' | 'idle';
+export type RuleRunState = 'off' | 'attention' | 'manual' | 'paused' | 'waiting' | 'failed' | 'running' | 'idle';
 
-/** What a rule is doing, one word of the chip (the first that applies: off, attention, Manual, a guard's pause, a hold, idle). */
-export function ruleState(r: Pick<RuleItem, 'enabled' | 'status' | 'stoppedByManual' | 'pausedByGuard' | 'waitingUntil'>, now: number): RuleRunState {
+/**
+ * What a rule is doing, one word of the chip (the first that applies: off, attention, Manual, a guard's pause, a hold, a last run that
+ * failed, idle). A last run that failed (a command that did not reach its device, a step that failed) is red on the card itself, not
+ * only in the history: next-boilerplate's command-path audit (CP-5, 2026-12-19) found a rule whose pump commands never went out stay
+ * "Idle" on the card.
+ */
+export function ruleState(r: Pick<RuleItem, 'enabled' | 'status' | 'stoppedByManual' | 'pausedByGuard' | 'waitingUntil' | 'lastRun'>, now: number): RuleRunState {
   if (r.status === 'needs_attention') return 'attention';
   if (!r.enabled) return 'off';
   if (r.stoppedByManual) return 'manual';
   if (r.pausedByGuard) return 'paused';
   if (r.waitingUntil && r.waitingUntil > now) return 'waiting';
+  if (r.lastRun && r.lastRun.ok === false) return 'failed';
   return 'idle';
 }
 

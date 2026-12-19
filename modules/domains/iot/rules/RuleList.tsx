@@ -106,7 +106,7 @@ export function RuleList({
             <RuleStatusChip rule={r} now={now} messages={messages} />
           </div>
           {r.status === 'needs_attention' && r.statusReason ? <p className="mt-1 text-xs text-error-fg">{r.statusReason}</p> : null}
-          <p className="mt-0.5 text-xs text-text-secondary">
+          <p className={cn('mt-0.5 text-xs', r.lastRun && r.lastRun.ok === false ? 'text-error-fg' : 'text-text-secondary')} data-last-run={r.lastRun ? (r.lastRun.ok ? 'ok' : 'failed') : undefined}>
             {r.lastRun ? fill(m.rules.lastRun, { when: when(r.lastRun.at, now, locale), text: r.lastRun.text }) : m.rules.neverRan}
             {r.nextAt && r.nextAt > now ? ` · ${fill(m.rules.nextRun, { when: when(r.nextAt, now, locale) })}` : ''}
           </p>

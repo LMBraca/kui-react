@@ -66,6 +66,13 @@ describe('RuleStatusChip', () => {
     rerender(<RuleStatusChip rule={{ enabled: false, status: 'ok' }} now={NOW} />);
     expect(screen.getByText('Off')).toBeInTheDocument();
   });
+
+  it('a last run that failed is red on the card itself, not "Idle" (next-boilerplate CP-5); one that went through is idle again', () => {
+    const { rerender } = render(<RuleStatusChip rule={{ enabled: true, status: 'ok', lastRun: { at: NOW - 1_000, text: 'did not reach Pump', ok: false } }} now={NOW} />);
+    expect(screen.getByText('Last run failed')).toHaveAttribute('data-state', 'failed');
+    rerender(<RuleStatusChip rule={{ enabled: true, status: 'ok', lastRun: { at: NOW - 1_000, text: 'sent', ok: true } }} now={NOW} />);
+    expect(screen.getByText('Idle')).toBeInTheDocument();
+  });
 });
 
 describe('RuleList', () => {
@@ -81,6 +88,14 @@ describe('RuleList', () => {
     expect(screen.getByText('Needs attention')).toBeInTheDocument();
     expect(screen.getByText('A device was deleted.')).toBeInTheDocument();
     expect(screen.getByText('Has not run yet')).toBeInTheDocument();
+  });
+
+  it('a last run that failed reads in red with its words, and the chip says so (next-boilerplate CP-5)', () => {
+    render(<RuleList rules={[rule({ lastRun: { at: NOW - 60_000, text: 'Step 1 did not go through on Pump', ok: false } })]} now={NOW} canManage canRun {...handlers()} />);
+    const line = screen.getByText(/Step 1 did not go through on Pump/);
+    expect(line).toHaveAttribute('data-last-run', 'failed');
+    expect(line.className).toContain('text-error-fg');
+    expect(screen.getByText('Last run failed')).toBeInTheDocument();
   });
 
   it('the switch asks the host; a viewer without manage cannot use it and has no edit or delete', async () => {

@@ -597,6 +597,7 @@ export const IOT_MESSAGES = {
     statusManual: 'Stopped: Manual',
     statusPaused: 'Paused by a guard',
     statusAttention: 'Needs attention',
+    statusFailed: 'Last run failed',
     statusOff: 'Off',
     lastRun: 'Last run {when}: {text}',
     neverRan: 'Has not run yet',
