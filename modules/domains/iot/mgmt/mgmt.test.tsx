@@ -41,7 +41,7 @@ describe('device management (NB phase 88 MQ1.9)', () => {
 
   it('reads the status when it opens: values, the alarm, the job; reads a job again and cancels it behind a confirmation', async () => {
     render(<DeviceManagementPanel adapter={createDemoMgmtAdapter()} deviceId="d-1" />);
-    expect(await screen.findByText('io.ai1')).toBeTruthy();
+    expect(await screen.findByText('io.ai1_ma')).toBeTruthy();
     expect(screen.getByText('3.2')).toBeTruthy();
     expect(screen.getByText('ai1_open_loop')).toBeTruthy();
     const job = (await screen.findByText('esim.download')).closest('[data-mgmt-job]') as HTMLElement;
