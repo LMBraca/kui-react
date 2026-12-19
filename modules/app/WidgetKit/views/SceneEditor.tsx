@@ -494,7 +494,12 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
     const up = (e: PointerEvent) => {
       const r = canvasHost.current?.querySelector('svg')?.getBoundingClientRect();
       if (r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
-        const pt = clientToScene({ x: e.clientX, y: e.clientY }, { left: r.left, top: r.top, width: r.width, height: r.height }, view);
+        const raw = clientToScene({ x: e.clientX, y: e.clientY }, { left: r.left, top: r.top, width: r.width, height: r.height }, view);
+        // a drop on the grey margin lands inside the drawing, as a mouse drop does (next-boilerplate editors audit F12; a finger or a pen
+        // drop went outside it, where nothing is drawn: demo retest 2026-12-19)
+        const dw = typeof settings.width === 'number' && Number.isFinite(settings.width) ? settings.width : 1200;
+        const dh = typeof settings.height === 'number' && Number.isFinite(settings.height) ? settings.height : 700;
+        const pt = { x: Math.min(dw, Math.max(0, raw.x)), y: Math.min(dh, Math.max(0, raw.y)) };
         addSymbol(paletteDrag.symbol, snapPoint(pt, { grid: grid ? 10 : false, guides: false }));
       }
       end();

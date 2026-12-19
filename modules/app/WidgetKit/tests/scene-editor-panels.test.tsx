@@ -209,6 +209,15 @@ describe('the palette', () => {
     expect(v).toMatchObject({ symbol: 'home.plug.smart', x: 730, y: 420 });
   });
 
+  it('a pointer (touch, pen) drop on the grey margin lands inside the drawing, as a mouse drop does (editors audit F12, demo retest 2026-12-19)', async () => {
+    const m = mount();
+    fireEvent.pointerDown(screen.getByTestId('palette-drag'), { pointerId: 5, button: 0 });
+    fireEvent.pointerUp(window, { pointerId: 5, ...at(m.svg, { x: 400, y: -30 }) });
+    const v = elements(await m.applied())[3] as { x: number; y: number };
+    expect(v.y).toBe(0);
+    expect(v.x).toBe(400);
+  });
+
   it('adds nothing when the pointer drag ends outside the canvas', () => {
     mount();
     fireEvent.pointerDown(screen.getByTestId('palette-drag'), { pointerId: 5, button: 0 });
