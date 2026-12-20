@@ -97,7 +97,9 @@
   --surface-sunken:  #1e293b;
 
   --text-primary:    #f1f5f9;
-  --text-secondary:  #94a3b8;
+  /* #94a3b8 read 4.04:1 on --surface-overlay (a list item's header in a settings drawer); one step lighter reaches 4.5:1 there
+     and stays below --text-primary (next-boilerplate editors sweep 2026-12-20). */
+  --text-secondary:  #9eadc2;
   --text-disabled:   #475569;
 
   --border:          #334155;
