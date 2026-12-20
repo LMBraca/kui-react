@@ -10,6 +10,7 @@ api-doc/
 blog/
 commerce/
 common/
+crm/
 event/
 fintech/
 food/
@@ -19,6 +20,7 @@ jobs/
 landing/
 media/
 nft/
+partner/
 real-estate/
 reviews/
 social/

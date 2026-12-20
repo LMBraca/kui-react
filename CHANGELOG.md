@@ -14,6 +14,14 @@ All notable changes to this project will be documented here. Format follows [Kee
   icon needs 3:1).
 
 ### Added
+- CRM vertical (`modules/domains/crm`, React-only; ported to the WordPress admin by kui-wordpress-saas `kui-crm`):
+  RecordHeader (with the staff "removed by <partner>" badge), ActivityTimeline (kind filter on the ui Timeline),
+  ActivityComposer (note / task / call / e-mail / SMS on a segmented control, saved on its button only), TaskList and
+  PartnerCustomerList (DataTable), DueCalendar (app Calendar), PipelineBoard (KanbanBoard, totals per currency, Alt +
+  arrow moves, the lost reason in the ConfirmDialog), DealCard, LeadCard (first-response SLA), MergeDialog
+  (side-by-side choice, preview, acknowledged confirm), SegmentBuilder (and / or rows and groups), ConsentList
+  (append-only ledger), CaseThread (ChatThread, internal notes, status on Apply) and CrmDashboard (StatCard, BarList,
+  SLA meter). Showcase section "Domain — CRM" and the `/theme/crm` demo. Tests with axe checks per part.
 - Jobs: the application status `HIRED` (between `OFFERED` and `REJECTED`) with its badge, "Hired" in success. KUI WordPress's
   applications use the same stages. kui-ejs and KUInative have no application status component: nothing to mirror.
 

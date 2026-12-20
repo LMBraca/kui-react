@@ -26,7 +26,9 @@ implementations (`docs/adr/0003-react-ejs-parity-contract.md`).
 Not every vertical exists in both: the React-only verticals are listed in
 `AGENTS.md` ("Parity with kui-ejs"). The newest, `partner` (partner programme:
 levels, application tracker, membership, team, admin reviews), is React-only by
-design: its port is the WordPress member area, not kui-ejs.
+design: its port is the WordPress member area, not kui-ejs. So is `crm` (records,
+leads, pipeline, activities, merge, segments, consent, cases, reports): its port is
+the WordPress admin of kui-wordpress-saas `kui-crm`.
 
 ## Theme demos
 

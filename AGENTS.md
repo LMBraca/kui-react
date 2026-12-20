@@ -278,7 +278,7 @@ kui-react and kui-ejs are two implementations of the same design system (see `do
 
 - Shared verticals, kept in parity: `common`, `api-doc`.
 - Shared themes without a domain vertical: `scada` (WidgetKit SCADA console; its diagram editor page is React-only, kui-ejs has Overview and Diagram).
-- React-only by design (18 verticals): `ai`, `analytics`, `blog`, `commerce`, `event`, `fintech`, `food`, `forum`, `iot`, `jobs`, `landing`, `media`, `nft`, `partner`, `real-estate`, `reviews`, `social`, `travel`. (`partner` is ported to WordPress, kui-wordpress-saas `kui-partners`, not to kui-ejs or KUInative.)
+- React-only by design (19 verticals): `ai`, `analytics`, `blog`, `commerce`, `crm`, `event`, `fintech`, `food`, `forum`, `iot`, `jobs`, `landing`, `media`, `nft`, `partner`, `real-estate`, `reviews`, `social`, `travel`. (`partner` and `crm` are ported to WordPress, kui-wordpress-saas `kui-partners` and `kui-crm`, not to kui-ejs or KUInative.)
 - EJS-only by design: `invoice`, `modem`, `ups` — device/admin-panel demos with no React counterpart.
 - App-layer exceptions: kui-ejs deliberately reverted `Gantt` and `FormBuilder` after shipping them ("moved out of scope" commits) — do not re-add without deciding scope first.
 
@@ -292,6 +292,7 @@ Before adding a component to only one repo, check whether it belongs in the othe
 | Blog | `blog/` | `PostCard`, `PostContent`, `CommentForm`, `CategoryBadge` |
 | Commerce | `commerce/` | `ProductCard`, `OrderCard`, `CartItem`, `StockStatusBadge` |
 | Common (cross-domain) | `common/` | `LoginForm`, `UserMenu`, `PaymentMethodSelector`, `AddressForm` |
+| CRM | `crm/` | `RecordHeader`, `ActivityTimeline`, `ActivityComposer`, `PipelineBoard`, `DealCard`, `LeadCard`, `TaskList`, `DueCalendar`, `MergeDialog`, `SegmentBuilder`, `ConsentList`, `CaseThread`, `CrmDashboard`, `PartnerCustomerList` |
 | Event | `event/` | `EventCard`, `TicketCard`, `SeatMapPicker`, `VenueCard` |
 | Fintech | `fintech/` | `WalletCard`, `TransactionRow`, `CryptoPriceCard`, `PortfolioDonutChart` |
 | Food | `food/` | `RestaurantCard`, `MenuItemCard`, `DeliveryStatusBadge` |
@@ -415,6 +416,7 @@ One theme demo per domain vertical. For the live route + status of each, see the
 | Blog | `/theme/blog/` | `modules/domains/blog/` |
 | Commerce | `/theme/commerce/` | `modules/domains/commerce/` |
 | Common (auth/account) | `/theme/common/` | `modules/domains/common/` |
+| CRM admin | `/theme/crm/` | `modules/domains/crm/` |
 | Event tickets | `/theme/event/` | `modules/domains/event/` |
 | Fintech dashboard | `/theme/fintech/` | `modules/domains/fintech/` |
 | Food / restaurant | `/theme/food/` | `modules/domains/food/` |
