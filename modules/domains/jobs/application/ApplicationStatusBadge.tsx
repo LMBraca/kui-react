@@ -8,6 +8,7 @@ const statusMeta: Record<ApplicationStatus, { label: string; variant: 'neutral' 
   SHORTLISTED: { label: 'Shortlisted', variant: 'primary' },
   INTERVIEW:   { label: 'Interview',   variant: 'warning' },
   OFFERED:     { label: 'Offered',     variant: 'success' },
+  HIRED:       { label: 'Hired',       variant: 'success' },
   REJECTED:    { label: 'Rejected',    variant: 'error' },
   WITHDRAWN:   { label: 'Withdrawn',   variant: 'neutral' },
 };

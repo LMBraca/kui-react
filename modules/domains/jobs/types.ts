@@ -50,6 +50,7 @@ export const ApplicationStatusEnum = z.enum([
   'SHORTLISTED',
   'INTERVIEW',
   'OFFERED',
+  'HIRED',
   'REJECTED',
   'WITHDRAWN',
 ])

@@ -4,6 +4,10 @@ All notable changes to this project will be documented here. Format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- Jobs: the application status `HIRED` (between `OFFERED` and `REJECTED`) with its badge, "Hired" in success. KUI WordPress's
+  applications use the same stages. kui-ejs and KUInative have no application status component: nothing to mirror.
+
 ### Changed
 - One icon set everywhere: Font Awesome Free Solid. Text glyphs and emoji that stood in for icons (× ✓ ↑ ↓ ↗ ⇤ ♿ ☰ …) and the
   hand-drawn line icons are Font Awesome now: WidgetKit table toolbar and pager (`table-logic` `ICON_*` are `IconDrawing`s,

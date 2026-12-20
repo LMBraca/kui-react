@@ -14,7 +14,7 @@ Tracks an application's lifecycle from Pending through Offered or Rejected.
 ### All statuses
 
 ```tsx
-{(['PENDING', 'REVIEWING', 'SHORTLISTED', 'INTERVIEW', 'OFFERED', 'REJECTED', 'WITHDRAWN'] as const).map((s) => (
+{(['PENDING', 'REVIEWING', 'SHORTLISTED', 'INTERVIEW', 'OFFERED', 'HIRED', 'REJECTED', 'WITHDRAWN'] as const).map((s) => (
   <ApplicationStatusBadge key={s} status={s} />
 ))}
 ```

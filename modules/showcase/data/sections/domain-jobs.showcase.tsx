@@ -203,12 +203,12 @@ export function buildJobsDomainData(): ShowcaseComponent[] {
           layout: 'stack',
           preview: (
             <div className="flex flex-wrap gap-2">
-              {(['PENDING', 'REVIEWING', 'SHORTLISTED', 'INTERVIEW', 'OFFERED', 'REJECTED', 'WITHDRAWN'] as const).map((s) => (
+              {(['PENDING', 'REVIEWING', 'SHORTLISTED', 'INTERVIEW', 'OFFERED', 'HIRED', 'REJECTED', 'WITHDRAWN'] as const).map((s) => (
                 <ApplicationStatusBadge key={s} status={s} />
               ))}
             </div>
           ),
-          code: `{(['PENDING', 'REVIEWING', 'SHORTLISTED', 'INTERVIEW', 'OFFERED', 'REJECTED', 'WITHDRAWN'] as const).map((s) => (
+          code: `{(['PENDING', 'REVIEWING', 'SHORTLISTED', 'INTERVIEW', 'OFFERED', 'HIRED', 'REJECTED', 'WITHDRAWN'] as const).map((s) => (
   <ApplicationStatusBadge key={s} status={s} />
 ))}`,
         },
