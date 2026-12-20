@@ -13,6 +13,7 @@ export * as ApiDoc from './api-doc';
 export * as Blog from './blog';
 export * as Commerce from './commerce';
 export * as Common from './common';
+export * as Crm from './crm';
 export * as Event from './event';
 export * as Fintech from './fintech';
 export * as Food from './food';
