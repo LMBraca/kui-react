@@ -55,7 +55,8 @@ export function safeImageUrl(url: unknown): string | undefined {
 }
 
 /** The look of the frame's icon buttons (shared by the card's own buttons and a host's header buttons). */
-export const ICON_BUTTON_CLASS = 'inline-flex h-7 w-7 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus disabled:opacity-50 disabled:cursor-not-allowed';
+// shrink-0: a crowded card header squeezed its icons to 14 px wide (next-boilerplate editors sweep 2026-12-19)
+export const ICON_BUTTON_CLASS = 'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus disabled:opacity-50 disabled:cursor-not-allowed';
 
 export interface CardModelInput {
   title?: string;
