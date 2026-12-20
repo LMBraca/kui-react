@@ -741,6 +741,7 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
         tone="danger"
         confirmLabel={m.dirtyDiscard}
         cancelLabel={m.dirtyKeep}
+        closeLabel={m.close}
         onCancel={() => setConfirming(false)}
         onConfirm={() => { setConfirming(false); onClose(); }}
       />

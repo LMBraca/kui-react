@@ -832,6 +832,7 @@ function SymbolForm(props: SymbolBindingPanelProps & { last: { id: string; name:
         tone="warning"
         confirmLabel={m.discardConfirm}
         cancelLabel={m.keepEditing}
+        closeLabel={m.close}
         onCancel={() => setConfirm(null)}
         onConfirm={() => {
           setConfirm(null);
@@ -848,6 +849,7 @@ function SymbolForm(props: SymbolBindingPanelProps & { last: { id: string; name:
         tone="danger"
         confirmLabel={m.clearConfirm}
         cancelLabel={m.cancel}
+        closeLabel={m.close}
         onCancel={() => setConfirm(null)}
         onConfirm={() => void clear()}
       />

@@ -628,6 +628,9 @@ describe('Apply and Close', () => {
     const dialog = screen.getByRole('dialog', { name: 'Discard your changes?' });
     expect(dialog).toHaveAttribute('aria-modal', 'true');
     expect(within(dialog).getByText('The drawing has changes that are not saved.')).toBeInTheDocument();
+    // its x is named with the editor's own word, which the host translates, never the Modal's English default (next-boilerplate editors sweep 2026-12-19)
+    expect(within(dialog).queryByRole('button', { name: 'Close dialog' })).toBeNull();
+    expect(within(dialog).getByRole('button', { name: 'Close' })).toBeInTheDocument();
     expect(onClose).not.toHaveBeenCalled();
     // "Keep editing" stays.
     fireEvent.click(within(dialog).getByRole('button', { name: 'Keep editing' }));

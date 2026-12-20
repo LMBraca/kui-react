@@ -1021,6 +1021,7 @@ function SceneSetupSession(props: SceneSetupDrawerProps) {
         tone="warning"
         confirmLabel={m.kindSwitchConfirm}
         cancelLabel={m.cancel}
+        closeLabel={m.close}
         onCancel={() => setPendingKind(null)}
         onConfirm={() => {
           const next = pendingKind;
@@ -1037,6 +1038,7 @@ function SceneSetupSession(props: SceneSetupDrawerProps) {
         tone="warning"
         confirmLabel={m.discardConfirm}
         cancelLabel={m.discardKeep}
+        closeLabel={m.close}
         onCancel={() => setConfirmingClose(false)}
         onConfirm={() => {
           setConfirmingClose(false);
@@ -1052,6 +1054,7 @@ function SceneSetupSession(props: SceneSetupDrawerProps) {
         tone="danger"
         confirmLabel={m.removeConfirm}
         cancelLabel={m.cancel}
+        closeLabel={m.close}
         onCancel={() => setConfirmingRemove(false)}
         onConfirm={() => {
           setConfirmingRemove(false);
@@ -1067,6 +1070,7 @@ function SceneSetupSession(props: SceneSetupDrawerProps) {
         tone={conflict ? 'warning' : 'default'}
         confirmLabel={m.confirmButton}
         cancelLabel={m.cancel}
+        closeLabel={m.close}
         input={props.askReason ? { kind: 'text', label: m.reasonLabel, placeholder: m.reasonPlaceholder, maxLength: 200 } : undefined}
         acknowledgement={needsAck || pending.length > 0 ? m.acknowledge(unmatchedStaying, pending.length, staleKept.length) : undefined}
         onCancel={() => setConfirming(false)}
