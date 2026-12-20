@@ -129,4 +129,11 @@ describe('UserMenu', () => {
     await user.click(screen.getByRole('menuitem', { name: 'Abmelden' }));
     expect(onSignOut).toHaveBeenCalledTimes(1);
   });
+
+  it('a name cut to 8 rem carries the whole name as its tooltip (next-boilerplate editors sweep 2026-12-19)', () => {
+    const long = { ...USER, userProfile: { name: 'a-very-long-name@an-example-company.example', profilePicture: null } } as SafeUser;
+    render(<UserMenu user={long} />);
+    const shown = screen.getAllByText('a-very-long-name@an-example-company.example').find((e) => e.tagName === 'P')!;
+    expect(shown.getAttribute('title')).toBe('a-very-long-name@an-example-company.example');
+  });
 });
