@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
-import { markerIcon, markerText } from './parts/Marker';
+import { MarkerPart, markerIcon, markerText, nameMarker } from './parts/Marker';
 import { ClusteredMarkers, clusterColor, clusterMarkers } from './parts/Cluster';
 import { Popup, isInternalHref } from './parts/Popup';
 import { VARIANT_HEX, safeMarkerColor, safeMarkerIcon, safeMarkerImage } from './types';
@@ -255,5 +255,23 @@ describe('FocusMarker', () => {
     } finally { window.matchMedia = original; }
     expect(still.setView).toHaveBeenCalledWith([40, 30], 13, { animate: false });
     expect(still.flyTo).not.toHaveBeenCalled();
+  });
+});
+
+describe('a marker\'s name for assistive technology (editors matrix row 653)', () => {
+  it('names the element Leaflet made a button (alt reaches a picture icon only), and keeps an unchanged name', () => {
+    const el = document.createElement('div');
+    nameMarker(el, 'Pump 1');
+    expect(el).toHaveAttribute('aria-label', 'Pump 1');
+    nameMarker(undefined, 'nothing to name');
+  });
+  it('a dot marker names its element when it is added to the map', () => {
+    const el = document.createElement('div');
+    const RLMarker = ({ eventHandlers }: { eventHandlers?: { add?: (e: { target: { getElement: () => HTMLElement } }) => void } }) => {
+      useEffect(() => { eventHandlers?.add?.({ target: { getElement: () => el } }); }, [eventHandlers]);
+      return null;
+    };
+    render(<MarkerPart marker={{ id: 'p1', position: [39, 27], label: 'Pump 1' }} L={{ divIcon: (o: object) => o } as never} RLMarker={RLMarker as never} RLTooltip={(() => null) as never} />);
+    expect(el).toHaveAttribute('aria-label', 'Pump 1');
   });
 });

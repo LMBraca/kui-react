@@ -1,5 +1,5 @@
 'use client';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import type * as LeafletLib from 'leaflet';
 import type * as ReactLeaflet from 'react-leaflet';
 import { Popup } from './Popup';
@@ -70,6 +70,11 @@ export function markerIcon(marker: MapMarker): MarkerIconSpec {
   };
 }
 
+/** Names a marker's element for assistive technology (Leaflet sets `alt` only on a picture icon). */
+export function nameMarker(el: HTMLElement | undefined, name: string): void {
+  if (el && el.getAttribute('aria-label') !== name) el.setAttribute('aria-label', name);
+}
+
 /** A marker's inner text, escaped for its HTML: at most 4 characters, '' when there is none. Pure. */
 export function markerText(value: unknown): string {
   if (typeof value !== 'string' && typeof value !== 'number') return '';
@@ -92,6 +97,9 @@ export function MarkerPart({
   // has no accessible name unless one is set explicitly (axe:
   // aria-command-name). `alt` is react-leaflet's pass-through for it.
   const accessibleName = marker.tooltip?.title ?? marker.label ?? 'Map marker';
+  // a name that changes later (new data, another label) follows on the element the marker already has
+  const ref = useRef<LeafletLib.Marker | null>(null);
+  useEffect(() => { nameMarker(ref.current?.getElement(), accessibleName); }, [accessibleName]);
   const label = (marker.permanentLabel ?? showLabel) && marker.label ? marker.label : undefined;
   // A Leaflet marker holds one tooltip: with a permanent label, the details move to a click popup.
   const click = !!RLPopup && (tooltipTrigger === 'click' || !!label);
@@ -101,11 +109,15 @@ export function MarkerPart({
 
   return (
     <RLMarker
+      ref={ref}
       position={marker.position}
       icon={icon}
       alt={accessibleName}
       draggable={marker.draggable === true}
       eventHandlers={{
+        // Leaflet gives `alt` to a picture icon only; a dot, pin or circle is a div with role="button" and no name (editors matrix
+        // row 653, axe aria-command-name), so the name goes on that element once it is on the map
+        add: (e: { target: { getElement: () => HTMLElement | undefined } }) => nameMarker(e.target.getElement(), accessibleName),
         click: () => onMarkerClick?.(marker.id),
         ...(marker.draggable ? { dragend: (e: { target: { getLatLng: () => { lat: number; lng: number } } }) => { const p = e.target.getLatLng(); onMarkerMove?.(marker.id, [p.lat, p.lng]); } } : {}),
       }}

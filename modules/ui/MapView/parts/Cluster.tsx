@@ -3,7 +3,7 @@ import { useCallback, useSyncExternalStore, type ReactNode } from 'react';
 import type * as LeafletLib from 'leaflet';
 import type { Map as LeafletMap } from 'leaflet';
 import type { LeafletBundle } from '../providers/leaflet';
-import { MarkerPart, markerText } from './Marker';
+import { MarkerPart, markerText, nameMarker } from './Marker';
 import { VARIANT_HEX, safeMarkerColor, type MapMarker, type MapVariant } from '../types';
 
 export type MarkerGroup = { id: string; markers: MapMarker[]; position: [number, number] };
@@ -110,6 +110,7 @@ export function ClusteredMarkers({ bundle, markers, onMarkerClick, onMarkerMove,
           icon={clusterIcon(L, g.markers.length, clusterColor(g.markers), text?.(g.markers))}
           alt={`${g.markers.length} markers, zoom in`}
           eventHandlers={{
+            add: (e: { target: { getElement: () => HTMLElement | undefined } }) => nameMarker(e.target.getElement(), `${g.markers.length} markers, zoom in`),
             click: () => map.fitBounds(L.latLngBounds(g.markers.map((m) => m.position)), { padding: [32, 32] }),
           }}
         />
