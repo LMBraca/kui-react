@@ -142,7 +142,8 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="shrink-0 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+            // at least 24 px square, a finger's size on a touch screen (next-boilerplate editors sweep 2026-12-20: the bare icon was 16 x 24 px)
+            className="inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center pointer-coarse:min-h-9 pointer-coarse:min-w-9 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
           >
             <FontAwesomeIcon icon={faXmark} className="w-4 h-4" aria-hidden="true" />
           </button>

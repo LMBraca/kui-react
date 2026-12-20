@@ -170,4 +170,10 @@ describe('Modal', () => {
     expect(root).toHaveAttribute('aria-hidden', 'true');
     expect(root).toHaveClass('pointer-events-none');
   });
+
+  it('the close button is at least 24 px square, a finger\'s size on a touch screen (next-boilerplate editors sweep 2026-12-20)', () => {
+    render(<Modal open onClose={() => {}} title="Title">Body</Modal>);
+    expect(screen.getByRole('button', { name: 'Close dialog' }).className.split(/\s+/)).toEqual(expect.arrayContaining(['min-h-6', 'min-w-6', 'pointer-coarse:min-h-9', 'pointer-coarse:min-w-9']));
+  });
 });
+
