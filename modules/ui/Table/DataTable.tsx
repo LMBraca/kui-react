@@ -878,6 +878,7 @@ function TableFrame<T extends Record<string, unknown>>({
       searchValue={model.search}
       searchPlaceholder={searchPlaceholder ?? msgs.searchPlaceholder}
       searchLabel={msgs.search ?? 'Search'}
+      searchClearLabel={msgs.searchClear ?? 'Clear search'}
       onSearchChange={model.setSearch}
       searchDebounceMs={model.searchDebounceMs}
       pageSize={model.paginated ? model.pageSize : undefined}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { DataTable } from './DataTable';
 import type { Column } from './types';
 
@@ -18,4 +18,16 @@ describe('DataTable search box', () => {
     render(<DataTable mode="static" rows={ROWS} columns={COLUMNS} messages={{ search: 'Ara' }} />);
     expect(screen.getByRole('searchbox', { name: 'Ara' })).toHaveAttribute('placeholder', 'Search…');
   });
+
+  it('names the search\'s clear button from the messages, "Clear search" by default, at least 24 px (next-boilerplate editors sweep 2026-12-19)', () => {
+    const { unmount } = render(<DataTable mode="static" rows={ROWS} columns={COLUMNS} />);
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'ac' } });
+    const clear = screen.getByRole('button', { name: 'Clear search' });
+    expect(clear.className.split(/\s+/)).toEqual(expect.arrayContaining(['min-h-6', 'min-w-6']));
+    unmount();
+    render(<DataTable mode="static" rows={ROWS} columns={COLUMNS} messages={{ searchClear: 'Aramayı temizle' }} />);
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'ac' } });
+    expect(screen.getByRole('button', { name: 'Aramayı temizle' })).toBeTruthy();
+  });
 });
+

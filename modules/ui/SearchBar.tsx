@@ -75,7 +75,7 @@ export function SearchBar({
           type="button"
           onClick={handleClear}
           aria-label={clearLabel}
-          className="absolute right-2 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+          className="absolute right-1 inline-flex min-h-6 min-w-6 items-center justify-center text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
         >
           <FontAwesomeIcon icon={faXmark} className="w-3 h-3" />
         </button>

@@ -278,6 +278,8 @@ export type DataTableMessages = {
   searchPlaceholder: string;
   /** Accessible name of the toolbar search input (the placeholder is a hint, not a name). */
   search?: string;
+  /** Accessible name of the search's clear button (next-boilerplate editors sweep 2026-12-19: it was always the English "Clear search"). */
+  searchClear?: string;
   rowsPerPage: string;
   filter: string;
   clearFilter: string;
@@ -371,6 +373,7 @@ export const DEFAULT_MESSAGES: DataTableMessages = {
   error: 'Something went wrong.',
   searchPlaceholder: 'Search…',
   search: 'Search',
+  searchClear: 'Clear search',
   rowsPerPage: 'Rows per page:',
   filter: 'Filter',
   clearFilter: 'Clear',
