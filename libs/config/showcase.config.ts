@@ -171,4 +171,5 @@ export const THEME_TITLES: Record<string, string> = {
   promozone:     'Personalise Theme',
   scada:         'SCADA Theme',
   partner:       'Partner Theme',
+  crm:           'CRM Theme',
 };

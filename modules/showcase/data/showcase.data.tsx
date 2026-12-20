@@ -13,6 +13,7 @@ import { buildLandingDomainData } from './sections/domain-landing.showcase';
 import { buildLandingPromoData } from './sections/domain-landing-promo.showcase';
 import { buildJobsDomainData } from './sections/domain-jobs.showcase';
 import { buildPartnerDomainData } from './sections/domain-partner.showcase';
+import { buildCrmDomainData } from './sections/domain-crm.showcase';
 import { buildAnalyticsDomainData } from './sections/domain-analytics.showcase';
 import { buildFintechDomainData } from './sections/domain-fintech.showcase';
 import { buildCommerceDomainData } from './sections/domain-commerce.showcase';
@@ -88,6 +89,7 @@ export function buildShowcaseData() {
     ...buildLandingPromoData(),
     ...buildJobsDomainData(),
     ...buildPartnerDomainData(),
+    ...buildCrmDomainData(),
     ...buildAnalyticsDomainData(),
     ...buildFintechDomainData(),
     ...buildCommerceDomainData(),
