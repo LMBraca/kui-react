@@ -141,6 +141,22 @@ describe('the menus', () => {
     expect(p.onUnlockAll).toHaveBeenCalled();
     expect(p.onShowAll).toHaveBeenCalled();
   });
+  it('layers: each row moves its item a step forward or back in the draw order; the ends are disabled (matrix row 280)', () => {
+    const layers = [{ id: 'pump1', label: 'Pump 1', locked: false, hidden: false }, { id: 'tank1', label: 'Tank 1', locked: false, hidden: false }];
+    const onOrderLayer = vi.fn();
+    mount({ layers, onOrderLayer });
+    const menu = openMenu('menu-layers');
+    expect(menu.getByRole('button', { name: `${m.backward} Pump 1` })).toBeDisabled();
+    expect(menu.getByRole('button', { name: `${m.forward} Tank 1` })).toBeDisabled();
+    fireEvent.click(menu.getByRole('button', { name: `${m.forward} Pump 1` }));
+    expect(onOrderLayer).toHaveBeenCalledWith('pump1', 'forward');
+    fireEvent.click(menu.getByRole('button', { name: `${m.backward} Tank 1` }));
+    expect(onOrderLayer).toHaveBeenLastCalledWith('tank1', 'backward');
+  });
+  it('layers offer no order buttons when the host gives no handler', () => {
+    mount({ layers: [{ id: 'a', label: 'A', locked: false, hidden: false }] });
+    expect(openMenu('menu-layers').queryByRole('button', { name: `${m.forward} A` })).toBeNull();
+  });
   it('unlock all and show all are disabled when nothing is locked or hidden', () => {
     mount({ layers: [{ id: 'a', label: 'A', locked: false, hidden: false }] });
     const menu = openMenu('menu-layers');

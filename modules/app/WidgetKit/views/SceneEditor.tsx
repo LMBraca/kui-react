@@ -334,6 +334,7 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
     if (!refusal(r)) say(fill(m.distributedMsg, { count: selectionCount(sel) }));
   };
   const doOrder = (mode: ReorderMode) => { refusal(apply((s) => reorder(s, selection, mode))); };
+  const orderLayer = (id: string, mode: 'forward' | 'backward') => { refusal(apply((s) => reorder(s, { elements: [id] }, mode))); };
 
   // ─── Clipboard and the library ───────────────────────────────────────────
   const copySelection = (): boolean => {
@@ -643,7 +644,7 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
         onDuplicate={doDuplicate} onDelete={doDelete} onCopy={copySelection} onPaste={() => { void pasteFromClipboard(); }} onConnectSelected={doConnectSelected}
         onAlign={doAlign} onDistribute={doDistribute} onOrder={doOrder}
         library={library} onSaveAssembly={saveAssembly} onInsertAssembly={insertSaved} onRemoveAssembly={removeSaved}
-        layers={layers} onToggleLock={toggleLock} onToggleHide={toggleHide}
+        layers={layers} onToggleLock={toggleLock} onToggleHide={toggleHide} onOrderLayer={orderLayer}
         onUnlockAll={() => { say(fill(m.unlocked, { count: locked.size })); setLocked(NO_SET); }} onShowAll={() => { say(fill(m.shown, { count: hidden.size })); setHidden(NO_SET); }}
         problems={problemList.length} onProblems={() => { setTab('problems'); setOpen((o) => ({ ...o, inspector: true })); }}
       />

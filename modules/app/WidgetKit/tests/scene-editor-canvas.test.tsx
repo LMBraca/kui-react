@@ -596,3 +596,27 @@ describe('a connection that ends on a thing from data', () => {
     expect(l.some((x) => x.to === 'cow7.l')).toBe(false);
   });
 });
+
+describe('an empty drawing (matrix row 684)', () => {
+  it('says how to start in the middle of the canvas, and the hint goes once something is on it', () => {
+    const { svg } = mount({}, { ...smallScene(), elements: [], links: [], shapes: [] } as SceneSettings);
+    const hint = svg.querySelector('[data-empty-hint]');
+    expect(hint?.textContent).toMatch(/An empty drawing/);
+    cleanup();
+    const full = mount();
+    expect(full.svg.querySelector('[data-empty-hint]')).toBeNull();
+  });
+});
+
+describe('layers reorder (matrix row 280)', () => {
+  it('a layer row moves its symbol a step in the draw order, one undo step', async () => {
+    const { applied } = mount();
+    const ids = (smallScene().elements as Array<{ id: string }>).map((e) => e.id);
+    fireEvent.click(screen.getByTestId('menu-layers'));
+    const label = screen.getAllByRole('button').find((b) => (b.getAttribute('aria-label') ?? '').startsWith('Bring forward'))!;
+    fireEvent.click(label);
+    const after = ((await applied()).elements as Array<{ id: string }>).map((e) => e.id);
+    expect(after).not.toEqual(ids);
+    expect([...after].sort()).toEqual([...ids].sort());
+  });
+});

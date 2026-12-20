@@ -38,6 +38,8 @@ export interface SceneEditorToolbarProps {
   onSaveAssembly: (name: string) => void; onInsertAssembly: (item: SavedAssembly) => void; onRemoveAssembly: (name: string) => void;
   layers: readonly LayerItem[];
   onToggleLock: (id: string) => void; onToggleHide: (id: string) => void; onUnlockAll: () => void; onShowAll: () => void;
+  /** One layer a step up or down in the draw order, from its row (editors matrix row 280: order was only in the context menu). */
+  onOrderLayer?: (id: string, mode: 'forward' | 'backward') => void;
   problems: number; onProblems: () => void;
 }
 
@@ -253,6 +255,21 @@ export function SceneEditorToolbar(p: SceneEditorToolbarProps) {
               {layers.map((l) => (
                 <li key={l.id} className="flex items-center gap-1 text-sm text-text-primary">
                   <span className={cn('flex-1 truncate px-2', l.hidden && 'text-text-disabled line-through')} title={l.label}>{l.label}</span>
+                  {p.onOrderLayer && (() => {
+                    // the list runs in draw order: the first is at the back, the last in front
+                    const at = p.layers.findIndex((x) => x.id === l.id);
+                    const step = 'rounded p-1.5 text-text-secondary hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus disabled:opacity-30';
+                    return (
+                      <>
+                        <button type="button" aria-label={`${m.forward} ${l.label}`} title={m.forward} disabled={at === p.layers.length - 1} onClick={() => p.onOrderLayer!(l.id, 'forward')} className={step}>
+                          <FontAwesomeIcon icon={faArrowUp} aria-hidden="true" />
+                        </button>
+                        <button type="button" aria-label={`${m.backward} ${l.label}`} title={m.backward} disabled={at === 0} onClick={() => p.onOrderLayer!(l.id, 'backward')} className={step}>
+                          <FontAwesomeIcon icon={faArrowDown} aria-hidden="true" />
+                        </button>
+                      </>
+                    );
+                  })()}
                   <button type="button" aria-pressed={l.locked} aria-label={`${l.locked ? m.unlock : m.lock} ${l.label}`} onClick={() => p.onToggleLock(l.id)} className="rounded p-1.5 hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
                     <FontAwesomeIcon icon={l.locked ? faLock : faLockOpen} aria-hidden="true" className={l.locked ? 'text-primary' : 'text-text-secondary'} />
                   </button>

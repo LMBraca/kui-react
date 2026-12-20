@@ -19,6 +19,8 @@ export interface SceneEditorMessages {
   toFront: string; toBack: string; forward: string; backward: string;
   duplicate: string; delete: string; copy: string; paste: string; connectSelected: string;
   saveAssembly: string; insertAssembly: string; assemblyName: string; assemblyDefault: string; libraryEmpty: string; libraryRemove: string;
+  /** Said in the middle of an empty drawing: how to start (editors matrix row 684: the hint was only at the palette's foot). */
+  emptyCanvas: string;
   linkKind: string; layers: string; layersFilter: string; lock: string; unlock: string; hide: string; show: string; unlockAll: string; showAll: string;
   /** The connection kinds by name in the toolbar's choice, never the stored word `pipe` / `sld` (next-boilerplate e2e round 5, V1-X2). */
   linkPipe: string; linkHose: string; linkCable: string; linkWire: string; linkStrip: string; linkLine: string; linkSld: string;
@@ -63,6 +65,7 @@ export const SCENE_EDITOR_MESSAGES: SceneEditorMessages = {
   duplicate: 'Duplicate', delete: 'Delete', copy: 'Copy', paste: 'Paste', connectSelected: 'Connect the two selected symbols',
   saveAssembly: 'Save the selection as a reusable piece', insertAssembly: 'Insert a saved piece', assemblyName: 'Name of the piece',
   assemblyDefault: 'Piece {n}', libraryEmpty: 'No pieces saved in this browser yet.', libraryRemove: 'Remove {name} from the library',
+  emptyCanvas: 'An empty drawing: drag a symbol here from the palette, or press one to add it.',
   linkKind: 'Connection kind', layers: 'Layers', layersFilter: 'Find an item', lock: 'Lock', unlock: 'Unlock', hide: 'Hide', show: 'Show',
   unlockAll: 'Unlock all', showAll: 'Show all',
   linkPipe: 'Pipe', linkHose: 'Hose', linkCable: 'Cable', linkWire: 'Signal wire', linkStrip: 'Strip', linkLine: 'Thin line', linkSld: 'Single-line',

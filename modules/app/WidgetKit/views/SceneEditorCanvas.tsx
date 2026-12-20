@@ -646,6 +646,10 @@ export const SceneEditorCanvas = forwardRef<CanvasHandle, SceneEditorCanvasProps
         {showGrid && <rect x={0} y={0} width={num(settings.width, 1200)} height={num(settings.height, 700)} fill={`url(#${gridId}-grid)`} opacity={0.7} pointerEvents="none" />}
 
         <g pointerEvents="none" data-layer="scene"><SvgTree nodes={model.nodes} /></g>
+        {hits.length === 0 && shapes.length === 0 && legs.length === 0 && !(p.things && p.things.length > 0) && (
+          <text data-empty-hint="" x={num(settings.width, 1200) / 2} y={num(settings.height, 700) / 2} textAnchor="middle" dominantBaseline="middle" pointerEvents="none"
+            fontSize={14 * unit} className="fill-text-secondary">{m.emptyCanvas}</text>
+        )}
 
         <g pointerEvents="none" data-layer="ghosts">
           {ghosts.map((h) => (
