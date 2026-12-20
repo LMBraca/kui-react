@@ -24,7 +24,7 @@ import { elementBoxes, shapeBounds, shapesOf, type Pt } from './scene-edit-geome
 import { fill, mergeEditorMessages, type SceneEditorMessages } from './scene-editor-messages-canvas';
 import {
   addToLibrary, baseBox, browserStorage, dropPoint, keepInside, centerOn, clientToScene, connectFacing, contentBox, sameData, fitContentViewport, fitViewport, isEmptySelection, isTextTarget, keyCommand, loadLibrary, loadRecent, only, overlayData,
-  overlayParams, pruneSelection, pushRecent, removeFromLibrary, saveLibrary, saveRecent, selectAll, selectionCount, thingHits, viewBoxFor, withoutThings, withSessionHidden, zoomAt,
+  overlayParams, pruneSelection, pushRecent, removeFromLibrary, saveLibrary, saveRecent, selectAll, selectionCount, thingHits, viewBoxFor, whatIfAnimates, withoutThings, withSessionHidden, zoomAt,
   DEFAULT_SIZE, type KeyCommand, type SavedAssembly, type Size, type Tool, type ViewBox, type Viewport,
 } from './scene-editor-state';
 import type { EditorCtx, InspectedThing, SceneEditorProps, WhatIfState } from './scene-editor-types';
@@ -147,7 +147,9 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
   const effData = useMemo(() => overlayData(props.data, whatIf, idColumn), [props.data, whatIf, idColumn]);
   const hostParams = useMemo(() => props.params ?? {}, [props.params]);
   const effParams = useMemo(() => overlayParams(hostParams, whatIf), [hostParams, whatIf]);
-  const opts = useMemo(() => ({ animate: false, format, params: effParams }), [format, effParams]);
+  // still while editing; the What-if tab's values play the motion (S28)
+  const animate = whatIfAnimates(whatIf);
+  const opts = useMemo(() => ({ animate, format, params: effParams }), [animate, format, effParams]);
   const model = useMemo(() => sceneModel(settings, effData, opts), [settings, effData, opts]);
   const hasRules = Array.isArray(settings.rules) && settings.rules.length > 0;
   // Things from data are a locked layer: drawn (dimmed by the canvas) but never selected, moved, joined or aligned, so
@@ -706,7 +708,7 @@ export function SceneEditor(props: SceneEditorProps): ReactNode {
             {(activeTab === 'properties' || activeTab === 'rules') && <SceneInspector ctx={ctx} tab={activeTab} showTabs={false} messages={props.panelMessages?.inspector} rulesMessages={props.panelMessages?.rules} />}
             {activeTab === 'actions' && (selectedElements.length === 1 && selectionCount(selection) === 1 ? host.renderActions?.(selectedElements[0]) : <p className="text-sm text-text-secondary">{m.actionsHint}</p>)}
             {activeTab === 'problems' && <SceneProblems ctx={ctx} onSelect={focusProblem} onOpenRule={() => setTab('rules')} messages={props.panelMessages?.problems} />}
-            {activeTab === 'whatif' && <SceneWhatIf ctx={ctx} value={whatIf} onChange={setWhatIf} messages={props.panelMessages?.whatIf} />}
+            {activeTab === 'whatif' && <SceneWhatIf ctx={ctx} value={whatIf} onChange={setWhatIf} messages={props.panelMessages?.whatIf} ruleWords={props.panelMessages?.rules?.words} />}
           </div>
         </Panel>
       </div>

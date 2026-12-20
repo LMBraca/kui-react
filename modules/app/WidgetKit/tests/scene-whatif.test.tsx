@@ -147,3 +147,17 @@ describe('SceneWhatIf', () => {
     expect(control('Value')).toBeDisabled();
   });
 });
+
+describe('SceneWhatIf rule words (S3, matrix row 392)', () => {
+  it('writes the matching rules in the words it is given, any part of them; the rest stays English', () => {
+    const always: Rec[] = [{ target: '*', op: '', state: '' }];
+    render(
+      <Harness initial={{ ...smallScene(), rules: always } as SceneSettings} data={{ points }}>
+        {(ctx) => <SceneWhatIf ctx={ctx} value={emptyWhatIf()} onChange={() => undefined} ruleWords={{ always: 'Her zaman', nothing: 'hiçbir şeyi değiştirme' }} />}
+      </Harness>,
+    );
+    const text = document.querySelector('[data-part="matching"] [data-rule]')!.textContent!;
+    expect(text).toContain('Her zaman');
+    expect(text).toContain('hiçbir şeyi değiştirme');
+  });
+});

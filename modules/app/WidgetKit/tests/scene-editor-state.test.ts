@@ -4,7 +4,7 @@ import { addElement, captureAssembly, type Selection } from '../views/scene-edit
 import {
   addToLibrary, baseBox, centerOn, dropPoint, keepInside, clampViewport, clientToScene, connectFacing, contentBox, elementAt, facingSides, fitViewport, fromMarquee, hasItem, isTextTarget, keyCommand, loadLibrary, loadRecent,
   fitContentViewport, ownSizeFromDrag, overlayData, overlayParams, only, panBy, pinch, pixelsPerUnit, pruneSelection, pushRecent, saveLibrary, saveRecent, selectAll, selectionBox, selectionCount,
-  sceneToLocal, shapeHandles, sizeFromHandle, thingAt, thingHits, thingIdsOf, toggleItem, viewBoxFor, wheelFactor, withoutThings, withSessionHidden, zoomAt,
+  sceneToLocal, shapeHandles, sizeFromHandle, thingAt, thingHits, thingIdsOf, toggleItem, viewBoxFor, whatIfAnimates, wheelFactor, withoutThings, withSessionHidden, zoomAt,
   LIBRARY_CAP, MAX_ZOOM, MIN_ZOOM, RECENT_CAP,
 } from '../views/scene-editor-state';
 import { smallScene } from './scene-edit-fixture';
@@ -468,5 +468,15 @@ describe('a new symbol is kept wholly inside the drawing (demo retest 2026-12-19
     expect(keepInside({ x: 1180, y: 20 }, d)).toEqual({ x: 1140, y: 60 });
     expect(keepInside({ x: 1500, y: 900 }, d)).toEqual({ x: 1140, y: 640 });
     expect(keepInside({ x: 60, y: 640 }, d)).toEqual({ x: 60, y: 640 });
+  });
+});
+
+describe('whatIfAnimates (editors audit S28)', () => {
+  it('is still while editing and plays the motion once the What-if tab lays a value over the drawing', () => {
+    expect(whatIfAnimates({ rows: {}, params: {} })).toBe(false);
+    expect(whatIfAnimates({ rows: { pump: {} }, params: {} })).toBe(false);
+    expect(whatIfAnimates({ rows: { pump: { running: true } }, params: {} })).toBe(true);
+    expect(whatIfAnimates({ rows: {}, params: { mode: 'auto' } })).toBe(true);
+    expect(whatIfAnimates({ rows: {}, params: {}, things: [{ id: 't1' }] })).toBe(true);
   });
 });

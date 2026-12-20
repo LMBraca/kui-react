@@ -30,8 +30,8 @@ export interface SceneWhatIfProps {
   onChange: (next: WhatIfState) => void;
   /** Any part of the panel's texts, in the host's language. */
   messages?: DeepPartial<WhatIfMessages>;
-  /** The words the matching rules are written in (the Rules tab's `words`). */
-  ruleWords?: RuleWords;
+  /** The words the matching rules are written in (the Rules tab's `words`, any part of them; the rest stays English). */
+  ruleWords?: DeepPartial<RuleWords>;
   className?: string;
 }
 
@@ -65,8 +65,10 @@ function DraftNumber({ value, onCommit, onBlur, ...rest }: { value: number | und
   );
 }
 
-export function SceneWhatIf({ ctx, value, onChange, messages, ruleWords = DEFAULT_RULE_WORDS, className }: SceneWhatIfProps) {
+export function SceneWhatIf({ ctx, value, onChange, messages, ruleWords: givenWords, className }: SceneWhatIfProps) {
   const m = useMemo(() => mergeMessages<WhatIfMessages>(DEFAULT_WHATIF_MESSAGES, messages), [messages]);
+  // the editor hands the Rules tab's words here too: without them a matching rule read in English on a Turkish page (S3, matrix row 392)
+  const ruleWords = useMemo(() => mergeMessages<RuleWords>(DEFAULT_RULE_WORDS, givenWords), [givenWords]);
   const base = useId();
   const [choice, setChoice] = useState<string | null>(null);
   const s = ctx.settings;

@@ -32,6 +32,15 @@ const drawingSize = (drawing: { width?: unknown; height?: unknown }) => ({
 });
 
 /**
+ * Does the editor play the drawing's motion? Only while the What-if tab lays values over it (a reading, a parameter, a
+ * sample thing): editing stays still, and a person asking "what if it ran" sees the running parts move, blink and pulse
+ * as the board will (editors audit S28; the switches "Animate running parts" and "Calm look" showed nothing before).
+ */
+export function whatIfAnimates(w: WhatIfState): boolean {
+  return Object.values(w.rows).some((cols) => Object.keys(cols).length > 0) || Object.keys(w.params).length > 0 || (w.things?.length ?? 0) > 0;
+}
+
+/**
  * A point at which a new symbol (placed by its centre, up to ~120 units wide) is wholly inside the drawing: kept off each edge by
  * 60 units, or a quarter of a small drawing, so it never crosses the middle.
  */
