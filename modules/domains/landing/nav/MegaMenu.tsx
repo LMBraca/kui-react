@@ -245,12 +245,12 @@ function FeaturedCard({ eyebrow, title, description, primaryCta, secondaryCta, c
     <div className={cn('bg-primary p-5 flex flex-col gap-3 h-full', className)}>
       <div className="flex-1">
         {eyebrow && (
-          <span className="inline-block text-[10px] font-semibold uppercase tracking-widest text-primary-fg/60 mb-1">
+          <span className="inline-block text-[10px] font-semibold uppercase tracking-widest text-primary-fg/90 mb-1">
             {eyebrow}
           </span>
         )}
         <p className="text-sm font-bold text-primary-fg leading-snug">{title}</p>
-        <p className="mt-1.5 text-xs text-primary-fg/80 leading-relaxed">{description}</p>
+        <p className="mt-1.5 text-xs text-primary-fg/90 leading-relaxed">{description}</p>
       </div>
 
       {(primaryCta || secondaryCta) && (

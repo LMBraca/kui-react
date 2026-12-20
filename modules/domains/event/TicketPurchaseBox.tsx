@@ -30,7 +30,7 @@ export function TicketPurchaseBox({
   return (
     <div className={cn('rounded-2xl border border-border bg-surface-raised overflow-hidden shadow-sm', className)}>
       <div className="bg-primary px-5 py-4">
-        <p className="text-primary-fg/80 text-xs font-medium">Bilet fiyatları</p>
+        <p className="text-primary-fg/90 text-xs font-medium">Bilet fiyatları</p>
         <p className="text-primary-fg font-black text-2xl mt-0.5">{priceLabel}</p>
       </div>
 

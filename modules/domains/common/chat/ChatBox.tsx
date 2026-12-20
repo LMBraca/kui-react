@@ -150,7 +150,7 @@ export function ChatBox({
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold leading-tight truncate">{title}</p>
               {!minimised && (
-                <p className="text-xs text-primary-fg/70 truncate">{subtitle}</p>
+                <p className="text-xs text-primary-fg/90 truncate">{subtitle}</p>
               )}
             </div>
             <button

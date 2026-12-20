@@ -4,6 +4,15 @@ All notable changes to this project will be documented here. Format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- HeroSection: the hero picture is fetched with high priority, eagerly and decoded off the main thread (`fetchPriority`,
+  `loading="eager"`): it is the first screen's largest element (LCP). Same fix as KUI WordPress's page-header image. Test.
+- Secondary text on a primary surface is 90% of `primary-fg` (was 50–80%): MegaMenu.FeaturedCard eyebrow and
+  description, ChatBox subtitle, TicketPurchaseBox label, WalletCard (primary card) labels. At 80% a brand whose dark
+  theme has a light primary and dark text measured 4.4:1, under the 4.5:1 AA needs (Lighthouse on hermetry.com).
+  kui-ejs ChatBox gets the same; KUInative has none of these components. AnnouncementBar's close icon keeps 70% (an
+  icon needs 3:1).
+
 ### Added
 - Jobs: the application status `HIRED` (between `OFFERED` and `REJECTED`) with its badge, "Hired" in success. KUI WordPress's
   applications use the same stages. kui-ejs and KUInative have no application status component: nothing to mirror.

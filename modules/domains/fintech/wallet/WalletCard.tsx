@@ -82,10 +82,10 @@ export function WalletCard({ wallet, className }: WalletCardProps) {
             />
           </div>
           <div>
-            <p className={cn('text-xs font-medium', isPrimary ? 'text-primary-fg/70' : 'text-text-secondary')}>
+            <p className={cn('text-xs font-medium', isPrimary ? 'text-primary-fg/90' : 'text-text-secondary')}>
               {WALLET_TYPE_LABELS[wallet.type] ?? wallet.type} Wallet
             </p>
-            <p className={cn('text-xs font-mono', isPrimary ? 'text-primary-fg/50' : 'text-text-disabled')}>
+            <p className={cn('text-xs font-mono', isPrimary ? 'text-primary-fg/90' : 'text-text-disabled')}>
               {maskWalletId(wallet.walletId)}
             </p>
           </div>
@@ -98,14 +98,14 @@ export function WalletCard({ wallet, className }: WalletCardProps) {
 
       {/* Balance */}
       <div className="relative">
-        <p className={cn('text-xs font-medium mb-0.5', isPrimary ? 'text-primary-fg/70' : 'text-text-secondary')}>
+        <p className={cn('text-xs font-medium mb-0.5', isPrimary ? 'text-primary-fg/90' : 'text-text-secondary')}>
           Available Balance
         </p>
         <p className={cn('text-3xl font-bold tracking-tight', isPrimary ? 'text-primary-fg' : 'text-text-primary')}>
           {formatAmount(wallet.availableBalance, wallet.currency)}
         </p>
         {wallet.lockedBalance > 0 && (
-          <p className={cn('text-xs mt-1', isPrimary ? 'text-primary-fg/60' : 'text-text-secondary')}>
+          <p className={cn('text-xs mt-1', isPrimary ? 'text-primary-fg/90' : 'text-text-secondary')}>
             {symbol}{wallet.lockedBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })} locked
           </p>
         )}
@@ -118,7 +118,7 @@ export function WalletCard({ wallet, className }: WalletCardProps) {
           isPrimary ? 'border-primary-fg/20' : 'border-border'
         )}
       >
-        <span className={cn('text-xs', isPrimary ? 'text-primary-fg/70' : 'text-text-secondary')}>
+        <span className={cn('text-xs', isPrimary ? 'text-primary-fg/90' : 'text-text-secondary')}>
           Total Balance
         </span>
         <span className={cn('text-sm font-semibold', isPrimary ? 'text-primary-fg' : 'text-text-primary')}>

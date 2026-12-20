@@ -85,10 +85,14 @@ export function HeroSection({ hero, className }: HeroSectionProps) {
           {hero.image && (
             <div className="relative">
               <div className="absolute -inset-4 rounded-3xl bg-primary/5 blur-2xl" />
+              {/* The hero picture is the first screen's largest element (its LCP): fetched first, never lazily. */}
               <img
                 src={hero.image}
                 alt=""
                 aria-hidden="true"
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
                 className="relative rounded-2xl border border-border shadow-2xl w-full object-cover"
               />
             </div>
