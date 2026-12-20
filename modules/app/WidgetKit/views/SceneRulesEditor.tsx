@@ -157,7 +157,7 @@ export function SceneRulesEditor({ ctx, messages, className }: SceneRulesEditorP
       <li key={index} data-rule={index} className={cn('rounded-lg border bg-surface-raised', isOpen ? 'border-primary' : 'border-border')}>
         <div className="flex items-start gap-2 p-2">
           <input
-            type="checkbox" checked={rule.enabled !== false} aria-label={`${m.enabled}: ${ruleName}`} className="mt-1 h-4 w-4 shrink-0 rounded accent-primary focus-visible:ring-2 focus-visible:ring-border-focus"
+            type="checkbox" checked={rule.enabled !== false} aria-label={`${m.enabled}: ${ruleName}`} className="mt-1 h-4 w-4 shrink-0 rounded accent-primary focus-visible:ring-2 focus-visible:ring-border-focus pointer-coarse:h-6 pointer-coarse:w-6"
             onChange={(e) => run((cur) => updateRule(cur, index, { enabled: e.target.checked }))}
           />
           <button

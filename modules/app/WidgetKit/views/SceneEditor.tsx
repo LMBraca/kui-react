@@ -763,7 +763,7 @@ function Panel({ title, side, open, onToggle, m, className, children, testId, wi
     >
       <div className={cn('flex items-center justify-between gap-2 border-b border-border px-2 py-1.5', !open && 'lg:flex-col lg:border-b-0')}>
         <h3 className={cn('text-xs font-semibold uppercase tracking-wide text-text-secondary', !open && 'lg:[writing-mode:vertical-rl]')}>{title}</h3>
-        <Button variant="ghost" size="xs" iconOnly onClick={onToggle} aria-expanded={open} aria-label={fill(open ? m.collapse : m.expand, { panel: title })} data-testid={`${testId}-toggle`}>
+        <Button variant="ghost" size="xs" iconOnly onClick={onToggle} aria-expanded={open} aria-label={fill(open ? m.collapse : m.expand, { panel: title })} data-testid={`${testId}-toggle`} className="min-h-6 min-w-6 pointer-coarse:min-h-9 pointer-coarse:min-w-9">
           <FontAwesomeIcon icon={Icon} aria-hidden="true" className="hidden lg:inline" />
           <FontAwesomeIcon icon={open ? faChevronUp : faChevronDown} aria-hidden="true" className="lg:hidden" />
         </Button>

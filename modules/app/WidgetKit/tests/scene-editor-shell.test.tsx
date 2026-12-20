@@ -505,6 +505,14 @@ describe('the toolbar', () => {
     }
   });
 
+  it('the panel toggles are at least 24 px, and a finger\'s size on a touch screen (next-boilerplate editors sweep 2026-12-19)', () => {
+    mount();
+    for (const id of ['panel-palette-toggle', 'panel-inspector-toggle']) {
+      const cls = screen.getByTestId(id).className.split(/\s+/);
+      expect(cls).toEqual(expect.arrayContaining(['min-h-6', 'min-w-6', 'pointer-coarse:min-h-9', 'pointer-coarse:min-w-9']));
+    }
+  });
+
   it('toggles the grid and the guides and shows the zoom level', () => {
     mount();
     expect(screen.getByTestId('toggle-grid')).toHaveAttribute('aria-pressed', 'true');

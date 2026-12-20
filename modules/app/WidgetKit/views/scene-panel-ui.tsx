@@ -9,7 +9,10 @@ export const CONTROL =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus disabled:opacity-50 aria-[invalid=true]:border-error';
 
 /** A flat button for the panels' small actions. */
+// At least 24 px (WCAG 2.5.8), 36 px where the pointer is a finger (next-boilerplate editors sweep 2026-12-19: a rule's up, down and delete
+// were 24 x 20 px).
 export const SMALL_BUTTON =
+  'inline-flex min-h-6 min-w-6 items-center justify-center pointer-coarse:min-h-9 pointer-coarse:min-w-9 ' +
   'rounded px-1.5 py-0.5 text-xs text-text-secondary hover:text-text-primary disabled:opacity-30 ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus';
 
