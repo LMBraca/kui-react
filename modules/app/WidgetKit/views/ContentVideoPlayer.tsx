@@ -10,7 +10,10 @@ import { playerLocale } from './video-player-locale';
 
 type Adapter = ReturnType<typeof createHlsAdapter>;
 
-const FIT = { contain: '[&_video]:object-contain', cover: '[&_video]:object-cover' } as const;
+// Important on purpose: kui-player injects `.kui-video { object-fit: contain }` as an unlayered style at run time, and an
+// unlayered rule beats every rule in Tailwind's `@layer utilities` whatever its specificity, so a plain `object-cover` never
+// applied and "Fill the card" drew the whole video. An important declaration in a layer wins over a normal unlayered one.
+const FIT = { contain: '[&_video]:object-contain!', cover: '[&_video]:object-cover!' } as const;
 
 export function ContentVideoPlayer({
   src, hls, poster, title, autoPlay, startMuted, loop, autoHideControls, fit, theme, subtitles, locale, loadingText,
