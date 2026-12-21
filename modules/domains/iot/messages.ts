@@ -997,7 +997,7 @@ export const IOT_MESSAGES = {
     audit_unavailable: 'The command was not sent because it could not be recorded in the audit log.',
     no_answer: 'No answer within the timeout: the outcome is unknown.',
     left_queue_unknown: 'It left the queue without a delivery report: the outcome is unknown.',
-    left_queue: 'It left the queue without reaching the device.',
+    left_queue: 'It left the queue, but no delivery report came: the device may have received it.',
     queue_lost: 'The device queue was lost too often, so the command was given up.',
     cancelled_after_sent: 'Cancelled after it left the queue: the device may have received it.',
     device_unsupported_method: 'The device does not know this command.',
