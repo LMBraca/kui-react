@@ -22,6 +22,10 @@ All notable changes to this project will be documented here. Format follows [Kee
   (side-by-side choice, preview, acknowledged confirm), SegmentBuilder (and / or rows and groups), ConsentList
   (append-only ledger), CaseThread (ChatThread, internal notes, status on Apply) and CrmDashboard (StatCard, BarList,
   SLA meter). Showcase section "Domain — CRM" and the `/theme/crm` demo. Tests with axe checks per part.
+- CRM code cases: CaseChecklist (a case's items done / missing / optional, a completeness bar, "Case complete" or "Case
+  open" with "Missing: …"; `caseChecklistState`) and CaseRateCard (a partner's codes bought, used, used with a case and
+  cases complete on StatCard, the case rate with a meter, "—" when nothing is used, open flags; `caseRate`). Showcase
+  entries and the `/theme/crm/code-cases` demo.
 - Jobs: the application status `HIRED` (between `OFFERED` and `REJECTED`) with its badge, "Hired" in success. KUI WordPress's
   applications use the same stages. kui-ejs and KUInative have no application status component: nothing to mirror.
 

@@ -2,7 +2,7 @@
 
 CRM domain: the memory of people and companies. Records with an owner, tags and key facts; the timeline of activities
 and of events other plugins write; leads and deals in pipelines; tasks and their due dates; merging duplicates;
-segments; the consent ledger; service cases; the report cards; and the partner portal's "My customers". Generic: no
+segments; the consent ledger; service cases and code cases (a case's checklist, a partner's case rate); the report cards; and the partner portal's "My customers". Generic: no
 product, site or company name; every text comes in through `messages` (and `kindLabels`, `operatorLabels`) with English
 defaults. These are admin screens: kui-wordpress-saas `kui-crm` ports them to WordPress admin pages and mirrors the
 markup, the `crm-*` root classes and the `data-part` / `data-*` hooks.
@@ -17,7 +17,7 @@ lead/        LeadCard, leadSla
 merge/       MergeDialog, merge.ts (default choice, preview, conflicts)
 segment/     SegmentBuilder, segment.ts (operators per field type, validate, describe, match)
 consent/     ConsentList, consent.ts (latest row per channel and purpose)
-case/        CaseThread
+case/        CaseThread, CaseChecklist (caseChecklistState), CaseRateCard (caseRate)
 dashboard/   CrmDashboard
 partner/     PartnerCustomerList
 format.ts    text, date, money (per currency, never summed across currencies), due state and hours helpers
@@ -44,6 +44,50 @@ A partner (distributor) sees only the records it added: the server scopes the da
 partner-scoped `PartnerCustomer` rows that carry no staff field (owner, notes, other partners). A partner's "Remove from
 my list" hides the record for that partner only; staff still see it, and `RecordHeader` shows "Removed by <partner>"
 from `record.removedByPartner` (pass `removedBadge={null}` on any partner view).
+
+## Code cases
+
+A partner (distributor) that buys codes opens a **case** for the installation each used code went into: the customer,
+the location, system and device photos, the invoice, serials. Nothing is mandatory and nothing is locked; the case is
+"complete" when every item that counts is there. The word is **Case** in every default text (and the ports keep it).
+
+**`CaseChecklist`** (`case/CaseChecklist.tsx`): the items of one case, beside the partner's form or on a case screen.
+
+- Props: `items: CrmCaseItem[]`, `onItemAction?(item)`, `headingLevel` (2 / 3 / 4, default 3), `hideTitle`, `messages`,
+  plus any section attribute.
+- `CrmCaseItem`: `id`, `label`, `state` (`done` | `missing` | `optional`; an optional item that is there is `done`),
+  `counts?` (default: `done` and `missing` count, `optional` does not; `true` makes an optional item count, `false`
+  leaves a done optional item out), `countLabel?` ("3 photos", the host's plural), `hint?`, `action?: { label, href? }`
+  (a link with `href`, else a button calling `onItemAction`; its accessible name is "{action} {item}", "Add Invoice").
+- Shows a row per item with an icon and the state in words, a completeness bar (done of the items that count), and the
+  summary as a polite live region: "Case complete", or "Case open" and "Missing: {items}" (empty, with the `empty`
+  text below, when there are no items).
+- `caseChecklistState(items)` → `{ state: 'complete' | 'open', total, done, percent, missing }`: percent rounded down
+  (100 only when complete); no item that counts reads complete. `caseItemCounts(item)` is the counting rule.
+- Hooks: root `crm-case-checklist` with `data-state` (`complete` | `open`, `empty` when there are no items); `data-part` `summary`, `missing`, `progress`, `items`, `item`
+  (`data-item`, `data-item-state`, `data-counts`), `count`, `hint`, `item-state`, `item-action`, `empty`.
+- Messages (`DEFAULT_CASE_CHECKLIST_MESSAGES`): `title` "Case checklist", `items`, `done`, `missing`, `optional`,
+  `complete` "Case complete", `open` "Case open", `missingList` "Missing: {items}", `listSeparator` ", ", `progress`
+  "{done} of {total} items done" (`{percent}` too), `itemAction` "{action} {item}", `empty`.
+
+**`CaseRateCard`** (`case/CaseRateCard.tsx`): one partner's figures, staff only (a company record's card, a report).
+
+- Props: `figures: CrmCaseRateFigures` (`bought`, `used`, `withCase`, `complete`, `cases?`, `openFlags?`), `partner?`
+  (in the title), `period?`, `flagsHref?` (the open-flags line becomes a link when there are flags), `casesHref?` (a
+  "Show the cases" link), `headingLevel`, `locale` (number format), `messages`, plus any section attribute.
+- Shows codes bought, used, used with a case and cases complete ("5 of 7" when `cases` is given) on `StatCard` tiles,
+  the case rate as a figure with a `Progress` meter and the numbers in words ("9 of 12 used codes have a case (3
+  without)"), "—" and no meter when no code is used, and the open flags ("No open flags", "1 open flag", "{count} open
+  flags"). Figures only: no ranking, no colour verdict; a flag or a low rate changes nothing by itself.
+- `caseRate(used, withCase)` → whole percent rounded down, or `null` when nothing is used; `withCase` above `used` reads
+  as `used`.
+- Hooks: root `crm-case-rate-card` with `data-state` (`ready` | `empty`); `data-part` `header`, `period`, `figures`
+  (`data-figure` `bought` | `used` | `with-case` | `complete`), `rate`, `rate-value`, `rate-line`, `flags`
+  (`data-count`), `cases-link`.
+- Messages (`DEFAULT_CASE_RATE_CARD_MESSAGES`): `title` "Code cases", `titleFor` "Code cases: {partner}", `figures`,
+  `bought`, `used`, `withCase`, `complete`, `completeOf` "{complete} of {cases}", `rate` "Case rate", `ratePercent`
+  "{rate} %", `noRate` "—", `rateLine` (`{rate}`, `{withCase}`, `{used}`, `{without}`), `noneUsed`, `flagsNone`,
+  `flagsOne`, `flagsMany` "{count} open flags", `showCases`.
 
 ## Pipeline moves
 

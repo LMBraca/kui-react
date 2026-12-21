@@ -15,6 +15,8 @@ record/               RecordHeader (with the staff "removed by partner" badge), 
 tasks/                "My day" counts, TaskList and DueCalendar (person filter, drag to reschedule)
 segments/             SegmentBuilder (and / or rows and groups, Save only, Count people)
 cases/                CaseThread (reply / internal note, canned replies, status on Apply)
+code-cases/           CaseChecklist of one code case (Add marks an item done in the demo) and two CaseRateCards
+                      (a partner with figures and flags, a partner with no code used yet)
 partner/              PartnerCustomerList: the partner-scoped view
 crm.data.ts           sample data and the demo's "now"
 ```

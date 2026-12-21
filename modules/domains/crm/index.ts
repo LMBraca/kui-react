@@ -1,5 +1,5 @@
 // Barrel exports for the CRM domain vertical (directory records, leads, deals, activities, merges, segments, consent,
-// service cases, dashboard, and the partner portal's "My customers").
+// service cases, code cases (checklist, case rate), dashboard, and the partner portal's "My customers").
 export * from './types';
 export {
   fillCrmText, toCrmDate, formatCrmDate, formatCrmDateTime, formatCrmAmount, formatCrmMoney, sumByCurrency, formatMoneyList,
@@ -46,6 +46,10 @@ export { ConsentList, DEFAULT_CONSENT_LIST_MESSAGES } from './consent/ConsentLis
 export type { ConsentListMessages, ConsentListProps } from './consent/ConsentList';
 export { CaseThread, DEFAULT_CASE_THREAD_MESSAGES, CRM_CASE_STATUS_VARIANT } from './case/CaseThread';
 export type { CaseThreadMessages, CaseThreadProps } from './case/CaseThread';
+export { CaseChecklist, DEFAULT_CASE_CHECKLIST_MESSAGES, caseChecklistState, caseItemCounts } from './case/CaseChecklist';
+export type { CaseChecklistMessages, CaseChecklistProps, CaseChecklistSummary } from './case/CaseChecklist';
+export { CaseRateCard, DEFAULT_CASE_RATE_CARD_MESSAGES, caseRate } from './case/CaseRateCard';
+export type { CaseRateCardMessages, CaseRateCardProps } from './case/CaseRateCard';
 export { CrmDashboard, DEFAULT_CRM_DASHBOARD_MESSAGES } from './dashboard/CrmDashboard';
 export type { CrmDashboardMessages, CrmDashboardProps, CrmDashboardCard, CrmDashboardSla } from './dashboard/CrmDashboard';
 export { PartnerCustomerList, DEFAULT_PARTNER_CUSTOMER_LIST_MESSAGES } from './partner/PartnerCustomerList';

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faArrowLeft, faBuilding, faChartColumn, faFilter, faHandshake, faHeadset, faInbox, faListCheck, faUsers,
+  faArrowLeft, faBuilding, faChartColumn, faClipboardCheck, faFilter, faHandshake, faHeadset, faInbox, faListCheck, faUsers,
 } from '@fortawesome/free-solid-svg-icons';
 import { cn } from '@/libs/utils/cn';
 import { SkipLink } from '@/modules/ui/SkipLink';
@@ -16,6 +16,7 @@ const NAV = [
   { label: 'Tasks',         href: '/theme/crm/tasks',    icon: faListCheck },
   { label: 'Segments',      href: '/theme/crm/segments', icon: faFilter },
   { label: 'Service cases', href: '/theme/crm/cases',    icon: faHeadset },
+  { label: 'Code cases',    href: '/theme/crm/code-cases', icon: faClipboardCheck },
 ];
 
 const PARTNER_NAV = [{ label: 'My customers', href: '/theme/crm/partner', icon: faUsers }];

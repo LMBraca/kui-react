@@ -2,7 +2,9 @@ import type {
   CrmActivity,
   CrmCannedReply,
   CrmCase,
+  CrmCaseItem,
   CrmCaseMessage,
+  CrmCaseRateFigures,
   CrmConsentRow,
   CrmDeal,
   CrmKpi,
@@ -257,3 +259,30 @@ export const PARTNER_CUSTOMERS: PartnerCustomer[] = [
   { id: 'pc-4', name: 'Kemal Aksoy', kind: 'person', email: 'kemal@aksoy-mühendislik.example', country: 'Türkiye', stage: 'customer', addedAt: '2026-04-15', openDeals: 0, protectedUntil: '2026-10-15' },
   { id: 'pc-5', name: 'Brunnwald Kältetechnik GmbH', kind: 'company', contact: 'Lena Hoffmann', country: 'Germany', stage: 'customer', addedAt: '2026-08-30', openDeals: 1 },
 ];
+
+/* ─── code cases: a partner's case for an installation, and its case rate ─── */
+
+export const CODE_CASE_NUMBER = 'CASE-3107';
+
+/** The checklist of one code case: two codes used at one customer's cold rooms. */
+export const CODE_CASE_ITEMS: CrmCaseItem[] = [
+  { id: 'customer', label: 'Customer', state: 'done', hint: 'Ege Su Hizmetleri' },
+  { id: 'location', label: 'Location', state: 'done', hint: 'İzmir, Türkiye' },
+  { id: 'system', label: 'System photos', state: 'done', countLabel: '4 photos', action: { label: 'Add', href: '#system-photos' } },
+  { id: 'devices', label: 'Device photos', state: 'missing', hint: 'One per device, with the label and serial number readable.', action: { label: 'Add' } },
+  { id: 'invoice', label: 'Invoice', state: 'missing', hint: 'The invoice to the customer: a file, its number, date and amount.', action: { label: 'Add' } },
+  { id: 'serials', label: 'Serial numbers', state: 'optional', hint: 'Typed serials help us match a later service request.', action: { label: 'Add' } },
+];
+
+/** What adding an item does in the demo (the real form uploads a file). */
+export const CODE_CASE_ADDED: Record<string, Partial<CrmCaseItem>> = {
+  devices: { countLabel: '2 devices, 2 photos' },
+  invoice: { countLabel: '1 file', hint: 'INV-2026-0418, Dec 12, 2026' },
+  serials: { countLabel: '2 serials' },
+};
+
+/** One partner's figures over the last 12 months (staff only). */
+export const CASE_RATE: CrmCaseRateFigures = { bought: 48, used: 31, withCase: 24, complete: 15, cases: 19, openFlags: 2 };
+
+/** A partner that bought codes but has not used one yet. */
+export const CASE_RATE_NEW_PARTNER: CrmCaseRateFigures = { bought: 10, used: 0, withCase: 0, complete: 0, openFlags: 0 };

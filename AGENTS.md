@@ -292,7 +292,7 @@ Before adding a component to only one repo, check whether it belongs in the othe
 | Blog | `blog/` | `PostCard`, `PostContent`, `CommentForm`, `CategoryBadge` |
 | Commerce | `commerce/` | `ProductCard`, `OrderCard`, `CartItem`, `StockStatusBadge` |
 | Common (cross-domain) | `common/` | `LoginForm`, `UserMenu`, `PaymentMethodSelector`, `AddressForm` |
-| CRM | `crm/` | `RecordHeader`, `ActivityTimeline`, `ActivityComposer`, `PipelineBoard`, `DealCard`, `LeadCard`, `TaskList`, `DueCalendar`, `MergeDialog`, `SegmentBuilder`, `ConsentList`, `CaseThread`, `CrmDashboard`, `PartnerCustomerList` |
+| CRM | `crm/` | `RecordHeader`, `ActivityTimeline`, `ActivityComposer`, `PipelineBoard`, `DealCard`, `LeadCard`, `TaskList`, `DueCalendar`, `MergeDialog`, `SegmentBuilder`, `ConsentList`, `CaseThread`, `CaseChecklist`, `CaseRateCard`, `CrmDashboard`, `PartnerCustomerList` |
 | Event | `event/` | `EventCard`, `TicketCard`, `SeatMapPicker`, `VenueCard` |
 | Fintech | `fintech/` | `WalletCard`, `TransactionRow`, `CryptoPriceCard`, `PortfolioDonutChart` |
 | Food | `food/` | `RestaurantCard`, `MenuItemCard`, `DeliveryStatusBadge` |

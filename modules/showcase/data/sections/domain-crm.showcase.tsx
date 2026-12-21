@@ -14,11 +14,14 @@ import { MergeDialog, type MergeDialogResult } from '@/modules/domains/crm/merge
 import { SegmentBuilder } from '@/modules/domains/crm/segment/SegmentBuilder';
 import { ConsentList } from '@/modules/domains/crm/consent/ConsentList';
 import { CaseThread } from '@/modules/domains/crm/case/CaseThread';
+import { CaseChecklist } from '@/modules/domains/crm/case/CaseChecklist';
+import { CaseRateCard } from '@/modules/domains/crm/case/CaseRateCard';
 import { CrmDashboard } from '@/modules/domains/crm/dashboard/CrmDashboard';
 import { PartnerCustomerList } from '@/modules/domains/crm/partner/PartnerCustomerList';
 import type {
   CrmActivity,
   CrmCase,
+  CrmCaseItem,
   CrmCaseMessage,
   CrmConsentRow,
   CrmDeal,
@@ -276,6 +279,27 @@ function CaseDemo() {
   );
 }
 
+const CODE_CASE_ITEMS: CrmCaseItem[] = [
+  { id: 'customer', label: 'Customer', state: 'done', hint: 'Ege Su Hizmetleri' },
+  { id: 'location', label: 'Location', state: 'done', hint: 'İzmir, Türkiye' },
+  { id: 'system', label: 'System photos', state: 'done', countLabel: '4 photos' },
+  { id: 'devices', label: 'Device photos', state: 'missing', hint: 'Label and serial number readable', action: { label: 'Add' } },
+  { id: 'invoice', label: 'Invoice', state: 'missing', action: { label: 'Add' } },
+  { id: 'serials', label: 'Serial numbers', state: 'optional', action: { label: 'Add' } },
+];
+
+function CaseChecklistDemo() {
+  const [items, setItems] = useState(CODE_CASE_ITEMS);
+  return (
+    <div className="max-w-xl">
+      <CaseChecklist
+        items={items}
+        onItemAction={(item) => setItems((all) => all.map((i) => (i.id === item.id ? { ...i, state: 'done' as const, countLabel: '1 file', action: { label: 'Replace' } } : i)))}
+      />
+    </div>
+  );
+}
+
 const IMPORT = `import { RecordHeader, ActivityTimeline, PipelineBoard } from '@/modules/domains/crm';`;
 const imp = (names: string) => IMPORT.replace('RecordHeader, ActivityTimeline, PipelineBoard', names);
 
@@ -495,6 +519,59 @@ export function buildCrmDomainData(): ShowcaseComponent[] {
       variants: [
         { title: 'Staff, with composer', layout: 'stack', preview: <CaseDemo />, code: `<CaseThread caseInfo={caseInfo} thread={messages} cannedReplies={canned} now={serverNow} onSend={send} onStatusChange={setStatus} />` },
         { title: 'Read only, resolved', layout: 'stack', preview: <CaseThread caseInfo={{ ...CASE, status: 'resolved' }} thread={THREAD} timeZone={TZ} />, code: `<CaseThread caseInfo={{ …caseInfo, status: 'resolved' }} thread={messages} />` },
+      ],
+    },
+    {
+      id: 'crm-case-checklist',
+      title: 'CaseChecklist',
+      category: 'Domain',
+      abbr: 'CCk',
+      description: 'What a case holds and misses: done / missing / optional rows with counts, hints and an Add action, a completeness bar, and "Case complete" or "Case open, Missing: …".',
+      filePath: 'modules/domains/crm/case/CaseChecklist.tsx',
+      sourceCode: `${imp('CaseChecklist')}\n<CaseChecklist items={items} onItemAction={add} />`,
+      variants: [
+        { title: 'Case open (Add marks an item done)', layout: 'stack', preview: <CaseChecklistDemo />, code: `<CaseChecklist items={items} onItemAction={add} />` },
+        {
+          title: 'Case complete',
+          layout: 'stack',
+          preview: (
+            <div className="max-w-xl">
+              <CaseChecklist items={CODE_CASE_ITEMS.map((i) => (i.state === 'missing' ? { ...i, state: 'done' as const, action: undefined } : { ...i, action: undefined }))} />
+            </div>
+          ),
+          code: `<CaseChecklist items={items} />`,
+        },
+      ],
+    },
+    {
+      id: 'crm-case-rate-card',
+      title: 'CaseRateCard',
+      category: 'Domain',
+      abbr: 'CCr',
+      description: 'One partner’s codes and cases on StatCard tiles: bought, used, used with a case, cases complete, the case rate with a meter ("—" when nothing is used) and the open flags.',
+      filePath: 'modules/domains/crm/case/CaseRateCard.tsx',
+      sourceCode: `${imp('CaseRateCard')}\n<CaseRateCard partner="Nordwind Distribution" figures={figures} flagsHref={flags} casesHref={cases} />`,
+      variants: [
+        {
+          title: 'Figures, rate and open flags',
+          layout: 'stack',
+          preview: (
+            <CaseRateCard
+              partner="Nordwind Distribution"
+              period="Last 12 months"
+              figures={{ bought: 48, used: 31, withCase: 24, complete: 15, cases: 19, openFlags: 2 }}
+              flagsHref="#"
+              casesHref="#"
+            />
+          ),
+          code: `<CaseRateCard partner="Nordwind Distribution" period="Last 12 months" figures={{ bought: 48, used: 31, withCase: 24, complete: 15, cases: 19, openFlags: 2 }} flagsHref={flags} casesHref={cases} />`,
+        },
+        {
+          title: 'No code used yet',
+          layout: 'stack',
+          preview: <CaseRateCard figures={{ bought: 10, used: 0, withCase: 0, complete: 0, openFlags: 0 }} />,
+          code: `<CaseRateCard figures={{ bought: 10, used: 0, withCase: 0, complete: 0, openFlags: 0 }} />`,
+        },
       ],
     },
     {

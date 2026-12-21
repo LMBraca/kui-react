@@ -319,6 +319,48 @@ export const CrmCannedReplySchema = z.object({
   body: z.string(),
 })
 
+/* ─── code cases: a case's checklist and a partner's case rate ─── */
+
+/**
+ * Where one item of a case stands: `done` (it is there), `missing` (not there and it counts towards a complete case)
+ * or `optional` (not there and it does not count). An optional item that is there is `done`.
+ */
+export const CrmCaseItemStateEnum = z.enum(['done', 'missing', 'optional'])
+
+/** One item of a case's checklist ("Customer", "System photos", "Invoice"). The host decides the items and their states. */
+export const CrmCaseItemSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  state: CrmCaseItemStateEnum,
+  /**
+   * Whether the item counts towards a complete case. Default: `done` and `missing` count, `optional` does not. Set it
+   * to `true` on an optional item that should count, or to `false` on a done item that is only optional.
+   */
+  counts: z.boolean().optional(),
+  /** The count in words, the host's plural ("3 photos", "1 file"). */
+  countLabel: z.string().optional(),
+  /** A line under the label ("Label and serial number readable"). */
+  hint: z.string().optional(),
+  /** A link or button on the row ("Add", "Replace"): a link with `href`, else a button calling `onItemAction`. */
+  action: z.object({ label: z.string(), href: z.string().optional() }).optional(),
+})
+
+/** One partner's code figures for the case rate. Counts of codes, except `complete` and `cases`, which count cases. */
+export const CrmCaseRateFiguresSchema = z.object({
+  /** Codes the partner bought. */
+  bought: z.number().int().nonnegative(),
+  /** Codes used (redeemed or spent). */
+  used: z.number().int().nonnegative(),
+  /** Used codes that a case covers. */
+  withCase: z.number().int().nonnegative(),
+  /** Cases with every item that counts. */
+  complete: z.number().int().nonnegative(),
+  /** All the partner's cases; when given, the complete figure reads "4 of 6". */
+  cases: z.number().int().nonnegative().optional(),
+  /** Flags waiting for a person's review. */
+  openFlags: z.number().int().nonnegative().optional(),
+})
+
 /* ─── partner portal: "My customers" ─── */
 
 /** A customer a partner added. Only partner-scoped fields: no owner, no staff notes, no other partner's data. */
@@ -407,6 +449,9 @@ export type CrmCasePriority = z.infer<typeof CrmCasePriorityEnum>
 export type CrmCase = z.infer<typeof CrmCaseSchema>
 export type CrmCaseMessage = z.infer<typeof CrmCaseMessageSchema>
 export type CrmCannedReply = z.infer<typeof CrmCannedReplySchema>
+export type CrmCaseItemState = z.infer<typeof CrmCaseItemStateEnum>
+export type CrmCaseItem = z.infer<typeof CrmCaseItemSchema>
+export type CrmCaseRateFigures = z.infer<typeof CrmCaseRateFiguresSchema>
 export type PartnerCustomer = z.infer<typeof PartnerCustomerSchema>
 export type CrmKpi = z.infer<typeof CrmKpiSchema>
 export type CrmFigureRow = z.infer<typeof CrmFigureRowSchema>

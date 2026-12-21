@@ -406,6 +406,8 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'crm-segment-builder',       title: 'SegmentBuilder',      category: 'Domain', abbr: 'CSb', since: '2026-12' },
       { id: 'crm-consent-list',          title: 'ConsentList',         category: 'Domain', abbr: 'CCl', since: '2026-12' },
       { id: 'crm-case-thread',           title: 'CaseThread',          category: 'Domain', abbr: 'CCt', since: '2026-12' },
+      { id: 'crm-case-checklist',        title: 'CaseChecklist',       category: 'Domain', abbr: 'CCk', since: '2026-12' },
+      { id: 'crm-case-rate-card',        title: 'CaseRateCard',        category: 'Domain', abbr: 'CCr', since: '2026-12' },
       { id: 'crm-dashboard',             title: 'CrmDashboard',        category: 'Domain', abbr: 'CDb', since: '2026-12' },
       { id: 'crm-partner-customer-list', title: 'PartnerCustomerList', category: 'Domain', abbr: 'CPc', since: '2026-12' },
     ],
