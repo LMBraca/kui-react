@@ -167,6 +167,7 @@ export const LORA_MESSAGES = {
     reason_pairing_pending: 'Being added by pairing mode',
     reason_pending_approval: 'Waiting for approval',
     reason_not_otaa: 'ABP device sent a join request',
+    reason_frame_too_large: 'Frame over the LoRaWAN maximum of 255 bytes',
     reason_other: '{reason}',
     best: 'best {rssi} dBm / {snr} dB',
   },

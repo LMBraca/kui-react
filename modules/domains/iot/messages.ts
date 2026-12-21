@@ -69,6 +69,9 @@ export const IOT_MESSAGES = {
     sessionDrops: 'Dropped by rate limits since connect',
     sessionDropsLast: '{n} · last over {limit}',
     sessionDropsWorkspace: '{limit} (workspace limit)',
+    sessionRejects: 'Dropped for other reasons since connect',
+    sessionRejectsLine: '{n} · {reasons}',
+    sessionRejectsReason: '{reason} {n}',
     copyId: 'Copy ID',
     activate: 'Activate',
     activated: 'Device activated',
@@ -281,11 +284,35 @@ export const IOT_MESSAGES = {
     socket_error: 'Network error',
   },
   /* Why the gateway refused a device's login (NB iot_device IOT_LOGIN_REFUSAL_REASONS); an unknown code shows as it is. */
+  /**
+   * Why the platform's gateway received a message but did not store it (NB iot-gateway `DropReason`, protocol 11 §5-§6; the Overview's
+   * "Dropped for other reasons" row). An unknown reason is shown as it is.
+   */
+  dropReason: {
+    invalid_payload: 'Payload not readable',
+    payload_too_large: 'Message over the profile\'s size limit',
+    raw_too_large: 'Raw payload over its size limit',
+    unknown_reserved_topic: 'Unknown v1/ topic',
+    forbidden_topic: 'Topic not allowed',
+    invalid_topic: 'Invalid topic',
+    not_supported: 'Message kind not supported',
+    topic_disabled: 'Custom topics are off for its profile',
+    topic_depth: 'Topic too deep',
+    topic_length: 'Topic too long',
+    topic_distinct_limit: 'Too many different topics',
+    hello_serial_mismatch: 'Hello names another serial',
+    child_pending: 'Child device not added yet',
+    child_conflict_direct: 'Child device connects on its own',
+    child_inactive: 'Child device not active',
+    child_unavailable: 'Child device could not be looked up',
+    child_name_invalid: 'Invalid child device name',
+  },
   loginRefusal: {
     device_disabled: 'Device is disabled',
     profile_missing: 'Device profile is missing',
     credential_type_not_allowed: 'Credential type not allowed by the device profile',
     certificate_name_mismatch: 'Certificate name does not match the device serial',
+    certificate_unknown: 'Certificate names this device but is not its credential',
     tls_required: 'Encrypted connection required',
     http_only_profile: 'Device profile allows HTTP only',
     network_not_allowed: 'Address not allowed by the device profile',
@@ -946,6 +973,7 @@ export const IOT_MESSAGES = {
     sentEnded: 'The command ended: {status}.',
     sentWaiting: 'Sent; waiting for the device.',
     endedDone: '{method}: done.',
+    endedDelivered: '{method}: delivered to the device.',
     endedFailed: '{method} did not go through: {reason}',
     endedNot: '{method} did not go through: {status}.',
     cancelError: 'The command could not be cancelled.',

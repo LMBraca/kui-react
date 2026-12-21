@@ -65,7 +65,7 @@ export function RpcRequestList({
   const columns: Column<RpcRequest>[] = [
     { key: 'method', header: m.rpc.method, sortable: true, render: (r) => <code className="font-mono text-xs">{r.method}</code> },
     ...(showDevice ? [{ key: 'device', header: m.rpc.device, hideBelow: 'md' as const, searchValue: (r: RpcRequest) => r.deviceName ?? r.deviceId, render: (r: RpcRequest) => r.deviceName ?? r.deviceId }] : []),
-    { key: 'status', header: m.rpc.status, sortable: true, searchable: false, render: (r) => <RpcStatusBadge status={r.status} outcome={r.outcome} /> },
+    { key: 'status', header: m.rpc.status, sortable: true, searchable: false, render: (r) => <RpcStatusBadge status={r.status} outcome={r.outcome} oneway={r.oneway} /> },
     { key: 'source', header: m.rpc.sentBy, sortable: true, searchable: false, hideBelow: 'md', render: (r) => sourceLabel(r.source) },
     {
       key: 'createdAt', header: m.rpc.created, sortable: true, searchable: false, hideBelow: 'sm',

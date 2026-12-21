@@ -6,6 +6,7 @@ import { IotApiError, type IotAdapter, type IotCapabilities } from '../api/adapt
 import type { IotLive, IotLiveSubscription } from '../api/live';
 import type { AttributeEntry, DeviceCredential, DeviceRecord } from '../types/device';
 import { DeviceDetailView, sessionDropsText } from './DeviceDetailView';
+import { sessionRejectsText } from './sessionRejects';
 import { DeviceAttributeTable, attributeKeyProblem } from './DeviceAttributeTable';
 import { DeviceCredentialPanel } from './DeviceCredentialPanel';
 import { passwordProblem } from './SetCredentialDrawer';
@@ -568,6 +569,14 @@ describe('the live session\'s limit drops (NB iot-gateway 06 §6.4, GL-6)', () =
     expect(sessionDropsText(m, { count: 3, scope: 'tenant', kind: 'telemetry_points' })).toBe('3 · last over Telemetry points (workspace limit)');
     // a family the kit does not know shows as it is
     expect(sessionDropsText(m, { count: 1, scope: 'device', kind: 'future_family' })).toBe('1 · last over future_family');
+  });
+
+  it('NB C-9: the other drops of the live session read by reason, most first; a dash without a session; an unknown reason as it is', () => {
+    expect(sessionRejectsText(m, null)).toBe('—');
+    expect(sessionRejectsText(m, { count: 0, reasons: [], last: null })).toBe('0');
+    expect(sessionRejectsText(m, { count: 4, reasons: [{ reason: 'invalid_payload', count: 3 }, { reason: 'forbidden_topic', count: 1 }], last: 'invalid_payload' }))
+      .toBe('4 · Payload not readable 3, Topic not allowed 1');
+    expect(sessionRejectsText(m, { count: 1, reasons: [{ reason: 'future_reason', count: 1 }] })).toBe('1 · future_reason 1');
   });
 
   it('shows the row on the overview only when the host says', async () => {

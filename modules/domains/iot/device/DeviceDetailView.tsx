@@ -24,6 +24,7 @@ import { DeviceDetailHeader } from './DeviceDetailHeader';
 import { EditDeviceDrawer } from './EditDeviceDrawer';
 import { applyStatePatch, LIVE_REREAD_MS } from './DeviceListView';
 import { SetCredentialDrawer } from './SetCredentialDrawer';
+import { sessionRejectsText } from './sessionRejects';
 import { useDeviceLog } from './useDeviceLog';
 
 /**
@@ -322,6 +323,8 @@ function Overview({ device }: { device: DeviceRecord }) {
   ];
   // the live session's limit drops (GL-6): only when the host says (absent = no row); no live session reads as a dash
   if (device.sessionDrops !== undefined) rows.splice(rows.length - 1, 0, [m.device.sessionDrops, sessionDropsText(m, device.sessionDrops)]);
+  // the live session's other drops, by reason (NB C-9): the same rule, the row after it
+  if (device.sessionRejects !== undefined) rows.splice(rows.length - 1, 0, [m.device.sessionRejects, sessionRejectsText(m, device.sessionRejects)]);
   return (
     <dl className="grid grid-cols-1 gap-x-6 gap-y-3 rounded-xl border border-border bg-surface-raised p-4 text-sm sm:grid-cols-2 sm:p-5">
       {rows.map(([term, value]) => (

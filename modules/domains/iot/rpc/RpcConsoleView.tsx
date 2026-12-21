@@ -84,7 +84,8 @@ const WAITING = new Set(['QUEUED', 'SENT', 'DELIVERED']);
 /** The end of a request this console sent and followed (CP-4): done, or what stopped it, said once. Null while it is on its way. */
 export function endNotice(r: RpcRequest, m: IotMessages): IotNotice | null {
   if (WAITING.has(r.status)) return null;
-  if (r.status === 'SUCCESSFUL') return { tone: 'success', message: fill(m.rpc.endedDone, { method: r.method }) };
+  // a one-way request's SUCCESSFUL is its delivery, not the device's answer (NB C-9)
+  if (r.status === 'SUCCESSFUL') return { tone: 'success', message: fill(r.oneway ? m.rpc.endedDelivered : m.rpc.endedDone, { method: r.method }) };
   if (r.status === 'FAILED') {
     const known = r.errorReason ? (m.rpcError as Record<string, string>)[r.errorReason] : undefined;
     return { tone: 'error', message: fill(m.rpc.endedFailed, { method: r.method, reason: known ?? rpcErrorText(r, m) ?? m.rpc.FAILED }) };

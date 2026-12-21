@@ -10,7 +10,8 @@ import { RpcStatusBadge } from './RpcStatusBadge';
 import { RpcSendPanel } from './RpcSendPanel';
 import { RpcRequestList, rpcDurationMs } from './RpcRequestList';
 import { RpcRequestDetail } from './RpcRequestDetail';
-import { RpcConsoleView } from './RpcConsoleView';
+import { RpcConsoleView, endNotice } from './RpcConsoleView';
+import { IOT_MESSAGES } from '../messages';
 
 const T0 = new Date('2026-10-24T12:00:00Z');
 const COMMANDS: RpcCommand[] = [
@@ -35,6 +36,15 @@ describe('OD-8 and status', () => {
     render(<><RpcStatusBadge status="TIMEOUT" outcome="unknown" /><RpcStatusBadge status="SUCCESSFUL" /></>);
     expect(screen.getByText('Timed out')).toHaveAttribute('title', 'No answer: the outcome is unknown');
     expect(screen.getByText('Successful')).toBeInTheDocument();
+  });
+
+  it('NB C-9: a one-way request that ended SUCCESSFUL reads Delivered, in the badge and in the console\'s end notice', () => {
+    render(<RpcStatusBadge status="SUCCESSFUL" oneway />);
+    expect(screen.getByText('Delivered')).toHaveAttribute('data-status', 'SUCCESSFUL');
+    expect(screen.queryByText('Successful')).toBeNull();
+    const m = IOT_MESSAGES as unknown as Parameters<typeof endNotice>[1];
+    expect(endNotice(req('r1', { status: 'SUCCESSFUL', oneway: true, method: 'relay_on' }), m)?.message).toBe('relay_on: delivered to the device.');
+    expect(endNotice(req('r2', { status: 'SUCCESSFUL', oneway: false, method: 'relay_on' }), m)?.message).toBe('relay_on: done.');
   });
 });
 

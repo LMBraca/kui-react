@@ -80,7 +80,7 @@ export function RpcRequestDetail({ request, open, onClose, onCancel, onRerun, re
       {r && (
         <div className="space-y-4 text-sm">
           <div className="flex flex-wrap items-center gap-2">
-            <RpcStatusBadge status={r.status} outcome={r.outcome} size="md" />
+            <RpcStatusBadge status={r.status} outcome={r.outcome} oneway={r.oneway} size="md" />
             {r.outcome && <span className="text-xs text-text-secondary">{m.rpc[r.outcome]}</span>}
           </div>
           <section aria-label={m.rpc.request}>

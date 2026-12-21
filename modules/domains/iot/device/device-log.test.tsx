@@ -142,7 +142,7 @@ describe('DeviceLogTimeline', () => {
     expect(screen.queryByText('1')).toBeNull();
     // every reason the gateway sends has its words
     for (const r of ['device_disabled', 'profile_missing', 'credential_type_not_allowed', 'certificate_name_mismatch', 'tls_required', 'http_only_profile',
-      'network_not_allowed', 'connected_limit', 'takeover_backoff', 'wrong_password', 'shared_host_refused']) expect(loginRefusalText(IOT_MESSAGES as never, r)).not.toBe(r);
+      'network_not_allowed', 'connected_limit', 'takeover_backoff', 'wrong_password', 'shared_host_refused', 'certificate_unknown']) expect(loginRefusalText(IOT_MESSAGES as never, r)).not.toBe(r);
   });
 
   it('compact: no chips, no day headings, no paging', () => {

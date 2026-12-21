@@ -70,6 +70,16 @@ export const DeviceRecordSchema = z.object({
     kind: z.string().nullable().optional(),
   }).nullable().optional(),
   /**
+   * What the platform's gateway received of the live session but did not store, for any reason but a rate limit (NB iot-gateway
+   * `DropReason`: a payload it cannot read, one over the profile's size, an unknown `v1/` topic, ...): `count`, each reason with its count
+   * (most first) and the newest one. `null`: no live session; absent: the host does not say, and the overview shows no row.
+   */
+  sessionRejects: z.object({
+    count: z.number().int().nonnegative(),
+    reasons: z.array(z.object({ reason: z.string(), count: z.number().int().nonnegative() })),
+    last: z.string().nullable().optional(),
+  }).nullable().optional(),
+  /**
    * Whether the device logs in to the platform itself (its profile's transport, as the host decides it; NB iot-device 05 D437): false for a
    * device that reaches the platform another way (polled, or a LoRaWAN radio or gateway), which hides the Credentials tab. Absent or null:
    * the host does not say, the tab shows.
