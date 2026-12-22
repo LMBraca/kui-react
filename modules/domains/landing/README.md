@@ -24,7 +24,8 @@ types.ts
 ## Parity
 
 NextJS-only, no EJS counterpart, except `NewsletterSignup`: kui-ejs has the same partial at
-`modules/domain/landing/newsletter/NewsletterSignup.ejs` (owner 2026-12-22, ADR 0003 amendment).
+`modules/domain/landing/newsletter/NewsletterSignup.ejs` and KUInative at `modules/ui/NewsletterSignup.tsx` (owner
+2026-12-22, ADR 0003 amendment).
 
 `promo/PromoTicket` and `promo/PromoTicketDialog` (the event ticket) have a KUI WordPress port: kui-campaigns' popup
 placement (`plugin/kui-campaigns/assets/campaigns-render.js`, `campaigns.css`). Keep the two in step.

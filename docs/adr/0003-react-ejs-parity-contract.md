@@ -34,7 +34,8 @@ A generated parity matrix (phase 4.4) computes `both` / `react-only` / `ejs-only
 
 `landing` stays React-only except `NewsletterSignup`: the owner asked for it in kui-ejs too (with its new footer layout,
 which KUI WordPress's footer uses), so kui-ejs has `modules/domain/landing/newsletter/NewsletterSignup.ejs` with the
-same locals and class names. The rest of the landing vertical is still React-only.
+same locals and class names, and KUInative has `modules/ui/NewsletterSignup.tsx` with the same props and look (its
+showcase syncs the `landing-newsletter` page). The rest of the landing vertical is still React-only.
 
 ## Consequences
 
