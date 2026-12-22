@@ -236,6 +236,12 @@ export function buildJobsDomainData(): ShowcaseComponent[] {
           preview: <JobMeta job={{ ...DEMO_JOB, salaryVisible: false }} />,
           code: `<JobMeta job={{ ...job, salaryVisible: false }} />`,
         },
+        {
+          title: 'Several locations, also remote',
+          layout: 'stack',
+          preview: <JobMeta job={{ ...DEMO_JOB, workMode: 'ONSITE', locations: ['İzmir, Türkiye', 'Berlin, Germany'], remoteToo: true, salaryVisible: false }} />,
+          code: `<JobMeta job={{ ...job, workMode: 'ONSITE', locations: ['İzmir, Türkiye', 'Berlin, Germany'], remoteToo: true }} />`,
+        },
       ],
     },
     {
@@ -256,6 +262,15 @@ export function buildJobsDomainData(): ShowcaseComponent[] {
             </div>
           ),
           code: `<JobCard job={job} href="/jobs/slug" />`,
+        },
+        {
+          title: 'On-site or remote',
+          preview: (
+            <div className="max-w-sm">
+              <JobCard job={{ ...DEMO_JOB, title: 'Software Engineer – 2027 Long-Term Internship', type: 'INTERNSHIP', workMode: 'ONSITE', locations: ['İzmir, Türkiye'], remoteToo: true, salaryVisible: false }} href="#" />
+            </div>
+          ),
+          code: `<JobCard job={{ ...job, workMode: 'ONSITE', locations: ['İzmir, Türkiye'], remoteToo: true }} href="/jobs/slug" />`,
         },
         {
           title: 'No badges',

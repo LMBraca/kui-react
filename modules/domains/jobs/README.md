@@ -20,10 +20,17 @@ named from the address by `jobPlatformName`, or "Apply now" to the host's form);
 board's page in a new tab. `resolveJobApplyMode` decides: no links means the form, no form means the links, no choice
 with links means the links.
 
+## Several locations
+
+`locations` (up to ten, "city, country") replaces `location` when set, and `remoteToo` marks a job done at one of
+them or remotely. `JobMeta` shows the line from `jobLocationLine` ("İzmir, Türkiye · Remote"), `JobWorkModeBadge`
+with `remoteToo` says "On-site or remote" in the remote badge's colour. `parseJobLocations` splits one place per
+line (or ";"), each once.
+
 ## Parity
 
-NextJS-only, no EJS or KUInative counterpart. The WordPress set mirrors the apply links: kui-wordpress-saas
-`plugin/kui-jobs` (same platform list and apply rules; keep them in step).
+NextJS-only, no EJS or KUInative counterpart. The WordPress set mirrors the apply links and the locations: kui-wordpress-saas
+`plugin/kui-jobs` (same platform list, apply rules and location rules; keep them in step).
 
 ## Conventions
 

@@ -22,6 +22,11 @@ All notable changes to this project will be documented here. Format follows [Kee
   icon needs 3:1).
 
 ### Added
+- Jobs: several locations and "also remote". `JobSchema` takes `locations` (up to 10, "city, country") in place of
+  `location`, and `remoteToo` for a job done at one of them or remotely; `JobMeta` shows the line from
+  `jobLocationLine` ("İzmir, Türkiye · Remote"), `JobWorkModeBadge` with `remoteToo` says "On-site or remote" in the
+  remote badge's colour (a REMOTE job stays as it is). `parseJobLocations` splits one place per line or ";", each once
+  (Turkish dotted / dotless I folded); kept identical to kui-wordpress-saas kui-jobs. Showcase variants, tests.
 - PromoTicket and PromoTicketDialog (landing/promo): an event invitation drawn as a ticket. A main part (logo, tag,
   eyebrow, headline, body, up to 6 points, up to 3 detail rows of one or more lines, a button, a second outlined button,
   "Add to calendar" with an .ics file of the event's whole days) and a perforated stub in the brand colour (a small

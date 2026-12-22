@@ -139,6 +139,10 @@ export const JobSchema = z.object({
   experienceLevel: JobExperienceLevelEnum.default('MID'),
 
   location: z.string().nullable().optional(),
+  /** Several places, "city, country" each (up to 10). When set, they are shown instead of `location`. */
+  locations: z.array(z.string()).max(10).optional(),
+  /** The job can also be done remotely, besides its locations ("İzmir or remote"). Ignored when workMode is REMOTE. */
+  remoteToo: z.boolean().optional(),
   country: z.string().nullable().optional(),
 
   salaryMin: z.number().nonnegative().nullable().optional(),

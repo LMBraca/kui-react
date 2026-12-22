@@ -23,6 +23,12 @@ Inline metadata row: location, salary range, open positions, and posted date.
 <JobMeta job={{ ...job, salaryVisible: false }} />
 ```
 
+### Several locations, also remote
+
+```tsx
+<JobMeta job={{ ...job, workMode: 'ONSITE', locations: ['İzmir, Türkiye', 'Berlin, Germany'], remoteToo: true }} />
+```
+
 ## Full source
 
 ```tsx

@@ -3,6 +3,7 @@ import { cn } from '@/libs/utils/cn';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLocationDot, faClock, faUsers } from '@fortawesome/free-solid-svg-icons';
 import type { JobWithData } from '../types';
+import { jobLocationLine } from './jobLocation';
 
 type JobMetaProps = { job: JobWithData; className?: string };
 
@@ -30,13 +31,14 @@ function timeAgo(date?: Date | null): string {
 
 export function JobMeta({ job, className }: JobMetaProps) {
   const salary = job.salaryVisible ? formatSalary(job.salaryMin, job.salaryMax, job.currency) : null;
+  const place = jobLocationLine(job);
 
   return (
     <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-text-secondary', className)}>
-      {job.location && (
+      {place && (
         <span className="flex items-center gap-1">
           <FontAwesomeIcon icon={faLocationDot} className="w-3.5 h-3.5" aria-hidden="true" />
-          {job.location}
+          {place}
         </span>
       )}
       {salary && (

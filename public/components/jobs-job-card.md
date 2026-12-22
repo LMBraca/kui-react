@@ -17,6 +17,12 @@ Summarises a job posting with company logo, title, badges, tags, and meta.
 <JobCard job={job} href="/jobs/slug" />
 ```
 
+### On-site or remote
+
+```tsx
+<JobCard job={{ ...job, workMode: 'ONSITE', locations: ['İzmir, Türkiye'], remoteToo: true }} href="/jobs/slug" />
+```
+
 ### No badges
 
 ```tsx

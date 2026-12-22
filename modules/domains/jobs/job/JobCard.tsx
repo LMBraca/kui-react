@@ -40,7 +40,7 @@ export function JobCard({ job, href, external = false, onClick, showBadges = tru
       {showBadges && (
         <div className="flex flex-wrap gap-1.5">
           <JobTypeBadge type={job.type} size="sm" />
-          <JobWorkModeBadge workMode={job.workMode} size="sm" />
+          <JobWorkModeBadge workMode={job.workMode} remoteToo={!!job.remoteToo} size="sm" />
           <JobExperienceBadge level={job.experienceLevel} size="sm" />
         </div>
       )}

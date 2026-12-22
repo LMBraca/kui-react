@@ -5,6 +5,7 @@ export { CompanyCard } from './company/CompanyCard';
 export { JobApplyActions } from './job/JobApplyActions';
 export { jobApplyLinkName, jobPlatformName, resolveJobApplyMode } from './job/jobApply';
 export { JobCard } from './job/JobCard';
+export { jobLocationLine, jobLocations, jobRemoteToo, parseJobLocations } from './job/jobLocation';
 export { JobExperienceBadge } from './job/JobExperienceBadge';
 export { JobMeta } from './job/JobMeta';
 export { JobStatusBadge } from './job/JobStatusBadge';
