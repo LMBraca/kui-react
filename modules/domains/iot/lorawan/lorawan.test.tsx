@@ -174,6 +174,15 @@ describe('LoRaWAN lists (sort, search, filters, paging)', () => {
     expect(rows[2].textContent).not.toMatch(/history/);
   });
 
+  it('a processed uplink stored undecoded says why, as a warning; one without a reason stays a success', () => {
+    render(<LoraFrameTable rows={[
+      { t: 2, type: 'up', result: 'processed', reason: 'choose_codec', deviceId: 'd1', gateways: [] },
+      { t: 1, type: 'up', result: 'processed', deviceId: 'd1', gateways: [] },
+    ]} />);
+    const why = screen.getByText('Processed · Not decoded: choose a codec for this device');
+    expect(why.className).toMatch(/warning/);
+    expect(screen.getByText('Processed').className).not.toMatch(/warning/);
+  });
   it('a frame held until the ingest takes its reading says why, and the result filter offers it', async () => {
     const user = userEvent.setup();
     render(<LoraFrameTable rows={[

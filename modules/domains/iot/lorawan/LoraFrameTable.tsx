@@ -12,7 +12,8 @@ import type { LoraFrameRow } from './types';
  * LoraFrameTable — the join and uplink log (OD-103: the recent frames only, nothing stored): time, frame type, device, FCnt, FPort, DR and
  * frequency, the receiving gateways with the best RSSI/SNR, and the result (processed, the gateway a downlink went out through, or why a
  * frame was dropped; a foreign network's device is named only as such; a frame held until the ingest takes its reading, with why). A processed uplink that carried history records says how many
- * were written at the device's own times and how many were left out (`records`, `recordsLeftOut`). A device is named by the host's `deviceName` lookup, else by the
+ * were written at the device's own times and how many were left out (`records`, `recordsLeftOut`). A processed uplink with a `reason` the host names (`reason_<reason>`,
+ * e.g. stored undecoded because no codec takes the frame: `choose_codec`) shows it after the result, as a warning. A device is named by the host's `deviceName` lookup, else by the
  * row's own `deviceName` (a frame of a device that is not on the host's current page), else by its DevEUI; gateways by `gatewayName`.
  *
  * The log is short and held whole (the host passes every recent frame it read), so the table pages, sorts (time, FCnt, FPort; newest
@@ -35,7 +36,7 @@ const FRAME_TYPES = ['up', 'cup', 'join', 'join_accept', 'down', 'dropped'] as c
 const FRAME_RESULTS = ['processed', 'sent', 'retransmission', 'held', 'dropped'] as const;
 const NEWEST_FIRST = [{ key: 't', dir: 'desc' as const }];
 
-const variantOf = (r: LoraFrameRow): 'success' | 'error' | 'warning' | 'info' | 'neutral' => (r.result === 'dropped' ? 'error' : r.result === 'held' ? 'warning' : r.result === 'sent' ? 'info' : r.result === 'processed' ? 'success' : 'neutral');
+const variantOf = (r: LoraFrameRow): 'success' | 'error' | 'warning' | 'info' | 'neutral' => (r.result === 'dropped' ? 'error' : r.result === 'held' || (r.result === 'processed' && r.reason) ? 'warning' : r.result === 'sent' ? 'info' : r.result === 'processed' ? 'success' : 'neutral');
 
 export function LoraFrameTable({ rows, deviceName, gatewayName, onOpenDevice, loading = false, error, onRetry, locale, messages, className }: LoraFrameTableProps) {
   const all = mergeLoraMessages(messages);
@@ -47,7 +48,9 @@ export function LoraFrameTable({ rows, deviceName, gatewayName, onOpenDevice, lo
     if (r.result === 'held') return m.held + (r.reason && text[`held_${r.reason}`] ? ` · ${text[`held_${r.reason}`]}` : '');
     if (r.result === 'sent') return fillText(m.sent, { gateway: (r.chosenGatewayId && gatewayName?.(r.chosenGatewayId)) ?? r.chosenGatewayId ?? '' }) + (r.window ? ` (${r.window.toUpperCase()})` : '');
     const history = [r.records ? fillText(m.records, { count: r.records }) : '', r.recordsLeftOut ? fillText(m.recordsLeftOut, { count: r.recordsLeftOut }) : ''].filter(Boolean).join(', ');
-    return (text[r.result] ?? r.result) + (history ? ` · ${history}` : '');
+    // a processed uplink the host says more about (stored undecoded: choose a codec), when the host names the reason
+    const why = r.reason ? text[`reason_${r.reason}`] : undefined;
+    return (text[r.result] ?? r.result) + (history ? ` · ${history}` : '') + (why ? ` · ${why}` : '');
   };
   const nameOf = (r: LoraFrameRow) => (r.deviceId ? deviceName?.(r.deviceId) : undefined) ?? r.deviceName;
   const columns: Column<LoraFrameRow>[] = [

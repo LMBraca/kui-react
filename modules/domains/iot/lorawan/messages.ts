@@ -172,6 +172,7 @@ export const LORA_MESSAGES = {
     reason_pending_approval: 'Waiting for approval',
     reason_not_otaa: 'ABP device sent a join request',
     reason_frame_too_large: 'Frame over the LoRaWAN maximum of 255 bytes',
+    reason_choose_codec: 'Not decoded: choose a codec for this device',
     reason_other: '{reason}',
     best: 'best {rssi} dBm / {snr} dB',
     records: '{count} history records',
