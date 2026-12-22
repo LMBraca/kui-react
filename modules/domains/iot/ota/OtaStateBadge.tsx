@@ -36,8 +36,8 @@ export interface OtaStateBadgeProps {
 
 /**
  * OtaStateBadge — one device's update state as a badge with its meaning in a tooltip. WAITING (a metered link, a used-up data quota, or
- * the router waiting for its own approval; OD-7, OD-13) is neutral, never an error: the device holds the update on purpose. States on the
- * way carry a dot; a download shows its percentage.
+ * the router waiting for its own approval, OD-7, OD-13; or a device on a connection in clear, whose update the platform offers only over
+ * TLS) is neutral, never an error: the update is held on purpose. States on the way carry a dot; a download shows its percentage.
  */
 export function OtaStateBadge({ state, waitReason, progress, messages, className }: OtaStateBadgeProps) {
   const { m } = useOtaText(messages as OtaMessagesInput);

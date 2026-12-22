@@ -54,7 +54,7 @@ New Domain entries: `FirmwareListView`, `FirmwareUploadDialog`, `OtaAssignDialog
   "Try again"; live through `adapter.watch` when the host has one, else polling while a device is on its way).
 - `OtaAssignDrawer`: profile, some devices (picked, or a profile's devices frozen now: NB's GROUP target) or one device; "Check" is a dry
   run whose counts and skip reasons are shown in words with the OD-7 / OD-13 rules, "Assign" confirms through the ConfirmDialog.
-- `OtaStateBadge`: NB `iot_ota` state names; WAITING is neutral with its reason (`metered`, `quota_exhausted`, `approval`) in words and a
+- `OtaStateBadge`: NB `iot_ota` state names; WAITING is neutral with its reason (`metered`, `quota_exhausted`, `approval`, and the platform's `tls_required`: a device on a connection in clear, NB CP-73) in words and a
   tooltip. `OtaDevicePanel` (device Firmware tab: running version, current update, retry, "Allow updates over LTE" as same-as-profile /
   allowed / not allowed with a confirmation when allowing, the router-approval note, history) and `OtaProfilePanel` (profile Firmware tab:
   updates on/off, LTE, unsigned, time limits, tries, the profile's package and Assign).

@@ -15,8 +15,11 @@ export const OTA_FINISHED_STATES: ReadonlySet<OtaState> = new Set(['UPDATED', 'F
 /** States a person may retry by hand. */
 export const OTA_RETRYABLE_STATES: ReadonlySet<OtaState> = new Set(['FAILED', 'TIMEOUT', 'ROLLED_BACK']);
 
-/** Why a device holds a delivered update (OD-7 metered link / data quota, OD-13 the router's own approval). Never an error. */
-export const OTA_WAIT_REASONS = ['metered', 'quota_exhausted', 'approval'] as const;
+/**
+ * Why a delivered update waits: the device holds it (OD-7 metered link / data quota, OD-13 the router's own approval), or the platform does
+ * (`tls_required`, NB CP-72/CP-73: the device is on a connection in clear and the update is offered only over TLS). Never an error.
+ */
+export const OTA_WAIT_REASONS = ['metered', 'quota_exhausted', 'approval', 'tls_required'] as const;
 export type OtaWaitReason = (typeof OTA_WAIT_REASONS)[number];
 
 export const OTA_PACKAGE_STATUSES = ['DRAFT', 'REJECTED', 'READY', 'DEPRECATED', 'REVOKED'] as const;

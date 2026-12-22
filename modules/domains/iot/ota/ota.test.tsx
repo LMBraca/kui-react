@@ -7,7 +7,7 @@ import { FirmwareListView } from './FirmwareListView';
 import { compareOtaVersions } from './FirmwareUploadDrawer';
 import { OTA_MESSAGES, flattenOtaMessages, otaMessagesFrom } from './messages';
 import { OtaDevicePanel } from './OtaDevicePanel';
-import { OtaStateBadge } from './OtaStateBadge';
+import { OtaStateBadge, otaStateHint } from './OtaStateBadge';
 import { previewLines } from './OtaAssignDrawer';
 import { mergeOtaAttempts, shownRollouts } from './OtaRolloutView';
 import { OtaRolloutPanel } from './OtaRolloutPanel';
@@ -21,6 +21,15 @@ describe('OTA views (iot-platform 06)', () => {
     const badge = screen.getByText(OTA_MESSAGES.wait.metered);
     expect(badge.closest('[data-ota-state]')?.getAttribute('data-ota-state')).toBe('WAITING');
     expect(badge.closest('[data-ota-state]')?.className).not.toMatch(/error/);
+  });
+
+  it('WAITING for a TLS connection: the reason and its hint in words, neutral', () => {
+    render(<OtaStateBadge state="WAITING" waitReason="tls_required" />);
+    const badge = screen.getByText(OTA_MESSAGES.wait.tls_required);
+    expect(badge.textContent).toBe('Waiting for a TLS connection');
+    expect(badge.closest('[data-wait-reason]')?.getAttribute('data-wait-reason')).toBe('tls_required');
+    expect(badge.closest('[data-ota-state]')?.className).not.toMatch(/error/);
+    expect(otaStateHint(OTA_MESSAGES, 'WAITING', 'tls_required')).toBe(OTA_MESSAGES.wait.tls_requiredHint);
   });
 
   it('orders versions with digit runs as numbers (D237)', () => {

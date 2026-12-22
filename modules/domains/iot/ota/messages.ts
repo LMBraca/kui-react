@@ -56,9 +56,11 @@ export const OTA_MESSAGES = {
     metered: 'Waiting for a non-metered link',
     quota_exhausted: 'Waiting: mobile data quota used up',
     approval: 'Waiting for approval on the device',
+    tls_required: 'Waiting for a TLS connection',
     meteredHint: 'The device is on a mobile (metered) link and updates over it are not allowed. It updates when it is on another link, or when "Allow updates over LTE" is turned on.',
     quota_exhaustedHint: 'The device\'s mobile data quota is used up. An update never starts while the quota is used up.',
     approvalHint: 'The router is set to ask before it installs an update. Someone has to approve it on the router\'s own Cloud page.',
+    tls_requiredHint: 'The device is connected without encryption (TLS), and updates are offered only over an encrypted connection. It updates as soon as it connects over TLS.',
     generic: 'The device holds the update for now. This is not an error.',
   },
   status: {
