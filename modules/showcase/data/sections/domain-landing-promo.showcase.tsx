@@ -1,7 +1,11 @@
 'use client';
+import { useState } from 'react';
 import { PromoBanner } from '@/modules/domains/landing/promo/PromoBanner';
+import { PromoTicket } from '@/modules/domains/landing/promo/PromoTicket';
+import { PromoTicketDialog } from '@/modules/domains/landing/promo/PromoTicketDialog';
+import { Button } from '@/modules/ui/Button';
 import { PricingPlanCard } from '@/modules/domains/landing/pricing/PricingPlanCard';
-import type { Promo } from '@/modules/domains/landing/types';
+import type { Promo, TicketPromo } from '@/modules/domains/landing/types';
 import type { ShowcaseComponent } from '../showcase.types';
 
 // A fixed end date keeps the server and client renders equal; the countdown ticks on the client.
@@ -19,6 +23,52 @@ const SUMMER: Promo = {
   endsAt: ENDS_AT,
   couponCode: 'SUMMER20',
 };
+
+const EXPO: TicketPromo = {
+  id: 'industry-expo-2027',
+  tag: 'Trade show',
+  eyebrow: 'Industry Expo 2027',
+  headline: 'See the platform live at stand 317',
+  body: 'Come to our stand in Hall 4. What you can see there:',
+  points: ['Live dashboards and 2D or 3D SCADA screens', 'Devices connected over MQTT, LoRaWAN or HTTP', 'Rules and alarms that act before small problems grow'],
+  details: [
+    { label: 'Dates', values: ['3–4 February 2027'] },
+    { label: 'Venue', values: ['Expo Centre, Hall 4'] },
+    { label: 'Hall hours', values: ['3 Feb 08:30–18:00', '4 Feb 09:00–16:00'] },
+  ],
+  cta: { label: 'Book a meeting', href: '#contact' },
+  secondaryCta: { label: 'Free expo pass', href: 'https://example.org/pass', external: true },
+  stub: { label: 'Stand', big: '317', pill: '3–4 Feb 2027', line: 'Hall 4', link: { label: 'Explore the platform', href: '#platform' } },
+  event: { starts: '2027-02-03', ends: '2027-02-04', place: 'Expo Centre, Hall 4', label: 'Add to calendar' },
+};
+
+const LOGO = <span className="text-lg font-bold tracking-tight">acme</span>;
+
+const FUAR: TicketPromo = {
+  id: 'fuar-2027',
+  tag: 'Fuar',
+  eyebrow: 'Sanayi Fuarı 2027',
+  headline: 'Londra’da standa bekliyoruz',
+  body: 'Cihazlarımızı elinize alın, verilerinin canlı aktığını görün.',
+  details: [
+    { label: 'Tarih', values: ['3–4 Şubat 2027'] },
+    { label: 'Salon saatleri', values: ['3 Şub 08.30–18.00', '4 Şub 09.00–16.00'] },
+  ],
+  cta: { label: 'Görüşme planlayın', href: '#iletisim' },
+  stub: { label: 'Stant', big: '317', pill: '3–4 Şub 2027', line: 'Londra' },
+  event: { starts: '2027-02-03', ends: '2027-02-04', label: 'Takvime ekle' },
+  pattern: 'plain',
+};
+
+function TicketDialogDemo({ ticket = EXPO, label = 'Open the ticket popup', closeLabel }: { ticket?: TicketPromo; label?: string; closeLabel?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>{label}</Button>
+      <PromoTicketDialog open={open} onClose={() => setOpen(false)} ticket={ticket} logo={LOGO} closeLabel={closeLabel} />
+    </>
+  );
+}
 
 export function buildLandingPromoData(): ShowcaseComponent[] {
   return [
@@ -100,6 +150,102 @@ export function buildLandingPromoData(): ShowcaseComponent[] {
             </div>
           ),
           code: `<PromoBanner promo={{ headline: 'Summer: −20% first year' }} layout="ribbon" tone="warning" />`,
+        },
+      ],
+    },
+    {
+      id: 'landing-promo-ticket',
+      title: 'PromoTicket',
+      category: 'Domain',
+      abbr: 'Pt',
+      description:
+        'An event invitation drawn as a ticket: a main part (logo, tag, eyebrow, headline, body, up to 6 points, up to 3 detail rows of one or more lines, a button, a second outlined button and "Add to calendar", an .ics file of the event\'s whole days) and a perforated stub in the brand colour (a small line, a big text such as a stand number, a pill in the second colour, a line, an image and a link). The perforation is a CSS mask, so the page or a backdrop shows through the holes. It lays itself out by its own width: the stub on the right from 42rem, on top below. Pattern over the brand colour: dots, stripes or plain.',
+      filePath: 'modules/domains/landing/promo/PromoTicket.tsx',
+      since: '2026-12',
+      whenToUse: 'Inviting visitors to a trade show stand, a launch, a webinar or a meetup, inline on a page or as a popup (PromoTicketDialog).',
+      whenNotToUse: 'Discounts and time-limited offers (PromoBanner), real tickets with seats or a QR code (event TicketCard).',
+      composes: ['button'],
+      relatedTo: ['landing-promo-ticket-dialog', 'landing-promo-banner', 'ticket-card'],
+      a11y: {
+        wcagLevel: 'AA',
+        ariaPatterns: ['Heading names the ticket', 'Description list (detail rows)', 'Links open another tab only when marked external (rel noopener)'],
+        notes: 'The stub number keeps to its word (no widow). Points are a list, details a description list. Icons are hidden from assistive technology; the calendar control is a button, the rest are links.',
+      },
+      designTokens: ['--primary', '--primary-active', '--primary-fg', '--primary-subtle', '--secondary', '--secondary-fg', '--surface-raised', '--surface-base', '--border', '--border-strong', '--text-primary', '--text-secondary', '--text-disabled'],
+      sourceCode: `import { PromoTicket } from '@/modules/domains/landing';
+
+<PromoTicket ticket={expo} logo={<img src="/logo.svg" alt="Acme" />} />`,
+      variants: [
+        {
+          title: 'Dots (stub on the right from 42rem)',
+          layout: 'stack',
+          preview: <PromoTicket ticket={EXPO} logo={LOGO} className="mx-auto max-w-3xl" />,
+          code: `<PromoTicket ticket={{
+  tag: 'Trade show',
+  eyebrow: 'Industry Expo 2027',
+  headline: 'See the platform live at stand 317',
+  points: ['Live dashboards', 'Rules and alarms'],
+  details: [{ label: 'Dates', values: ['3–4 February 2027'] }, { label: 'Hall hours', values: ['3 Feb 08:30–18:00', '4 Feb 09:00–16:00'] }],
+  cta: { label: 'Book a meeting', href: '/contact' },
+  secondaryCta: { label: 'Free expo pass', href: 'https://…', external: true },
+  stub: { label: 'Stand', big: '317', pill: '3–4 Feb 2027', line: 'Hall 4', link: { label: 'Explore the platform', href: '/platform' } },
+  event: { starts: '2027-02-03', ends: '2027-02-04', place: 'Expo Centre, Hall 4', label: 'Add to calendar' },
+}} logo={logo} />`,
+        },
+        {
+          title: 'Stripes with an image, and plain (narrow: stub on top)',
+          layout: 'stack',
+          preview: (
+            <div className="flex w-full flex-wrap items-start justify-center gap-6">
+              <PromoTicket
+                ticket={{ ...EXPO, points: undefined, pattern: 'stripes', stub: { label: 'Stand', big: '317', pill: '3–4 Feb 2027', line: 'Hall 4' }, image: { src: '/assets/img/screenshot-iot.png' } }}
+                logo={LOGO}
+                headingLevel={3}
+                className="max-w-sm"
+              />
+              <PromoTicket
+                ticket={{ headline: 'Meet us at gate B12', eyebrow: 'Launch day', body: 'Coffee, demos and the new release.', cta: { label: 'Save a seat', href: '#' }, pattern: 'plain', stub: { label: 'Gate', big: 'B12', pill: '14 March', line: 'Main hall' } }}
+                headingLevel={3}
+                className="max-w-sm"
+              />
+            </div>
+          ),
+          code: `<PromoTicket ticket={{ ...expo, pattern: 'stripes', image: { src: '/device.webp' } }} />\n<PromoTicket ticket={{ headline: 'Meet us at gate B12', pattern: 'plain', stub: { label: 'Gate', big: 'B12' } }} />`,
+        },
+      ],
+    },
+    {
+      id: 'landing-promo-ticket-dialog',
+      title: 'PromoTicketDialog',
+      category: 'Domain',
+      abbr: 'Td',
+      description:
+        'A PromoTicket as a popup: the Modal\'s overlay (backdrop, focus trap, Escape, scroll lock, portal, the grace period that ignores the double click that opened it) with the ticket as the panel and the close button on the stub. Bottom of the screen on phones, centred from `sm`. The focus starts on the ticket itself, so no button shows a focus ring the visitor did not ask for. A link that opens another tab closes it; `onLinkClick` reports every link, to remember that the visitor answered. When to open it (once per visitor, after the cookie banner) is the host\'s decision.',
+      filePath: 'modules/domains/landing/promo/PromoTicketDialog.tsx',
+      since: '2026-12',
+      whenToUse: 'A one-time invitation over a public site (a trade show stand), opened by the host after consent.',
+      whenNotToUse: 'Anything the visitor must read before going on (use a Modal or ConfirmDialog), or repeated on every page view.',
+      composes: ['landing-promo-ticket'],
+      relatedTo: ['landing-promo-ticket', 'modal'],
+      a11y: {
+        wcagLevel: 'AA',
+        ariaPatterns: ['Dialog (modal), named by the headline and described by the body', 'Focus trap with Escape'],
+        notes: 'The close button has a name (closeLabel, default "Close"). Focus returns to where it was on close.',
+      },
+      designTokens: ['--primary', '--primary-active', '--primary-fg', '--surface-raised'],
+      sourceCode: `import { PromoTicketDialog } from '@/modules/domains/landing';
+
+<PromoTicketDialog open={open} onClose={() => { setOpen(false); remember(ticket.id); }} ticket={ticket} logo={logo} closeLabel="Close" />`,
+      variants: [
+        {
+          title: 'Popup',
+          preview: <TicketDialogDemo />,
+          code: `const [open, setOpen] = useState(true);\n<PromoTicketDialog open={open} onClose={() => setOpen(false)} ticket={expo} logo={logo} />`,
+        },
+        {
+          title: 'Plain, Turkish, no points',
+          preview: <TicketDialogDemo ticket={FUAR} label="Bilet penceresini aç" closeLabel="Kapat" />,
+          code: `<PromoTicketDialog open={open} onClose={close} ticket={{ ...fuar, pattern: 'plain' }} closeLabel="Kapat" />`,
         },
       ],
     },

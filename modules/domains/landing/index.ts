@@ -50,3 +50,8 @@ export { PromoBanner, PROMO_TONES, DEFAULT_PROMO_BANNER_MESSAGES } from './promo
 export type { PromoBannerProps, PromoBannerLayout, PromoBannerMessages } from './promo/PromoBanner';
 export { PromoCoupon } from './promo/PromoCoupon';
 export type { PromoCouponProps } from './promo/PromoCoupon';
+export { PromoTicket, TICKET_PATTERNS, noWidow } from './promo/PromoTicket';
+export type { PromoTicketProps } from './promo/PromoTicket';
+export { PromoTicketDialog } from './promo/PromoTicketDialog';
+export type { PromoTicketDialogProps } from './promo/PromoTicketDialog';
+export { ticketCalendar, downloadTicketCalendar } from './promo/ticketCalendar';
