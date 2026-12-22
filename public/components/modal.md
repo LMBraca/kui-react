@@ -84,6 +84,8 @@ const [inner, setInner] = useState(false);
 'use client';
 import { cn } from '@/libs/utils/cn';
 import { useEffect, useRef } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faXmark } from '@fortawesome/free-solid-svg-icons';
 
 export function Modal({ open, onClose, title, description, children, footer, size = 'md', className }) {
   const panelRef = useRef(null);
@@ -97,7 +99,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       <div ref={panelRef} tabIndex={-1} className={cn('relative z-10 w-full rounded-xl border border-border bg-surface-raised shadow-xl flex flex-col focus-visible:outline-none', sizeClass, className)}>
         <div className="flex items-start justify-between gap-3 px-6 py-4 border-b border-border">
           <h2 id="modal-title" className="text-base font-semibold text-text-primary">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close dialog" className="text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded">✕</button>
+          <button type="button" onClick={onClose} aria-label="Close dialog" className="text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"><FontAwesomeIcon icon={faXmark} className="h-4 w-4" aria-hidden="true" /></button>
         </div>
         {children && <div className="px-6 py-4 flex-1">{children}</div>}
         {footer && <div className="px-6 py-4 border-t border-border flex justify-end gap-2">{footer}</div>}

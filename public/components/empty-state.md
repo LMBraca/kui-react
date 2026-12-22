@@ -27,7 +27,7 @@ Empty-state message shown when there is no data. Supports icon, title, descripti
 ### With action
 
 ```tsx
-<EmptyState icon="📁" title="No projects yet" description="Create your first project to get started." action={<Button variant="primary" size="sm">New project</Button>} />
+<EmptyState icon={<FontAwesomeIcon icon={faFolderOpen} className="h-5 w-5" aria-hidden="true" />} title="No projects yet" description="Create your first project to get started." action={<Button variant="primary" size="sm">New project</Button>} />
 ```
 
 ### Minimal

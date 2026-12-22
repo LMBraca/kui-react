@@ -3,7 +3,7 @@
   "name": "kui-react",
   "version": "0.1.0",
   "registryVersion": "1.0.0",
-  "generatedAt": "2026-12-12T20:35:42.761Z",
+  "generatedAt": "2026-12-22T08:33:51.237Z",
   "description": "Machine-readable catalog of every component, theme, design token, and convention in the kui-react library. Consume this from an AI assistant to know what exists, where it lives, and how to use it.",
   "layers": {
     "ui": "modules/ui/ — Primitive, locally-stateful components (atoms + molecules). No business logic. Every file starts with 'use client' and imports cn from @/libs/utils/cn.",
@@ -2523,14 +2523,14 @@
           },
           {
             "keys": "→ / ←",
-            "action": "Next / previous step, on the popover or the bare page (mirrored in RTL); a focused field, list or canvas keeps its own arrows"
+            "action": "Next / previous step, on the popover or the bare page (mirrored in RTL); a focused field, list or canvas keeps its own arrows; a step that waits for a click is not skipped"
           },
           {
             "keys": "Escape",
             "action": "Stop the tour"
           }
         ],
-        "notes": "Focus moves to the step's Next button on every step and returns to where it was when the tour ends. A step inside an open modal dialog (aria-modal) puts the popover and the overlay into that dialog, so its focus trap lets the keyboard reach the tour; a transformed dialog and a native <dialog> are left to Driver.js (container overrides it)."
+        "notes": "Focus moves to the step's Next button on every step and returns to where it was when the tour ends. A step that waits for a click (advanceOn: 'click') has no Next button and → does not skip it: focus moves to the highlighted element instead, so Enter or Space does the action, and its text describes that element while the step shows. A step that waits for a value (advanceOn: 'filled') shows Next once its field is not empty, and focus moves into the field. A step inside an open modal dialog (aria-modal) puts the popover and the overlay into that dialog, so its focus trap lets the keyboard reach the tour; a transformed dialog and a native <dialog> are left to Driver.js (container overrides it)."
       },
       "designTokens": [
         "--surface-raised",
@@ -5073,11 +5073,11 @@
       "category": "Domain",
       "filePath": "modules/domains/landing/newsletter/NewsletterSignup.tsx",
       "abbr": "NL",
-      "description": "An e-mail sign-up with a required consent box and a privacy link; the host sends the address on.",
+      "description": "An e-mail sign-up with a required consent box and a privacy link; the host sends the address on. A centred page section, or a row for a site footer (layout=\"footer\").",
       "status": "stable",
       "since": "2026-11",
       "designTokens": [],
-      "variantCount": 2
+      "variantCount": 3
     },
     {
       "id": "landing-reviews-strip",
@@ -5402,6 +5402,214 @@
       "filePath": "modules/domains/partner/levels/LevelReview.tsx",
       "abbr": "PLr",
       "description": "Admin: a partner’s twelve-month figures, current and suggested level, and the decision (keep, up, down) with a note.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-record-header",
+      "name": "RecordHeader",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/record/RecordHeader.tsx",
+      "abbr": "CRh",
+      "description": "Top of a person or company record: photo or logo, name, company types, owner, tags, key facts, header actions, and for staff the \"removed by <partner>\" mark.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-activity-timeline",
+      "name": "ActivityTimeline",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/activity/ActivityTimeline.tsx",
+      "abbr": "CAt",
+      "description": "One timeline per customer on the ui Timeline: activities and events other plugins write, filtered by kind with toggle buttons.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-activity-composer",
+      "name": "ActivityComposer",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/activity/ActivityComposer.tsx",
+      "abbr": "CAc",
+      "description": "Note, task, call log, e-mail or SMS from a record: the kind is a segmented control (no tab row) and nothing is saved before the action button.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-task-list",
+      "name": "TaskList",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/activity/TaskList.tsx",
+      "abbr": "CTl",
+      "description": "Tasks, calls, meetings and e-mails to do in a DataTable: due state against the server clock, done tick, filters, delete through the ConfirmDialog.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-due-calendar",
+      "name": "DueCalendar",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/activity/DueCalendar.tsx",
+      "abbr": "CDu",
+      "description": "Due dates per person or for the team on the app Calendar, coloured by state with a legend; drag to reschedule when the host allows it.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-pipeline-board",
+      "name": "PipelineBoard",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/pipeline/PipelineBoard.tsx",
+      "abbr": "CPb",
+      "description": "Deals in stages on the KanbanBoard: drag or Alt + Left / Right, totals and weighted totals per currency, a lost move asks for the reason.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-deal-card",
+      "name": "DealCard",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/pipeline/DealCard.tsx",
+      "abbr": "CDc",
+      "description": "One deal: company, value, expected close, owner, next step, partner of a registered deal, tags and the idle mark.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-lead-card",
+      "name": "LeadCard",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/lead/LeadCard.tsx",
+      "abbr": "CLc",
+      "description": "One inbound request: source and campaign, status, score and hot mark, owner, value and products, and the first-response SLA.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-merge-dialog",
+      "name": "MergeDialog",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/merge/MergeDialog.tsx",
+      "abbr": "CMd",
+      "description": "Two duplicates side by side: one choice per differing field, the record that stays, a live preview, and an acknowledged irreversible confirm.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-segment-builder",
+      "name": "SegmentBuilder",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/segment/SegmentBuilder.tsx",
+      "abbr": "CSb",
+      "description": "Condition rows in groups joined with And / Or, the segment in words, Count people, and Save only (no autosave).",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-consent-list",
+      "name": "ConsentList",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/consent/ConsentList.tsx",
+      "abbr": "CCl",
+      "description": "Consent per channel and purpose from the append-only ledger, the ledger in a DataTable, and staff entries through the ConfirmDialog.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-case-thread",
+      "name": "CaseThread",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/case/CaseThread.tsx",
+      "abbr": "CCt",
+      "description": "A service case on ChatThread: status, priority, order and serial, SLA, internal notes, canned replies, reply / note switch, status on Apply.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-case-checklist",
+      "name": "CaseChecklist",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/case/CaseChecklist.tsx",
+      "abbr": "CCk",
+      "description": "What a case holds and misses: done / missing / optional rows with counts, hints and an Add action, a completeness bar, and \"Case complete\" or \"Case open, Missing: …\".",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-case-rate-card",
+      "name": "CaseRateCard",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/case/CaseRateCard.tsx",
+      "abbr": "CCr",
+      "description": "One partner’s codes and cases on StatCard tiles: bought, used, used with a case, cases complete, the case rate with a meter (\"—\" when nothing is used) and the open flags.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-dashboard",
+      "name": "CrmDashboard",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/dashboard/CrmDashboard.tsx",
+      "abbr": "CDb",
+      "description": "Report cards: KPI row on StatCard with arrowed deltas, ranked BarList cards (funnel, stages, sources) and the lead-response SLA meter.",
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "crm-partner-customer-list",
+      "name": "PartnerCustomerList",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/partner/PartnerCustomerList.tsx",
+      "abbr": "CPc",
+      "description": "The partner portal’s \"My customers\": partner-scoped rows in a DataTable, no staff fields; removing hides the record for the partner only.",
       "status": "stable",
       "since": "2026-12",
       "designTokens": [],
@@ -7358,6 +7566,45 @@
       "variantCount": 2
     },
     {
+      "id": "iot-site-endpoint-view",
+      "name": "SiteEndpointView",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/SiteEndpointView.tsx",
+      "abbr": "SE",
+      "description": "A site endpoint's Site tab (an Edge or a router that announces edge): attached units, field devices it manages for them and its local endpoint as cards, then one DataTable of everything managed through it: device with its model line, kind, connection, settings (Managed, Via the router, Awaiting confirmation with the countdown), firmware, own page and status; search, Kind and Status filters, sortable columns, columns, selection and pages.",
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 2
+    },
+    {
+      "id": "iot-attach-to-site-endpoint-drawer",
+      "name": "AttachToSiteEndpointDrawer",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/AttachToSiteEndpointDrawer.tsx",
+      "abbr": "SA",
+      "description": "Attach a unit to a site endpoint in a drawer, Endpoint → Trial → Permanent: the endpoints as radio cards (Router / Edge, site, address, attached units, Seen on the same network) and Platform directly, the address and port, and What will happen (accept list, reconnect, the revert after the window). The move then runs in the same drawer. AttachToEdgeDialog is its MQ8.7 name.",
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 1
+    },
+    {
+      "id": "iot-agent-child-bits",
+      "name": "ManagedByEndpointMark · SettingsTrialBanner · AgentChildCards",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/SiteChildPanels.tsx",
+      "abbr": "SC",
+      "description": "A field device's page when its router manages it: the \"Managed by its router\" mark with a link to the router, the settings trial banner (countdown, what changed, Confirm / Revert when the host offers them) and the side cards (own page with Open remotely, firmware without an updater, recent changes).",
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": [],
+      "variantCount": 1
+    },
+    {
       "id": "iot-rpc-send-panel",
       "name": "RpcSendPanel",
       "layer": "domain",
@@ -7824,6 +8071,19 @@
       "since": "2026-11",
       "designTokens": [],
       "variantCount": 3
+    },
+    {
+      "id": "iot-write-value-form",
+      "name": "WriteValueForm",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/settings/WriteValueForm.tsx",
+      "abbr": "WV",
+      "description": "\"Write a value\" for a device that manages itself over mgmt/1: its writable points (remote: true) and the scalar settings of its sections, searchable by key, with the current value when known. A point goes through the point writer, a setting is a desired change of its section (dry run, rev, the device's trial for a connectivity section), the same two paths the Settings tab and the RPC route use. Secrets and device-only values are left out; what the viewer may not write is disabled with the reason.",
+      "status": "beta",
+      "since": "2026-11",
+      "designTokens": [],
+      "variantCount": 2
     },
     {
       "id": "iot-settings-form",
@@ -8928,6 +9188,14 @@
       "title": "Partner Theme",
       "route": "/theme/partner",
       "consumesDomain": "partner",
+      "since": "2026-12",
+      "status": "stable"
+    },
+    {
+      "id": "crm",
+      "title": "CRM Theme",
+      "route": "/theme/crm",
+      "consumesDomain": "crm",
       "since": "2026-12",
       "status": "stable"
     }

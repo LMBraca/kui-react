@@ -62,6 +62,8 @@ const [open, setOpen] = useState(false);
 'use client';
 import { cn } from '@/libs/utils/cn';
 import { useEffect, useRef } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faXmark } from '@fortawesome/free-solid-svg-icons';
 
 export function Drawer({ open, onClose, title, side = 'right', children, footer, className }) {
   // focus trap + Escape key handler
@@ -71,7 +73,7 @@ export function Drawer({ open, onClose, title, side = 'right', children, footer,
       <div className={cn('relative flex flex-col w-80 max-w-full h-full bg-surface-raised shadow-xl transition-transform duration-200 focus-visible:outline-none', side === 'right' ? 'ml-auto border-l border-border' : 'mr-auto border-r border-border', open ? 'translate-x-0' : side === 'right' ? 'translate-x-full' : '-translate-x-full', className)}>
         <div className="flex items-center justify-between gap-3 px-4 py-4 border-b border-border shrink-0">
           <h2 className="text-base font-semibold text-text-primary">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close drawer" className="text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded">✕</button>
+          <button type="button" onClick={onClose} aria-label="Close drawer" className="text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"><FontAwesomeIcon icon={faXmark} className="h-4 w-4" aria-hidden="true" /></button>
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-4">{children}</div>
         {footer && <div className="px-4 py-4 border-t border-border shrink-0 flex justify-end gap-2">{footer}</div>}

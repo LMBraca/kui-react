@@ -25,12 +25,12 @@ Accessible dropdown using role="menu" + role="menuitem". Closes on Escape and ou
 
 ```tsx
 <DropdownMenu
-  trigger={<Button variant="outline" size="sm">Actions ▾</Button>}
+  trigger={<Button variant="outline" size="sm" iconRight={<FontAwesomeIcon icon={faChevronDown} className="h-3 w-3" aria-hidden="true" />}>Actions</Button>}
   items={[
-    { label: 'Edit', icon: '✏' },
-    { label: 'Duplicate', icon: '⧉' },
+    { label: 'Edit', icon: <FontAwesomeIcon icon={faPen} className="h-3.5 w-3.5" aria-hidden="true" /> },
+    { label: 'Duplicate', icon: <FontAwesomeIcon icon={faCopy} className="h-3.5 w-3.5" aria-hidden="true" /> },
     { type: 'separator' },
-    { label: 'Delete', icon: '🗑', danger: true },
+    { label: 'Delete', icon: <FontAwesomeIcon icon={faTrashCan} className="h-3.5 w-3.5" aria-hidden="true" />, danger: true },
   ]}
 />
 ```
@@ -39,7 +39,7 @@ Accessible dropdown using role="menu" + role="menuitem". Closes on Escape and ou
 
 ```tsx
 <DropdownMenu align="right"
-  trigger={<Button variant="ghost" size="sm">⋮</Button>}
+  trigger={<Button variant="ghost" size="sm" iconOnly aria-label="More actions"><FontAwesomeIcon icon={faEllipsisVertical} className="h-4 w-4" aria-hidden="true" /></Button>}
   items={[{ label: 'View details' }, { label: 'Remove', danger: true }]}
 />
 ```
@@ -49,7 +49,7 @@ Accessible dropdown using role="menu" + role="menuitem". Closes on Escape and ou
 ```tsx
 // Items sort by group (ranked by their lowest order) and order; a separator splits groups.
 <DropdownMenu
-  trigger={<Button variant="outline" size="sm">Contact ▾</Button>}
+  trigger={<Button variant="outline" size="sm" iconRight={<FontAwesomeIcon icon={faChevronDown} className="h-3 w-3" aria-hidden="true" />}>Contact</Button>}
   items={[
     { id: 'edit', label: 'Edit', group: 'record', order: 10 },
     { id: 'call', label: 'Call', group: 'contact', order: 20, href: '/calls/new?to=…' },
@@ -71,7 +71,7 @@ const [open, setOpen] = useState(false); // optional: controlled, e.g. for a key
 <DropdownMenu
   open={open}
   onOpenChange={setOpen}
-  trigger={<Button variant="outline" size="sm">Pages ▾</Button>}
+  trigger={<Button variant="outline" size="sm" iconRight={<FontAwesomeIcon icon={faChevronDown} className="h-3 w-3" aria-hidden="true" />}>Pages</Button>}
   menuClassName="w-72"
   groupLabels={{ pages: 'Pages', drill: 'Drill-downs' }}
   search={{ placeholder: 'Find a page', emptyText: 'No page matches' }}

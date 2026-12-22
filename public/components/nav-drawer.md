@@ -17,7 +17,7 @@ Wrapper that wraps any trigger and children inside a drawer. Manages its own ope
 <NavDrawer
   title="Navigation"
   side="left"
-  trigger={<Button variant="outline" iconLeft={<MenuIcon />}>Open menu</Button>}
+  trigger={<Button variant="outline" iconLeft={<FontAwesomeIcon icon={faBars} className="h-3.5 w-3.5" aria-hidden="true" />}>Open menu</Button>}
   footer={<Button variant="ghost" size="sm" fullWidth>Sign out</Button>}
 >
   <nav className="space-y-1 pt-1">
@@ -33,7 +33,7 @@ Wrapper that wraps any trigger and children inside a drawer. Manages its own ope
 <NavDrawer
   title="Cart"
   side="right"
-  trigger={<Button variant="outline">🛒 Cart (3)</Button>}
+  trigger={<Button variant="outline" iconLeft={<FontAwesomeIcon icon={faCartShopping} className="h-3.5 w-3.5" aria-hidden="true" />}>Cart (3)</Button>}
 >
   {cartItems.map((item) => (
     <div key={item.id} className="flex justify-between text-sm py-2">

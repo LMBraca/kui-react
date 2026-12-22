@@ -60,6 +60,8 @@ Horizontal navigation bar. Renders inline links on desktop and a hamburger that 
 import { cn } from '@/libs/utils/cn';
 import { NavDrawer } from '@/modules/app/NavDrawer';
 import { Button } from '@/modules/ui/Button';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBars } from '@fortawesome/free-solid-svg-icons';
 
 export function AppNav({ logo, navItems = [], children, sticky = false, bordered = true, className, ...rest }) {
   return (
@@ -67,7 +69,7 @@ export function AppNav({ logo, navItems = [], children, sticky = false, bordered
       bordered && 'border-b border-border', sticky && 'sticky top-0 z-40', className)} {...rest}>
       <div className="md:hidden">
         <NavDrawer title="Navigation" side="left"
-          trigger={<Button variant="ghost" size="sm" iconOnly aria-label="Open navigation menu">☰</Button>}>
+          trigger={<Button variant="ghost" size="sm" iconOnly aria-label="Open navigation menu"><FontAwesomeIcon icon={faBars} className="w-4 h-4" aria-hidden="true" /></Button>}>
           <nav className="flex flex-col gap-0.5 pt-1" aria-label="Mobile navigation">
             {navItems.map((item) => (
               <a key={item.label} href={item.href ?? '#'} aria-current={item.active ? 'page' : undefined}

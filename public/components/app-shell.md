@@ -41,7 +41,7 @@ const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
     <AppTopBar>
       <GlobalSearch onSearch={handleSearch} onSelect={handleSelect} className="flex-1 max-w-sm hidden sm:block" />
       <div className="ml-auto flex items-center gap-1">
-        <Button variant="ghost" size="sm" iconOnly>🔔</Button>
+        <Button variant="ghost" size="sm" iconOnly aria-label="Notifications"><FontAwesomeIcon icon={faBell} className="h-4 w-4" aria-hidden="true" /></Button>
         <UserMenu user={currentUser} onlyAvatar />
       </div>
     </AppTopBar>

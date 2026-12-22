@@ -31,7 +31,7 @@ Brand mark: a logo image (light / dark variants) when given, otherwise a single 
 ```tsx
 <BrandLogo size="lg">KU</BrandLogo>
 <BrandLogo size="lg" className="bg-secondary">N</BrandLogo>
-<BrandLogo size="lg" className="bg-success">✓</BrandLogo>
+<BrandLogo size="lg" className="bg-success"><FontAwesomeIcon icon={faCheck} className="h-6 w-6" aria-hidden="true" /></BrandLogo>
 ```
 
 ### Logo image (light / dark)

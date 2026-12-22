@@ -14,6 +14,11 @@ All notable changes to this project will be documented here. Format follows [Kee
   icon needs 3:1).
 
 ### Added
+- NewsletterSignup: `layout="footer"`, a row for a site footer (under a line, the footer's smaller type): the title and
+  subtitle on the left and the form, at most 30rem, on the right while the row has room for both, the form under them
+  otherwise. A wrapping row, so the width the footer gives it decides, not the window's. The section layout is unchanged
+  (`data-layout` names the layout). Same row as KUI WordPress's footer box; kui-ejs has the same partial (ADR 0003
+  amendment). Showcase variant and tests.
 - CRM vertical (`modules/domains/crm`, React-only; ported to the WordPress admin by kui-wordpress-saas `kui-crm`):
   RecordHeader (with the staff "removed by <partner>" badge), ActivityTimeline (kind filter on the ui Timeline),
   ActivityComposer (note / task / call / e-mail / SMS on a segmented control, saved on its button only), TaskList and

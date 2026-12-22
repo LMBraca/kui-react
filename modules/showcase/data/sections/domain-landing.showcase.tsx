@@ -1263,7 +1263,7 @@ function Nav() {
       title: 'NewsletterSignup',
       category: 'Domain',
       abbr: 'NL',
-      description: 'An e-mail sign-up with a required consent box and a privacy link; the host sends the address on.',
+      description: 'An e-mail sign-up with a required consent box and a privacy link; the host sends the address on. A centred page section, or a row for a site footer (layout="footer").',
       filePath: 'modules/domains/landing/newsletter/NewsletterSignup.tsx',
       sourceCode: `import { NewsletterSignup } from '@/modules/domains/landing/newsletter/NewsletterSignup';\n<NewsletterSignup onSubscribe={async (email) => subscribe(email)} privacyHref="/privacy" />`,
       variants: [
@@ -1276,6 +1276,11 @@ function Nav() {
           title: 'The service refuses (shows the error)',
           preview: <NewsletterSignup title="Stay in the loop" onSubscribe={async () => false} labels={{ failed: 'That did not work. Please try again later.' }} />,
           code: `<NewsletterSignup onSubscribe={async (email) => subscribe(email)} labels={{ failed: 'That did not work.' }} />`,
+        },
+        {
+          title: 'In a site footer (layout="footer")',
+          preview: <NewsletterSignup layout="footer" title="Stay in the loop" subtitle="Product news and practical guides, about once a month." privacyHref="#" onSubscribe={async () => true} />,
+          code: `<NewsletterSignup layout="footer" title="Stay in the loop" subtitle="Product news and practical guides, about once a month." privacyHref="/privacy" onSubscribe={async (email) => subscribe(email)} />`,
         },
       ],
     },

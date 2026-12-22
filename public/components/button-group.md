@@ -57,15 +57,15 @@ function Demo() {
 />
 ```
 
-### Icon-style labels
+### Icon labels
 
 ```tsx
-// Use single-char labels as icon proxies:
+// label takes any ReactNode: pair an icon with an sr-only name so each button stays labelled:
 <ButtonGroup value="grid" onChange={setV}
   items={[
-    { value: 'list', label: '☰' },
-    { value: 'grid', label: '⊞' },
-    { value: 'map',  label: '◫' },
+    { value: 'list', label: <><FontAwesomeIcon icon={faList} className="h-3.5 w-3.5" aria-hidden="true" /><span className="sr-only">List</span></> },
+    { value: 'grid', label: <><FontAwesomeIcon icon={faTableCellsLarge} className="h-3.5 w-3.5" aria-hidden="true" /><span className="sr-only">Grid</span></> },
+    { value: 'map',  label: <><FontAwesomeIcon icon={faMap} className="h-3.5 w-3.5" aria-hidden="true" /><span className="sr-only">Map</span></> },
   ]}
 />
 ```

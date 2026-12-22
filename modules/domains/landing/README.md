@@ -23,7 +23,8 @@ types.ts
 
 ## Parity
 
-NextJS-only, no EJS counterpart.
+NextJS-only, no EJS counterpart, except `NewsletterSignup`: kui-ejs has the same partial at
+`modules/domain/landing/newsletter/NewsletterSignup.ejs` (owner 2026-12-22, ADR 0003 amendment).
 
 ## Conventions
 

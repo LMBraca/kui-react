@@ -3,7 +3,7 @@
   "name": "kui-react",
   "version": "0.1.0",
   "registryVersion": "1.0.0",
-  "generatedAt": "2026-12-12T20:35:42.761Z",
+  "generatedAt": "2026-12-22T08:33:51.237Z",
   "description": "Machine-readable catalog of every component, theme, design token, and convention in the kui-react library. Consume this from an AI assistant to know what exists, where it lives, and how to use it.",
   "layers": {
     "ui": "modules/ui/ — Primitive, locally-stateful components (atoms + molecules). No business logic. Every file starts with 'use client' and imports cn from @/libs/utils/cn.",
@@ -242,11 +242,11 @@
         },
         {
           "title": "Icon left / right",
-          "code": "<Button iconLeft=\"⬇\">Download</Button>\n<Button variant=\"outline\" iconRight=\"→\">Next</Button>"
+          "code": "<Button iconLeft={<FontAwesomeIcon icon={faDownload} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />}>Download</Button>\n<Button variant=\"outline\" iconRight={<FontAwesomeIcon icon={faArrowRight} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />}>Next</Button>"
         },
         {
           "title": "Icon only",
-          "code": "<Button iconOnly aria-label=\"Delete item\">✕</Button>"
+          "code": "<Button iconOnly aria-label=\"Delete item\"><FontAwesomeIcon icon={faXmark} className=\"h-4 w-4\" aria-hidden=\"true\" /></Button>"
         },
         {
           "title": "Full width",
@@ -512,8 +512,8 @@
           "code": "<ButtonGroup value=\"week\" onChange={setV}\n  items={[\n    { value: 'day',   label: 'Day' },\n    { value: 'week',  label: 'Week' },\n    { value: 'month', label: 'Month', disabled: true },\n  ]}\n/>"
         },
         {
-          "title": "Icon-style labels",
-          "code": "// Use single-char labels as icon proxies:\n<ButtonGroup value=\"grid\" onChange={setV}\n  items={[\n    { value: 'list', label: '☰' },\n    { value: 'grid', label: '⊞' },\n    { value: 'map',  label: '◫' },\n  ]}\n/>"
+          "title": "Icon labels",
+          "code": "// label takes any ReactNode: pair an icon with an sr-only name so each button stays labelled:\n<ButtonGroup value=\"grid\" onChange={setV}\n  items={[\n    { value: 'list', label: <><FontAwesomeIcon icon={faList} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" /><span className=\"sr-only\">List</span></> },\n    { value: 'grid', label: <><FontAwesomeIcon icon={faTableCellsLarge} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" /><span className=\"sr-only\">Grid</span></> },\n    { value: 'map',  label: <><FontAwesomeIcon icon={faMap} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" /><span className=\"sr-only\">Map</span></> },\n  ]}\n/>"
         }
       ],
       "status": "stable",
@@ -563,7 +563,7 @@
         },
         {
           "title": "Custom content",
-          "code": "<BrandLogo size=\"lg\">KU</BrandLogo>\n<BrandLogo size=\"lg\" className=\"bg-secondary\">N</BrandLogo>\n<BrandLogo size=\"lg\" className=\"bg-success\">✓</BrandLogo>"
+          "code": "<BrandLogo size=\"lg\">KU</BrandLogo>\n<BrandLogo size=\"lg\" className=\"bg-secondary\">N</BrandLogo>\n<BrandLogo size=\"lg\" className=\"bg-success\"><FontAwesomeIcon icon={faCheck} className=\"h-6 w-6\" aria-hidden=\"true\" /></BrandLogo>"
         },
         {
           "title": "Logo image (light / dark)",
@@ -821,7 +821,7 @@
         },
         {
           "title": "Prefix / suffix icon",
-          "code": "<Input id=\"search\" label=\"Search\" prefixIcon={<SearchIcon />} placeholder=\"Search…\" />\n<Input id=\"amount\" label=\"Amount\" suffixIcon={<span>$</span>} type=\"number\" />"
+          "code": "<Input id=\"search\" label=\"Search\" prefixIcon={<FontAwesomeIcon icon={faMagnifyingGlass} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />} placeholder=\"Search…\" />\n<Input id=\"amount\" label=\"Amount\" suffixIcon={<span>$</span>} type=\"number\" />"
         },
         {
           "title": "Clearable",
@@ -937,7 +937,7 @@
       "filePath": "modules/ui/SearchBar.tsx",
       "abbr": "Sb",
       "description": "role=\"searchbox\" with search icon and clear button. Works in controlled and uncontrolled modes.",
-      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useState } from 'react';\n\nexport function SearchBar({ id = 'search', placeholder = 'Search…', value, onChange, onClear, className }) {\n  const [internal, setInternal] = useState('');\n  const controlled = value !== undefined;\n  const currentValue = controlled ? value : internal;\n  function handleChange(e) { if (!controlled) setInternal(e.target.value); onChange?.(e.target.value); }\n  function handleClear() { if (!controlled) setInternal(''); onChange?.(''); onClear?.(); }\n  return (\n    <div className={cn('relative flex items-center', className)}>\n      <span aria-hidden=\"true\" className=\"absolute left-3 text-text-disabled pointer-events-none select-none\">⌕</span>\n      <input id={id} type=\"search\" role=\"searchbox\" value={currentValue} onChange={handleChange} placeholder={placeholder} autoComplete=\"off\"\n        className={cn('block w-full rounded-md border border-border bg-surface-base px-3 py-2 pl-8 text-sm text-text-primary placeholder:text-text-disabled focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus transition-colors', currentValue && 'pr-8')} />\n      {currentValue && (\n        <button type=\"button\" onClick={handleClear} aria-label=\"Clear search\" className=\"absolute right-2 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none rounded\">✕</button>\n      )}\n    </div>\n  );\n}",
+      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useState } from 'react';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faMagnifyingGlass, faXmark } from '@fortawesome/free-solid-svg-icons';\n\nexport function SearchBar({ id = 'search', placeholder = 'Search…', value, onChange, onClear, className }) {\n  const [internal, setInternal] = useState('');\n  const controlled = value !== undefined;\n  const currentValue = controlled ? value : internal;\n  function handleChange(e) { if (!controlled) setInternal(e.target.value); onChange?.(e.target.value); }\n  function handleClear() { if (!controlled) setInternal(''); onChange?.(''); onClear?.(); }\n  return (\n    <div className={cn('relative flex items-center', className)}>\n      <FontAwesomeIcon icon={faMagnifyingGlass} className=\"absolute left-3 h-3.5 w-3.5 text-text-disabled pointer-events-none\" aria-hidden=\"true\" />\n      <input id={id} type=\"search\" role=\"searchbox\" value={currentValue} onChange={handleChange} placeholder={placeholder} autoComplete=\"off\"\n        className={cn('block w-full rounded-md border border-border bg-surface-base px-3 py-2 pl-8 text-sm text-text-primary placeholder:text-text-disabled focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus transition-colors', currentValue && 'pr-8')} />\n      {currentValue && (\n        <button type=\"button\" onClick={handleClear} aria-label=\"Clear search\" className=\"absolute right-2 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none rounded\"><FontAwesomeIcon icon={faXmark} className=\"h-3 w-3\" aria-hidden=\"true\" /></button>\n      )}\n    </div>\n  );\n}",
       "variants": [
         {
           "title": "Default",
@@ -1121,7 +1121,7 @@
       "filePath": "modules/ui/CheckboxGroup.tsx",
       "abbr": "Cg",
       "description": "Chip-style multi-select group. Selected chips use bg-primary-subtle / border-primary tokens. Keyboard accessible.",
-      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\n\nexport function CheckboxGroup({ legend, options, selected, onChange, disabled, error, className }) {\n  function toggle(opt, checked) {\n    onChange(checked ? [...selected, opt] : selected.filter((s) => s !== opt));\n  }\n  return (\n    <fieldset className={cn('space-y-2', className)}>\n      <legend className=\"text-sm font-medium text-text-primary mb-2\">{legend}</legend>\n      <div className=\"flex flex-wrap gap-2\">\n        {options.map((opt) => {\n          const isSelected = selected.includes(opt);\n          return (\n            <label key={opt} className={cn('flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm transition-colors focus-within:ring-2 focus-within:ring-border-focus', disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer', isSelected ? 'bg-primary-subtle border-primary text-primary' : 'bg-surface-base border-border text-text-primary hover:bg-surface-overlay')}>\n              <input type=\"checkbox\" checked={isSelected} disabled={disabled} onChange={(e) => toggle(opt, e.target.checked)} className=\"sr-only\" />\n              {isSelected && <span aria-hidden=\"true\" className=\"text-xs font-bold\">✓</span>}\n              <span>{opt}</span>\n            </label>\n          );\n        })}\n      </div>\n      {error && <p className=\"text-xs text-error mt-1\" role=\"alert\">{error}</p>}\n    </fieldset>\n  );\n}",
+      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faCheck } from '@fortawesome/free-solid-svg-icons';\n\nexport function CheckboxGroup({ legend, options, selected, onChange, disabled, error, className }) {\n  function toggle(opt, checked) {\n    onChange(checked ? [...selected, opt] : selected.filter((s) => s !== opt));\n  }\n  return (\n    <fieldset className={cn('space-y-2', className)}>\n      <legend className=\"text-sm font-medium text-text-primary mb-2\">{legend}</legend>\n      <div className=\"flex flex-wrap gap-2\">\n        {options.map((opt) => {\n          const isSelected = selected.includes(opt);\n          return (\n            <label key={opt} className={cn('flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm transition-colors focus-within:ring-2 focus-within:ring-border-focus', disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer', isSelected ? 'bg-primary-subtle border-primary text-primary' : 'bg-surface-base border-border text-text-primary hover:bg-surface-overlay')}>\n              <input type=\"checkbox\" checked={isSelected} disabled={disabled} onChange={(e) => toggle(opt, e.target.checked)} className=\"sr-only\" />\n              {isSelected && <FontAwesomeIcon icon={faCheck} className=\"h-3 w-3\" aria-hidden=\"true\" />}\n              <span>{opt}</span>\n            </label>\n          );\n        })}\n      </div>\n      {error && <p className=\"text-xs text-error mt-1\" role=\"alert\">{error}</p>}\n    </fieldset>\n  );\n}",
       "variants": [
         {
           "title": "Default",
@@ -1203,7 +1203,7 @@
       "filePath": "modules/ui/TagInput.tsx",
       "abbr": "Ti",
       "description": "Free-text input that creates chips. Add tags with Enter or comma, double-click to edit, Backspace to delete. Duplicates are ignored.",
-      "source": "'use client';\nimport { useRef, useState } from 'react';\nimport { cn } from '@/libs/utils/cn';\n\nexport function TagInput({ id, label, hint, error, value, onChange, placeholder = 'Type and press Enter or comma…', disabled, className }) {\n  const [input, setInput] = useState('');\n  const [editingIdx, setEditingIdx] = useState(null);\n  const [editValue, setEditValue] = useState('');\n\n  function addTags(raw) {\n    const tags = raw.split(',').map((t) => t.trim()).filter(Boolean);\n    onChange([...new Set([...value, ...tags])]);\n    setInput('');\n  }\n  function removeTag(idx) { onChange(value.filter((_, i) => i !== idx)); }\n  // ... keyboard handlers + inline edit\n  return (\n    <div className={cn('space-y-1', className)}>\n      <label htmlFor={id} className=\"block text-sm font-medium text-text-primary\">{label}</label>\n      <div className={cn('flex flex-wrap gap-1.5 min-h-10 w-full rounded-md border px-3 py-2 transition-colors cursor-text focus-within:ring-2 focus-within:ring-border-focus', disabled ? 'opacity-50 cursor-not-allowed bg-surface-sunken' : 'bg-surface-base border-border', error && 'border-error ring-1 ring-error')}>\n        {value.map((tag, i) => (\n          <span key={i} className=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-subtle text-primary\">\n            {tag}\n            {!disabled && <button type=\"button\" onClick={() => removeTag(i)} className=\"hover:opacity-70\">✕</button>}\n          </span>\n        ))}\n        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={value.length === 0 ? placeholder : undefined} disabled={disabled} className=\"flex-1 min-w-24 bg-transparent text-sm text-text-primary placeholder:text-text-disabled outline-none\" />\n      </div>\n    </div>\n  );\n}",
+      "source": "'use client';\nimport { useRef, useState } from 'react';\nimport { cn } from '@/libs/utils/cn';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faXmark } from '@fortawesome/free-solid-svg-icons';\n\nexport function TagInput({ id, label, hint, error, value, onChange, placeholder = 'Type and press Enter or comma…', disabled, className }) {\n  const [input, setInput] = useState('');\n  const [editingIdx, setEditingIdx] = useState(null);\n  const [editValue, setEditValue] = useState('');\n\n  function addTags(raw) {\n    const tags = raw.split(',').map((t) => t.trim()).filter(Boolean);\n    onChange([...new Set([...value, ...tags])]);\n    setInput('');\n  }\n  function removeTag(idx) { onChange(value.filter((_, i) => i !== idx)); }\n  // ... keyboard handlers + inline edit\n  return (\n    <div className={cn('space-y-1', className)}>\n      <label htmlFor={id} className=\"block text-sm font-medium text-text-primary\">{label}</label>\n      <div className={cn('flex flex-wrap gap-1.5 min-h-10 w-full rounded-md border px-3 py-2 transition-colors cursor-text focus-within:ring-2 focus-within:ring-border-focus', disabled ? 'opacity-50 cursor-not-allowed bg-surface-sunken' : 'bg-surface-base border-border', error && 'border-error ring-1 ring-error')}>\n        {value.map((tag, i) => (\n          <span key={i} className=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-subtle text-primary\">\n            {tag}\n            {!disabled && <button type=\"button\" onClick={() => removeTag(i)} aria-label={`Remove ${tag}`} className=\"hover:opacity-70\"><FontAwesomeIcon icon={faXmark} className=\"h-2.5 w-2.5\" aria-hidden=\"true\" /></button>}\n          </span>\n        ))}\n        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={value.length === 0 ? placeholder : undefined} disabled={disabled} className=\"flex-1 min-w-24 bg-transparent text-sm text-text-primary placeholder:text-text-disabled outline-none\" />\n      </div>\n    </div>\n  );\n}",
       "variants": [
         {
           "title": "Default",
@@ -2510,7 +2510,7 @@
       "filePath": "modules/ui/AlertBanner.tsx",
       "abbr": "Ab",
       "description": "Page-level info, success, warning or error message. Announced via role=\"alert\" for screen readers with optional dismissible and action support.",
-      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useState } from 'react';\n\nconst variantMap = {\n  success: { container: 'bg-success-subtle border-success text-success-fg', icon: '✓' },\n  warning: { container: 'bg-warning-subtle border-warning text-warning-fg', icon: '⚠' },\n  error:   { container: 'bg-error-subtle border-error text-error-fg',       icon: '✕' },\n  info:    { container: 'bg-info-subtle border-info text-info-fg',          icon: 'ℹ' },\n};\n\nexport function AlertBanner({ variant = 'info', title, message, dismissible = false, className }) {\n  const [dismissed, setDismissed] = useState(false);\n  if (dismissed) return null;\n  const { container, icon } = variantMap[variant];\n  return (\n    <div role=\"alert\" className={cn('flex items-start gap-3 rounded-lg border p-4', container, className)}>\n      <span aria-hidden=\"true\" className=\"mt-0.5 shrink-0 font-bold\">{icon}</span>\n      <div className=\"flex-1 text-sm\">\n        {title && <p className=\"font-semibold\">{title}</p>}\n        <p className={cn(title && 'mt-0.5')}>{message}</p>\n      </div>\n      {dismissible && (\n        <button type=\"button\" aria-label=\"Dismiss\" onClick={() => setDismissed(true)} className=\"shrink-0 hover:opacity-70 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded\">✕</button>\n      )}\n    </div>\n  );\n}",
+      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useState } from 'react';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faCircleCheck, faTriangleExclamation, faCircleXmark, faCircleInfo, faXmark } from '@fortawesome/free-solid-svg-icons';\n\nconst variantMap = {\n  success: { container: 'bg-success-subtle border-success text-success-fg', icon: faCircleCheck },\n  warning: { container: 'bg-warning-subtle border-warning text-warning-fg', icon: faTriangleExclamation },\n  error:   { container: 'bg-error-subtle border-error text-error-fg',       icon: faCircleXmark },\n  info:    { container: 'bg-info-subtle border-info text-info-fg',          icon: faCircleInfo },\n};\n\nexport function AlertBanner({ variant = 'info', title, message, dismissible = false, className }) {\n  const [dismissed, setDismissed] = useState(false);\n  if (dismissed) return null;\n  const { container, icon } = variantMap[variant];\n  return (\n    <div role=\"alert\" className={cn('flex items-start gap-3 rounded-lg border p-4', container, className)}>\n      <FontAwesomeIcon icon={icon} className=\"mt-0.5 h-4 w-4 shrink-0\" aria-hidden=\"true\" />\n      <div className=\"flex-1 text-sm\">\n        {title && <p className=\"font-semibold\">{title}</p>}\n        <p className={cn(title && 'mt-0.5')}>{message}</p>\n      </div>\n      {dismissible && (\n        <button type=\"button\" aria-label=\"Dismiss\" onClick={() => setDismissed(true)} className=\"shrink-0 hover:opacity-70 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded\"><FontAwesomeIcon icon={faXmark} className=\"h-4 w-4\" /></button>\n      )}\n    </div>\n  );\n}",
       "variants": [
         {
           "title": "Info",
@@ -2538,7 +2538,7 @@
         },
         {
           "title": "Custom icon",
-          "code": "<AlertBanner variant=\"info\" message=\"Custom icon override.\" icon={<RocketIcon />} />"
+          "code": "<AlertBanner variant=\"info\" message=\"Custom icon override.\" icon={<FontAwesomeIcon icon={faRocket} className=\"h-4 w-4\" aria-hidden=\"true\" />} />"
         }
       ],
       "status": "stable",
@@ -2604,7 +2604,7 @@
       "variants": [
         {
           "title": "With action",
-          "code": "<EmptyState icon=\"📁\" title=\"No projects yet\" description=\"Create your first project to get started.\" action={<Button variant=\"primary\" size=\"sm\">New project</Button>} />"
+          "code": "<EmptyState icon={<FontAwesomeIcon icon={faFolderOpen} className=\"h-5 w-5\" aria-hidden=\"true\" />} title=\"No projects yet\" description=\"Create your first project to get started.\" action={<Button variant=\"primary\" size=\"sm\">New project</Button>} />"
         },
         {
           "title": "Minimal",
@@ -2690,7 +2690,7 @@
       "filePath": "modules/ui/Pagination.tsx",
       "abbr": "Pg",
       "description": "Page navigation control. Collapses large page counts with ellipsis; accessible via aria-label and aria-current=\"page\".",
-      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\n\nexport function Pagination({ page, totalPages, onPageChange, className }) {\n  // builds visible pages with ellipsis ...\n  return (\n    <nav aria-label=\"Pagination\" className={cn('flex items-center gap-1', className)}>\n      <button type=\"button\" onClick={() => onPageChange(page - 1)} disabled={page <= 1} aria-label=\"Go to previous page\" className=\"...\">‹</button>\n      {/* page buttons */}\n      <button type=\"button\" onClick={() => onPageChange(page + 1)} disabled={page >= totalPages} aria-label=\"Go to next page\" className=\"...\">›</button>\n    </nav>\n  );\n}",
+      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';\n\nexport function Pagination({ page, totalPages, onPageChange, className }) {\n  // builds visible pages with ellipsis ...\n  return (\n    <nav aria-label=\"Pagination\" className={cn('flex items-center gap-1', className)}>\n      <button type=\"button\" onClick={() => onPageChange(page - 1)} disabled={page <= 1} aria-label=\"Go to previous page\" className=\"...\"><FontAwesomeIcon icon={faChevronLeft} className=\"h-3 w-3\" aria-hidden=\"true\" /></button>\n      {/* page buttons */}\n      <button type=\"button\" onClick={() => onPageChange(page + 1)} disabled={page >= totalPages} aria-label=\"Go to next page\" className=\"...\"><FontAwesomeIcon icon={faChevronRight} className=\"h-3 w-3\" aria-hidden=\"true\" /></button>\n    </nav>\n  );\n}",
       "variants": [
         {
           "title": "Default",
@@ -2725,7 +2725,7 @@
         },
         {
           "title": "Icons + badge + disabled",
-          "code": "<TabGroup tabs={[\n  { id: 'overview', label: 'Overview', icon: <BarChart2 />, content: ... },\n  { id: 'analytics', label: 'Analytics', icon: <TrendingUp />, badge: <Badge>New</Badge>, content: ... },\n  { id: 'settings', label: 'Settings', disabled: true, content: ... },\n]} />"
+          "code": "<TabGroup tabs={[\n  { id: 'overview', label: 'Overview', icon: <FontAwesomeIcon icon={faChartPie} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, content: ... },\n  { id: 'analytics', label: 'Analytics', icon: <FontAwesomeIcon icon={faChartLine} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, badge: <Badge>New</Badge>, content: ... },\n  { id: 'reports', label: 'Reports', icon: <FontAwesomeIcon icon={faFileLines} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, content: ... },\n  { id: 'settings', label: 'Settings', icon: <FontAwesomeIcon icon={faGear} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, disabled: true, content: ... },\n]} />"
         },
         {
           "title": "Lazy panels",
@@ -2758,7 +2758,7 @@
       "filePath": "modules/ui/Breadcrumb.tsx",
       "abbr": "Bc",
       "description": "Hierarchical navigation trail wrapped in a nav landmark (ariaLabel, default \"Breadcrumb\"). Last item marked with aria-current=\"page\" and aria-hidden separators. renderLink renders linked items through a router Link for client-side navigation. Items take an icon, a chip (pill) style and a status tone dot; `leading` puts a node (a page-menu button) first, never collapsed by maxItems.",
-      "source": "import { cn } from '@/libs/utils/cn';\n\nexport function Breadcrumb({ items, className, renderLink, ariaLabel = 'Breadcrumb' }) {\n  const linkClass = 'text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded';\n  return (\n    <nav aria-label={ariaLabel} className={className}>\n      <ol className=\"flex flex-wrap items-center gap-1 text-sm\">\n        {items.map((item, i) => {\n          const isLast = i === items.length - 1;\n          return (\n            <li key={i} className=\"flex items-center gap-1\">\n              {!isLast && item.href ? (\n                <>{renderLink ? renderLink({ ...item, href: item.href }, linkClass) : <a href={item.href} className={linkClass}>{item.label}</a>}<span aria-hidden=\"true\" className=\"text-text-disabled\">›</span></>\n              ) : (\n                <span className={isLast ? 'text-text-primary font-medium' : 'text-text-secondary'} aria-current={isLast ? 'page' : undefined}>{item.label}</span>\n              )}\n            </li>\n          );\n        })}\n      </ol>\n    </nav>\n  );\n}",
+      "source": "import { cn } from '@/libs/utils/cn';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faChevronRight } from '@fortawesome/free-solid-svg-icons';\n\nexport function Breadcrumb({ items, className, renderLink, ariaLabel = 'Breadcrumb' }) {\n  const linkClass = 'text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded';\n  return (\n    <nav aria-label={ariaLabel} className={className}>\n      <ol className=\"flex flex-wrap items-center gap-1 text-sm\">\n        {items.map((item, i) => {\n          const isLast = i === items.length - 1;\n          return (\n            <li key={i} className=\"flex items-center gap-1\">\n              {!isLast && item.href ? (\n                <>{renderLink ? renderLink({ ...item, href: item.href }, linkClass) : <a href={item.href} className={linkClass}>{item.label}</a>}<FontAwesomeIcon icon={faChevronRight} className=\"w-2.5 h-2.5 text-text-disabled\" aria-hidden=\"true\" /></>\n              ) : (\n                <span className={isLast ? 'text-text-primary font-medium' : 'text-text-secondary'} aria-current={isLast ? 'page' : undefined}>{item.label}</span>\n              )}\n            </li>\n          );\n        })}\n      </ol>\n    </nav>\n  );\n}",
       "variants": [
         {
           "title": "Default",
@@ -2782,7 +2782,7 @@
         },
         {
           "title": "Page path: leading menu, chips, tones",
-          "code": "<Breadcrumb\n  ariaLabel=\"Board pages\"\n  leading={<DropdownMenu trigger={<Button variant=\"ghost\" size=\"xs\">Pages ▾</Button>} items={pages} />}\n  items={[\n    { label: 'Overview', href: '/b/overview', chip: true },\n    { label: 'Line 1', href: '/b/line-1', chip: true, tone: 'success' },\n    { label: 'Pump room', chip: true, tone: 'warning' },\n  ]}\n/>"
+          "code": "<Breadcrumb\n  ariaLabel=\"Board pages\"\n  leading={<DropdownMenu trigger={<Button variant=\"ghost\" size=\"xs\" iconRight={<FontAwesomeIcon icon={faChevronDown} className=\"h-3 w-3\" aria-hidden=\"true\" />}>Pages</Button>} items={pages} />}\n  items={[\n    { label: 'Overview', href: '/b/overview', chip: true },\n    { label: 'Line 1', href: '/b/line-1', chip: true, tone: 'success' },\n    { label: 'Pump room', chip: true, tone: 'warning' },\n  ]}\n/>"
         }
       ],
       "status": "stable",
@@ -3164,7 +3164,7 @@
       "filePath": "modules/ui/Overlays/Modal/index.tsx",
       "abbr": "Md",
       "description": "Focus-trapped dialog. Closes on Escape and backdrop click. Requires role=\"dialog\" + aria-modal + aria-labelledby; supports sm/md/lg/xl/full sizes (full = viewport width less the gutter; fullscreen fills the viewport). An Escape an inner control already handled (an open ComboBox / Select list) closes that control, not the dialog. Uses the shared Overlays focus-trap, scroll-lock and presence hooks; nested modals are layer-aware so Escape only dismisses the topmost panel.",
-      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useEffect, useRef } from 'react';\n\nexport function Modal({ open, onClose, title, description, children, footer, size = 'md', className }) {\n  const panelRef = useRef(null);\n  useEffect(() => { if (!open) return; const prev = document.activeElement; panelRef.current?.focus(); return () => prev?.focus(); }, [open]);\n  useEffect(() => { if (!open) return; const onKey = (e) => { if (e.key === 'Escape') onClose(); }; document.addEventListener('keydown', onKey); return () => document.removeEventListener('keydown', onKey); }, [open, onClose]);\n  if (!open) return null;\n  const sizeClass = { sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-lg' }[size];\n  return (\n    <div className=\"fixed inset-0 z-50 flex items-center justify-center p-4\" aria-modal=\"true\" role=\"dialog\" aria-labelledby=\"modal-title\">\n      <div className=\"absolute inset-0 bg-black/50\" onClick={onClose} aria-hidden=\"true\" />\n      <div ref={panelRef} tabIndex={-1} className={cn('relative z-10 w-full rounded-xl border border-border bg-surface-raised shadow-xl flex flex-col focus-visible:outline-none', sizeClass, className)}>\n        <div className=\"flex items-start justify-between gap-3 px-6 py-4 border-b border-border\">\n          <h2 id=\"modal-title\" className=\"text-base font-semibold text-text-primary\">{title}</h2>\n          <button type=\"button\" onClick={onClose} aria-label=\"Close dialog\" className=\"text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded\">✕</button>\n        </div>\n        {children && <div className=\"px-6 py-4 flex-1\">{children}</div>}\n        {footer && <div className=\"px-6 py-4 border-t border-border flex justify-end gap-2\">{footer}</div>}\n      </div>\n    </div>\n  );\n}",
+      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useEffect, useRef } from 'react';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faXmark } from '@fortawesome/free-solid-svg-icons';\n\nexport function Modal({ open, onClose, title, description, children, footer, size = 'md', className }) {\n  const panelRef = useRef(null);\n  useEffect(() => { if (!open) return; const prev = document.activeElement; panelRef.current?.focus(); return () => prev?.focus(); }, [open]);\n  useEffect(() => { if (!open) return; const onKey = (e) => { if (e.key === 'Escape') onClose(); }; document.addEventListener('keydown', onKey); return () => document.removeEventListener('keydown', onKey); }, [open, onClose]);\n  if (!open) return null;\n  const sizeClass = { sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-lg' }[size];\n  return (\n    <div className=\"fixed inset-0 z-50 flex items-center justify-center p-4\" aria-modal=\"true\" role=\"dialog\" aria-labelledby=\"modal-title\">\n      <div className=\"absolute inset-0 bg-black/50\" onClick={onClose} aria-hidden=\"true\" />\n      <div ref={panelRef} tabIndex={-1} className={cn('relative z-10 w-full rounded-xl border border-border bg-surface-raised shadow-xl flex flex-col focus-visible:outline-none', sizeClass, className)}>\n        <div className=\"flex items-start justify-between gap-3 px-6 py-4 border-b border-border\">\n          <h2 id=\"modal-title\" className=\"text-base font-semibold text-text-primary\">{title}</h2>\n          <button type=\"button\" onClick={onClose} aria-label=\"Close dialog\" className=\"text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded\"><FontAwesomeIcon icon={faXmark} className=\"h-4 w-4\" aria-hidden=\"true\" /></button>\n        </div>\n        {children && <div className=\"px-6 py-4 flex-1\">{children}</div>}\n        {footer && <div className=\"px-6 py-4 border-t border-border flex justify-end gap-2\">{footer}</div>}\n      </div>\n    </div>\n  );\n}",
       "variants": [
         {
           "title": "Confirmation dialog",
@@ -3214,7 +3214,7 @@
       "filePath": "modules/ui/Overlays/Drawer/index.tsx",
       "abbr": "Da",
       "description": "Side panel sliding in from the screen edge. Left / right placement with focus management and Escape close. Body scroll is locked while open via the shared Overlays useScrollLock hook (iOS rubber-band safe). closeOnRouteChange closes it when the Next.js pathname changes while open, as the AppShell mobile sidebar does.",
-      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useEffect, useRef } from 'react';\n\nexport function Drawer({ open, onClose, title, side = 'right', children, footer, className }) {\n  // focus trap + Escape key handler\n  return (\n    <div className={cn('fixed inset-0 z-50 flex', !open && 'pointer-events-none')} aria-modal=\"true\" role=\"dialog\" aria-label={title}>\n      <div className={cn('absolute inset-0 bg-black/50 transition-opacity duration-200', open ? 'opacity-100' : 'opacity-0')} onClick={onClose} aria-hidden=\"true\" />\n      <div className={cn('relative flex flex-col w-80 max-w-full h-full bg-surface-raised shadow-xl transition-transform duration-200 focus-visible:outline-none', side === 'right' ? 'ml-auto border-l border-border' : 'mr-auto border-r border-border', open ? 'translate-x-0' : side === 'right' ? 'translate-x-full' : '-translate-x-full', className)}>\n        <div className=\"flex items-center justify-between gap-3 px-4 py-4 border-b border-border shrink-0\">\n          <h2 className=\"text-base font-semibold text-text-primary\">{title}</h2>\n          <button type=\"button\" onClick={onClose} aria-label=\"Close drawer\" className=\"text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded\">✕</button>\n        </div>\n        <div className=\"flex-1 overflow-y-auto px-4 py-4\">{children}</div>\n        {footer && <div className=\"px-4 py-4 border-t border-border shrink-0 flex justify-end gap-2\">{footer}</div>}\n      </div>\n    </div>\n  );\n}",
+      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useEffect, useRef } from 'react';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faXmark } from '@fortawesome/free-solid-svg-icons';\n\nexport function Drawer({ open, onClose, title, side = 'right', children, footer, className }) {\n  // focus trap + Escape key handler\n  return (\n    <div className={cn('fixed inset-0 z-50 flex', !open && 'pointer-events-none')} aria-modal=\"true\" role=\"dialog\" aria-label={title}>\n      <div className={cn('absolute inset-0 bg-black/50 transition-opacity duration-200', open ? 'opacity-100' : 'opacity-0')} onClick={onClose} aria-hidden=\"true\" />\n      <div className={cn('relative flex flex-col w-80 max-w-full h-full bg-surface-raised shadow-xl transition-transform duration-200 focus-visible:outline-none', side === 'right' ? 'ml-auto border-l border-border' : 'mr-auto border-r border-border', open ? 'translate-x-0' : side === 'right' ? 'translate-x-full' : '-translate-x-full', className)}>\n        <div className=\"flex items-center justify-between gap-3 px-4 py-4 border-b border-border shrink-0\">\n          <h2 className=\"text-base font-semibold text-text-primary\">{title}</h2>\n          <button type=\"button\" onClick={onClose} aria-label=\"Close drawer\" className=\"text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded\"><FontAwesomeIcon icon={faXmark} className=\"h-4 w-4\" aria-hidden=\"true\" /></button>\n        </div>\n        <div className=\"flex-1 overflow-y-auto px-4 py-4\">{children}</div>\n        {footer && <div className=\"px-4 py-4 border-t border-border shrink-0 flex justify-end gap-2\">{footer}</div>}\n      </div>\n    </div>\n  );\n}",
       "variants": [
         {
           "title": "Right drawer",
@@ -3290,19 +3290,19 @@
       "variants": [
         {
           "title": "Default",
-          "code": "<DropdownMenu\n  trigger={<Button variant=\"outline\" size=\"sm\">Actions ▾</Button>}\n  items={[\n    { label: 'Edit', icon: '✏' },\n    { label: 'Duplicate', icon: '⧉' },\n    { type: 'separator' },\n    { label: 'Delete', icon: '🗑', danger: true },\n  ]}\n/>"
+          "code": "<DropdownMenu\n  trigger={<Button variant=\"outline\" size=\"sm\" iconRight={<FontAwesomeIcon icon={faChevronDown} className=\"h-3 w-3\" aria-hidden=\"true\" />}>Actions</Button>}\n  items={[\n    { label: 'Edit', icon: <FontAwesomeIcon icon={faPen} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" /> },\n    { label: 'Duplicate', icon: <FontAwesomeIcon icon={faCopy} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" /> },\n    { type: 'separator' },\n    { label: 'Delete', icon: <FontAwesomeIcon icon={faTrashCan} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, danger: true },\n  ]}\n/>"
         },
         {
           "title": "Right-aligned",
-          "code": "<DropdownMenu align=\"right\"\n  trigger={<Button variant=\"ghost\" size=\"sm\">⋮</Button>}\n  items={[{ label: 'View details' }, { label: 'Remove', danger: true }]}\n/>"
+          "code": "<DropdownMenu align=\"right\"\n  trigger={<Button variant=\"ghost\" size=\"sm\" iconOnly aria-label=\"More actions\"><FontAwesomeIcon icon={faEllipsisVertical} className=\"h-4 w-4\" aria-hidden=\"true\" /></Button>}\n  items={[{ label: 'View details' }, { label: 'Remove', danger: true }]}\n/>"
         },
         {
           "title": "Contributed items: group, order, hidden, href, disabledReason",
-          "code": "// Items sort by group (ranked by their lowest order) and order; a separator splits groups.\n<DropdownMenu\n  trigger={<Button variant=\"outline\" size=\"sm\">Contact ▾</Button>}\n  items={[\n    { id: 'edit', label: 'Edit', group: 'record', order: 10 },\n    { id: 'call', label: 'Call', group: 'contact', order: 20, href: '/calls/new?to=…' },\n    { id: 'sign', label: 'Send for signature', group: 'contact', order: 30, disabled: true, disabledReason: 'Add an email address first' },\n    { id: 'campaign', label: 'Add to campaign', group: 'contact', order: 40, hidden: !canMarket },\n    { id: 'delete', label: 'Delete', group: 'danger', order: 1000, danger: true },\n  ]}\n/>\n// Merge contributed items into a base list (same id replaces in place):\nconst items = mergeMenuItems(baseItems, contributedItems);"
+          "code": "// Items sort by group (ranked by their lowest order) and order; a separator splits groups.\n<DropdownMenu\n  trigger={<Button variant=\"outline\" size=\"sm\" iconRight={<FontAwesomeIcon icon={faChevronDown} className=\"h-3 w-3\" aria-hidden=\"true\" />}>Contact</Button>}\n  items={[\n    { id: 'edit', label: 'Edit', group: 'record', order: 10 },\n    { id: 'call', label: 'Call', group: 'contact', order: 20, href: '/calls/new?to=…' },\n    { id: 'sign', label: 'Send for signature', group: 'contact', order: 30, disabled: true, disabledReason: 'Add an email address first' },\n    { id: 'campaign', label: 'Add to campaign', group: 'contact', order: 40, hidden: !canMarket },\n    { id: 'delete', label: 'Delete', group: 'danger', order: 1000, danger: true },\n  ]}\n/>\n// Merge contributed items into a base list (same id replaces in place):\nconst items = mergeMenuItems(baseItems, contributedItems);"
         },
         {
           "title": "Page menu: group headings, selected, trailing, search, footer",
-          "code": "// Headings come from groupLabels; the search box shows from 8 entries (search.minItems).\n// Arrow keys, Home and End move between items; Enter in the box picks the first match.\nconst [open, setOpen] = useState(false); // optional: controlled, e.g. for a keyboard shortcut\n<DropdownMenu\n  open={open}\n  onOpenChange={setOpen}\n  trigger={<Button variant=\"outline\" size=\"sm\">Pages ▾</Button>}\n  menuClassName=\"w-72\"\n  groupLabels={{ pages: 'Pages', drill: 'Drill-downs' }}\n  search={{ placeholder: 'Find a page', emptyText: 'No page matches' }}\n  footer={<a href=\"/pages\">Manage pages</a>}\n  items={[\n    { id: 'overview', label: 'Overview', group: 'pages', selected: true, trailing: <Badge size=\"sm\">Home</Badge> },\n    { id: 'energy', label: 'Energy', group: 'pages' },\n    { id: 'line-1', label: 'Line 1', group: 'drill' },\n    // … or plain lists with { type: 'heading', label: 'Pages' } entries\n  ]}\n/>"
+          "code": "// Headings come from groupLabels; the search box shows from 8 entries (search.minItems).\n// Arrow keys, Home and End move between items; Enter in the box picks the first match.\nconst [open, setOpen] = useState(false); // optional: controlled, e.g. for a keyboard shortcut\n<DropdownMenu\n  open={open}\n  onOpenChange={setOpen}\n  trigger={<Button variant=\"outline\" size=\"sm\" iconRight={<FontAwesomeIcon icon={faChevronDown} className=\"h-3 w-3\" aria-hidden=\"true\" />}>Pages</Button>}\n  menuClassName=\"w-72\"\n  groupLabels={{ pages: 'Pages', drill: 'Drill-downs' }}\n  search={{ placeholder: 'Find a page', emptyText: 'No page matches' }}\n  footer={<a href=\"/pages\">Manage pages</a>}\n  items={[\n    { id: 'overview', label: 'Overview', group: 'pages', selected: true, trailing: <Badge size=\"sm\">Home</Badge> },\n    { id: 'energy', label: 'Energy', group: 'pages' },\n    { id: 'line-1', label: 'Line 1', group: 'drill' },\n    // … or plain lists with { type: 'heading', label: 'Pages' } entries\n  ]}\n/>"
         }
       ],
       "status": "stable",
@@ -3494,7 +3494,7 @@
       "filePath": "modules/ui/ContentScoreBar.tsx",
       "abbr": "Cs",
       "description": "Rule-based content quality score with Good ≥70 / Fair ≥40 / Poor <40 tier system. Each rule shown as a chip with passed/total count. role=\"progressbar\" + aria-valuenow.",
-      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useMemo } from 'react';\n\nconst tierMap = {\n  great: { bar: 'bg-success', text: 'text-success-fg', bg: 'bg-success-subtle', border: 'border-success', label: 'Good' },\n  ok:    { bar: 'bg-warning', text: 'text-warning-fg', bg: 'bg-warning-subtle', border: 'border-warning', label: 'Fair' },\n  poor:  { bar: 'bg-error',   text: 'text-error-fg',   bg: 'bg-error-subtle',   border: 'border-error',   label: 'Poor' },\n};\n\nexport function ContentScoreBar({ value, rules, label, className }) {\n  const { score, results } = useMemo(() => {\n    let earned = 0, total = 0;\n    const results = rules.map((rule) => { const pass = rule.check(value); if (pass) earned += rule.points; total += rule.points; return { label: rule.label, pass, hint: rule.hint }; });\n    return { score: total > 0 ? Math.round((earned / total) * 100) : 0, results };\n  }, [value, rules]);\n  const tier = score >= 70 ? 'great' : score >= 40 ? 'ok' : 'poor';\n  const t = tierMap[tier];\n  return (\n    <div className={cn('rounded-lg border p-3 space-y-2', t.bg, t.border, className)}>\n      <div className=\"flex items-center gap-2\">\n        {label && <span className=\"text-xs font-semibold text-text-secondary uppercase tracking-wider\">{label}</span>}\n        <div className=\"ml-auto flex items-center gap-1.5\">\n          <span className={cn('text-xs font-medium', t.text)}>{t.label}</span>\n          <span className={cn('text-sm font-bold tabular-nums', t.text)}>{score}%</span>\n        </div>\n      </div>\n      <div className=\"h-1.5 w-full rounded-full bg-surface-sunken overflow-hidden\">\n        <div className={cn('h-full rounded-full transition-all duration-500', t.bar)} style={{ width: `${score}%` }} />\n      </div>\n      <div className=\"flex flex-wrap gap-1\">\n        {results.map((r, i) => <span key={i} title={r.hint} className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium', r.pass ? cn(t.bg, t.text, 'border', t.border) : 'bg-surface-sunken text-text-disabled border border-border')}>{r.pass && <span aria-hidden=\"true\">✓</span>}{r.label}</span>)}\n      </div>\n      <p className=\"text-xs text-text-secondary\">{results.filter(r => r.pass).length} / {results.length} rules passed</p>\n    </div>\n  );\n}",
+      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useMemo } from 'react';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faCheck } from '@fortawesome/free-solid-svg-icons';\n\nconst tierMap = {\n  great: { bar: 'bg-success', text: 'text-success-fg', bg: 'bg-success-subtle', border: 'border-success', label: 'Good' },\n  ok:    { bar: 'bg-warning', text: 'text-warning-fg', bg: 'bg-warning-subtle', border: 'border-warning', label: 'Fair' },\n  poor:  { bar: 'bg-error',   text: 'text-error-fg',   bg: 'bg-error-subtle',   border: 'border-error',   label: 'Poor' },\n};\n\nexport function ContentScoreBar({ value, rules, label, className }) {\n  const { score, results } = useMemo(() => {\n    let earned = 0, total = 0;\n    const results = rules.map((rule) => { const pass = rule.check(value); if (pass) earned += rule.points; total += rule.points; return { label: rule.label, pass, hint: rule.hint }; });\n    return { score: total > 0 ? Math.round((earned / total) * 100) : 0, results };\n  }, [value, rules]);\n  const tier = score >= 70 ? 'great' : score >= 40 ? 'ok' : 'poor';\n  const t = tierMap[tier];\n  return (\n    <div className={cn('rounded-lg border p-3 space-y-2', t.bg, t.border, className)}>\n      <div className=\"flex items-center gap-2\">\n        {label && <span className=\"text-xs font-semibold text-text-secondary uppercase tracking-wider\">{label}</span>}\n        <div className=\"ml-auto flex items-center gap-1.5\">\n          <span className={cn('text-xs font-medium', t.text)}>{t.label}</span>\n          <span className={cn('text-sm font-bold tabular-nums', t.text)}>{score}%</span>\n        </div>\n      </div>\n      <div className=\"h-1.5 w-full rounded-full bg-surface-sunken overflow-hidden\">\n        <div className={cn('h-full rounded-full transition-all duration-500', t.bar)} style={{ width: `${score}%` }} />\n      </div>\n      <div className=\"flex flex-wrap gap-1\">\n        {results.map((r, i) => <span key={i} title={r.hint} className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium', r.pass ? cn(t.bg, t.text, 'border', t.border) : 'bg-surface-sunken text-text-disabled border border-border')}>{r.pass && <FontAwesomeIcon icon={faCheck} className=\"h-2.5 w-2.5\" aria-hidden=\"true\" />}{r.label}</span>)}\n      </div>\n      <p className=\"text-xs text-text-secondary\">{results.filter(r => r.pass).length} / {results.length} rules passed</p>\n    </div>\n  );\n}",
       "variants": [
         {
           "title": "Live evaluation",
@@ -3847,7 +3847,7 @@
       "variants": [
         {
           "title": "Sidebar + topbar + content",
-          "code": "const [sidebarCollapsed, setSidebarCollapsed] = useState(true);\n\n<AppShell\n  logo={<span className=\"font-black text-primary\">Acme</span>}\n  compactLogo={<span className=\"font-black text-primary\">A</span>}\n  sidebarCollapsed={sidebarCollapsed}\n  sidebar={\n    <AppSidebar\n      navGroups={navGroups}\n      activeId={activeId}\n      onSelect={setActiveId}\n      collapsed={sidebarCollapsed}\n      onCollapsedChange={setSidebarCollapsed}\n      searchable\n      footer={<Avatar name=\"Jane Doe\" size=\"sm\" status=\"online\" />}\n    />\n  }\n  topbar={\n    <AppTopBar>\n      <GlobalSearch onSearch={handleSearch} onSelect={handleSelect} className=\"flex-1 max-w-sm hidden sm:block\" />\n      <div className=\"ml-auto flex items-center gap-1\">\n        <Button variant=\"ghost\" size=\"sm\" iconOnly>🔔</Button>\n        <UserMenu user={currentUser} onlyAvatar />\n      </div>\n    </AppTopBar>\n  }\n>\n  {/* page content */}\n</AppShell>"
+          "code": "const [sidebarCollapsed, setSidebarCollapsed] = useState(true);\n\n<AppShell\n  logo={<span className=\"font-black text-primary\">Acme</span>}\n  compactLogo={<span className=\"font-black text-primary\">A</span>}\n  sidebarCollapsed={sidebarCollapsed}\n  sidebar={\n    <AppSidebar\n      navGroups={navGroups}\n      activeId={activeId}\n      onSelect={setActiveId}\n      collapsed={sidebarCollapsed}\n      onCollapsedChange={setSidebarCollapsed}\n      searchable\n      footer={<Avatar name=\"Jane Doe\" size=\"sm\" status=\"online\" />}\n    />\n  }\n  topbar={\n    <AppTopBar>\n      <GlobalSearch onSearch={handleSearch} onSelect={handleSelect} className=\"flex-1 max-w-sm hidden sm:block\" />\n      <div className=\"ml-auto flex items-center gap-1\">\n        <Button variant=\"ghost\" size=\"sm\" iconOnly aria-label=\"Notifications\"><FontAwesomeIcon icon={faBell} className=\"h-4 w-4\" aria-hidden=\"true\" /></Button>\n        <UserMenu user={currentUser} onlyAvatar />\n      </div>\n    </AppTopBar>\n  }\n>\n  {/* page content */}\n</AppShell>"
         },
         {
           "title": "Sadece topbar (sidebar yok)",
@@ -3870,7 +3870,7 @@
       "filePath": "modules/app/AppSidebar.tsx",
       "abbr": "Ap",
       "description": "Collapsible side navigation. Accepts navGroups or navItems with a built-in collapse toggle. The searchable prop adds an inline filter; a header slot (above the nav groups) and a footer slot can host a workspace switcher, a user block or any content. Item badges take a count or any node. Items nest through children, indented behind a disclosure toggle; the branch holding the active item opens, also when activeId changes after client-side navigation, and search keeps the branch down to a match. renderLink swaps the plain anchors for a router Link; an external item (href + external) stays a plain anchor that opens a new tab, with a trailing outside-link icon and a hidden \"(opens in a new tab)\" note (messages.opensInNewTab), and is never marked active. headerClassName / footerClassName style the slot wrappers, e.g. to hide the whole strip at a breakpoint. The active item, link or button, is marked aria-current=\"page\"; collapsed, the nav shows top-level items only and reserves no scrollbar gutter, so the icons stay centered.",
-      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useState } from 'react';\nimport { Badge } from '@/modules/ui/Badge';\n\nexport function AppSidebar({ navGroups, navItems, activeId, onSelect, collapsed, defaultCollapsed = false, onCollapsedChange, footer, className, ...rest }) {\n  const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);\n  const isCollapsed = collapsed ?? internalCollapsed;\n  const groups = navGroups ?? (navItems ? [{ items: navItems }] : []);\n  const footerContent = typeof footer === 'function' ? footer({ collapsed: isCollapsed }) : footer;\n\n  const setCollapsed = (next) => {\n    if (collapsed === undefined) setInternalCollapsed(next);\n    onCollapsedChange?.(next);\n  };\n\n  return (\n    <div data-collapsed={isCollapsed ? 'true' : 'false'} className={cn('flex flex-col flex-1 min-h-0 transition-all duration-200', isCollapsed ? 'w-14' : 'w-56', className)} {...rest}>\n      <div className={cn('flex items-center px-2 py-2 border-b border-border', isCollapsed ? 'justify-center' : 'justify-end')}>\n        <button type=\"button\" onClick={() => setCollapsed(!isCollapsed)}\n          aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}\n          className=\"p-1.5 rounded text-text-secondary hover:bg-surface-overlay transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus\">\n          <span aria-hidden=\"true\" className={cn('block text-lg transition-transform', isCollapsed ? 'rotate-180' : '')}>‹</span>\n        </button>\n      </div>\n      <nav className=\"flex-1 overflow-y-auto px-2 py-3 space-y-4 sidebar-scrollbar-hover\" aria-label=\"Sidebar navigation\">\n        {groups.map((group, gi) => (\n          <div key={group.label ?? gi}>\n            {group.label && !isCollapsed && (\n              <p className=\"text-[10px] font-semibold uppercase tracking-widest text-text-disabled px-3 mb-1\">{group.label}</p>\n            )}\n            <div className=\"space-y-0.5\">\n              {group.items.map((item) => (\n                <button key={item.id} type=\"button\"\n                  aria-current={item.id === activeId ? 'page' : undefined}\n                  title={isCollapsed ? item.label : undefined}\n                  onClick={() => onSelect?.(item.id)}\n                  className={cn('w-full flex items-center gap-2.5 rounded-lg text-sm transition-colors',\n                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',\n                    isCollapsed ? 'justify-center px-2 py-2' : 'px-3 py-2 text-left',\n                    item.id === activeId ? 'bg-primary-subtle text-primary font-medium' : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay')}>\n                  {item.icon && <span aria-hidden=\"true\" className=\"shrink-0 w-5 text-center text-[15px] leading-none\">{item.icon}</span>}\n                  {!isCollapsed && <span className=\"flex-1 truncate\">{item.label}</span>}\n                  {!isCollapsed && item.badge > 0 && <Badge variant=\"primary\" size=\"sm\">{item.badge}</Badge>}\n                </button>\n              ))}\n            </div>\n          </div>\n        ))}\n      </nav>\n      {footerContent != null && (\n        <div className={cn('border-t border-border shrink-0', isCollapsed ? 'flex justify-center px-2 py-3' : '')}>{footerContent}</div>\n      )}\n    </div>\n  );\n}",
+      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { useState } from 'react';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faChevronLeft } from '@fortawesome/free-solid-svg-icons';\nimport { Badge } from '@/modules/ui/Badge';\n\nexport function AppSidebar({ navGroups, navItems, activeId, onSelect, collapsed, defaultCollapsed = false, onCollapsedChange, footer, className, ...rest }) {\n  const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);\n  const isCollapsed = collapsed ?? internalCollapsed;\n  const groups = navGroups ?? (navItems ? [{ items: navItems }] : []);\n  const footerContent = typeof footer === 'function' ? footer({ collapsed: isCollapsed }) : footer;\n\n  const setCollapsed = (next) => {\n    if (collapsed === undefined) setInternalCollapsed(next);\n    onCollapsedChange?.(next);\n  };\n\n  return (\n    <div data-collapsed={isCollapsed ? 'true' : 'false'} className={cn('flex flex-col flex-1 min-h-0 transition-all duration-200', isCollapsed ? 'w-14' : 'w-56', className)} {...rest}>\n      <div className={cn('flex items-center px-2 py-2 border-b border-border', isCollapsed ? 'justify-center' : 'justify-end')}>\n        <button type=\"button\" onClick={() => setCollapsed(!isCollapsed)}\n          aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}\n          className=\"p-1.5 rounded text-text-secondary hover:bg-surface-overlay transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus\">\n          <FontAwesomeIcon icon={faChevronLeft} className={cn('h-4 w-4 transition-transform', isCollapsed ? 'rotate-180' : '')} aria-hidden=\"true\" />\n        </button>\n      </div>\n      <nav className=\"flex-1 overflow-y-auto px-2 py-3 space-y-4 sidebar-scrollbar-hover\" aria-label=\"Sidebar navigation\">\n        {groups.map((group, gi) => (\n          <div key={group.label ?? gi}>\n            {group.label && !isCollapsed && (\n              <p className=\"text-[10px] font-semibold uppercase tracking-widest text-text-disabled px-3 mb-1\">{group.label}</p>\n            )}\n            <div className=\"space-y-0.5\">\n              {group.items.map((item) => (\n                <button key={item.id} type=\"button\"\n                  aria-current={item.id === activeId ? 'page' : undefined}\n                  title={isCollapsed ? item.label : undefined}\n                  onClick={() => onSelect?.(item.id)}\n                  className={cn('w-full flex items-center gap-2.5 rounded-lg text-sm transition-colors',\n                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',\n                    isCollapsed ? 'justify-center px-2 py-2' : 'px-3 py-2 text-left',\n                    item.id === activeId ? 'bg-primary-subtle text-primary font-medium' : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay')}>\n                  {item.icon && <span aria-hidden=\"true\" className=\"shrink-0 w-5 text-center text-[15px] leading-none\">{item.icon}</span>}\n                  {!isCollapsed && <span className=\"flex-1 truncate\">{item.label}</span>}\n                  {!isCollapsed && item.badge > 0 && <Badge variant=\"primary\" size=\"sm\">{item.badge}</Badge>}\n                </button>\n              ))}\n            </div>\n          </div>\n        ))}\n      </nav>\n      {footerContent != null && (\n        <div className={cn('border-t border-border shrink-0', isCollapsed ? 'flex justify-center px-2 py-3' : '')}>{footerContent}</div>\n      )}\n    </div>\n  );\n}",
       "variants": [
         {
           "title": "Açık (grouped nav + footer)",
@@ -3919,7 +3919,7 @@
       "variants": [
         {
           "title": "Arama + actions + kullanıcı",
-          "code": "<AppTopBar>\n  <GlobalSearch\n    onSearch={handleSearch}\n    onSelect={handleSelect}\n    className=\"flex-1 max-w-sm hidden sm:block\"\n  />\n  <div className=\"ml-auto flex items-center gap-1\">\n    <Button variant=\"ghost\" size=\"sm\" iconOnly aria-label=\"Notifications\">🔔</Button>\n    <Button variant=\"ghost\" size=\"sm\" iconOnly aria-label=\"Settings\">⚙️</Button>\n    <UserMenu user={currentUser} />\n  </div>\n</AppTopBar>"
+          "code": "<AppTopBar>\n  <GlobalSearch\n    onSearch={handleSearch}\n    onSelect={handleSelect}\n    className=\"flex-1 max-w-sm hidden sm:block\"\n  />\n  <div className=\"ml-auto flex items-center gap-1\">\n    <Button variant=\"ghost\" size=\"sm\" iconOnly aria-label=\"Notifications\"><FontAwesomeIcon icon={faBell} className=\"h-4 w-4\" aria-hidden=\"true\" /></Button>\n    <Button variant=\"ghost\" size=\"sm\" iconOnly aria-label=\"Settings\"><FontAwesomeIcon icon={faGear} className=\"h-4 w-4\" aria-hidden=\"true\" /></Button>\n    <UserMenu user={currentUser} />\n  </div>\n</AppTopBar>"
         },
         {
           "title": "Logo + action + kullanıcı",
@@ -3942,7 +3942,7 @@
       "filePath": "modules/app/AppNav.tsx",
       "abbr": "AN",
       "description": "Horizontal navigation bar. Renders inline links on desktop and a hamburger that opens a NavDrawer on mobile. Provides logo, navItems and actions slots.",
-      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { NavDrawer } from '@/modules/app/NavDrawer';\nimport { Button } from '@/modules/ui/Button';\n\nexport function AppNav({ logo, navItems = [], children, sticky = false, bordered = true, className, ...rest }) {\n  return (\n    <header className={cn('w-full flex items-center gap-3 px-4 py-3 bg-surface-raised',\n      bordered && 'border-b border-border', sticky && 'sticky top-0 z-40', className)} {...rest}>\n      <div className=\"md:hidden\">\n        <NavDrawer title=\"Navigation\" side=\"left\"\n          trigger={<Button variant=\"ghost\" size=\"sm\" iconOnly aria-label=\"Open navigation menu\">☰</Button>}>\n          <nav className=\"flex flex-col gap-0.5 pt-1\" aria-label=\"Mobile navigation\">\n            {navItems.map((item) => (\n              <a key={item.label} href={item.href ?? '#'} aria-current={item.active ? 'page' : undefined}\n                className={cn('flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',\n                  item.active ? 'bg-primary-subtle text-primary' : 'text-text-primary hover:bg-surface-overlay')}>\n                {item.label}\n              </a>\n            ))}\n          </nav>\n        </NavDrawer>\n      </div>\n      {logo && <div className=\"shrink-0\">{logo}</div>}\n      <nav className=\"hidden md:flex items-center gap-0.5 flex-1\" aria-label=\"Main navigation\">\n        {navItems.map((item) => (\n          <a key={item.label} href={item.href ?? '#'} aria-current={item.active ? 'page' : undefined}\n            className={cn('px-3 py-1.5 rounded-md text-sm font-medium transition-colors',\n              item.active ? 'bg-primary-subtle text-primary' : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay')}>\n            {item.label}\n          </a>\n        ))}\n      </nav>\n      {children && <div className=\"flex items-center gap-2 ml-auto shrink-0\">{children}</div>}\n    </header>\n  );\n}",
+      "source": "'use client';\nimport { cn } from '@/libs/utils/cn';\nimport { NavDrawer } from '@/modules/app/NavDrawer';\nimport { Button } from '@/modules/ui/Button';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faBars } from '@fortawesome/free-solid-svg-icons';\n\nexport function AppNav({ logo, navItems = [], children, sticky = false, bordered = true, className, ...rest }) {\n  return (\n    <header className={cn('w-full flex items-center gap-3 px-4 py-3 bg-surface-raised',\n      bordered && 'border-b border-border', sticky && 'sticky top-0 z-40', className)} {...rest}>\n      <div className=\"md:hidden\">\n        <NavDrawer title=\"Navigation\" side=\"left\"\n          trigger={<Button variant=\"ghost\" size=\"sm\" iconOnly aria-label=\"Open navigation menu\"><FontAwesomeIcon icon={faBars} className=\"w-4 h-4\" aria-hidden=\"true\" /></Button>}>\n          <nav className=\"flex flex-col gap-0.5 pt-1\" aria-label=\"Mobile navigation\">\n            {navItems.map((item) => (\n              <a key={item.label} href={item.href ?? '#'} aria-current={item.active ? 'page' : undefined}\n                className={cn('flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',\n                  item.active ? 'bg-primary-subtle text-primary' : 'text-text-primary hover:bg-surface-overlay')}>\n                {item.label}\n              </a>\n            ))}\n          </nav>\n        </NavDrawer>\n      </div>\n      {logo && <div className=\"shrink-0\">{logo}</div>}\n      <nav className=\"hidden md:flex items-center gap-0.5 flex-1\" aria-label=\"Main navigation\">\n        {navItems.map((item) => (\n          <a key={item.label} href={item.href ?? '#'} aria-current={item.active ? 'page' : undefined}\n            className={cn('px-3 py-1.5 rounded-md text-sm font-medium transition-colors',\n              item.active ? 'bg-primary-subtle text-primary' : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay')}>\n            {item.label}\n          </a>\n        ))}\n      </nav>\n      {children && <div className=\"flex items-center gap-2 ml-auto shrink-0\">{children}</div>}\n    </header>\n  );\n}",
       "variants": [
         {
           "title": "Marketing bar (logo + links + CTA)",
@@ -3978,11 +3978,11 @@
       "variants": [
         {
           "title": "Sol nav (standalone)",
-          "code": "<NavDrawer\n  title=\"Navigation\"\n  side=\"left\"\n  trigger={<Button variant=\"outline\" iconLeft={<MenuIcon />}>Open menu</Button>}\n  footer={<Button variant=\"ghost\" size=\"sm\" fullWidth>Sign out</Button>}\n>\n  <nav className=\"space-y-1 pt-1\">\n    <a href=\"/\" className=\"block px-3 py-2.5 rounded-lg bg-primary-subtle text-primary text-sm\">Home</a>\n    <a href=\"/products\" className=\"block px-3 py-2.5 rounded-lg text-text-primary hover:bg-surface-overlay text-sm\">Products</a>\n  </nav>\n</NavDrawer>"
+          "code": "<NavDrawer\n  title=\"Navigation\"\n  side=\"left\"\n  trigger={<Button variant=\"outline\" iconLeft={<FontAwesomeIcon icon={faBars} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />}>Open menu</Button>}\n  footer={<Button variant=\"ghost\" size=\"sm\" fullWidth>Sign out</Button>}\n>\n  <nav className=\"space-y-1 pt-1\">\n    <a href=\"/\" className=\"block px-3 py-2.5 rounded-lg bg-primary-subtle text-primary text-sm\">Home</a>\n    <a href=\"/products\" className=\"block px-3 py-2.5 rounded-lg text-text-primary hover:bg-surface-overlay text-sm\">Products</a>\n  </nav>\n</NavDrawer>"
         },
         {
           "title": "Sağ drawer (cart panel)",
-          "code": "<NavDrawer\n  title=\"Cart\"\n  side=\"right\"\n  trigger={<Button variant=\"outline\">🛒 Cart (3)</Button>}\n>\n  {cartItems.map((item) => (\n    <div key={item.id} className=\"flex justify-between text-sm py-2\">\n      <span>{item.name}</span><span>{item.price}</span>\n    </div>\n  ))}\n  <Button variant=\"primary\" fullWidth>Checkout</Button>\n</NavDrawer>"
+          "code": "<NavDrawer\n  title=\"Cart\"\n  side=\"right\"\n  trigger={<Button variant=\"outline\" iconLeft={<FontAwesomeIcon icon={faCartShopping} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />}>Cart (3)</Button>}\n>\n  {cartItems.map((item) => (\n    <div key={item.id} className=\"flex justify-between text-sm py-2\">\n      <span>{item.name}</span><span>{item.price}</span>\n    </div>\n  ))}\n  <Button variant=\"primary\" fullWidth>Checkout</Button>\n</NavDrawer>"
         }
       ],
       "status": "stable",
@@ -4020,7 +4020,7 @@
       "filePath": "modules/app/CommandPalette/index.tsx",
       "abbr": "CB",
       "description": "Keyboard-first command palette. Opens with ⌘K. Lists the `items` it gets plus every command registered with `registerCommand` / `registerCommands` / `useRegisterCommand`; commands carry `group`, `order` and `hidden`. Sample commands only with `demo`.",
-      "source": "'use client';\nimport { AppCommandBar } from '@/modules/app/CommandPalette';\n\n// With the sample commands (demos only):\n<AppCommandBar demo onSelect={(item) => console.log(item.label)} />\n\n// With custom commands:\n<AppCommandBar\n  items={[\n    { icon: '🏠', label: 'Dashboard', shortcut: 'G D', category: 'Navigation' },\n    { icon: '➕', label: 'New Project', shortcut: '⌘N', category: 'Actions', onClick: handleNew },\n    { icon: '🕐', label: 'Recent Item', category: 'Recent' },\n  ]}\n  trigger={<Button variant=\"outline\" size=\"sm\">⌘K</Button>}\n  onSelect={handleSelect}\n/>",
+      "source": "'use client';\nimport { AppCommandBar } from '@/modules/app/CommandPalette';\nimport { FontAwesomeIcon } from '@fortawesome/react-fontawesome';\nimport { faClockRotateLeft, faHouse, faPlus } from '@fortawesome/free-solid-svg-icons';\n\n// With the sample commands (demos only):\n<AppCommandBar demo onSelect={(item) => console.log(item.label)} />\n\n// With custom commands:\n<AppCommandBar\n  items={[\n    { icon: <FontAwesomeIcon icon={faHouse} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, label: 'Dashboard', shortcut: 'G D', category: 'Navigation' },\n    { icon: <FontAwesomeIcon icon={faPlus} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, label: 'New Project', shortcut: '⌘N', category: 'Actions', onClick: handleNew },\n    { icon: <FontAwesomeIcon icon={faClockRotateLeft} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, label: 'Recent Item', category: 'Recent' },\n  ]}\n  trigger={<Button variant=\"outline\" size=\"sm\">⌘K</Button>}\n  onSelect={handleSelect}\n/>",
       "variants": [
         {
           "title": "Sample commands (demo)",
@@ -4032,7 +4032,7 @@
         },
         {
           "title": "Fuzzy search + özel gruplar",
-          "code": "// Try typing \"kbd\", \"asgn\" or \"rls\" to exercise the subsequence matcher.\nconst fuzzyItems = [\n  { icon: '⌨️', label: 'Open Keyboard Shortcuts',  shortcut: '?',   category: 'Help',        keywords: ['kbd'] },\n  { icon: '📚', label: 'Browse Documentation',     shortcut: 'G H', category: 'Help' },\n  { icon: '🔔', label: 'Notification Preferences', shortcut: 'G N', category: 'Preferences' },\n  { icon: '🛠️', label: 'Assign Reviewer to PR-42', shortcut: 'A R', category: 'Workflows',   keywords: ['asgn'] },\n  { icon: '🚀', label: 'Release & Tag v1.4.0',     shortcut: 'R T', category: 'Workflows',   keywords: ['rls'] },\n];\n\n<AppCommandBar items={fuzzyItems} />"
+          "code": "// Try typing \"kbd\", \"asgn\" or \"rls\" to exercise the subsequence matcher.\nconst fuzzyItems = [\n  { icon: <FontAwesomeIcon icon={faKeyboard} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, label: 'Open Keyboard Shortcuts',  shortcut: '?',   category: 'Help',        keywords: ['kbd'] },\n  { icon: <FontAwesomeIcon icon={faBook} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, label: 'Browse Documentation',     shortcut: 'G H', category: 'Help' },\n  { icon: <FontAwesomeIcon icon={faBell} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, label: 'Notification Preferences', shortcut: 'G N', category: 'Preferences' },\n  { icon: <FontAwesomeIcon icon={faScrewdriverWrench} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, label: 'Assign Reviewer to PR-42', shortcut: 'A R', category: 'Workflows',   keywords: ['asgn'] },\n  { icon: <FontAwesomeIcon icon={faRocket} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, label: 'Release & Tag v1.4.0',     shortcut: 'R T', category: 'Workflows',   keywords: ['rls'] },\n];\n\n<AppCommandBar items={fuzzyItems} />"
         },
         {
           "title": "Registered commands: group, order, hidden",
@@ -4268,14 +4268,14 @@
           },
           {
             "keys": "→ / ←",
-            "action": "Next / previous step, on the popover or the bare page (mirrored in RTL); a focused field, list or canvas keeps its own arrows"
+            "action": "Next / previous step, on the popover or the bare page (mirrored in RTL); a focused field, list or canvas keeps its own arrows; a step that waits for a click is not skipped"
           },
           {
             "keys": "Escape",
             "action": "Stop the tour"
           }
         ],
-        "notes": "Focus moves to the step's Next button on every step and returns to where it was when the tour ends. A step inside an open modal dialog (aria-modal) puts the popover and the overlay into that dialog, so its focus trap lets the keyboard reach the tour; a transformed dialog and a native <dialog> are left to Driver.js (container overrides it)."
+        "notes": "Focus moves to the step's Next button on every step and returns to where it was when the tour ends. A step that waits for a click (advanceOn: 'click') has no Next button and → does not skip it: focus moves to the highlighted element instead, so Enter or Space does the action, and its text describes that element while the step shows. A step that waits for a value (advanceOn: 'filled') shows Next once its field is not empty, and focus moves into the field. A step inside an open modal dialog (aria-modal) puts the popover and the overlay into that dialog, so its focus trap lets the keyboard reach the tour; a transformed dialog and a native <dialog> are left to Driver.js (container overrides it)."
       },
       "designTokens": [
         "--surface-raised",
@@ -5763,7 +5763,7 @@
         },
         {
           "title": "Custom items",
-          "code": "<UserMenu user={authorUser} items={[\n  { type: 'item', label: 'My Posts', icon: '📝' },\n  { type: 'separator' },\n  { type: 'item', label: 'Sign Out', icon: '↩️', danger: true },\n]} />"
+          "code": "<UserMenu user={authorUser} items={[\n  { type: 'item', label: 'My Posts', icon: <FontAwesomeIcon icon={faPenToSquare} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" /> },\n  { type: 'separator' },\n  { type: 'item', label: 'Sign Out', icon: <FontAwesomeIcon icon={faArrowRightFromBracket} className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />, danger: true },\n]} />"
         },
         {
           "title": "Contributed items (merged)",
@@ -8461,7 +8461,7 @@
       "category": "Domain",
       "filePath": "modules/domains/landing/newsletter/NewsletterSignup.tsx",
       "abbr": "NL",
-      "description": "An e-mail sign-up with a required consent box and a privacy link; the host sends the address on.",
+      "description": "An e-mail sign-up with a required consent box and a privacy link; the host sends the address on. A centred page section, or a row for a site footer (layout=\"footer\").",
       "source": "import { NewsletterSignup } from '@/modules/domains/landing/newsletter/NewsletterSignup';\n<NewsletterSignup onSubscribe={async (email) => subscribe(email)} privacyHref=\"/privacy\" />",
       "variants": [
         {
@@ -8471,6 +8471,10 @@
         {
           "title": "The service refuses (shows the error)",
           "code": "<NewsletterSignup onSubscribe={async (email) => subscribe(email)} labels={{ failed: 'That did not work.' }} />"
+        },
+        {
+          "title": "In a site footer (layout=\"footer\")",
+          "code": "<NewsletterSignup layout=\"footer\" title=\"Stay in the loop\" subtitle=\"Product news and practical guides, about once a month.\" privacyHref=\"/privacy\" onSubscribe={async (email) => subscribe(email)} />"
         }
       ],
       "status": "stable",
@@ -8653,7 +8657,7 @@
       "variants": [
         {
           "title": "All statuses",
-          "code": "{(['PENDING', 'REVIEWING', 'SHORTLISTED', 'INTERVIEW', 'OFFERED', 'REJECTED', 'WITHDRAWN'] as const).map((s) => (\n  <ApplicationStatusBadge key={s} status={s} />\n))}"
+          "code": "{(['PENDING', 'REVIEWING', 'SHORTLISTED', 'INTERVIEW', 'OFFERED', 'HIRED', 'REJECTED', 'WITHDRAWN'] as const).map((s) => (\n  <ApplicationStatusBadge key={s} status={s} />\n))}"
         }
       ],
       "status": "stable",
@@ -9029,6 +9033,374 @@
         {
           "title": "Keep (no suggestion)",
           "code": "<LevelReview review={{ currentLevelKey: 'registered', suggestedLevelKey: 'registered', … }} levels={levels} onDecide={decide} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-record-header",
+      "name": "RecordHeader",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/record/RecordHeader.tsx",
+      "abbr": "CRh",
+      "description": "Top of a person or company record: photo or logo, name, company types, owner, tags, key facts, header actions, and for staff the \"removed by <partner>\" mark.",
+      "source": "import { RecordHeader } from '@/modules/domains/crm';\n<RecordHeader record={company} actions={<Button>Edit</Button>} />",
+      "variants": [
+        {
+          "title": "Company with facts and actions",
+          "code": "<RecordHeader record={company} actions={<><Button>Edit</Button><Button>New deal</Button></>} />"
+        },
+        {
+          "title": "Person removed by a partner (staff view)",
+          "code": "<RecordHeader record={{ …person, removedByPartner: { partnerName: 'Nordwind Distribution', removedAt: '2026-12-10' } }} onOwnerClick={changeOwner} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-activity-timeline",
+      "name": "ActivityTimeline",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/activity/ActivityTimeline.tsx",
+      "abbr": "CAt",
+      "description": "One timeline per customer on the ui Timeline: activities and events other plugins write, filtered by kind with toggle buttons.",
+      "source": "import { ActivityTimeline } from '@/modules/domains/crm';\n<ActivityTimeline activities={activities} />",
+      "variants": [
+        {
+          "title": "With the kind filter",
+          "code": "<ActivityTimeline activities={activities} timeZone={viewerZone} />"
+        },
+        {
+          "title": "Calls only, load older",
+          "code": "<ActivityTimeline activities={activities} defaultSelectedKinds={['call']} hasMore onLoadMore={loadOlder} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-activity-composer",
+      "name": "ActivityComposer",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/activity/ActivityComposer.tsx",
+      "abbr": "CAc",
+      "description": "Note, task, call log, e-mail or SMS from a record: the kind is a segmented control (no tab row) and nothing is saved before the action button.",
+      "source": "import { ActivityComposer } from '@/modules/domains/crm';\n<ActivityComposer onSubmit={save} emailTo={person.email} templates={templates} />",
+      "variants": [
+        {
+          "title": "All five kinds, with e-mail templates",
+          "code": "<ActivityComposer onSubmit={save} emailTo={person.email} smsTo={person.mobile} templates={templates} />"
+        },
+        {
+          "title": "SMS refused by the consent ledger",
+          "code": "<ActivityComposer onSubmit={save} disabledModes={{ sms: 'This person has said no to service SMS.' }} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-task-list",
+      "name": "TaskList",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/activity/TaskList.tsx",
+      "abbr": "CTl",
+      "description": "Tasks, calls, meetings and e-mails to do in a DataTable: due state against the server clock, done tick, filters, delete through the ConfirmDialog.",
+      "source": "import { TaskList } from '@/modules/domains/crm';\n<TaskList tasks={tasks} now={serverNow} onToggleDone={toggle} onDelete={remove} />",
+      "variants": [
+        {
+          "title": "Team tasks",
+          "code": "<TaskList tasks={tasks} now={serverNow} onToggleDone={toggle} onDelete={remove} />"
+        },
+        {
+          "title": "My day (no owner column)",
+          "code": "<TaskList tasks={myTasks} now={serverNow} hideOwner title=\"My day\" onToggleDone={toggle} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-due-calendar",
+      "name": "DueCalendar",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/activity/DueCalendar.tsx",
+      "abbr": "CDu",
+      "description": "Due dates per person or for the team on the app Calendar, coloured by state with a legend; drag to reschedule when the host allows it.",
+      "source": "import { DueCalendar } from '@/modules/domains/crm';\n<DueCalendar tasks={tasks} now={serverNow} people={team} onReschedule={move} />",
+      "variants": [
+        {
+          "title": "Team month, drag to reschedule",
+          "code": "<DueCalendar tasks={tasks} now={serverNow} people={team} onReschedule={move} />"
+        },
+        {
+          "title": "Agenda, read only",
+          "code": "<DueCalendar tasks={tasks} now={serverNow} defaultView=\"agenda\" />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-pipeline-board",
+      "name": "PipelineBoard",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/pipeline/PipelineBoard.tsx",
+      "abbr": "CPb",
+      "description": "Deals in stages on the KanbanBoard: drag or Alt + Left / Right, totals and weighted totals per currency, a lost move asks for the reason.",
+      "source": "import { PipelineBoard } from '@/modules/domains/crm';\n<PipelineBoard stages={stages} deals={deals} onDealMove={move} />",
+      "variants": [
+        {
+          "title": "With owner and idle filters",
+          "code": "<PipelineBoard stages={stages} deals={deals} onDealMove={move} onDealOpen={open} />"
+        },
+        {
+          "title": "Board only",
+          "code": "<PipelineBoard stages={stages} deals={deals} hideFilters onDealMove={move} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-deal-card",
+      "name": "DealCard",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/pipeline/DealCard.tsx",
+      "abbr": "CDc",
+      "description": "One deal: company, value, expected close, owner, next step, partner of a registered deal, tags and the idle mark.",
+      "source": "import { DealCard } from '@/modules/domains/crm';\n<DealCard deal={deal} stage={stage} />",
+      "variants": [
+        {
+          "title": "Open deal with next step",
+          "code": "<DealCard deal={deal} stage={stage} showProbability onOpen={open} />"
+        },
+        {
+          "title": "Idle too long, partner deal",
+          "code": "<DealCard deal={{ …deal, partner: 'Nordwind Distribution', idleDays: 11 }} stage={{ rottingDays: 10, … }} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-lead-card",
+      "name": "LeadCard",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/lead/LeadCard.tsx",
+      "abbr": "CLc",
+      "description": "One inbound request: source and campaign, status, score and hot mark, owner, value and products, and the first-response SLA.",
+      "source": "import { LeadCard } from '@/modules/domains/crm';\n<LeadCard lead={lead} now={serverNow} actions={…} />",
+      "variants": [
+        {
+          "title": "Hot, unassigned, SLA running",
+          "code": "<LeadCard lead={lead} now={serverNow} actions={<><Button>Convert</Button><Button>Disqualify</Button></>} />"
+        },
+        {
+          "title": "Response overdue",
+          "code": "<LeadCard lead={{ …lead, slaDueAt: '2026-12-17T10:00:00Z' }} now={serverNow} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-merge-dialog",
+      "name": "MergeDialog",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/merge/MergeDialog.tsx",
+      "abbr": "CMd",
+      "description": "Two duplicates side by side: one choice per differing field, the record that stays, a live preview, and an acknowledged irreversible confirm.",
+      "source": "import { MergeDialog } from '@/modules/domains/crm';\n<MergeDialog open={open} kindLabel=\"people\" left={a} right={b} fields={fields} onMerge={merge} onCancel={close} />",
+      "variants": [
+        {
+          "title": "Keep the left record",
+          "code": "<MergeDialog open left={a} right={b} fields={fields} references={moves} onMerge={merge} onCancel={close} />"
+        },
+        {
+          "title": "Keep the right record",
+          "code": "<MergeDialog open defaultSurvivor=\"right\" left={a} right={b} fields={fields} onMerge={merge} onCancel={close} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-segment-builder",
+      "name": "SegmentBuilder",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/segment/SegmentBuilder.tsx",
+      "abbr": "CSb",
+      "description": "Condition rows in groups joined with And / Or, the segment in words, Count people, and Save only (no autosave).",
+      "source": "import { SegmentBuilder } from '@/modules/domains/crm';\n<SegmentBuilder fields={fields} value={segment} onSave={save} onCount={count} />",
+      "variants": [
+        {
+          "title": "Two groups",
+          "code": "<SegmentBuilder fields={fields} value={segment} onSave={save} onCount={count} />"
+        },
+        {
+          "title": "New segment",
+          "code": "<SegmentBuilder fields={fields} onSave={save} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-consent-list",
+      "name": "ConsentList",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/consent/ConsentList.tsx",
+      "abbr": "CCl",
+      "description": "Consent per channel and purpose from the append-only ledger, the ledger in a DataTable, and staff entries through the ConfirmDialog.",
+      "source": "import { ConsentList } from '@/modules/domains/crm';\n<ConsentList rows={ledger} onRecord={record} onExport={exportProof} />",
+      "variants": [
+        {
+          "title": "Staff view with İYS",
+          "code": "<ConsentList rows={ledger} showIys onRecord={record} onExport={exportProof} />"
+        },
+        {
+          "title": "Read only, nothing recorded",
+          "code": "<ConsentList rows={[]} channels={['email', 'sms']} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-case-thread",
+      "name": "CaseThread",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/case/CaseThread.tsx",
+      "abbr": "CCt",
+      "description": "A service case on ChatThread: status, priority, order and serial, SLA, internal notes, canned replies, reply / note switch, status on Apply.",
+      "source": "import { CaseThread } from '@/modules/domains/crm';\n<CaseThread caseInfo={caseInfo} thread={messages} onSend={send} onStatusChange={setStatus} />",
+      "variants": [
+        {
+          "title": "Staff, with composer",
+          "code": "<CaseThread caseInfo={caseInfo} thread={messages} cannedReplies={canned} now={serverNow} onSend={send} onStatusChange={setStatus} />"
+        },
+        {
+          "title": "Read only, resolved",
+          "code": "<CaseThread caseInfo={{ …caseInfo, status: 'resolved' }} thread={messages} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-case-checklist",
+      "name": "CaseChecklist",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/case/CaseChecklist.tsx",
+      "abbr": "CCk",
+      "description": "What a case holds and misses: done / missing / optional rows with counts, hints and an Add action, a completeness bar, and \"Case complete\" or \"Case open, Missing: …\".",
+      "source": "import { CaseChecklist } from '@/modules/domains/crm';\n<CaseChecklist items={items} onItemAction={add} />",
+      "variants": [
+        {
+          "title": "Case open (Add marks an item done)",
+          "code": "<CaseChecklist items={items} onItemAction={add} />"
+        },
+        {
+          "title": "Case complete",
+          "code": "<CaseChecklist items={items} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-case-rate-card",
+      "name": "CaseRateCard",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/case/CaseRateCard.tsx",
+      "abbr": "CCr",
+      "description": "One partner’s codes and cases on StatCard tiles: bought, used, used with a case, cases complete, the case rate with a meter (\"—\" when nothing is used) and the open flags.",
+      "source": "import { CaseRateCard } from '@/modules/domains/crm';\n<CaseRateCard partner=\"Nordwind Distribution\" figures={figures} flagsHref={flags} casesHref={cases} />",
+      "variants": [
+        {
+          "title": "Figures, rate and open flags",
+          "code": "<CaseRateCard partner=\"Nordwind Distribution\" period=\"Last 12 months\" figures={{ bought: 48, used: 31, withCase: 24, complete: 15, cases: 19, openFlags: 2 }} flagsHref={flags} casesHref={cases} />"
+        },
+        {
+          "title": "No code used yet",
+          "code": "<CaseRateCard figures={{ bought: 10, used: 0, withCase: 0, complete: 0, openFlags: 0 }} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-dashboard",
+      "name": "CrmDashboard",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/dashboard/CrmDashboard.tsx",
+      "abbr": "CDb",
+      "description": "Report cards: KPI row on StatCard with arrowed deltas, ranked BarList cards (funnel, stages, sources) and the lead-response SLA meter.",
+      "source": "import { CrmDashboard } from '@/modules/domains/crm';\n<CrmDashboard kpis={kpis} cards={cards} sla={{ met: 172, total: 191 }} />",
+      "variants": [
+        {
+          "title": "KPIs, funnel and SLA",
+          "code": "<CrmDashboard kpis={kpis} cards={[funnel]} sla={{ met: 172, total: 191 }} />"
+        },
+        {
+          "title": "Revenue by source, SLA far below target",
+          "code": "<CrmDashboard cards={[{ title: 'Revenue by first-touch source', currency: 'EUR', showPercent: true, rows }]} sla={{ met: 31, total: 50 }} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "crm-partner-customer-list",
+      "name": "PartnerCustomerList",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/crm/partner/PartnerCustomerList.tsx",
+      "abbr": "CPc",
+      "description": "The partner portal’s \"My customers\": partner-scoped rows in a DataTable, no staff fields; removing hides the record for the partner only.",
+      "source": "import { PartnerCustomerList } from '@/modules/domains/crm';\n<PartnerCustomerList customers={mine} now={serverNow} onAdd={add} onRemove={hide} />",
+      "variants": [
+        {
+          "title": "With add and remove",
+          "code": "<PartnerCustomerList customers={mine} now={serverNow} onAdd={add} onOpen={open} onRemove={hide} />"
+        },
+        {
+          "title": "Empty",
+          "code": "<PartnerCustomerList customers={[]} onAdd={add} />"
         }
       ],
       "status": "stable",
@@ -12586,6 +12958,67 @@
       "designTokens": []
     },
     {
+      "id": "iot-site-endpoint-view",
+      "name": "SiteEndpointView",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/SiteEndpointView.tsx",
+      "abbr": "SE",
+      "description": "A site endpoint's Site tab (an Edge or a router that announces edge): attached units, field devices it manages for them and its local endpoint as cards, then one DataTable of everything managed through it: device with its model line, kind, connection, settings (Managed, Via the router, Awaiting confirmation with the countdown), firmware, own page and status; search, Kind and Status filters, sortable columns, columns, selection and pages.",
+      "source": "<SiteEndpointView overview={site.overview} rows={site.rows} endpointKind=\"router\" deviceHref={(r) => `/iot/devices/${r.deviceId}`} onOpenPage={openRemote} onDetach={openDetach} />",
+      "variants": [
+        {
+          "title": "A router with units and field devices",
+          "code": "<SiteEndpointView overview={overview} rows={rows} endpointKind=\"router\" />"
+        },
+        {
+          "title": "In Turkish",
+          "code": "<EdgeTextProvider messages={EDGE_MESSAGES_TR} locale=\"tr\"><SiteEndpointView … /></EdgeTextProvider>"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "iot-attach-to-site-endpoint-drawer",
+      "name": "AttachToSiteEndpointDrawer",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/AttachToSiteEndpointDrawer.tsx",
+      "abbr": "SA",
+      "description": "Attach a unit to a site endpoint in a drawer, Endpoint → Trial → Permanent: the endpoints as radio cards (Router / Edge, site, address, attached units, Seen on the same network) and Platform directly, the address and port, and What will happen (accept list, reconnect, the revert after the window). The move then runs in the same drawer. AttachToEdgeDialog is its MQ8.7 name.",
+      "source": "<AttachToSiteEndpointDrawer open={open} unitName={unit.serial} edges={endpoints} currentLink={state.link} move={state.move} onSubmit={attach} onDetach={detach} onCancel={close} />",
+      "variants": [
+        {
+          "title": "Open it",
+          "code": "<AttachToSiteEndpointDrawer open unitName=\"DC620-2612-000014\" edges={endpoints} currentLink={{ via: 'direct' }} onSubmit={attach} onCancel={close} />"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
+      "id": "iot-agent-child-bits",
+      "name": "ManagedByEndpointMark · SettingsTrialBanner · AgentChildCards",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/edge/SiteChildPanels.tsx",
+      "abbr": "SC",
+      "description": "A field device's page when its router manages it: the \"Managed by its router\" mark with a link to the router, the settings trial banner (countdown, what changed, Confirm / Revert when the host offers them) and the side cards (own page with Open remotely, firmware without an updater, recent changes).",
+      "source": "<ManagedByEndpointMark agent={agent} endpointHref={href} />\n<SettingsTrialBanner trial={trial} endpointName={agent.endpointName} />\n<AgentChildCards ownPage={page} onOpenRemotely={open} firmware=\"no_updater\" changes={changes} />",
+      "variants": [
+        {
+          "title": "A Modbus drive behind a router",
+          "code": "<AgentChildCards ownPage={{ registered: true, address }} firmware=\"no_updater\" changes={changes} />"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-12",
+      "designTokens": []
+    },
+    {
       "id": "iot-rpc-send-panel",
       "name": "RpcSendPanel",
       "layer": "domain",
@@ -13435,6 +13868,29 @@
         {
           "title": "A model not described yet",
           "code": "<DeviceSettingsView adapter={adapter} deviceId=\"u1\" />"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-11",
+      "designTokens": []
+    },
+    {
+      "id": "iot-write-value-form",
+      "name": "WriteValueForm",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/iot/settings/WriteValueForm.tsx",
+      "abbr": "WV",
+      "description": "\"Write a value\" for a device that manages itself over mgmt/1: its writable points (remote: true) and the scalar settings of its sections, searchable by key, with the current value when known. A point goes through the point writer, a setting is a desired change of its section (dry run, rev, the device's trial for a connectivity section), the same two paths the Settings tab and the RPC route use. Secrets and device-only values are left out; what the viewer may not write is disabled with the reason.",
+      "source": "<RpcConsoleView deviceId={id} writeValue={({ onWritten }) => <WriteValueForm deviceId={id} adapter={settingsAdapter} readPoints={readStatusPoints} settingsHref={(s) => settingsUrl(s)} onWritten={onWritten} />} />",
+      "variants": [
+        {
+          "title": "In the command panel (the first choice)",
+          "code": "<RpcSendPanel commands={commands} canSendRaw writeValue={<WriteValueForm deviceId={id} adapter={adapter} />} onSend={send} />"
+        },
+        {
+          "title": "A viewer who may only operate",
+          "code": "<WriteValueForm deviceId={id} adapter={adapter} />"
         }
       ],
       "status": "beta",
@@ -14929,6 +15385,14 @@
       "title": "Partner Theme",
       "route": "/theme/partner",
       "consumesDomain": "partner",
+      "since": "2026-12",
+      "status": "stable"
+    },
+    {
+      "id": "crm",
+      "title": "CRM Theme",
+      "route": "/theme/crm",
+      "consumesDomain": "crm",
       "since": "2026-12",
       "status": "stable"
     }

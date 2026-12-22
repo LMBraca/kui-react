@@ -41,9 +41,10 @@ Accessible tab navigation following the role="tablist" / role="tab" / role="tabp
 
 ```tsx
 <TabGroup tabs={[
-  { id: 'overview', label: 'Overview', icon: <BarChart2 />, content: ... },
-  { id: 'analytics', label: 'Analytics', icon: <TrendingUp />, badge: <Badge>New</Badge>, content: ... },
-  { id: 'settings', label: 'Settings', disabled: true, content: ... },
+  { id: 'overview', label: 'Overview', icon: <FontAwesomeIcon icon={faChartPie} className="h-3.5 w-3.5" aria-hidden="true" />, content: ... },
+  { id: 'analytics', label: 'Analytics', icon: <FontAwesomeIcon icon={faChartLine} className="h-3.5 w-3.5" aria-hidden="true" />, badge: <Badge>New</Badge>, content: ... },
+  { id: 'reports', label: 'Reports', icon: <FontAwesomeIcon icon={faFileLines} className="h-3.5 w-3.5" aria-hidden="true" />, content: ... },
+  { id: 'settings', label: 'Settings', icon: <FontAwesomeIcon icon={faGear} className="h-3.5 w-3.5" aria-hidden="true" />, disabled: true, content: ... },
 ]} />
 ```
 

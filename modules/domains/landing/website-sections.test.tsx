@@ -134,6 +134,31 @@ describe('website sections (mirrors of the dynamic_page blocks)', () => {
     expect(onSubscribe).toHaveBeenCalledWith('a@b.co');
   });
 
+  it('NewsletterSignup in a footer: the same form and consent rule, in a footer row', async () => {
+    const onSubscribe = vi.fn(async () => true);
+    const { container } = render(<NewsletterSignup layout="footer" title="Stay in the loop" subtitle="About once a month." onSubscribe={onSubscribe} privacyHref="/privacy" />);
+    const section = container.querySelector('section');
+    expect(section).toHaveAttribute('data-layout', 'footer');
+    expect(section?.className).toContain('flex-wrap');
+    expect(section?.querySelector('form')?.parentElement?.className).toContain('max-w-120');
+    expect(section?.className).not.toContain('text-center');
+    expect(screen.getByRole('heading', { name: 'Stay in the loop' })).toHaveClass('text-sm');
+    expect(screen.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', '/privacy');
+    fireEvent.change(screen.getByLabelText('E-mail address'), { target: { value: 'a@b.co' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('tick the box');
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
+    expect(await screen.findByRole('status')).toBeInTheDocument();
+    expect(onSubscribe).toHaveBeenCalledWith('a@b.co');
+  });
+
+  it('NewsletterSignup defaults to a centred section', () => {
+    const { container } = render(<NewsletterSignup title="T" onSubscribe={() => true} />);
+    expect(container.querySelector('section')).toHaveAttribute('data-layout', 'section');
+    expect(container.querySelector('section')?.className).toContain('text-center');
+  });
+
   it('ReviewsStrip shows the score with its source and links to it', () => {
     render(<ReviewsStrip title="Reviews" score={4.8} count={120} source="google" profileHref="https://g.test/r" reviews={[{ name: 'Ada', rating: 5, text: 'Lovely' }]} />);
     expect(screen.getByText('120 reviews · Google')).toBeInTheDocument();

@@ -1667,6 +1667,102 @@
     "category": "Domain",
     "file": "partner-level-review.md"
   },
+  "crm-record-header": {
+    "name": "RecordHeader",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-record-header.md"
+  },
+  "crm-activity-timeline": {
+    "name": "ActivityTimeline",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-activity-timeline.md"
+  },
+  "crm-activity-composer": {
+    "name": "ActivityComposer",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-activity-composer.md"
+  },
+  "crm-task-list": {
+    "name": "TaskList",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-task-list.md"
+  },
+  "crm-due-calendar": {
+    "name": "DueCalendar",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-due-calendar.md"
+  },
+  "crm-pipeline-board": {
+    "name": "PipelineBoard",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-pipeline-board.md"
+  },
+  "crm-deal-card": {
+    "name": "DealCard",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-deal-card.md"
+  },
+  "crm-lead-card": {
+    "name": "LeadCard",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-lead-card.md"
+  },
+  "crm-merge-dialog": {
+    "name": "MergeDialog",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-merge-dialog.md"
+  },
+  "crm-segment-builder": {
+    "name": "SegmentBuilder",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-segment-builder.md"
+  },
+  "crm-consent-list": {
+    "name": "ConsentList",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-consent-list.md"
+  },
+  "crm-case-thread": {
+    "name": "CaseThread",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-case-thread.md"
+  },
+  "crm-case-checklist": {
+    "name": "CaseChecklist",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-case-checklist.md"
+  },
+  "crm-case-rate-card": {
+    "name": "CaseRateCard",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-case-rate-card.md"
+  },
+  "crm-dashboard": {
+    "name": "CrmDashboard",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-dashboard.md"
+  },
+  "crm-partner-customer-list": {
+    "name": "PartnerCustomerList",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "crm-partner-customer-list.md"
+  },
   "analytics-site-insights-view": {
     "name": "SiteInsightsView",
     "layer": "domain",
@@ -2567,6 +2663,24 @@
     "category": "Domain",
     "file": "iot-edge-attach-action.md"
   },
+  "iot-site-endpoint-view": {
+    "name": "SiteEndpointView",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "iot-site-endpoint-view.md"
+  },
+  "iot-attach-to-site-endpoint-drawer": {
+    "name": "AttachToSiteEndpointDrawer",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "iot-attach-to-site-endpoint-drawer.md"
+  },
+  "iot-agent-child-bits": {
+    "name": "ManagedByEndpointMark · SettingsTrialBanner · AgentChildCards",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "iot-agent-child-bits.md"
+  },
   "iot-rpc-send-panel": {
     "name": "RpcSendPanel",
     "layer": "domain",
@@ -2782,6 +2896,12 @@
     "layer": "domain",
     "category": "Domain",
     "file": "iot-device-settings-view.md"
+  },
+  "iot-write-value-form": {
+    "name": "WriteValueForm",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "iot-write-value-form.md"
   },
   "iot-settings-form": {
     "name": "SettingsForm",

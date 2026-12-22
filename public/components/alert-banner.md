@@ -66,7 +66,7 @@ Page-level info, success, warning or error message. Announced via role="alert" f
 ### Custom icon
 
 ```tsx
-<AlertBanner variant="info" message="Custom icon override." icon={<RocketIcon />} />
+<AlertBanner variant="info" message="Custom icon override." icon={<FontAwesomeIcon icon={faRocket} className="h-4 w-4" aria-hidden="true" />} />
 ```
 
 ## Full source
@@ -75,12 +75,14 @@ Page-level info, success, warning or error message. Announced via role="alert" f
 'use client';
 import { cn } from '@/libs/utils/cn';
 import { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCircleCheck, faTriangleExclamation, faCircleXmark, faCircleInfo, faXmark } from '@fortawesome/free-solid-svg-icons';
 
 const variantMap = {
-  success: { container: 'bg-success-subtle border-success text-success-fg', icon: '✓' },
-  warning: { container: 'bg-warning-subtle border-warning text-warning-fg', icon: '⚠' },
-  error:   { container: 'bg-error-subtle border-error text-error-fg',       icon: '✕' },
-  info:    { container: 'bg-info-subtle border-info text-info-fg',          icon: 'ℹ' },
+  success: { container: 'bg-success-subtle border-success text-success-fg', icon: faCircleCheck },
+  warning: { container: 'bg-warning-subtle border-warning text-warning-fg', icon: faTriangleExclamation },
+  error:   { container: 'bg-error-subtle border-error text-error-fg',       icon: faCircleXmark },
+  info:    { container: 'bg-info-subtle border-info text-info-fg',          icon: faCircleInfo },
 };
 
 export function AlertBanner({ variant = 'info', title, message, dismissible = false, className }) {
@@ -89,13 +91,13 @@ export function AlertBanner({ variant = 'info', title, message, dismissible = fa
   const { container, icon } = variantMap[variant];
   return (
     <div role="alert" className={cn('flex items-start gap-3 rounded-lg border p-4', container, className)}>
-      <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold">{icon}</span>
+      <FontAwesomeIcon icon={icon} className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <div className="flex-1 text-sm">
         {title && <p className="font-semibold">{title}</p>}
         <p className={cn(title && 'mt-0.5')}>{message}</p>
       </div>
       {dismissible && (
-        <button type="button" aria-label="Dismiss" onClick={() => setDismissed(true)} className="shrink-0 hover:opacity-70 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded">✕</button>
+        <button type="button" aria-label="Dismiss" onClick={() => setDismissed(true)} className="shrink-0 hover:opacity-70 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"><FontAwesomeIcon icon={faXmark} className="h-4 w-4" /></button>
       )}
     </div>
   );

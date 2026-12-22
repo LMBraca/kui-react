@@ -21,9 +21,9 @@ Avatar + name + role trigger (the role line only when the user has one); the che
 
 ```tsx
 <UserMenu user={authorUser} items={[
-  { type: 'item', label: 'My Posts', icon: '📝' },
+  { type: 'item', label: 'My Posts', icon: <FontAwesomeIcon icon={faPenToSquare} className="h-3.5 w-3.5" aria-hidden="true" /> },
   { type: 'separator' },
-  { type: 'item', label: 'Sign Out', icon: '↩️', danger: true },
+  { type: 'item', label: 'Sign Out', icon: <FontAwesomeIcon icon={faArrowRightFromBracket} className="h-3.5 w-3.5" aria-hidden="true" />, danger: true },
 ]} />
 ```
 

@@ -53,7 +53,7 @@ Text input field with label, hint, error, prefix icon, password toggle, and 3 si
 ### Prefix / suffix icon
 
 ```tsx
-<Input id="search" label="Search" prefixIcon={<SearchIcon />} placeholder="Search…" />
+<Input id="search" label="Search" prefixIcon={<FontAwesomeIcon icon={faMagnifyingGlass} className="h-3.5 w-3.5" aria-hidden="true" />} placeholder="Search…" />
 <Input id="amount" label="Amount" suffixIcon={<span>$</span>} type="number" />
 ```
 

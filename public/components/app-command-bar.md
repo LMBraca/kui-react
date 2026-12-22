@@ -32,11 +32,11 @@ Keyboard-first command palette. Opens with ⌘K. Lists the `items` it gets plus 
 ```tsx
 // Try typing "kbd", "asgn" or "rls" to exercise the subsequence matcher.
 const fuzzyItems = [
-  { icon: '⌨️', label: 'Open Keyboard Shortcuts',  shortcut: '?',   category: 'Help',        keywords: ['kbd'] },
-  { icon: '📚', label: 'Browse Documentation',     shortcut: 'G H', category: 'Help' },
-  { icon: '🔔', label: 'Notification Preferences', shortcut: 'G N', category: 'Preferences' },
-  { icon: '🛠️', label: 'Assign Reviewer to PR-42', shortcut: 'A R', category: 'Workflows',   keywords: ['asgn'] },
-  { icon: '🚀', label: 'Release & Tag v1.4.0',     shortcut: 'R T', category: 'Workflows',   keywords: ['rls'] },
+  { icon: <FontAwesomeIcon icon={faKeyboard} className="h-3.5 w-3.5" aria-hidden="true" />, label: 'Open Keyboard Shortcuts',  shortcut: '?',   category: 'Help',        keywords: ['kbd'] },
+  { icon: <FontAwesomeIcon icon={faBook} className="h-3.5 w-3.5" aria-hidden="true" />, label: 'Browse Documentation',     shortcut: 'G H', category: 'Help' },
+  { icon: <FontAwesomeIcon icon={faBell} className="h-3.5 w-3.5" aria-hidden="true" />, label: 'Notification Preferences', shortcut: 'G N', category: 'Preferences' },
+  { icon: <FontAwesomeIcon icon={faScrewdriverWrench} className="h-3.5 w-3.5" aria-hidden="true" />, label: 'Assign Reviewer to PR-42', shortcut: 'A R', category: 'Workflows',   keywords: ['asgn'] },
+  { icon: <FontAwesomeIcon icon={faRocket} className="h-3.5 w-3.5" aria-hidden="true" />, label: 'Release & Tag v1.4.0',     shortcut: 'R T', category: 'Workflows',   keywords: ['rls'] },
 ];
 
 <AppCommandBar items={fuzzyItems} />
@@ -62,6 +62,8 @@ useEffect(() => registerCommands([
 ```tsx
 'use client';
 import { AppCommandBar } from '@/modules/app/CommandPalette';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faClockRotateLeft, faHouse, faPlus } from '@fortawesome/free-solid-svg-icons';
 
 // With the sample commands (demos only):
 <AppCommandBar demo onSelect={(item) => console.log(item.label)} />
@@ -69,9 +71,9 @@ import { AppCommandBar } from '@/modules/app/CommandPalette';
 // With custom commands:
 <AppCommandBar
   items={[
-    { icon: '🏠', label: 'Dashboard', shortcut: 'G D', category: 'Navigation' },
-    { icon: '➕', label: 'New Project', shortcut: '⌘N', category: 'Actions', onClick: handleNew },
-    { icon: '🕐', label: 'Recent Item', category: 'Recent' },
+    { icon: <FontAwesomeIcon icon={faHouse} className="h-3.5 w-3.5" aria-hidden="true" />, label: 'Dashboard', shortcut: 'G D', category: 'Navigation' },
+    { icon: <FontAwesomeIcon icon={faPlus} className="h-3.5 w-3.5" aria-hidden="true" />, label: 'New Project', shortcut: '⌘N', category: 'Actions', onClick: handleNew },
+    { icon: <FontAwesomeIcon icon={faClockRotateLeft} className="h-3.5 w-3.5" aria-hidden="true" />, label: 'Recent Item', category: 'Recent' },
   ]}
   trigger={<Button variant="outline" size="sm">⌘K</Button>}
   onSelect={handleSelect}

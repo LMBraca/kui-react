@@ -100,14 +100,14 @@ Core interactive element. Supports 6 visual styles (variants) and 5 sizes: secon
 ### Icon left / right
 
 ```tsx
-<Button iconLeft="⬇">Download</Button>
-<Button variant="outline" iconRight="→">Next</Button>
+<Button iconLeft={<FontAwesomeIcon icon={faDownload} className="h-3.5 w-3.5" aria-hidden="true" />}>Download</Button>
+<Button variant="outline" iconRight={<FontAwesomeIcon icon={faArrowRight} className="h-3.5 w-3.5" aria-hidden="true" />}>Next</Button>
 ```
 
 ### Icon only
 
 ```tsx
-<Button iconOnly aria-label="Delete item">✕</Button>
+<Button iconOnly aria-label="Delete item"><FontAwesomeIcon icon={faXmark} className="h-4 w-4" aria-hidden="true" /></Button>
 ```
 
 ### Full width

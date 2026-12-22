@@ -73,7 +73,7 @@ import Link from 'next/link';
 ```tsx
 <Breadcrumb
   ariaLabel="Board pages"
-  leading={<DropdownMenu trigger={<Button variant="ghost" size="xs">Pages ▾</Button>} items={pages} />}
+  leading={<DropdownMenu trigger={<Button variant="ghost" size="xs" iconRight={<FontAwesomeIcon icon={faChevronDown} className="h-3 w-3" aria-hidden="true" />}>Pages</Button>} items={pages} />}
   items={[
     { label: 'Overview', href: '/b/overview', chip: true },
     { label: 'Line 1', href: '/b/line-1', chip: true, tone: 'success' },
@@ -86,6 +86,8 @@ import Link from 'next/link';
 
 ```tsx
 import { cn } from '@/libs/utils/cn';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 
 export function Breadcrumb({ items, className, renderLink, ariaLabel = 'Breadcrumb' }) {
   const linkClass = 'text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded';
@@ -97,7 +99,7 @@ export function Breadcrumb({ items, className, renderLink, ariaLabel = 'Breadcru
           return (
             <li key={i} className="flex items-center gap-1">
               {!isLast && item.href ? (
-                <>{renderLink ? renderLink({ ...item, href: item.href }, linkClass) : <a href={item.href} className={linkClass}>{item.label}</a>}<span aria-hidden="true" className="text-text-disabled">›</span></>
+                <>{renderLink ? renderLink({ ...item, href: item.href }, linkClass) : <a href={item.href} className={linkClass}>{item.label}</a>}<FontAwesomeIcon icon={faChevronRight} className="w-2.5 h-2.5 text-text-disabled" aria-hidden="true" /></>
               ) : (
                 <span className={isLast ? 'text-text-primary font-medium' : 'text-text-secondary'} aria-current={isLast ? 'page' : undefined}>{item.label}</span>
               )}

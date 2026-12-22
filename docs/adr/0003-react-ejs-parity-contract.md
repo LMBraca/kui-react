@@ -30,6 +30,12 @@ Exceptions are explicit, not implicit. `parity.exceptions.json` (introduced in p
 
 A generated parity matrix (phase 4.4) computes `both` / `react-only` / `ejs-only` / `skipped` from the two registries and the exceptions file; an unexplained `react-only` or `ejs-only` row is a CI failure, not a silent gap.
 
+## Amendment (2026-12-22, owner)
+
+`landing` stays React-only except `NewsletterSignup`: the owner asked for it in kui-ejs too (with its new footer layout,
+which KUI WordPress's footer uses), so kui-ejs has `modules/domain/landing/newsletter/NewsletterSignup.ejs` with the
+same locals and class names. The rest of the landing vertical is still React-only.
+
 ## Consequences
 
 - Adding a component to one repo without either adding it to the other or recording an exception now fails CI once phase 4.4 lands.

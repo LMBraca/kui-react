@@ -101,6 +101,8 @@ Collapsible side navigation. Accepts navGroups or navItems with a built-in colla
 'use client';
 import { cn } from '@/libs/utils/cn';
 import { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 import { Badge } from '@/modules/ui/Badge';
 
 export function AppSidebar({ navGroups, navItems, activeId, onSelect, collapsed, defaultCollapsed = false, onCollapsedChange, footer, className, ...rest }) {
@@ -120,7 +122,7 @@ export function AppSidebar({ navGroups, navItems, activeId, onSelect, collapsed,
         <button type="button" onClick={() => setCollapsed(!isCollapsed)}
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           className="p-1.5 rounded text-text-secondary hover:bg-surface-overlay transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
-          <span aria-hidden="true" className={cn('block text-lg transition-transform', isCollapsed ? 'rotate-180' : '')}>‹</span>
+          <FontAwesomeIcon icon={faChevronLeft} className={cn('h-4 w-4 transition-transform', isCollapsed ? 'rotate-180' : '')} aria-hidden="true" />
         </button>
       </div>
       <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-4 sidebar-scrollbar-hover" aria-label="Sidebar navigation">
