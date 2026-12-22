@@ -252,6 +252,7 @@ export const LORA_MESSAGES = {
     withdraw: 'Withdraw',
     restore: 'Restore',
     withdrawnNote: 'Withdrawn: routers keep their copy until they update; devices that chose it decode with the automatic choice.',
+    changedOn: 'Changed on {date}',
     back: 'All codecs',
   },
   bench: {

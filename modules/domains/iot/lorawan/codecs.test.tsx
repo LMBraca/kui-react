@@ -110,6 +110,19 @@ describe('codec library (10.7)', () => {
     expect(screen.queryByText('Withdraw')).toBeNull();
   });
 
+  it('a codec\'s changes of meaning are shown above its facts, each with its day, none when the host names none', () => {
+    const codec = { id: 'dragino-cpl01', rev: 3, sha256: 'c'.repeat(64), scope: 'public' as const, document: { title: 'CPL01' }, outputSet: { alarm: null } };
+    const { unmount } = render(<LoraCodecDetail codec={codec} onTest={vi.fn()} revisions={[]} locale="en-GB"
+      changes={[{ id: 'c2', on: '2026-12-22', text: 'It now reads the status byte as the vendor documents it.' }, { id: 'c1', on: 'soon', text: 'Older.' }]} />);
+    expect(screen.getByText('Changed on 22 Dec 2026')).toBeTruthy();
+    expect(screen.getByText('It now reads the status byte as the vendor documents it.')).toBeTruthy();
+    // a day that is not YYYY-MM-DD is shown as given
+    expect(screen.getByText('Changed on soon')).toBeTruthy();
+    unmount();
+    render(<LoraCodecDetail codec={codec} onTest={vi.fn()} revisions={[]} />);
+    expect(screen.queryByText(/Changed on/)).toBeNull();
+  });
+
   it('the editor keeps the id in the table, refuses a bad id, checks vectors and explains a refusal in words', async () => {
     const onSave = vi.fn(async () => undefined);
     const onCheck = vi.fn(async () => ({ verdict: { ok: false as const, refusal: { code: 'codec_incompatible', detail: { removed: ['humidity'] } } }, vectors: [{ index: 0, name: 'v1', ok: false, problems: ['battery: 1, expected 2'] }], frame: null }));

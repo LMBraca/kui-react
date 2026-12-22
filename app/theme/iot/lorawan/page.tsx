@@ -162,7 +162,8 @@ export default function LorawanPage() {
         )}
         {codecView === 'detail' && (
           <LoraCodecDetail codec={EM300} onTest={() => later(BENCH)} revisions={[{ rev: 1, sha256: EM300.sha256, size: 412, publishedAt: ago(60 * 24), keys: 3 }]}
-            onBack={() => setCodecView('list')} onCopy={() => setCodecView('edit')} />
+            onBack={() => setCodecView('list')} onCopy={() => setCodecView('edit')}
+            changes={[{ id: 'em300-th.example', on: '2026-12-22', text: 'An example of a change of meaning: the codec now reads a value as its vendor documents it. Readings stored before keep their old values.' }]} />
         )}
         {codecView === 'edit' && <LoraCodecEditor initial={CODEC_OUTLINE} onCheck={() => later(CHECK)} onSave={async () => setCodecView('list')} onCancel={() => setCodecView('list')} />}
       </Drawer>

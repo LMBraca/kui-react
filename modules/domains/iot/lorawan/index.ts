@@ -7,7 +7,7 @@ export { LoraGatewayStatus, LoraProtocolBadge, LoraJoinStateBadge, loraJoinState
 export { LoraGatewayMap, loraPinState, isPlaced, middleOf, type LoraGatewayMapProps, type LoraPinState } from './LoraGatewayMap';
 export { LoraCodecTable, LORA_CODEC_SORT_KEYS, type LoraCodecTableProps } from './LoraCodecTable';
 export { LoraCodecBench, benchInputOk, type LoraCodecBenchProps } from './LoraCodecBench';
-export { LoraCodecDetail, type LoraCodecDetailProps } from './LoraCodecDetail';
+export { LoraCodecDetail, type LoraCodecChange, type LoraCodecDetailProps } from './LoraCodecDetail';
 export { LoraCodecEditor, loraRefusalText, CODEC_OUTLINE, TENANT_CODEC_ID, type LoraCodecEditorProps } from './LoraCodecEditor';
 export { LoraDevicePanel, latestReception, type LoraDevicePanelProps } from './LoraDevicePanel';
 export { LoraGatewayPanel, type LoraGatewayPanelProps } from './LoraGatewayPanel';

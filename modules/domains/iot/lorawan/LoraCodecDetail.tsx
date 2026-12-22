@@ -18,7 +18,13 @@ import type { LoraBenchFrame, LoraCodecDoc as Detail, LoraCodecRevisionRow } fro
  * test bench (its first own vector filled in), the keys it decodes with their units, its revisions, and its table read-only. The actions sit
  * in one row on top and are the host's: "Save a copy" of a library codec, "Edit" / "Delete" of the tenant's own, "Withdraw" / "Restore" of a
  * library codec on the platform's view. Every destructive action is confirmed by the host (its ConfirmDialog).
+ *
+ * `changes` (NB CP-87): the codec's changes of meaning the host names (a library codec that now reads a value as its vendor documents it: the
+ * keys stay, what a value says changes), each a warning "Changed on <day>" with the host's text, newest first, above the codec's facts.
  */
+/** One change of meaning of a codec (NB iot_lorawan_codecs `CODEC_CHANGES`): its day (`YYYY-MM-DD`) and what changed, in the viewer's words. */
+export type LoraCodecChange = { id: string; on: string; text: string };
+
 export type LoraCodecDetailProps = {
   codec: Detail;
   onTest: (fport: number, hex: string) => Promise<LoraBenchFrame>;
@@ -33,6 +39,8 @@ export type LoraCodecDetailProps = {
   onWithdraw?: () => void;
   onRestore?: () => void;
   onBack?: () => void;
+  /** The codec's changes of meaning, newest first; none: nothing is shown. */
+  changes?: readonly LoraCodecChange[];
   locale?: string;
   messages?: LoraMessagesInput;
 };
@@ -41,14 +49,21 @@ type KeyRow = { key: string; unit: string | null };
 
 const str = (v: unknown): string | undefined => (typeof v === 'string' ? v : undefined);
 const list = (v: unknown): string => (Array.isArray(v) ? v.join(', ') : '');
+/** A `YYYY-MM-DD` day as the viewer reads it; anything else as it was given. */
+const dayOf = (on: string, f: Intl.DateTimeFormat): string => {
+  const t = /^\d{4}-\d{2}-\d{2}$/.test(on) ? Date.parse(`${on}T00:00:00Z`) : NaN;
+  return Number.isNaN(t) ? on : f.format(new Date(t));
+};
 
 export function LoraCodecDetail({
-  codec, onTest, revisions, revisionsTotal, onRevisionsQuery, revisionsLoading, onCopy, onEdit, onDelete, onWithdraw, onRestore, onBack, locale, messages,
+  codec, onTest, revisions, revisionsTotal, onRevisionsQuery, revisionsLoading, onCopy, onEdit, onDelete, onWithdraw, onRestore, onBack, changes, locale, messages,
 }: LoraCodecDetailProps) {
   const all = mergeLoraMessages(messages);
   const m = all.codec;
   const d = codec.document;
   const date = useMemo(() => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }), [locale]);
+  // a change's day is a calendar day (UTC midnight): shown in UTC, so no time zone moves it to the day before
+  const day = useMemo(() => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }), [locale]);
   const keys = useMemo((): KeyRow[] => Object.entries(codec.outputSet ?? {}).map(([key, unit]) => ({ key, unit })), [codec.outputSet]);
   const first = Array.isArray(d.tests) ? (d.tests[0] as { fport?: number; hex?: string } | undefined) : undefined;
   const keyColumns: Column<KeyRow>[] = [
@@ -75,6 +90,9 @@ export function LoraCodecDetail({
     <div className="space-y-6">
       {actions.length > 0 && <div className="flex flex-wrap gap-2">{actions}</div>}
       {withdrawn && <Callout variant="warning">{m.withdrawnNote}{codec.withdrawnReason ? ` (${codec.withdrawnReason})` : ''}</Callout>}
+      {(changes ?? []).map((c) => (
+        <Callout key={c.id} variant="warning" title={fillText(m.changedOn, { date: dayOf(c.on, day) })}>{c.text}</Callout>
+      ))}
       <section className="space-y-2">
         <h3 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-text-primary">
           {str(d.title) ?? codec.id}
