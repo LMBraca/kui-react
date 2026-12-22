@@ -180,13 +180,16 @@ export type AttributeEntry = {
 export type DeviceConnectionEvent = {
   id: string;
   at: Date | string | number;
-  /** `connected`, `disconnected`, `taken_over`, `last_seen_only`, `login_refused`, or a newer kind (drawn neutral). */
+  /**
+   * `connected`, `disconnected`, `taken_over`, `last_seen_only`, `login_refused`, `csr_refused` (a certificate request the gateway refused
+   * on the device's session, e.g. in clear), or a newer kind (drawn neutral).
+   */
   kind: string;
   reason?: string | null;
   detail?: string | null;
   transport?: string | null;
   remoteIp?: string | null;
-  /** `login_refused`: how many refused logins the line stands for (the gateway coalesces them). */
+  /** `login_refused`, `csr_refused`: how many refusals the line stands for (the gateway coalesces them). */
   count?: number | null;
 };
 

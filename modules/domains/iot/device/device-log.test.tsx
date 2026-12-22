@@ -145,6 +145,17 @@ describe('DeviceLogTimeline', () => {
       'network_not_allowed', 'connected_limit', 'takeover_backoff', 'wrong_password', 'shared_host_refused', 'certificate_unknown']) expect(loginRefusalText(IOT_MESSAGES as never, r)).not.toBe(r);
   });
 
+  it('a refused certificate request: "Certificate request refused", its reason in words, "(N times)" past one', () => {
+    const refused: DeviceLogEntry[] = [
+      { id: 'q1', at: ago(MIN), source: 'connection', kind: 'csr_refused', reason: 'tls_required', count: 2, detail: '2', transport: 'mqtt', remoteIp: '203.0.113.7' },
+    ];
+    render(<DeviceLogTimeline entries={refused} filter="connection" onFilterChange={() => undefined} locale="en" />);
+    expect(screen.getByText('Certificate request refused')).toBeInTheDocument();
+    expect(screen.getByText('Reason: Encrypted connection required')).toBeInTheDocument();
+    expect(screen.getByText('(2 times)')).toBeInTheDocument();
+    expect(screen.queryByText('2')).toBeNull();
+  });
+
   it('compact: no chips, no day headings, no paging', () => {
     render(<DeviceLogTimeline entries={LOG.slice(0, 2)} compact hasMore onLoadMore={() => undefined} onFilterChange={() => undefined} locale="en" />);
     expect(screen.queryByRole('group')).toBeNull();

@@ -327,6 +327,7 @@ export const IOT_MESSAGES = {
     taken_over: 'Taken over by a new session',
     last_seen_only: 'Switched to last seen only',
     login_refused: 'Login refused',
+    csr_refused: 'Certificate request refused',
     times: '({n} times)',
     other: 'Connection event',
     reason: 'Reason: {reason}',

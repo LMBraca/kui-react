@@ -56,6 +56,7 @@ const CONNECTION: Record<string, Look> = {
   taken_over: { icon: faArrowRightArrowLeft, tone: 'warning' },
   last_seen_only: { icon: faClock, tone: 'info' },
   login_refused: { icon: faBan, tone: 'error' },
+  csr_refused: { icon: faBan, tone: 'error' },
 };
 
 /** Why the gateway refused a login, in words (`m.loginRefusal`); an unknown code as it is. */
@@ -137,6 +138,7 @@ export function DeviceLogTimeline({
     taken_over: m.connection.taken_over,
     last_seen_only: m.connection.last_seen_only,
     login_refused: m.connection.login_refused,
+    csr_refused: m.connection.csr_refused,
   };
   const actorLine = (e: DeviceLogEntry) => {
     if (!e.actor) return m.log.bySystem;
@@ -147,8 +149,8 @@ export function DeviceLogTimeline({
     const at = toDate(e.at) ?? new Date(0);
     if (e.source === 'connection') {
       const look = CONNECTION[e.kind] ?? { icon: faCircleDot, tone: 'default' as const };
-      // a refused login: its reason in its own words, the count instead of the stored detail
-      const refused = e.kind === 'login_refused';
+      // a refused login or certificate request (NB CP-72): its reason in its own words, the count instead of the stored detail
+      const refused = e.kind === 'login_refused' || e.kind === 'csr_refused';
       const times = refused && typeof e.count === 'number' && e.count > 1 ? e.count : null;
       const detail = refused ? null : e.detail;
       return {
