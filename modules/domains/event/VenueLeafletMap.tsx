@@ -7,6 +7,9 @@ import { useMapTileSource } from '@/modules/ui/MapView/MapTilesProvider';
 import { OSM_TILES, TILE_REFERRER_POLICY, tileSourceTiles } from '@/modules/ui/MapView/tiles';
 import { useDarkMode } from '@/modules/ui/MapView/hooks/useDarkMode';
 import { DIM_TILES_CLASS } from '@/modules/ui/MapView/parts/styles';
+import { guardLeaflet } from '@/modules/ui/MapView/providers/leaflet-guards';
+
+guardLeaflet(L);
 
 const markerIcon = L.icon({
   iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',

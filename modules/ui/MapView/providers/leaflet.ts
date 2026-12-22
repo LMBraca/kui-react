@@ -8,6 +8,7 @@
 import type * as ReactLeaflet from 'react-leaflet';
 import type * as LeafletLib from 'leaflet';
 import { OSM_TILES, tileSourceTiles } from '../tiles';
+import { guardLeaflet } from './leaflet-guards';
 
 export type LeafletBundle = {
   MapContainer: typeof ReactLeaflet.MapContainer;
@@ -45,6 +46,7 @@ export function loadLeaflet(): Promise<LeafletBundle> {
       import('react-leaflet'),
       import('leaflet'),
     ]);
+    guardLeaflet(leaflet as unknown as typeof LeafletLib);
     return {
       MapContainer: rl.MapContainer,
       TileLayer:    rl.TileLayer,
