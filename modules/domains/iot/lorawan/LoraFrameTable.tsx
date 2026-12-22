@@ -11,7 +11,8 @@ import type { LoraFrameRow } from './types';
 /**
  * LoraFrameTable — the join and uplink log (OD-103: the recent frames only, nothing stored): time, frame type, device, FCnt, FPort, DR and
  * frequency, the receiving gateways with the best RSSI/SNR, and the result (processed, the gateway a downlink went out through, or why a
- * frame was dropped; a foreign network's device is named only as such). A device is named by the host's `deviceName` lookup, else by the
+ * frame was dropped; a foreign network's device is named only as such). A processed uplink that carried history records says how many
+ * were written at the device's own times and how many were left out (`records`, `recordsLeftOut`). A device is named by the host's `deviceName` lookup, else by the
  * row's own `deviceName` (a frame of a device that is not on the host's current page), else by its DevEUI; gateways by `gatewayName`.
  *
  * The log is short and held whole (the host passes every recent frame it read), so the table pages, sorts (time, FCnt, FPort; newest
@@ -43,7 +44,8 @@ export function LoraFrameTable({ rows, deviceName, gatewayName, onOpenDevice, lo
   const result = (r: LoraFrameRow) => {
     if (r.result === 'dropped') return text[`reason_${r.reason}`] ?? fillText(m.reason_other, { reason: r.reason ?? '' });
     if (r.result === 'sent') return fillText(m.sent, { gateway: (r.chosenGatewayId && gatewayName?.(r.chosenGatewayId)) ?? r.chosenGatewayId ?? '' }) + (r.window ? ` (${r.window.toUpperCase()})` : '');
-    return text[r.result] ?? r.result;
+    const history = [r.records ? fillText(m.records, { count: r.records }) : '', r.recordsLeftOut ? fillText(m.recordsLeftOut, { count: r.recordsLeftOut }) : ''].filter(Boolean).join(', ');
+    return (text[r.result] ?? r.result) + (history ? ` · ${history}` : '');
   };
   const nameOf = (r: LoraFrameRow) => (r.deviceId ? deviceName?.(r.deviceId) : undefined) ?? r.deviceName;
   const columns: Column<LoraFrameRow>[] = [

@@ -170,6 +170,8 @@ export const LORA_MESSAGES = {
     reason_frame_too_large: 'Frame over the LoRaWAN maximum of 255 bytes',
     reason_other: '{reason}',
     best: 'best {rssi} dBm / {snr} dB',
+    records: '{count} history records',
+    recordsLeftOut: '{count} left out',
   },
   map: {
     title: 'Gateway map',

@@ -164,6 +164,16 @@ describe('LoRaWAN lists (sort, search, filters, paging)', () => {
     expect(screen.getByText('Cold room')).toBeTruthy();
   });
 
+  it('a processed uplink with history records says how many were written and left out', () => {
+    render(<LoraFrameTable rows={[
+      { t: 2, type: 'up', result: 'processed', deviceId: 'd1', records: 2, recordsLeftOut: 1, gateways: [] },
+      { t: 1, type: 'up', result: 'processed', deviceId: 'd2', gateways: [] },
+    ]} />);
+    const rows = screen.getAllByRole('row');
+    expect(rows[1].textContent).toMatch(/Processed · 2 history records, 1 left out/);
+    expect(rows[2].textContent).not.toMatch(/history/);
+  });
+
   it('a frame of a device the host does not know is named by the row (deviceName), then by its DevEUI, and found by that name', async () => {
     const user = userEvent.setup();
     render(<LoraFrameTable

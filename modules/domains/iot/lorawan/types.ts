@@ -58,6 +58,9 @@ export type LoraFrameRow = {
   window?: string;
   decoded?: Record<string, unknown>;
   bytes?: number;
+  /** History records the uplink carried, written at the device's own times (NB CP-83), and those the codec left out (a device time not plausible). */
+  records?: number;
+  recordsLeftOut?: number;
 };
 
 /** `clientCertAvailable`: the host's network server can admit Basics Station client certificates (NB LWP-4); the add form offers them only then. */
