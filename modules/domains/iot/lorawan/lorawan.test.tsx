@@ -174,6 +174,21 @@ describe('LoRaWAN lists (sort, search, filters, paging)', () => {
     expect(rows[2].textContent).not.toMatch(/history/);
   });
 
+  it('a frame held until the ingest takes its reading says why, and the result filter offers it', async () => {
+    const user = userEvent.setup();
+    render(<LoraFrameTable rows={[
+      { t: 2, type: 'cup', result: 'held', reason: 'stream_full', deviceId: 'd1', fCnt: 9, gateways: [] },
+      { t: 1, type: 'up', result: 'processed', deviceId: 'd2', gateways: [] },
+    ]} />);
+    expect(screen.getAllByRole('row')[1].textContent).toMatch(/Waiting to be stored · the ingest is full/);
+    await user.click(screen.getByRole('button', { name: /Filters/ }));
+    const panel = screen.getByRole('form', { name: 'Filters' });
+    await user.selectOptions(within(panel).getByLabelText('Result'), 'held');
+    await user.click(within(panel).getByRole('button', { name: 'Apply' }));
+    await waitFor(() => expect(screen.getAllByRole('row')).toHaveLength(2));
+    expect(screen.getAllByRole('row')[1].textContent).toMatch(/Waiting to be stored/);
+  });
+
   it('a frame of a device the host does not know is named by the row (deviceName), then by its DevEUI, and found by that name', async () => {
     const user = userEvent.setup();
     render(<LoraFrameTable
