@@ -14,10 +14,13 @@ describe('StaffBadge', () => {
     expect(badge).toHaveClass('text-white');
   });
 
-  it('falls back to the dark primary colour and takes another label', () => {
+  it('falls back to the pressed primary colour with its own text colour, and takes another label', () => {
     render(<StaffBadge org="Acme" label="Acme ekibi" />);
     const badge = screen.getByText('Acme ekibi');
     expect(badge.style.getPropertyValue('--staff')).toBe('var(--primary-active)');
+    // --primary-active is dark in light mode and light in dark mode: --primary-fg follows it, white would not.
+    expect(badge).toHaveClass('text-primary-fg');
+    expect(badge).not.toHaveClass('text-white');
   });
 
   it('shows on ForumUserCard when the user is staff, and not otherwise', () => {

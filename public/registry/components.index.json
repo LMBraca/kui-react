@@ -3,7 +3,7 @@
   "name": "kui-react",
   "version": "0.1.0",
   "registryVersion": "1.0.0",
-  "generatedAt": "2026-12-22T09:31:26.385Z",
+  "generatedAt": "2026-12-22T14:52:10.070Z",
   "description": "Machine-readable catalog of every component, theme, design token, and convention in the kui-react library. Consume this from an AI assistant to know what exists, where it lives, and how to use it.",
   "layers": {
     "ui": "modules/ui/ — Primitive, locally-stateful components (atoms + molecules). No business logic. Every file starts with 'use client' and imports cn from @/libs/utils/cn.",
@@ -6576,12 +6576,10 @@
       "category": "Domain",
       "filePath": "modules/domains/forum/user/StaffBadge.tsx",
       "abbr": "Sf",
-      "description": "Verified-employee pill: check icon and \"<Org> staff\" in white on the organisation colour, with a soft ring. Shown in the post author column and on ForumUserCard.",
+      "description": "Verified-employee pill: check icon and \"<Org> staff\" in white on the organisation colour (a colour dark in both themes), with a soft ring; without one, the pressed primary colour with its own text colour. Shown in the post author column and on ForumUserCard.",
       "status": "stable",
       "since": "2026-11",
-      "designTokens": [
-        "--secondary"
-      ],
+      "designTokens": [],
       "variantCount": 2
     },
     {

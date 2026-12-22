@@ -19,8 +19,8 @@ function SliderDemo() {
 
 function SliderAutoPlayDemo() {
   const slides = [
-    <div key="a" className="h-36 bg-primary flex items-center justify-center rounded-xl"><span className="text-base font-semibold text-white">Auto A</span></div>,
-    <div key="b" className="h-36 bg-secondary flex items-center justify-center rounded-xl"><span className="text-base font-semibold text-white">Auto B</span></div>,
+    <div key="a" className="h-36 bg-primary flex items-center justify-center rounded-xl"><span className="text-base font-semibold text-primary-fg">Auto A</span></div>,
+    <div key="b" className="h-36 bg-secondary flex items-center justify-center rounded-xl"><span className="text-base font-semibold text-secondary-fg">Auto B</span></div>,
     <div key="c" className="h-36 bg-error flex items-center justify-center rounded-xl"><span className="text-base font-semibold text-white">Auto C</span></div>,
   ];
   return <Slider slides={slides} autoPlay autoPlayInterval={2000} />;

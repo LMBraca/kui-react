@@ -76,14 +76,14 @@
   --primary:          #60a5fa;
   --primary-hover:    #93c5fd;
   --primary-subtle:   #1e3a5f;
-  --primary-active:   #1d4ed8;
-  --primary-fg:       #ffffff;
+  --primary-active:   #bfdbfe;
+  --primary-fg:       #0f172a;
 
   --secondary:        #a78bfa;
   --secondary-hover:  #c4b5fd;
-  --secondary-active: #7c3aed;
+  --secondary-active: #ddd6fe;
   --secondary-subtle: #2e1065;
-  --secondary-fg:     #ffffff;
+  --secondary-fg:     #0f172a;
 
   --accent:           #a78bfa;
   --accent-hover:     #c4b5fd;

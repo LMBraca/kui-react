@@ -5,6 +5,14 @@ All notable changes to this project will be documented here. Format follows [Kee
 ## [Unreleased]
 
 ### Fixed
+- Dark mode: text on the primary and secondary colours is dark (`--primary-fg`, `--secondary-fg` `#0f172a`, as
+  `--accent-fg` already was) and the pressed shades are light (`--primary-active` `#bfdbfe`, `--secondary-active`
+  `#ddd6fe`), so they carry it. White on the dark theme's light blue and violet measured 2.54:1 and 2.72:1 (1.80 and 1.85
+  on hover), under the 4.5:1 AA needs for a button's text; now 7.02, 9.90, 6.56 and 9.67, and 12.6 pressed. The same
+  token also lifts the badges and buttons that put `text-primary-fg` on `bg-error` (2.77 to 6.45). Light mode is
+  unchanged. StaffBadge without a `colour` takes `--primary-fg` text on its `--primary-active` default (white on the
+  dark blue in light mode, dark on the light blue in dark mode); a given colour keeps white text. Showcase examples no
+  longer pass white text or a theme token that turns light in dark mode. Tests.
 - HeroSection: the hero picture is fetched with high priority, eagerly and decoded off the main thread (`fetchPriority`,
   `loading="eager"`): it is the first screen's largest element (LCP). Same fix as KUI WordPress's page-header image. Test.
 - Secondary text on a primary surface is 90% of `primary-fg` (was 50–80%): MegaMenu.FeaturedCard eyebrow and

@@ -7,8 +7,10 @@ type StaffBadgeProps = {
   /** Organisation the member verifiably works for (e.g. checked by their e-mail domain). */
   org: string;
   /**
-   * The organisation's colour, any CSS colour (`var(--secondary-active)`, `oklch(…)`, a brand hex from the host's settings).
-   * The text is always white, so pick a colour dark enough to carry it. Default `var(--primary-active)`.
+   * The organisation's colour, any CSS colour (`oklch(…)`, a brand hex from the host's settings); not a theme token that
+   * turns light in dark mode (`--*-active`, `--*-fg`).
+   * The text on a colour given here is white, so pick one dark enough to carry it. Default `var(--primary-active)` with
+   * `--primary-fg` text: white on the dark blue in light mode, dark on the light blue in dark mode.
    */
   colour?: string;
   /** Visible text. Default "<org> staff". */
@@ -23,7 +25,8 @@ export function StaffBadge({ org, colour, label, className, style, title, ...res
     <span
       className={cn(
         'inline-flex items-center gap-1 rounded-full py-px pl-1.5 pr-2 text-[0.6875rem] font-bold whitespace-nowrap',
-        'bg-[var(--staff)] text-white ring-2 ring-[color-mix(in_srgb,var(--staff)_25%,transparent)]',
+        'bg-[var(--staff)] ring-2 ring-[color-mix(in_srgb,var(--staff)_25%,transparent)]',
+        colour ? 'text-white' : 'text-primary-fg',
         className,
       )}
       style={{ ['--staff' as string]: colour ?? 'var(--primary-active)', ...style }}

@@ -623,7 +623,7 @@ import { cn } from '@/libs/utils/cn';
       title: 'StaffBadge',
       category: 'Domain',
       abbr: 'Sf',
-      description: 'Verified-employee pill: check icon and "<Org> staff" in white on the organisation colour, with a soft ring. Shown in the post author column and on ForumUserCard.',
+      description: 'Verified-employee pill: check icon and "<Org> staff" in white on the organisation colour (a colour dark in both themes), with a soft ring; without one, the pressed primary colour with its own text colour. Shown in the post author column and on ForumUserCard.',
       filePath: 'modules/domains/forum/user/StaffBadge.tsx',
       variants: [
         {
@@ -631,12 +631,12 @@ import { cn } from '@/libs/utils/cn';
           layout: 'stack',
           preview: (
             <div className="flex flex-wrap items-center gap-3">
-              <StaffBadge org="Northwind" colour="var(--secondary-active)" />
+              <StaffBadge org="Northwind" colour="oklch(0.491 0.241 292.6)" />
               <StaffBadge org="Acme" />
-              <StaffBadge org="Contoso" colour="var(--success-fg)" />
+              <StaffBadge org="Contoso" colour="oklch(0.527 0.137 150.1)" />
             </div>
           ),
-          code: `<StaffBadge org="Northwind" colour="var(--secondary-active)" />
+          code: `<StaffBadge org="Northwind" colour="oklch(0.491 0.241 292.6)" />
 <StaffBadge org="Acme" />`,
         },
         {
@@ -651,16 +651,16 @@ import { cn } from '@/libs/utils/cn';
                   role: 'moderator',
                   postCount: 892,
                   reputation: 4280,
-                  staff: { org: 'Northwind', colour: 'var(--secondary-active)' },
+                  staff: { org: 'Northwind', colour: 'oklch(0.491 0.241 292.6)' },
                 }}
               />
             </div>
           ),
-          code: `<ForumUserCard user={{ username: 'mod_jane', staff: { org: 'Northwind', colour: 'var(--secondary-active)' } }} />`,
+          code: `<ForumUserCard user={{ username: 'mod_jane', staff: { org: 'Northwind', colour: 'oklch(0.491 0.241 292.6)' } }} />`,
         },
       ],
     }, `import { StaffBadge } from '@/modules/domains/forum/user/StaffBadge';
-<StaffBadge org="Northwind" colour="var(--secondary-active)" />`),
+<StaffBadge org="Northwind" colour="oklch(0.491 0.241 292.6)" />`),
     withUsage({
       id: 'forum-translated-content',
       title: 'TranslatedContent',
