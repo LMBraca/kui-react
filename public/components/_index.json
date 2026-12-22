@@ -1541,6 +1541,18 @@
     "category": "Domain",
     "file": "landing-promo-banner.md"
   },
+  "landing-promo-ticket": {
+    "name": "PromoTicket",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "landing-promo-ticket.md"
+  },
+  "landing-promo-ticket-dialog": {
+    "name": "PromoTicketDialog",
+    "layer": "domain",
+    "category": "Domain",
+    "file": "landing-promo-ticket-dialog.md"
+  },
   "jobs-status-badge": {
     "name": "JobStatusBadge",
     "layer": "domain",

@@ -3,7 +3,7 @@
   "name": "kui-react",
   "version": "0.1.0",
   "registryVersion": "1.0.0",
-  "generatedAt": "2026-12-22T08:33:51.237Z",
+  "generatedAt": "2026-12-22T09:31:26.385Z",
   "description": "Machine-readable catalog of every component, theme, design token, and convention in the kui-react library. Consume this from an AI assistant to know what exists, where it lives, and how to use it.",
   "layers": {
     "ui": "modules/ui/ — Primitive, locally-stateful components (atoms + molecules). No business logic. Every file starts with 'use client' and imports cn from @/libs/utils/cn.",
@@ -287,6 +287,7 @@
         "form-builder",
         "gantt",
         "landing-promo-banner",
+        "landing-promo-ticket",
         "onboarding-wizard",
         "popconfirm",
         "reviews-review-submit-form",
@@ -8563,6 +8564,110 @@
         "--border-strong",
         "--text-primary",
         "--text-secondary"
+      ]
+    },
+    {
+      "id": "landing-promo-ticket",
+      "name": "PromoTicket",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/landing/promo/PromoTicket.tsx",
+      "abbr": "Pt",
+      "description": "An event invitation drawn as a ticket: a main part (logo, tag, eyebrow, headline, body, up to 6 points, up to 3 detail rows of one or more lines, a button, a second outlined button and \"Add to calendar\", an .ics file of the event's whole days) and a perforated stub in the brand colour (a small line, a big text such as a stand number, a pill in the second colour, a line, an image and a link). The perforation is a CSS mask, so the page or a backdrop shows through the holes. It lays itself out by its own width: the stub on the right from 42rem, on top below. Pattern over the brand colour: dots, stripes or plain.",
+      "source": "import { PromoTicket } from '@/modules/domains/landing';\n\n<PromoTicket ticket={expo} logo={<img src=\"/logo.svg\" alt=\"Acme\" />} />",
+      "variants": [
+        {
+          "title": "Dots (stub on the right from 42rem)",
+          "code": "<PromoTicket ticket={{\n  tag: 'Trade show',\n  eyebrow: 'Industry Expo 2027',\n  headline: 'See the platform live at stand 317',\n  points: ['Live dashboards', 'Rules and alarms'],\n  details: [{ label: 'Dates', values: ['3–4 February 2027'] }, { label: 'Hall hours', values: ['3 Feb 08:30–18:00', '4 Feb 09:00–16:00'] }],\n  cta: { label: 'Book a meeting', href: '/contact' },\n  secondaryCta: { label: 'Free expo pass', href: 'https://…', external: true },\n  stub: { label: 'Stand', big: '317', pill: '3–4 Feb 2027', line: 'Hall 4', link: { label: 'Explore the platform', href: '/platform' } },\n  event: { starts: '2027-02-03', ends: '2027-02-04', place: 'Expo Centre, Hall 4', label: 'Add to calendar' },\n}} logo={logo} />"
+        },
+        {
+          "title": "Stripes with an image, and plain (narrow: stub on top)",
+          "code": "<PromoTicket ticket={{ ...expo, pattern: 'stripes', image: { src: '/device.webp' } }} />\n<PromoTicket ticket={{ headline: 'Meet us at gate B12', pattern: 'plain', stub: { label: 'Gate', big: 'B12' } }} />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "whenToUse": "Inviting visitors to a trade show stand, a launch, a webinar or a meetup, inline on a page or as a popup (PromoTicketDialog).",
+      "whenNotToUse": "Discounts and time-limited offers (PromoBanner), real tickets with seats or a QR code (event TicketCard).",
+      "composes": [
+        "button"
+      ],
+      "relatedTo": [
+        "landing-promo-ticket-dialog",
+        "landing-promo-banner",
+        "ticket-card"
+      ],
+      "a11y": {
+        "wcagLevel": "AA",
+        "ariaPatterns": [
+          "Heading names the ticket",
+          "Description list (detail rows)",
+          "Links open another tab only when marked external (rel noopener)"
+        ],
+        "notes": "The stub number keeps to its word (no widow). Points are a list, details a description list. Icons are hidden from assistive technology; the calendar control is a button, the rest are links."
+      },
+      "designTokens": [
+        "--primary",
+        "--primary-active",
+        "--primary-fg",
+        "--primary-subtle",
+        "--secondary",
+        "--secondary-fg",
+        "--surface-raised",
+        "--surface-base",
+        "--border",
+        "--border-strong",
+        "--text-primary",
+        "--text-secondary",
+        "--text-disabled"
+      ],
+      "usedBy": [
+        "landing-promo-ticket-dialog"
+      ]
+    },
+    {
+      "id": "landing-promo-ticket-dialog",
+      "name": "PromoTicketDialog",
+      "layer": "domain",
+      "category": "Domain",
+      "filePath": "modules/domains/landing/promo/PromoTicketDialog.tsx",
+      "abbr": "Td",
+      "description": "A PromoTicket as a popup: the Modal's overlay (backdrop, focus trap, Escape, scroll lock, portal, the grace period that ignores the double click that opened it) with the ticket as the panel and the close button on the stub. Bottom of the screen on phones, centred from `sm`. The focus starts on the ticket itself, so no button shows a focus ring the visitor did not ask for. A link that opens another tab closes it; `onLinkClick` reports every link, to remember that the visitor answered. When to open it (once per visitor, after the cookie banner) is the host's decision.",
+      "source": "import { PromoTicketDialog } from '@/modules/domains/landing';\n\n<PromoTicketDialog open={open} onClose={() => { setOpen(false); remember(ticket.id); }} ticket={ticket} logo={logo} closeLabel=\"Close\" />",
+      "variants": [
+        {
+          "title": "Popup",
+          "code": "const [open, setOpen] = useState(true);\n<PromoTicketDialog open={open} onClose={() => setOpen(false)} ticket={expo} logo={logo} />"
+        },
+        {
+          "title": "Plain, Turkish, no points",
+          "code": "<PromoTicketDialog open={open} onClose={close} ticket={{ ...fuar, pattern: 'plain' }} closeLabel=\"Kapat\" />"
+        }
+      ],
+      "status": "stable",
+      "since": "2026-12",
+      "whenToUse": "A one-time invitation over a public site (a trade show stand), opened by the host after consent.",
+      "whenNotToUse": "Anything the visitor must read before going on (use a Modal or ConfirmDialog), or repeated on every page view.",
+      "composes": [
+        "landing-promo-ticket"
+      ],
+      "relatedTo": [
+        "landing-promo-ticket",
+        "modal"
+      ],
+      "a11y": {
+        "wcagLevel": "AA",
+        "ariaPatterns": [
+          "Dialog (modal), named by the headline and described by the body",
+          "Focus trap with Escape"
+        ],
+        "notes": "The close button has a name (closeLabel, default \"Close\"). Focus returns to where it was on close."
+      },
+      "designTokens": [
+        "--primary",
+        "--primary-active",
+        "--primary-fg",
+        "--surface-raised"
       ]
     },
     {

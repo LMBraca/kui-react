@@ -14,6 +14,16 @@ All notable changes to this project will be documented here. Format follows [Kee
   icon needs 3:1).
 
 ### Added
+- PromoTicket and PromoTicketDialog (landing/promo): an event invitation drawn as a ticket. A main part (logo, tag,
+  eyebrow, headline, body, up to 6 points, up to 3 detail rows of one or more lines, a button, a second outlined button,
+  "Add to calendar" with an .ics file of the event's whole days) and a perforated stub in the brand colour (a small
+  line, a big text such as a stand number, a pill, a line, an image, a link) over dots, stripes or plain. The
+  perforation is a CSS mask, so the page or the backdrop shows through. It lays itself out by its own width (stub on the
+  right from 42rem, on top below). PromoTicketDialog opens it over the page with the Modal's overlay (focus trap,
+  Escape, scroll lock, portal, double-click grace) and the close button on the stub; the focus starts on the ticket,
+  a link to another tab closes it. `TicketPromoSchema`, `ticketCalendar()`. React-only (landing); ported first to KUI
+  WordPress as kui-campaigns' popup placement (0.2.0, the IoT Tech Expo Global 2027 invitations on hermetry.com and
+  roltek.com.tr). Tests and showcase entries.
 - NewsletterSignup: `layout="footer"`, a row for a site footer (under a line, the footer's smaller type): the title and
   subtitle on the left and the form, at most 30rem, on the right while the row has room for both, the form under them
   otherwise. A wrapping row, so the width the footer gives it decides, not the window's. The section layout is unchanged

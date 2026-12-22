@@ -111,6 +111,58 @@ export const PromoSchema = z.object({
 })
 
 /* =========================================================
+   TICKET PROMO (an event ticket: main part + perforated stub;
+   PromoTicket inline, PromoTicketDialog as a popup)
+========================================================= */
+
+const DaySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'a day is YYYY-MM-DD')
+
+export const TicketPatternEnum = z.enum(['dots', 'stripes', 'plain'])
+
+export const TicketDetailSchema = z.object({
+  /** Small upper-case label ("Dates"); none = a value alone. */
+  label: z.string().optional(),
+  /** One line each ("3 Feb 08:30-18:00", "4 Feb 09:00-16:00"). */
+  values: z.array(z.string()).min(1),
+})
+
+export const TicketStubSchema = z.object({
+  /** Small line above the big text ("Stand"). */
+  label: z.string().optional(),
+  /** The big text: a stand or gate number ("317"). Keep it short. */
+  big: z.string().optional(),
+  /** A pill under it, in the second brand colour ("3-4 Feb 2027"). */
+  pill: z.string().optional(),
+  /** A small upper-case line under the pill ("London"). */
+  line: z.string().optional(),
+  /** A link at the bottom of the stub, under the image. */
+  link: CtaButtonSchema.optional(),
+})
+
+export const TicketEventSchema = z.object({
+  /** First and last day (the last included), for the "Add to calendar" file. */
+  starts: DaySchema,
+  ends: DaySchema.optional(),
+  place: z.string().optional(),
+  /** Label of the calendar button. */
+  label: z.string(),
+})
+
+/** A Promo drawn as a ticket. `image` goes on the stub; `tone`, `endsAt` and `couponCode` are not drawn. */
+export const TicketPromoSchema = PromoSchema.extend({
+  /** A small label at the top right ("Trade show"). */
+  tag: z.string().optional(),
+  points: z.array(z.string()).max(6).optional(),
+  details: z.array(TicketDetailSchema).max(3).optional(),
+  /** A second, outlined button beside `cta`. */
+  secondaryCta: CtaButtonSchema.optional(),
+  stub: TicketStubSchema.optional(),
+  event: TicketEventSchema.optional(),
+  /** The stub's pattern over the brand colour (default dots). */
+  pattern: TicketPatternEnum.optional(),
+})
+
+/* =========================================================
    TESTIMONIAL
 ========================================================= */
 
@@ -212,3 +264,8 @@ export type HowItWorksStep = z.infer<typeof HowItWorksStepSchema>
 export type PromoTone = z.infer<typeof PromoToneEnum>
 export type PromoImage = z.infer<typeof PromoImageSchema>
 export type Promo = z.infer<typeof PromoSchema>
+export type TicketPattern = z.infer<typeof TicketPatternEnum>
+export type TicketDetail = z.infer<typeof TicketDetailSchema>
+export type TicketStub = z.infer<typeof TicketStubSchema>
+export type TicketEvent = z.infer<typeof TicketEventSchema>
+export type TicketPromo = z.infer<typeof TicketPromoSchema>
