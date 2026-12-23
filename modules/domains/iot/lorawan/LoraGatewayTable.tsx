@@ -63,7 +63,7 @@ export function LoraGatewayTable({
   const filterFields = useMemo((): DataTableFilterField<LoraGatewayRow>[] => [
     {
       id: 'protocol', label: m.protocol, type: 'select',
-      options: [{ value: 'BASICS_STATION', label: m.protocolBasicsStation }, { value: 'ROLTEK_LINK', label: m.protocolRoltekLink }],
+      options: [{ value: 'BASICS_STATION', label: m.protocolBasicsStation }, { value: 'ROLTEK_LINK', label: m.protocolRoltekLink }, { value: 'SEMTECH_UDP', label: m.protocolSemtechUdp }],
     },
     {
       id: 'status', label: m.status, type: 'select',

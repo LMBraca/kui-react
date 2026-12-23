@@ -20,7 +20,8 @@ export function LoraGatewayStatus({ gateway, now, locale, messages }: { gateway:
 
 export function LoraProtocolBadge({ protocol, messages }: { protocol: LoraGatewayRow['protocol']; messages?: LoraMessagesInput }) {
   const m = mergeLoraMessages(messages).gateways;
-  return <Badge variant="neutral" size="sm">{protocol === 'ROLTEK_LINK' ? m.protocolRoltekLink : m.protocolBasicsStation}</Badge>;
+  const label = protocol === 'ROLTEK_LINK' ? m.protocolRoltekLink : protocol === 'SEMTECH_UDP' ? m.protocolSemtechUdp : m.protocolBasicsStation;
+  return <Badge variant={protocol === 'SEMTECH_UDP' ? 'warning' : 'neutral'} size="sm">{label}</Badge>;
 }
 
 /**

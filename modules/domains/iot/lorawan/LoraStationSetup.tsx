@@ -12,7 +12,8 @@ import type { LoraGatewayRow, LoraIssuedCertificate, LoraIssuedToken, LoraSetup 
  * new one (rotate). A client-certificate gateway (NB LWP-1) gets `tc.crt` and, when the platform made its key, `tc.key` instead of the token
  * (`issuedCert`, right after issuance; later the card says how to get new ones). With `onDownloadAll` the host also offers every file in one
  * zip (the host packs it). A Roltek router has no token: it connects with its device certificate. A note under the steps says the gateway's
- * network must allow outbound TCP on the LNS port (NB D88-38: the port of `lnsUrl`, 8887 when it names none).
+ * network must allow outbound TCP on the LNS port (NB D88-38: the port of `lnsUrl`, 8887 when it names none). A Semtech UDP gateway (NB
+ * LWP-20) gets the server address and port instead (`setup.udp`), its EUI to check, and the warning that the link is not encrypted.
  */
 export type LoraStationSetupProps = {
   gateway: Pick<LoraGatewayRow, 'eui' | 'protocol'> & Partial<Pick<LoraGatewayRow, 'authType'>>;
@@ -50,10 +51,38 @@ function CopyValue({ label, value, copy, copied }: { label: string; value: strin
   );
 }
 
+/** A Semtech UDP packet forwarder's values (NB LWP-20): no token, no files. */
+function UdpSetup({ eui, udp, messages, className }: { eui: string; udp: { host: string | null; port: number } | null; messages?: LoraMessagesInput; className?: string }) {
+  const all = mergeLoraMessages(messages);
+  const m = all.setup;
+  if (!udp?.host) return <Callout variant="warning" className={className}>{m.udpNotConfigured}</Callout>;
+  return (
+    <section className={['flex flex-col gap-4', className].filter(Boolean).join(' ')} aria-label={m.title}>
+      <div>
+        <h3 className="text-sm font-semibold">{m.title}</h3>
+        <p className="mt-1 text-sm text-text-secondary">{m.udpIntro}</p>
+      </div>
+      <Callout variant="warning">{m.udpWarning}</Callout>
+      <ol className="flex list-decimal flex-col gap-3 pl-5 text-sm">
+        <li>{m.udpStep1}</li>
+        <li className="flex flex-col gap-2">
+          <span>{m.udpStep2}</span>
+          <CopyValue label={m.udpServer} value={udp.host} copy={all.common.copy} copied={all.common.copied} />
+          <CopyValue label={m.udpPort} value={String(udp.port)} copy={all.common.copy} copied={all.common.copied} />
+        </li>
+        <li>{fillText(m.udpStep3, { eui })}</li>
+        <li>{m.step5}</li>
+      </ol>
+      <Callout variant="note">{fillText(m.udpFirewall, { port: udp.port })}</Callout>
+    </section>
+  );
+}
+
 export function LoraStationSetup({ gateway, setup, issued, issuedCert, onDownload, onDownloadAll, messages, className }: LoraStationSetupProps) {
   const all = mergeLoraMessages(messages);
   const m = all.setup;
   if (gateway.protocol === 'ROLTEK_LINK') return <Callout variant="info" className={className}>{m.roltek}</Callout>;
+  if (gateway.protocol === 'SEMTECH_UDP') return <UdpSetup eui={gateway.eui} udp={setup?.udp ?? null} messages={messages} className={className} />;
   if (!setup?.lnsUrl) return <Callout variant="warning" className={className}>{m.notConfigured}</Callout>;
   const cert = gateway.authType === 'CLIENT_CERT' || !!issuedCert;
   const keyLine = !cert && issued ? `Authorization: Bearer ${issued.token}` : null;

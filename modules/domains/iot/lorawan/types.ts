@@ -5,9 +5,10 @@ export type LoraGatewayRow = {
   deviceId?: string;
   name: string;
   eui: string;
-  protocol: 'BASICS_STATION' | 'ROLTEK_LINK';
-  /** How the gateway signs in: a Station token, a client certificate (NB iot_lorawan LWP-1), or a Roltek router's device certificate. */
-  authType?: 'TOKEN' | 'CLIENT_CERT' | 'DEVICE_CERT' | string;
+  /** `SEMTECH_UDP`: the Semtech UDP packet forwarder, where a standalone installation allows it (NB iot_lorawan LWP-20). */
+  protocol: 'BASICS_STATION' | 'ROLTEK_LINK' | 'SEMTECH_UDP';
+  /** How the gateway signs in: a Station token, a client certificate (NB iot_lorawan LWP-1), a Roltek router's device certificate, or nothing (`NONE`: Semtech UDP). */
+  authType?: 'TOKEN' | 'CLIENT_CERT' | 'DEVICE_CERT' | 'NONE' | string;
   status: 'ACTIVE' | 'DISABLED' | 'PENDING';
   region: string;
   /** `CLOUD`: the cloud network server schedules on it; `LOCAL`: informational, a network server on the gateway itself. */
@@ -64,7 +65,11 @@ export type LoraFrameRow = {
 };
 
 /** `clientCertAvailable`: the host's network server can admit Basics Station client certificates (NB LWP-4); the add form offers them only then. */
-export type LoraSetup = { lnsUrl: string | null; routerInfoUrl: string | null; trustAvailable: boolean; clientCertAvailable?: boolean };
+export type LoraSetup = {
+  lnsUrl: string | null; routerInfoUrl: string | null; trustAvailable: boolean; clientCertAvailable?: boolean;
+  /** Where the host takes the Semtech UDP packet forwarder (NB LWP-20): the server address and port, both ways; absent or null = not offered. */
+  udp?: { host: string | null; port: number } | null;
+};
 
 /** A Station token just issued (shown once) and the files that carry it. */
 export type LoraIssuedToken = { token: string; files: Array<{ name: string; content: string }> | null };
@@ -79,7 +84,7 @@ export type LoraIssuedCertificate = { keyIncluded: boolean; notAfter?: number; f
 export type LoraCertificateSpec = { csrPem: string } | { generateKey: true };
 
 /** A new Basics Station gateway: a token (the default) or a client certificate (`certificate` then says how). */
-export type LoraGatewayInput = { name: string; eui: string; region: 'EU868'; authType?: 'TOKEN' | 'CLIENT_CERT'; certificate?: LoraCertificateSpec };
+export type LoraGatewayInput = { name: string; eui: string; region: 'EU868'; protocol?: 'BASICS_STATION' | 'SEMTECH_UDP'; authType?: 'TOKEN' | 'CLIENT_CERT'; certificate?: LoraCertificateSpec };
 /**
  * A new end device. OTAA (the default): the AppKey, from which every join derives fresh session keys. ABP (NB iot_lorawan D508): no join;
  * the device's DevAddr and its two LoRaWAN 1.0.x session keys are entered once and never shown again, and its frame counters start at 0.
