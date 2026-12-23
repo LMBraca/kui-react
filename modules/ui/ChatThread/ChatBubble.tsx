@@ -172,8 +172,8 @@ export function ChatBubble({
           className={cn(
             'rounded-2xl px-3.5 py-2 text-sm leading-snug whitespace-pre-wrap break-words',
             own
-              ? 'bg-primary text-primary-fg rounded-br-sm'
-              : 'bg-surface-overlay text-text-primary rounded-bl-sm',
+              ? 'bg-primary text-primary-fg rounded-ee-sm'
+              : 'bg-surface-overlay text-text-primary rounded-es-sm',
           )}
         >
           {pending && empty ? (
@@ -184,7 +184,7 @@ export function ChatBubble({
               {pending && (
                 <span
                   aria-hidden="true"
-                  className="ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 animate-pulse rounded-sm bg-current opacity-60"
+                  className="ms-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 animate-pulse rounded-sm bg-current opacity-60"
                 />
               )}
             </>

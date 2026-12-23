@@ -254,7 +254,7 @@ export function DayBarChart({
                   <span
                     aria-hidden="true"
                     data-part="incident-marker"
-                    className="absolute -top-1 start-1/2 h-1.5 w-1.5 -translate-x-1/2 rotate-45 bg-text-primary rtl:translate-x-1/2"
+                    className="absolute -top-1 inset-s-1/2 h-1.5 w-1.5 -translate-x-1/2 rotate-45 bg-text-primary rtl:translate-x-1/2"
                   />
                 )}
                 <span

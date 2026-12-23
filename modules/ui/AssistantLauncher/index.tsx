@@ -373,7 +373,7 @@ export function AssistantLauncher({
           <div
             data-part="assistant-teaser"
             className={cn(
-              'fixed right-5 bottom-22 z-60 max-w-[260px] max-sm:right-4 max-sm:bottom-21',
+              'fixed inset-e-5 bottom-22 z-60 max-w-[260px] max-sm:inset-e-4 max-sm:bottom-21',
               'rounded-[16px_16px_4px_16px] border border-border bg-surface-base',
               SHADOW_FLOAT,
               'transition duration-200 ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none',
@@ -383,7 +383,7 @@ export function AssistantLauncher({
               type="button"
               onClick={() => onOpenChange(true)}
               className={cn(
-                'block w-full rounded-[inherit] py-3 pr-8 pl-3.5 text-left text-sm leading-normal text-text-primary',
+                'block w-full rounded-[inherit] py-3 pe-8 ps-3.5 text-start text-sm leading-normal text-text-primary',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
               )}
             >
@@ -394,7 +394,7 @@ export function AssistantLauncher({
               iconOnly
               aria-label={msgs.dismissTeaser}
               onClick={teaser.onDismiss}
-              className="absolute top-1 right-1 h-6 w-6 rounded-full p-0 text-text-secondary"
+              className="absolute top-1 inset-e-1 h-6 w-6 rounded-full p-0 text-text-secondary"
             >
               <FontAwesomeIcon icon={faXmark} className="h-3 w-3" aria-hidden="true" />
             </Button>
@@ -411,7 +411,7 @@ export function AssistantLauncher({
             aria-describedby={subtitle === null ? undefined : subtitleId}
             data-part="assistant-panel"
             className={cn(
-              'fixed right-5 bottom-22 z-60 flex h-[min(600px,100dvh_-_120px)] w-[380px] flex-col overflow-hidden',
+              'fixed inset-e-5 bottom-22 z-60 flex h-[min(600px,100dvh_-_120px)] w-[380px] flex-col overflow-hidden',
               'rounded-2xl border border-border bg-surface-base shadow-[0_16px_48px_rgb(0_0_0/0.2)]',
               'max-sm:inset-0 max-sm:h-full max-sm:w-full max-sm:rounded-none max-sm:border-0',
               'transition duration-200 ease-out starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none',
@@ -545,7 +545,7 @@ export function AssistantLauncher({
                     </Button>
                   </div>
                   {showCounter && (
-                    <p id={counterId} data-part="assistant-counter" className="text-right text-xs text-text-secondary tabular-nums">
+                    <p id={counterId} data-part="assistant-counter" className="text-end text-xs text-text-secondary tabular-nums">
                       {formatMessage(msgs.counter, { count, max: maxLength })}
                     </p>
                   )}
@@ -564,7 +564,7 @@ export function AssistantLauncher({
           onClick={() => (open ? close() : onOpenChange(true))}
           data-part="assistant-launcher-button"
           className={cn(
-            'fixed right-5 bottom-5 z-60 flex h-14 w-14 items-center justify-center rounded-full max-sm:right-4 max-sm:bottom-4',
+            'fixed inset-e-5 bottom-5 z-60 flex h-14 w-14 items-center justify-center rounded-full max-sm:inset-e-4 max-sm:bottom-4',
             'bg-primary text-primary-fg hover:bg-primary-hover',
             SHADOW_FLOAT,
             'transition-colors motion-reduce:transition-none',

@@ -217,10 +217,11 @@ export function FlightSeatPicker({
         </span>
       </div>
 
-      <div className="p-5">
+      {/* The cabin plan is drawn as seen from above, window seat A on the left: it does not mirror. */}
+      <div className="p-5" dir="ltr">
         {/* Column headers */}
         <div className="flex items-center justify-center mb-1">
-          <div className="w-6 mr-2 shrink-0" />
+          <div className="w-6 me-2 shrink-0" />
           {cfg.leftCols.map((col) => (
             <div key={col} className="w-8 text-center text-[10px] font-bold text-text-secondary">{col}</div>
           ))}
@@ -238,7 +239,7 @@ export function FlightSeatPicker({
         </div>
 
         {/* Seat rows */}
-        <div className="overflow-y-auto max-h-72 space-y-0.5 pr-1">
+        <div className="overflow-y-auto max-h-72 space-y-0.5 pe-1">
           {rows.map(([rowNum, rowSeats]) => {
             const isExitBefore = cfg.exitRows.includes(rowNum) && rowNum > 1;
             return (
@@ -251,7 +252,7 @@ export function FlightSeatPicker({
                   </div>
                 )}
                 <div className="flex items-center justify-center">
-                  <div className="w-6 mr-2 shrink-0 text-right text-[10px] font-mono text-text-disabled">{rowNum}</div>
+                  <div className="w-6 me-2 shrink-0 text-end text-[10px] font-mono text-text-disabled">{rowNum}</div>
                   <div className="flex gap-0.5">
                     {cfg.leftCols.map((col) => {
                       const seat = rowSeats.get(col);

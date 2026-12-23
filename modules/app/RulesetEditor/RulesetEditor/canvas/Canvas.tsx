@@ -152,8 +152,9 @@ export function Canvas({
       onPointerDown={onPointerDown} onPointerDownCapture={onPointerDownCapture} onPointerMove={onPointerMove} onPointerUp={onPointerUp}
       onPointerCancel={onPointerCancel ?? onPointerUp} onContextMenu={onContextMenu}>
 
-      {/* the world: everything below moves and scales with the view */}
-      <div className="absolute left-0 top-0" data-testid="ruleset-world" style={{ transform:`translate(${view.x}px, ${view.y}px) scale(${view.k})`, transformOrigin:'0 0' }}>
+      {/* the world: everything below moves and scales with the view. A drawn graph: it never mirrors in a right-to-left
+          page (dir="ltr", pinned to the physical left), the toolbar and panels around it do. */}
+      <div dir="ltr" className="absolute [left:0] top-0" data-testid="ruleset-world" style={{ transform:`translate(${view.x}px, ${view.y}px) scale(${view.k})`, transformOrigin:'0 0' }}>
         {groups.map((group) => {
           const bounds = groupBounds(nodes, group, NODE_W, (n) => layouts.get(n.nodeId)?.height ?? 0);
           return bounds && (
@@ -162,7 +163,7 @@ export function Canvas({
           );
         })}
         <GuideLines guides={guides} zoom={view.k} />
-        <svg className="absolute left-0 top-0 h-px w-px overflow-visible" style={{ zIndex:10, pointerEvents:'none' }}>
+        <svg className="absolute inset-s-0 top-0 h-px w-px overflow-visible" style={{ zIndex:10, pointerEvents:'none' }}>
           <defs>
             <marker id="re-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
               <polygon points="0 0,8 3,0 6" fill="context-stroke" />
@@ -274,12 +275,12 @@ export function Canvas({
       {children}
 
       {/* undo, redo, zoom and selection controls */}
-      <div className="absolute bottom-3 right-3 z-30 flex items-center gap-1 rounded-lg border border-border bg-surface-base p-1 shadow-sm"
+      <div className="absolute bottom-3 inset-e-3 z-30 flex items-center gap-1 rounded-lg border border-border bg-surface-base p-1 shadow-sm"
         onPointerDown={(e) => e.stopPropagation()}>
         {toolbarExtra}
         {!readOnly && selectedEdgeId && (
           <button type="button" onClick={onDeleteSelectedEdge}
-            className="mr-1 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-error transition-colors hover:bg-error-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+            className="me-1 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-error transition-colors hover:bg-error-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
             <FontAwesomeIcon icon={faTrash} className="h-3 w-3" aria-hidden="true" /> {m.toolDeleteConnection}
           </button>
         )}

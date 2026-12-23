@@ -194,7 +194,7 @@ export function UnavailableContribution({
       <div
         {...common}
         className={cn(
-          'flex w-full min-w-0 items-start gap-3 p-3 text-left',
+          'flex w-full min-w-0 items-start gap-3 p-3 text-start',
           framed !== false && 'rounded-lg border border-dashed border-border bg-surface-raised',
           className,
         )}

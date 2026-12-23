@@ -51,13 +51,13 @@ export default function JobsListingPage() {
               <div className="relative">
                 <FontAwesomeIcon
                   icon={faMagnifyingGlass}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-secondary pointer-events-none"
+                  className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-secondary pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
                   type="search"
                   placeholder="Title, skill, company…"
-                  className="w-full pl-9 pr-3 py-2 rounded-lg border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
+                  className="w-full ps-9 pe-3 py-2 rounded-lg border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
                 />
               </div>
             </div>
@@ -68,13 +68,13 @@ export default function JobsListingPage() {
               <div className="relative">
                 <FontAwesomeIcon
                   icon={faLocationDot}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-secondary pointer-events-none"
+                  className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-secondary pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
                   type="text"
                   placeholder="City, country, or Remote"
-                  className="w-full pl-9 pr-3 py-2 rounded-lg border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
+                  className="w-full ps-9 pe-3 py-2 rounded-lg border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
                 />
               </div>
             </div>

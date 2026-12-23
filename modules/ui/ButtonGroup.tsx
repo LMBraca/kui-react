@@ -82,8 +82,8 @@ export function ButtonGroup({
               v.base,
               active ? v.active : v.inactive,
               sizeClasses[size],
-              i === 0 && variant !== 'outline' && 'rounded-l-md',
-              i === items.length - 1 && variant !== 'outline' && 'rounded-r-md',
+              i === 0 && variant !== 'outline' && 'rounded-s-md',
+              i === items.length - 1 && variant !== 'outline' && 'rounded-e-md',
             )}
           >
             {item.label}

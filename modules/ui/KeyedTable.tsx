@@ -14,6 +14,7 @@ export type KeyedTableColumn<T> = {
   key: string;
   header: React.ReactNode;
   render?: (row: T) => React.ReactNode;
+  /** Cell text alignment. `left` = the start side, `right` = the end side; mirrors right to left. */
   align?: 'left' | 'center' | 'right';
   /** Hide the column below this breakpoint (for every viewer), so a phone width needs no horizontal scroll. */
   hideBelow?: 'sm' | 'md' | 'lg';

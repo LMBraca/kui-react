@@ -41,3 +41,19 @@ describe('RangeSlider commit-on-release', () => {
     expect(screen.getByRole('slider')).toHaveAttribute('aria-busy', 'true');
   });
 });
+
+describe('RangeSlider right to left', () => {
+  it('a range fill is placed from the start and end sides, so it mirrors with the native inputs', () => {
+    const { container } = render(<div dir="rtl"><RangeSlider range label="Price" value={[20, 60]} onChange={() => {}} /></div>);
+    const fill = container.querySelector('.bg-primary') as HTMLElement;
+    expect(fill.style.insetInlineStart).toBe('20%');
+    expect(fill.style.insetInlineEnd).toBe('40%');
+    expect(fill.style.left).toBe('');
+  });
+  it('a single slider turns its gradient fill to start from the right', () => {
+    render(<div dir="rtl"><RangeSlider label="Level" value={25} onChange={() => {}} /></div>);
+    const input = screen.getByRole('slider');
+    expect(input.className).toContain('rtl:[--kui-range-to:left]');
+    expect(input.getAttribute('style')).toContain('to var(--kui-range-to, right)');
+  });
+});

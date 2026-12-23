@@ -50,7 +50,7 @@ export function TripTimelineItem({
     <li className={cn('relative flex gap-3 pb-5 last:pb-0', className)}>
       <span
         aria-hidden="true"
-        className="absolute left-[15px] top-9 bottom-0 w-px bg-border last:hidden"
+        className="absolute inset-s-[15px] top-9 bottom-0 w-px bg-border last:hidden"
       />
       <span
         className={cn(

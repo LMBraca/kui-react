@@ -7,12 +7,13 @@
 // handle). The drop target comes from the row under the pointer: the top
 // quarter drops before it, the bottom quarter after it, the middle inside it
 // (falling back to before/after when "inside" is refused). Dropping after the
-// last child of a group can climb out of the group by moving the pointer left.
+// last child of a group can climb out of the group by moving the pointer left (right, right to left).
 // Near the top or bottom edge of the scroll box the box scrolls.
 //
 // The hook never changes `nodes`; a drop calls `commit(ids, target)`.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { isRtlElement } from '../../_shared/dom';
 import type { NodeId, SelectionMode, TreeDropPosition, TreeMoveTarget, TreeNode, VisibleRow } from '../types';
 import {
   autoScrollStep,
@@ -151,7 +152,9 @@ export function useTreeDnD(options: Options) {
           depth = row.depth + 1;
         } else if (row.posInSet === row.setSize) {
           const minDepth = next ? Math.min(next.depth, row.depth) : 0;
-          const wanted = Math.floor((x - rect.left) / indent);
+          // Indentation runs from the start side: from the right edge right to left.
+          const fromStart = isRtlElement(list) ? rect.right - x : x - rect.left;
+          const wanted = Math.floor(fromStart / indent);
           afterDepth = Math.max(minDepth, Math.min(row.depth, wanted));
           depth = afterDepth;
         }

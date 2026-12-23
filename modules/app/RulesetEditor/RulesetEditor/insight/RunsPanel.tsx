@@ -86,7 +86,7 @@ export function RunsPanel({ runs, nodeNames, selectedNodeId, bodiesHidden, onRev
       <section aria-label={L.title} className={cn('flex h-full min-h-0 flex-col bg-surface-raised', className)}>
         <div className="flex items-center gap-2 border-b border-border px-3 py-2">
           <button type="button" data-testid="runs-back" onClick={() => setOpenId(null)} className="text-sm text-primary hover:underline">← {L.back}</button>
-          <span className={cn('ml-auto rounded-full px-2 py-0.5 text-xs font-medium', TONE[open.status])}>{L.status[open.status]}</span>
+          <span className={cn('ms-auto rounded-full px-2 py-0.5 text-xs font-medium', TONE[open.status])}>{L.status[open.status]}</span>
         </div>
         <div className="border-b border-border px-3 py-2 text-xs text-text-secondary">
           <div className="tabular-nums">{clockMs(open.ts / 1000)} · {L.summary(open.steps?.length ?? open.path.length, open.ms)}</div>
@@ -166,7 +166,7 @@ export function RunsPanel({ runs, nodeNames, selectedNodeId, bodiesHidden, onRev
         {shown.map((r) => (
           <li key={r.run}>
             <button type="button" data-testid="runs-item" data-status={r.status} onClick={() => openRun(r)}
-              className={cn('w-full rounded-[var(--radius-md)] border border-border bg-surface-base px-2 py-1.5 text-left text-xs hover:border-primary', isProblemRun(r) && 'border-l-[3px] border-l-error')}>
+              className={cn('w-full rounded-[var(--radius-md)] border border-border bg-surface-base px-2 py-1.5 text-start text-xs hover:border-primary', isProblemRun(r) && 'border-s-[3px] border-s-error')}>
               <div className="flex items-baseline justify-between gap-2">
                 <span className="tabular-nums text-text-secondary">{clockMs(r.ts / 1000)}</span>
                 <span className={cn('rounded-full px-1.5 py-0.5 text-[0.6875rem] font-medium', TONE[r.status])}>{L.status[r.status]}</span>

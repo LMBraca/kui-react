@@ -119,7 +119,7 @@ function NavContent({ groups, selectedId, onSelect, collapsed }: NavContentProps
           <div className="relative">
             <FontAwesomeIcon
               icon={faMagnifyingGlass}
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-secondary pointer-events-none"
+              className="absolute inset-s-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-secondary pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -129,7 +129,7 @@ function NavContent({ groups, selectedId, onSelect, collapsed }: NavContentProps
               placeholder="Search components…"
               aria-label="Search components"
               className={cn(
-                'w-full rounded-md border border-border bg-surface-base pl-7 pr-3 py-1.5 text-sm text-text-primary',
+                'w-full rounded-md border border-border bg-surface-base ps-7 pe-3 py-1.5 text-sm text-text-primary',
                 'placeholder:text-text-secondary',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
               )}
@@ -181,7 +181,7 @@ function NavContent({ groups, selectedId, onSelect, collapsed }: NavContentProps
                     icon={faChevronDown}
                     className={cn(
                       'w-3 h-3 transition-transform duration-200',
-                      isExpanded ? 'rotate-0' : '-rotate-90'
+                      isExpanded ? 'rotate-0' : '-rotate-90 rtl:rotate-90'
                     )}
                     aria-hidden="true"
                   />
@@ -193,7 +193,7 @@ function NavContent({ groups, selectedId, onSelect, collapsed }: NavContentProps
                   {group.items.map((item) => {
                     const isActive = selectedId === item.id;
                     const sharedClassName = cn(
-                      'w-full flex items-center gap-3 rounded-lg text-sm transition-colors text-left',
+                      'w-full flex items-center gap-3 rounded-lg text-sm transition-colors text-start',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
                       collapsed ? 'justify-center p-2.5' : 'px-3 py-2',
                       isActive
@@ -310,7 +310,7 @@ export function Sidebar({
       {/* Desktop sticky sidebar */}
       <aside
         className={cn(
-          'hidden lg:flex flex-col h-screen sticky top-0 border-r border-border bg-surface-raised transition-all duration-200 shrink-0',
+          'hidden lg:flex flex-col h-screen sticky top-0 border-e border-border bg-surface-raised transition-all duration-200 shrink-0',
           collapsed ? 'w-14' : 'w-56'
         )}
       >
@@ -336,8 +336,8 @@ export function Sidebar({
         />
         <aside
           className={cn(
-            'absolute left-0 top-0 h-full w-56 bg-surface-raised flex flex-col shadow-xl transition-transform duration-200',
-            mobileOpen ? 'translate-x-0' : '-translate-x-full'
+            'absolute inset-s-0 top-0 h-full w-56 bg-surface-raised flex flex-col shadow-xl transition-transform duration-200',
+            mobileOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full'
           )}
         >
           <NavContent

@@ -173,7 +173,7 @@ export function ProductDetailView({ product, categoryName, editingItem, onBack, 
               <p className="mt-1 font-mono text-sm text-text-disabled">{product.sku}</p>
               <p className="mt-3 text-lg font-semibold text-text-primary">
                 {formatTRY(product.minimumPrice)} – {formatTRY(product.maximumPrice)}
-                <span className="ml-1 text-sm font-normal text-text-secondary">/ unit (est.)</span>
+                <span className="ms-1 text-sm font-normal text-text-secondary">/ unit (est.)</span>
               </p>
             </div>
 

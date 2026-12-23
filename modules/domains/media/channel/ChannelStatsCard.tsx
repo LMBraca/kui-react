@@ -72,7 +72,7 @@ export function ChannelStatsCard({
               <dd className="text-xl font-bold text-text-primary tabular-nums">
                 {formatCount(s.value)}
                 {meta.suffix && (
-                  <span className="ml-0.5 text-sm font-medium text-text-secondary">{meta.suffix}</span>
+                  <span className="ms-0.5 text-sm font-medium text-text-secondary">{meta.suffix}</span>
                 )}
                 {s.deltaPct !== undefined && (
                   <span
@@ -87,7 +87,7 @@ export function ChannelStatsCard({
                       aria-hidden="true"
                     />
                     {Math.abs(s.deltaPct).toFixed(1)}%
-                    {s.helper && <span className="text-text-secondary font-normal ml-1">{s.helper}</span>}
+                    {s.helper && <span className="text-text-secondary font-normal ms-1">{s.helper}</span>}
                   </span>
                 )}
               </dd>

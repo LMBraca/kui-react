@@ -60,7 +60,7 @@ export function AssistantAskBox({ onAsk, examples = [], note, answer, maxLength 
   }
 
   const ask = (
-    <div className={cn(answer != null && '@4xl:border-r @4xl:border-border @4xl:p-6')}>
+    <div className={cn(answer != null && '@4xl:border-e @4xl:border-border @4xl:p-6')}>
       <form onSubmit={send} className="rounded-2xl border-2 border-primary bg-surface-raised p-4 ring-4 ring-primary-subtle">
         <label htmlFor={id} className="sr-only">{msgs.label}</label>
         <textarea
@@ -78,7 +78,7 @@ export function AssistantAskBox({ onAsk, examples = [], note, answer, maxLength 
         <div className="mt-2 flex items-center justify-between gap-3">
           <span className="text-xs text-text-secondary">{msgs.hint}</span>
           <Button type="submit" variant="primary" size="sm" disabled={!ready}>
-            <FontAwesomeIcon icon={faWandMagicSparkles} className="mr-1.5 h-3.5 w-3.5" />
+            <FontAwesomeIcon icon={faWandMagicSparkles} className="me-1.5 h-3.5 w-3.5" />
             {msgs.submit}
           </Button>
         </div>
@@ -93,9 +93,9 @@ export function AssistantAskBox({ onAsk, examples = [], note, answer, maxLength 
                   type="button"
                   disabled={disabled}
                   onClick={() => setText(ex.slice(0, maxLength))}
-                  className="w-full rounded-lg border border-border bg-surface-sunken px-3 py-2.5 text-left text-sm text-text-primary hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                  className="w-full rounded-lg border border-border bg-surface-sunken px-3 py-2.5 text-start text-sm text-text-primary hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                 >
-                  <span aria-hidden="true" className="mr-1 font-bold text-primary">“</span>
+                  <span aria-hidden="true" className="me-1 font-bold text-primary">“</span>
                   {ex}
                 </button>
               </li>

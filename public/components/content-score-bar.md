@@ -89,7 +89,7 @@ export function ContentScoreBar({ value, rules, label, className }) {
     <div className={cn('rounded-lg border p-3 space-y-2', t.bg, t.border, className)}>
       <div className="flex items-center gap-2">
         {label && <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider">{label}</span>}
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ms-auto flex items-center gap-1.5">
           <span className={cn('text-xs font-medium', t.text)}>{t.label}</span>
           <span className={cn('text-sm font-bold tabular-nums', t.text)}>{score}%</span>
         </div>

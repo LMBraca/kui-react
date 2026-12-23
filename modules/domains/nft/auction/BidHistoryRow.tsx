@@ -43,7 +43,7 @@ export function BidHistoryRow({ bid, winning = false, className }: BidHistoryRow
         <p className="text-xs text-text-secondary">{timeAgo(bid.placedAt)}</p>
       </div>
 
-      <div className="shrink-0 text-right">
+      <div className="shrink-0 text-end">
         <p className="inline-flex items-center gap-1 text-sm font-semibold text-text-primary tabular-nums">
           <FontAwesomeIcon icon={faEthereum} className="w-3 h-3 text-text-secondary" aria-hidden="true" />
           {bid.amountEth.toFixed(3)}

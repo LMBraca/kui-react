@@ -139,7 +139,7 @@ export function AppSidebar({ navGroups, navItems, activeId, onSelect, collapsed,
                   onClick={() => onSelect?.(item.id)}
                   className={cn('w-full flex items-center gap-2.5 rounded-lg text-sm transition-colors',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
-                    isCollapsed ? 'justify-center px-2 py-2' : 'px-3 py-2 text-left',
+                    isCollapsed ? 'justify-center px-2 py-2' : 'px-3 py-2 text-start',
                     item.id === activeId ? 'bg-primary-subtle text-primary font-medium' : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay')}>
                   {item.icon && <span aria-hidden="true" className="shrink-0 w-5 text-center text-[15px] leading-none">{item.icon}</span>}
                   {!isCollapsed && <span className="flex-1 truncate">{item.label}</span>}

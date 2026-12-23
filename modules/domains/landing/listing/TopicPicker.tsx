@@ -65,7 +65,7 @@ export function TopicPicker({ topics, activeId, more = [], moreLabel = 'More', o
       </ul>
       {more.length > 0 && (
         <div className="mt-3.5 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-text-secondary">{moreLabel}</span>
+          <span className="me-1 text-xs font-semibold uppercase tracking-wider text-text-secondary">{moreLabel}</span>
           {more.map((m) => (
             <a
               key={m.href}

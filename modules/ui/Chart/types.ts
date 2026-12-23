@@ -87,7 +87,10 @@ export type CategoryMarker = {
 /** How Line / Area connect points: curved, straight, or held until the next point (step-after). */
 export type CurveType = 'smooth' | 'linear' | 'step';
 
-/** Where the legend sits relative to the plot. */
+/**
+ * Where the legend sits relative to the plot. `left` = the start side, `right` = the end side; mirrors right to left
+ * (the legend is text; the plot itself never mirrors).
+ */
 export type LegendPosition = 'top' | 'bottom' | 'left' | 'right';
 
 /** Per-series statistics a legend can print next to each name. */
@@ -167,7 +170,7 @@ export type BaseChartProps = {
   yFormat?: (value: number) => string;
   /** Time axis only: an IANA zone the axis and tooltip are drawn in (e.g. `Europe/Istanbul`). Default = the browser's. */
   timeZone?: string;
-  /** Legend placement. Default = 'bottom'. */
+  /** Legend placement (`left` / `right` = start / end; mirrors right to left). Default = 'bottom'. */
   legendPosition?: LegendPosition;
   /** Statistics printed after each legend name. Default = none. */
   legendValues?: LegendValue[];

@@ -33,7 +33,7 @@ export function ThemeSwitcher() {
           <span className="w-4 flex items-center justify-center shrink-0" aria-hidden="true" suppressHydrationWarning>
             <FontAwesomeIcon icon={icon} className="w-4 h-4" />
           </span>
-          <span className="inline-block min-w-[3.5rem] text-left" suppressHydrationWarning>{label}</span>
+          <span className="inline-block min-w-[3.5rem] text-start" suppressHydrationWarning>{label}</span>
           <FontAwesomeIcon icon={faChevronDown} className="w-3 h-3 text-text-disabled" />
         </Button>
       }

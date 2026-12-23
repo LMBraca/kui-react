@@ -55,6 +55,8 @@
     "audit:tokens": "node scripts/audit-tokens.mjs",
     "audit:spacing": "node scripts/audit-spacing.mjs",
     "audit:conventions": "node scripts/audit-conventions.mjs",
+    "audit:rtl": "node scripts/rtl-logical-classes.mjs --check",
+    "fix:rtl": "node scripts/rtl-logical-classes.mjs",
     "debt:check": "node scripts/debt-ratchet.mjs",
     "check:circular": "madge --circular --extensions ts,tsx --ts-config tsconfig.json modules libs",
     "check:cross-vertical": "node scripts/check-cross-vertical-imports.mjs",

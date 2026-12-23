@@ -49,6 +49,14 @@ describe('CodeTabs', () => {
     expect(c).toHaveAttribute('aria-selected', 'true');
     expect(window.localStorage.getItem('kui-code-lang')).toBeNull();
   });
+
+  it('right to left ArrowLeft moves to the next tab and ArrowRight to the previous one', () => {
+    render(<div dir="rtl"><CodeTabs tabs={TABS} syncKey="" /></div>);
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'C' }), { key: 'ArrowLeft' });
+    expect(screen.getByRole('tab', { name: 'Python' })).toHaveAttribute('aria-selected', 'true');
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Python' }), { key: 'ArrowRight' });
+    expect(screen.getByRole('tab', { name: 'C' })).toHaveAttribute('aria-selected', 'true');
+  });
 });
 
 describe('tokenize: C and Go', () => {

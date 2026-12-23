@@ -185,13 +185,13 @@ export default function TransactionsPage() {
             {/* Search + status filter row */}
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative flex-1 min-w-[200px]">
-                <FontAwesomeIcon icon={faSearch} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary" aria-hidden="true" />
+                <FontAwesomeIcon icon={faSearch} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary" aria-hidden="true" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
                   placeholder="Search transactions..."
-                  className="w-full rounded-xl border border-border bg-surface-base pl-9 pr-4 py-2.5 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus"
+                  className="w-full rounded-xl border border-border bg-surface-base ps-9 pe-4 py-2.5 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus"
                 />
               </div>
               <select

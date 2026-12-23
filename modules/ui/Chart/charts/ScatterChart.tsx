@@ -130,7 +130,7 @@ export function ScatterChart({
 
   return (
     <ChartFrame legend={legend} position={legendPosition} className={className} fill={fill}>
-      <ResponsiveContainer height={height} fill={fill}>
+      <ResponsiveContainer height={height} fill={fill} dir="ltr">
         {({ width, height }) => {
           const yVals = niceTicks(min, max, yTickCount);
           const yLabels = yVals.map(fy);

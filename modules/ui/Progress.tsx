@@ -187,17 +187,18 @@ export function Progress({
         >
           {segments?.map((s, i) => (
             <span key={i} aria-hidden="true" className="absolute inset-y-0" data-part="segment"
-              style={{ left: `${clamp(s.from)}%`, width: `${Math.max(0, clamp(s.to) - clamp(s.from))}%`, background: s.color, opacity: segmentOpacity }} />
+              style={{ insetInlineStart: `${clamp(s.from)}%`, width: `${Math.max(0, clamp(s.to) - clamp(s.from))}%`, background: s.color, opacity: segmentOpacity }} />
           ))}
           <div
-            className={cn('relative h-full transition-[width] duration-300 ease-out', rounded ? 'rounded-full' : 'rounded-none', !color && !gradient && barColorMap[variant])}
+            // The fill starts at the start side (a block in RTL hangs from the right); a gradient mirrors with it.
+            className={cn('relative h-full transition-[width] duration-300 ease-out', rounded ? 'rounded-full' : 'rounded-none', !color && !gradient && barColorMap[variant], gradient && 'rtl:-scale-x-100')}
             style={fillStyle}
           />
         </div>
         {marks?.map((m, i) => (
           <span key={i} aria-hidden="true" title={m.label} data-part="mark"
-            className="absolute -top-1 -bottom-1 w-0.5 -translate-x-1/2 rounded-full"
-            style={{ left: `${clamp(m.at)}%`, background: m.color ?? 'var(--text-primary)' }} />
+            className="absolute -top-1 -bottom-1 w-0.5 -translate-x-1/2 rtl:translate-x-1/2 rounded-full"
+            style={{ insetInlineStart: `${clamp(m.at)}%`, background: m.color ?? 'var(--text-primary)' }} />
         ))}
       </div>
       {showLabel && <p className="mt-1 text-xs tabular-nums text-text-secondary">{labelContent ?? `${Math.round(clamped)}%`}</p>}

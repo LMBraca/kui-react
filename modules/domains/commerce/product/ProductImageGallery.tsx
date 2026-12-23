@@ -1,8 +1,9 @@
 'use client';
-import { useState, useRef } from 'react';
+import { useState, useRef, useLayoutEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { cn } from '@/libs/utils/cn';
+import { isRtlElement } from '@/modules/ui/_shared/dom';
 
 export type ProductGalleryImage = {
   src: string;
@@ -33,6 +34,12 @@ export function ProductImageGallery({
   const [activeIndex, setActiveIndex] = useState(0);
   const [thumbOffset, setThumbOffset] = useState(0);
   const stripRef = useRef<HTMLDivElement>(null);
+  // right to left the strip starts at the right, so it slides the other way; the direction is read (before paint)
+  // whenever the strip moves, as it only matters once it has moved
+  const [rtl, setRtl] = useState(false);
+  useLayoutEffect(() => {
+    setRtl(isRtlElement(stripRef.current));
+  }, [thumbOffset]);
 
   if (images.length === 0) return null;
 
@@ -73,7 +80,7 @@ export function ProductImageGallery({
 
         {/* Counter badge */}
         {images.length > 1 && (
-          <span className="absolute bottom-3 right-3 z-20 rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white tabular-nums select-none">
+          <span className="absolute bottom-3 inset-e-3 z-20 rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white tabular-nums select-none">
             {activeIndex + 1} / {images.length}
           </span>
         )}
@@ -101,7 +108,7 @@ export function ProductImageGallery({
           <div ref={stripRef} className="flex-1 overflow-hidden">
             <div
               className="flex gap-2 transition-transform duration-300"
-              style={{ transform: `translateX(calc(-${thumbOffset} * (100% / ${thumbsVisible} + 0.5rem / ${thumbsVisible} * (${thumbsVisible} - 1))))` }}
+              style={{ transform: `translateX(calc(${rtl ? '' : '-'}${thumbOffset} * (100% / ${thumbsVisible} + 0.5rem / ${thumbsVisible} * (${thumbsVisible} - 1))))` }}
             >
               {images.map((img, i) => (
                 <button

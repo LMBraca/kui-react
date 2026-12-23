@@ -78,7 +78,7 @@ export function WishlistItemCard({
           </div>
         )}
         {onSale && (
-          <Badge variant="error" size="sm" className="absolute top-2 left-2">
+          <Badge variant="error" size="sm" className="absolute top-2 inset-s-2">
             Sale
           </Badge>
         )}

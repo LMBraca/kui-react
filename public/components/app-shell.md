@@ -40,7 +40,7 @@ const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
   topbar={
     <AppTopBar>
       <GlobalSearch onSearch={handleSearch} onSelect={handleSelect} className="flex-1 max-w-sm hidden sm:block" />
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ms-auto flex items-center gap-1">
         <Button variant="ghost" size="sm" iconOnly aria-label="Notifications"><FontAwesomeIcon icon={faBell} className="h-4 w-4" aria-hidden="true" /></Button>
         <UserMenu user={currentUser} onlyAvatar />
       </div>
@@ -57,7 +57,7 @@ const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
 <AppShell
   topbar={
     <AppTopBar logo={<span className="font-bold text-primary">Acme</span>}>
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ms-auto flex items-center gap-2">
         <Button variant="primary" size="sm">New project</Button>
         <UserMenu user={currentUser} />
       </div>
@@ -80,7 +80,7 @@ export function AppShell({ logo, compactLogo, sidebarCollapsed = false, sidebar,
   return (
     <div className={cn('relative flex h-screen overflow-hidden bg-surface-base', className)} {...rest}>
       {sidebar && (
-        <aside className="relative hidden lg:flex flex-col h-full min-h-0 shrink-0 border-r border-border bg-surface-raised">
+        <aside className="relative hidden lg:flex flex-col h-full min-h-0 shrink-0 border-e border-border bg-surface-raised">
           {logoContent && (
             <div className={cn(
               'absolute inset-x-0 top-0 z-10 flex items-center h-14 border-b border-border bg-surface-raised overflow-hidden',

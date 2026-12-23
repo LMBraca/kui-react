@@ -104,7 +104,7 @@ export function Downloads({ title, subtitle, files, labels, layout = 'list', col
                 ? <img src={thumb} alt={f.thumbnailAlt ?? ''} className="h-full w-full object-cover" />
                 : <span className="flex h-full w-full items-center justify-center text-text-secondary"><FontAwesomeIcon icon={typeIcon} className="h-12 w-12" aria-hidden="true" /></span>}
               {chip && (
-                <span className={cn('absolute bottom-3 left-3 rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wide shadow-sm',
+                <span className={cn('absolute bottom-3 inset-s-3 rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wide shadow-sm',
                   isLink ? 'bg-secondary-subtle text-secondary' : 'bg-surface-base text-text-primary')}>{chip}</span>
               )}
             </span>

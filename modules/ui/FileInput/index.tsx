@@ -271,7 +271,7 @@ export function FileInput({
             >
               <span className="flex-1 truncate min-w-0">
                 <span className="font-medium">{entry.file.name}</span>
-                <span className="ml-2 text-xs text-text-secondary">{formatBytes(entry.file.size)}</span>
+                <span className="ms-2 text-xs text-text-secondary">{formatBytes(entry.file.size)}</span>
               </span>
               {entry.error && <span className="text-xs text-error shrink-0">{entry.error}</span>}
               <button

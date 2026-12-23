@@ -61,7 +61,7 @@ export function DayView({
       {/* All-day strip */}
       {allDay.length > 0 && (
         <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] border-b border-border bg-surface-base">
-          <div className="px-2 py-1.5 text-[10px] font-medium uppercase tracking-wide text-text-secondary text-right border-r border-border">
+          <div className="px-2 py-1.5 text-[10px] font-medium uppercase tracking-wide text-text-secondary text-end border-e border-border">
             {locale.messages.allDay}
           </div>
           <div className="p-1 flex flex-col gap-0.5 min-h-[28px]">

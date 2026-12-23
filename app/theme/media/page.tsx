@@ -69,7 +69,7 @@ export default function MediaThemePage() {
       {/* Category pills */}
       <section className="border-b border-border bg-surface-raised">
         <div className="mx-auto max-w-7xl px-6 py-4 flex items-center gap-2 overflow-x-auto">
-          <span className="text-xs font-semibold text-text-secondary uppercase tracking-wide shrink-0 mr-2">Browse:</span>
+          <span className="text-xs font-semibold text-text-secondary uppercase tracking-wide shrink-0 me-2">Browse:</span>
           {CATEGORIES.map((cat) => (
             <Link
               key={cat}

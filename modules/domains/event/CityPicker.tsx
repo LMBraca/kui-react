@@ -50,7 +50,7 @@ export function CityPicker({ cities = DEFAULT_CITIES, allCitiesHref = '#' }: Cit
                     role="option"
                     aria-selected={active}
                     onClick={() => { setCity(c); setOpen(false); }}
-                    className="w-full flex items-center justify-between px-3 py-2 text-sm text-left transition-colors"
+                    className="w-full flex items-center justify-between px-3 py-2 text-sm text-start transition-colors"
                     style={{
                       color: active ? '#fff' : 'rgba(255,255,255,0.6)',
                       background: active ? 'rgba(59,130,246,0.15)' : 'transparent',

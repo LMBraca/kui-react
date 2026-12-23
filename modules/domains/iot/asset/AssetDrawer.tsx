@@ -179,7 +179,7 @@ export function AssetDrawer({
       <h2 className="min-w-[10rem] flex-1 truncate text-base font-semibold text-text-primary" title={name}>{name}</h2>
       {a && <AssetKindBadge kind={a.kind} className="hidden shrink-0 sm:inline-flex" />}
       {a && (manage || dashboardHref || actions) && (
-        <div className="ml-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-1" role="group" aria-label={m.asset.actions} data-part="asset-actions">
+        <div className="ms-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-1" role="group" aria-label={m.asset.actions} data-part="asset-actions">
           {manage && (
             <>
               <Button variant="outline" size="sm" className={TOUCH} onClick={() => setAddingChild(true)} aria-label={m.asset.addChild} title={m.asset.addChild}
@@ -495,7 +495,7 @@ function ChildrenSection({ asset, hrefs, reloadKey, pageSize: firstPageSize, onO
     return () => ctrl.abort();
   }, [load, asset.childCount]);
 
-  const link = 'inline-flex min-w-0 max-w-full items-center gap-2 rounded text-left font-medium text-text-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus';
+  const link = 'inline-flex min-w-0 max-w-full items-center gap-2 rounded text-start font-medium text-text-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus';
   const columns: Column<AssetRow>[] = [
     {
       key: 'name',

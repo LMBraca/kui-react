@@ -48,7 +48,7 @@ export function ServerSelector({ servers, value, onChange, className }: Props) {
         )}
       >
         <FontAwesomeIcon icon={faServer} className="w-3.5 h-3.5 text-text-disabled shrink-0" aria-hidden="true" />
-        <span className="flex-1 truncate text-left font-mono text-xs">{active?.url}</span>
+        <span className="flex-1 truncate text-start font-mono text-xs">{active?.url}</span>
         {active?.environment && (
           <Badge variant={environmentVariant[active.environment] ?? 'neutral'} size="sm">
             {active.environment}

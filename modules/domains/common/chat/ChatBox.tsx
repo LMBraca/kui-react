@@ -129,7 +129,7 @@ export function ChatBox({
 
   return (
     <div
-      className={cn('fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3', className)}
+      className={cn('fixed bottom-6 inset-e-6 z-50 flex flex-col items-end gap-3', className)}
       role="region"
       aria-label="Chat support"
     >
@@ -258,7 +258,7 @@ export function ChatBox({
           aria-hidden="true"
         />
         {!open && unread > 0 && (
-          <span className="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 rounded-full bg-error text-white text-[10px] font-bold">
+          <span className="absolute -top-1 -inset-e-1 flex items-center justify-center w-5 h-5 rounded-full bg-error text-white text-[10px] font-bold">
             {unread > 9 ? '9+' : unread}
           </span>
         )}

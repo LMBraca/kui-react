@@ -341,7 +341,7 @@ function DeviceTelemetryBody({ deviceId, maxCharted = 4, locale, now, liveReread
     <div className={cn('space-y-4', className)}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <span className="text-xs text-text-secondary" aria-live="polite">{liveState === 'live' ? m.common.live : m.common.polling}</span>
-        <div className="ml-auto flex flex-wrap items-end gap-2">
+        <div className="ms-auto flex flex-wrap items-end gap-2">
           {canWrite && (
             <Button variant="outline" size="sm" onClick={() => setDrawer('add')}
               iconLeft={<FontAwesomeIcon icon={faPlus} className="h-3 w-3" aria-hidden="true" />}>

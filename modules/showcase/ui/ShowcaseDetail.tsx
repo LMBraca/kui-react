@@ -6,6 +6,7 @@ import { PropsEditor } from './PropsEditor';
 import { ExternalLinksPopover } from './ExternalLinksPopover';
 import { useVariantLayout } from './VariantLayoutContext';
 import { cn } from '@/libs/utils/cn';
+import { isRtlElement } from '@/modules/ui/_shared/dom';
 import { buildShowcaseData, type ShowcaseVariant } from '@/modules/showcase/data/showcase.data';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHouse, faExpand, faCompress } from '@fortawesome/free-solid-svg-icons';
@@ -109,7 +110,9 @@ function VariantBlock({ variant, index }: { variant: ShowcaseVariant; index: num
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!draggingRef.current || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const pct = ((e.clientX - rect.left) / rect.width) * 100;
+    // the preview is the start pane: measured from the right edge right to left
+    const fromStart = isRtlElement(containerRef.current) ? rect.right - e.clientX : e.clientX - rect.left;
+    const pct = (fromStart / rect.width) * 100;
     setPreviewPct(Math.min(MAX_PREVIEW_PCT, Math.max(MIN_PREVIEW_PCT, pct)));
   };
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -119,10 +122,14 @@ function VariantBlock({ variant, index }: { variant: ShowcaseVariant; index: num
   };
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (!canResize) return;
-    if (e.key === 'ArrowLeft') {
+    // the divider moves the way the arrow points: right to left, ArrowLeft widens the preview (the start pane)
+    const rtl = isRtlElement(e.currentTarget);
+    const shrink = rtl ? 'ArrowRight' : 'ArrowLeft';
+    const grow = rtl ? 'ArrowLeft' : 'ArrowRight';
+    if (e.key === shrink) {
       e.preventDefault();
       setPreviewPct((v) => Math.max(MIN_PREVIEW_PCT, v - 2));
-    } else if (e.key === 'ArrowRight') {
+    } else if (e.key === grow) {
       e.preventDefault();
       setPreviewPct((v) => Math.min(MAX_PREVIEW_PCT, v + 2));
     } else if (e.key === 'Home') {

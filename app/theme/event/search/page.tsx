@@ -89,7 +89,7 @@ function SearchResults() {
           <section>
             <h2 className="text-base font-bold text-text-primary mb-4">
               Etkinlikler
-              <span className="ml-2 text-sm font-normal text-text-secondary">({results.events.length})</span>
+              <span className="ms-2 text-sm font-normal text-text-secondary">({results.events.length})</span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
               {results.events.map((event) => (
@@ -103,7 +103,7 @@ function SearchResults() {
           <section>
             <h2 className="text-base font-bold text-text-primary mb-4">
               Sanatçılar
-              <span className="ml-2 text-sm font-normal text-text-secondary">({results.artists.length})</span>
+              <span className="ms-2 text-sm font-normal text-text-secondary">({results.artists.length})</span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
               {results.artists.map((artist: Artist) => {
@@ -120,7 +120,7 @@ function SearchResults() {
           <section>
             <h2 className="text-base font-bold text-text-primary mb-4">
               Mekanlar
-              <span className="ml-2 text-sm font-normal text-text-secondary">({results.venues.length})</span>
+              <span className="ms-2 text-sm font-normal text-text-secondary">({results.venues.length})</span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
               {results.venues.map((venue) => {

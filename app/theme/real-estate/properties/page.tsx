@@ -122,18 +122,18 @@ export default function PropertiesPage() {
         <div className="flex items-center gap-2 shrink-0">
           {/* Sort */}
           <div className="relative hidden sm:block">
-            <FontAwesomeIcon icon={faSort} className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-secondary pointer-events-none" aria-hidden="true" />
+            <FontAwesomeIcon icon={faSort} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-secondary pointer-events-none" aria-hidden="true" />
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="pl-9 pr-8 py-2 rounded-lg border border-border bg-surface-raised text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus appearance-none"
+              className="ps-9 pe-8 py-2 rounded-lg border border-border bg-surface-raised text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus appearance-none"
               aria-label="Sort properties"
             >
               {SORT_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}
             </select>
-            <FontAwesomeIcon icon={faChevronDown} className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-secondary pointer-events-none" aria-hidden="true" />
+            <FontAwesomeIcon icon={faChevronDown} className="absolute inset-e-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-secondary pointer-events-none" aria-hidden="true" />
           </div>
 
           {/* View mode */}
@@ -152,7 +152,7 @@ export default function PropertiesPage() {
             <button
               onClick={() => setViewMode('list')}
               className={cn(
-                'px-3 py-2 flex items-center gap-1.5 text-sm transition-colors focus-visible:outline-none border-l border-border',
+                'px-3 py-2 flex items-center gap-1.5 text-sm transition-colors focus-visible:outline-none border-s border-border',
                 viewMode === 'list' ? 'bg-primary text-primary-fg' : 'bg-surface-raised text-text-secondary hover:bg-surface-overlay'
               )}
               aria-label="List view"
@@ -170,9 +170,9 @@ export default function PropertiesPage() {
             className="lg:hidden"
             aria-expanded={sidebarOpen}
           >
-            <FontAwesomeIcon icon={faSlidersH} className="w-4 h-4 mr-1.5" aria-hidden="true" />
+            <FontAwesomeIcon icon={faSlidersH} className="w-4 h-4 me-1.5" aria-hidden="true" />
             Filters
-            {hasFilters && <span className="ml-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-fg text-xs font-bold">!</span>}
+            {hasFilters && <span className="ms-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-fg text-xs font-bold">!</span>}
           </Button>
         </div>
       </div>
@@ -245,7 +245,7 @@ export default function PropertiesPage() {
                 <button
                   onClick={() => setType('')}
                   className={cn(
-                    'w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors text-left focus-visible:outline-none',
+                    'w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors text-start focus-visible:outline-none',
                     type === '' ? 'bg-primary-subtle text-primary font-medium' : 'text-text-secondary hover:bg-surface-overlay'
                   )}
                 >
@@ -256,13 +256,13 @@ export default function PropertiesPage() {
                     key={t}
                     onClick={() => setType(t)}
                     className={cn(
-                      'w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors text-left focus-visible:outline-none',
+                      'w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors text-start focus-visible:outline-none',
                       type === t ? 'bg-primary-subtle text-primary font-medium' : 'text-text-secondary hover:bg-surface-overlay'
                     )}
                   >
                     <FontAwesomeIcon icon={TYPE_ICONS[t]} className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     {TYPE_LABELS[t]}
-                    <span className="ml-auto text-xs text-text-disabled">
+                    <span className="ms-auto text-xs text-text-disabled">
                       {PROPERTIES.filter((p) => p.type === t).length}
                     </span>
                   </button>
@@ -386,7 +386,7 @@ export default function PropertiesPage() {
                         <div className="h-full w-full bg-gradient-to-br from-primary-subtle to-surface-overlay" />
                       )}
                     </div>
-                    <div className="flex-1 py-3 pr-4 min-w-0">
+                    <div className="flex-1 py-3 pe-4 min-w-0">
                       <p className="text-lg font-bold text-text-primary">
                         {new Intl.NumberFormat('tr-TR', {
                           style: 'currency',

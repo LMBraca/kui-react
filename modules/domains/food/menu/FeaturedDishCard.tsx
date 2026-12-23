@@ -62,13 +62,13 @@ export function FeaturedDishCard({
           </div>
         )}
 
-        <div className="absolute top-2 left-2 flex gap-1.5">
+        <div className="absolute top-2 inset-s-2 flex gap-1.5">
           {badge && (
             <Badge variant="primary" size="sm">{badge}</Badge>
           )}
           {hot && (
             <Badge variant="error" size="sm">
-              <FontAwesomeIcon icon={faFire} className="w-2.5 h-2.5 mr-1" aria-hidden="true" />
+              <FontAwesomeIcon icon={faFire} className="w-2.5 h-2.5 me-1" aria-hidden="true" />
               Hot
             </Badge>
           )}

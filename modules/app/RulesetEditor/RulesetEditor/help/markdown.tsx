@@ -102,12 +102,12 @@ export function Markdown({ text, className }: { text: string; className?: string
             ? <h3 key={i} className="mb-1.5 mt-3 text-sm font-semibold text-text-primary first:mt-0"><Inlines text={b.text} /></h3>
             : <h4 key={i} className="mb-1 mt-3 text-xs font-semibold uppercase tracking-wide text-text-secondary first:mt-0"><Inlines text={b.text} /></h4>;
           case 'paragraph': return <p key={i} className="mb-2 text-xs leading-relaxed text-text-primary"><Inlines text={b.text} /></p>;
-          case 'list': return <ul key={i} className="mb-2 list-disc space-y-0.5 pl-5 text-xs leading-relaxed text-text-primary">{b.items.map((it, k) => <li key={k}><Inlines text={it} /></li>)}</ul>;
+          case 'list': return <ul key={i} className="mb-2 list-disc space-y-0.5 ps-5 text-xs leading-relaxed text-text-primary">{b.items.map((it, k) => <li key={k}><Inlines text={it} /></li>)}</ul>;
           case 'table': return (
             <div key={i} className="mb-2 overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead><tr>{b.head.map((c, k) => <th key={k} className="border-b border-border py-1 pr-3 font-semibold"><Inlines text={c} /></th>)}</tr></thead>
-                <tbody>{b.rows.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j} className="border-b border-border py-1 pr-3 align-top"><Inlines text={c} /></td>)}</tr>)}</tbody>
+              <table className="w-full text-start text-xs">
+                <thead><tr>{b.head.map((c, k) => <th key={k} className="border-b border-border py-1 pe-3 font-semibold"><Inlines text={c} /></th>)}</tr></thead>
+                <tbody>{b.rows.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j} className="border-b border-border py-1 pe-3 align-top"><Inlines text={c} /></td>)}</tr>)}</tbody>
               </table>
             </div>
           );

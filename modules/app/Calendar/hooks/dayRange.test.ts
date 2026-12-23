@@ -4,6 +4,7 @@ import {
   createDayRange,
   dayDiff,
   dayRangeText,
+  horizontalStep,
   isRangeEvent,
   lastDayOf,
   moveRange,
@@ -96,6 +97,18 @@ describe('day range math', () => {
     expect(selectionKeyStep(key('ArrowLeft', { shiftKey: true }))).toBe(-1);
     expect(selectionKeyStep(key('ArrowLeft'))).toBe(0);
     expect(selectionKeyStep(key('ArrowLeft', { shiftKey: true, altKey: true }))).toBe(0);
+  });
+
+  it('right to left, Left and Right swap: the days run the other way along a week row', () => {
+    expect(horizontalStep('ArrowRight')).toBe(1);
+    expect(horizontalStep('ArrowRight', true)).toBe(-1);
+    expect(horizontalStep('ArrowLeft', true)).toBe(1);
+    expect(horizontalStep('ArrowUp', true)).toBe(0);
+    expect(rangeKeyAction(key('ArrowLeft', { altKey: true }), true)).toEqual({ change: 'move', days: 1 });
+    expect(rangeKeyAction(key('ArrowUp', { altKey: true }), true)).toEqual({ change: 'move', days: -7 });
+    expect(rangeKeyAction(key('ArrowRight', { shiftKey: true }), true)).toEqual({ change: 'resize-end', days: -1 });
+    expect(selectionKeyStep(key('ArrowLeft', { shiftKey: true }), true)).toBe(1);
+    expect(selectionKeyStep(key('ArrowDown', { shiftKey: true }), true)).toBe(7);
   });
 });
 

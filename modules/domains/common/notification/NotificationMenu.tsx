@@ -257,7 +257,7 @@ export function NotificationMenu({
       >
         <FontAwesomeIcon icon={faBell} className="w-4 h-4" aria-hidden="true" />
         {badgeCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[1rem] h-4 px-1 rounded-full bg-error text-primary-fg text-[10px] font-bold leading-none pointer-events-none">
+          <span className="absolute -top-0.5 -inset-e-0.5 flex items-center justify-center min-w-[1rem] h-4 px-1 rounded-full bg-error text-primary-fg text-[10px] font-bold leading-none pointer-events-none">
             {badgeCount > 9 ? '9+' : badgeCount}
           </span>
         )}
@@ -272,7 +272,7 @@ export function NotificationMenu({
           className={cn(
             // One scroll only: the panel is a column no taller than the window and only the list scrolls (it gives up height first).
             'absolute top-full mt-2 z-50 flex w-80 max-h-[calc(100dvh-5rem)] flex-col rounded-xl border border-border bg-surface-raised shadow-xl overflow-hidden',
-            align === 'right' ? 'right-0' : 'left-0'
+            align === 'right' ? 'inset-e-0' : 'inset-s-0'
           )}
         >
           <div className="shrink-0 space-y-2 px-4 py-3 border-b border-border">
@@ -378,7 +378,7 @@ export function NotificationMenu({
                     </div>
                   </>
                 );
-                const target = 'flex min-w-0 flex-1 items-start gap-3 px-4 py-3 text-left focus-visible:outline-none focus-visible:bg-surface-overlay';
+                const target = 'flex min-w-0 flex-1 items-start gap-3 px-4 py-3 text-start focus-visible:outline-none focus-visible:bg-surface-overlay';
                 return (
                   <li
                     key={key}
@@ -394,7 +394,7 @@ export function NotificationMenu({
                       <Button
                         variant="outline"
                         size="xs"
-                        className="mr-4 mt-3 shrink-0"
+                        className="me-4 mt-3 shrink-0"
                         loading={item.action.loading}
                         disabled={item.action.disabled}
                         onClick={item.action.onClick}

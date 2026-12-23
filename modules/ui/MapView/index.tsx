@@ -106,7 +106,8 @@ export function MapView({
             onToggleRoutes={() => setShowRoutes((v) => !v)}
           />
         </div>
-        <div style={{ height: cssHeight, isolation: 'isolate' }}>
+        {/* A map is a drawn LTR surface (Leaflet places tiles and controls physically): it does not mirror right to left. */}
+        <div dir="ltr" style={{ height: cssHeight, isolation: 'isolate' }}>
           {!visible ? (
             <div className="w-full h-full flex items-center justify-center bg-surface-raised">
               <span className="text-sm text-text-secondary">{loadingLabel}</span>

@@ -80,7 +80,7 @@ export const Trigger = forwardRef<HTMLButtonElement, TriggerProps>(function Trig
         aria-invalid={invalid || undefined}
         data-testid={testId}
         className={cn(
-          'flex-1 text-left px-3 py-2 text-sm bg-transparent rounded-l-md',
+          'flex-1 text-start px-3 py-2 text-sm bg-transparent rounded-s-md',
           'focus-visible:outline-none',
           'disabled:cursor-not-allowed',
         )}
@@ -98,7 +98,7 @@ export const Trigger = forwardRef<HTMLButtonElement, TriggerProps>(function Trig
           onClick={onClear}
           aria-label={clearLabel}
           className={cn(
-            'inline-flex h-7 w-7 items-center justify-center rounded-md mr-1',
+            'inline-flex h-7 w-7 items-center justify-center rounded-md me-1',
             'text-text-secondary hover:bg-surface-overlay hover:text-text-primary',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
           )}
@@ -109,7 +109,7 @@ export const Trigger = forwardRef<HTMLButtonElement, TriggerProps>(function Trig
 
       <span
         className={cn(
-          'pointer-events-none mr-3 text-text-secondary',
+          'pointer-events-none me-3 text-text-secondary',
           disabled && 'opacity-50',
         )}
         aria-hidden="true"

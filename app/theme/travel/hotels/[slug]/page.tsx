@@ -96,7 +96,7 @@ export default async function HotelDetailPage({ params }: { params: Promise<{ sl
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-        <div className="absolute bottom-4 left-4 right-4">
+        <div className="absolute bottom-4 inset-s-4 inset-e-4">
           <StarRating stars={hotel.stars} />
           <h1 className="text-2xl font-bold text-white mt-1">{hotel.name}</h1>
           <p className="text-white/80 text-sm flex items-center gap-1 mt-0.5">
@@ -165,7 +165,7 @@ export default async function HotelDetailPage({ params }: { params: Promise<{ sl
                       {room.beds} · Up to {room.maxGuests} guests
                     </p>
                   </div>
-                  <div className="text-right shrink-0">
+                  <div className="text-end shrink-0">
                     <p className="text-sm font-bold text-text-primary">
                       {hotel.currency} {Math.round(hotel.pricePerNight * room.price).toLocaleString()}
                     </p>
@@ -191,7 +191,7 @@ export default async function HotelDetailPage({ params }: { params: Promise<{ sl
             <div className="space-y-3">
               <div>
                 <label className="block text-xs font-medium text-text-secondary mb-1.5">
-                  <FontAwesomeIcon icon={faCalendar} className="w-3 h-3 mr-1" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faCalendar} className="w-3 h-3 me-1" aria-hidden="true" />
                   Check-in
                 </label>
                 <input
@@ -202,7 +202,7 @@ export default async function HotelDetailPage({ params }: { params: Promise<{ sl
               </div>
               <div>
                 <label className="block text-xs font-medium text-text-secondary mb-1.5">
-                  <FontAwesomeIcon icon={faCalendar} className="w-3 h-3 mr-1" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faCalendar} className="w-3 h-3 me-1" aria-hidden="true" />
                   Check-out
                 </label>
                 <input
@@ -213,7 +213,7 @@ export default async function HotelDetailPage({ params }: { params: Promise<{ sl
               </div>
               <div>
                 <label className="block text-xs font-medium text-text-secondary mb-1.5">
-                  <FontAwesomeIcon icon={faUser} className="w-3 h-3 mr-1" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faUser} className="w-3 h-3 me-1" aria-hidden="true" />
                   Guests
                 </label>
                 <select

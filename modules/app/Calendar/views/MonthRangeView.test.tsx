@@ -113,4 +113,23 @@ describe('Calendar month view range drag', () => {
     fireEvent.keyDown(bar, { key: 'ArrowLeft', altKey: true, shiftKey: true });
     expect(onEventUpdate).toHaveBeenLastCalledWith(expect.objectContaining({ start: d(11, 10), end: d(14, 18) }));
   });
+
+  it('right to left, Left steps a day on and Right a day back (the days run the other way)', () => {
+    const onEventCreate = vi.fn();
+    const onEventUpdate = vi.fn();
+    render(
+      <div dir="rtl">
+        <Calendar events={EVENTS} view="month" defaultDate={ANCHOR} locale="en" monthDrag onEventCreate={onEventCreate} onEventUpdate={onEventUpdate} />
+      </div>,
+    );
+    const focused = () => document.querySelector<HTMLElement>('[data-cal-month-day][tabindex="0"]')!;
+    fireEvent.keyDown(focused(), { key: 'ArrowLeft', shiftKey: true });
+    expect(focused()).toBe(cellAt(18));
+    expect(screen.getAllByRole('status').map((s) => s.textContent)).toContain('13 May – 14 May selected');
+    fireEvent.keyDown(focused(), { key: 'ArrowRight' });
+    expect(focused()).toBe(cellAt(17));
+    const bar = document.querySelector<HTMLElement>('[data-event-id="sale"]')!;
+    fireEvent.keyDown(bar, { key: 'ArrowLeft', altKey: true });
+    expect(onEventUpdate).toHaveBeenLastCalledWith(expect.objectContaining({ start: d(13, 10), end: d(15, 18) }));
+  });
 });

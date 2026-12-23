@@ -72,7 +72,7 @@ export default function TopicsPage() {
           Search this forum
         </Button>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-2">
           <label className="text-xs text-text-secondary">Sort:</label>
           <select className="text-xs border border-border bg-surface-base text-text-primary px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-border-focus">
             <option>Latest Activity</option>
@@ -133,14 +133,14 @@ export default function TopicsPage() {
                   by{' '}
                   <Link href="/theme/forum" className="text-primary hover:underline">{topic.authorName}</Link>
                   {cat && (
-                    <span className="ml-2">
+                    <span className="ms-2">
                       in{' '}
                       <Link href={`/theme/forum/topics?category=${cat.slug}`} className="text-primary hover:underline">
                         {cat.title}
                       </Link>
                     </span>
                   )}
-                  <span className="sm:hidden ml-2">&bull; {topic.replyCount} replies</span>
+                  <span className="sm:hidden ms-2">&bull; {topic.replyCount} replies</span>
                 </div>
               </div>
               <div className="px-3 py-2.5 text-center text-text-secondary w-16 hidden sm:flex items-center justify-center">
@@ -188,14 +188,14 @@ export default function TopicsPage() {
                   by{' '}
                   <Link href="/theme/forum" className="text-primary hover:underline">{topic.authorName}</Link>
                   {cat && (
-                    <span className="ml-2">
+                    <span className="ms-2">
                       in{' '}
                       <Link href={`/theme/forum/topics?category=${cat.slug}`} className="text-primary hover:underline">
                         {cat.title}
                       </Link>
                     </span>
                   )}
-                  <span className="sm:hidden ml-2">&bull; {topic.replyCount} replies</span>
+                  <span className="sm:hidden ms-2">&bull; {topic.replyCount} replies</span>
                 </div>
               </div>
               <div className="px-3 py-2.5 text-center text-text-secondary w-16 hidden sm:flex items-center justify-center">

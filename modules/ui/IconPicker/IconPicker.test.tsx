@@ -93,6 +93,18 @@ describe('IconPicker', () => {
     expect(screen.getByRole('button', { name: `Workspace icon ${names[2]}` })).toBeInTheDocument();
   });
 
+  it('right to left the grid mirrors: ArrowLeft moves to the next icon, ArrowRight back', async () => {
+    const user = userEvent.setup();
+    render(<div dir="rtl"><Harness /></div>);
+    await user.click(screen.getByRole('button', { name: /Workspace icon/ }));
+    await waitFor(() => expect(screen.getAllByRole('option').length).toBeGreaterThan(0));
+    const names = optionNames();
+    await user.keyboard('{ArrowLeft}{ArrowLeft}');
+    expect(activeName()).toBe(names[2]);
+    await user.keyboard('{ArrowRight}');
+    expect(activeName()).toBe(names[1]);
+  });
+
   it('shows recent choices first, in their own group', async () => {
     const user = userEvent.setup();
     render(<Harness />);

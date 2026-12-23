@@ -185,7 +185,7 @@ export function BulkActionTable<
             </button>
           )}
 
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div className="ms-auto flex flex-wrap items-center gap-2">
             {actions.map((action) => {
               const disabledReason = action.disabled?.([...selected]);
               return (

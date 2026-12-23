@@ -83,11 +83,11 @@ export function SearchBar({ id = 'search', placeholder = 'Search…', value, onC
   function handleClear() { if (!controlled) setInternal(''); onChange?.(''); onClear?.(); }
   return (
     <div className={cn('relative flex items-center', className)}>
-      <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-3 h-3.5 w-3.5 text-text-disabled pointer-events-none" aria-hidden="true" />
+      <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute inset-s-3 h-3.5 w-3.5 text-text-disabled pointer-events-none" aria-hidden="true" />
       <input id={id} type="search" role="searchbox" value={currentValue} onChange={handleChange} placeholder={placeholder} autoComplete="off"
-        className={cn('block w-full rounded-md border border-border bg-surface-base px-3 py-2 pl-8 text-sm text-text-primary placeholder:text-text-disabled focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus transition-colors', currentValue && 'pr-8')} />
+        className={cn('block w-full rounded-md border border-border bg-surface-base px-3 py-2 ps-8 text-sm text-text-primary placeholder:text-text-disabled focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus transition-colors', currentValue && 'pe-8')} />
       {currentValue && (
-        <button type="button" onClick={handleClear} aria-label="Clear search" className="absolute right-2 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none rounded"><FontAwesomeIcon icon={faXmark} className="h-3 w-3" aria-hidden="true" /></button>
+        <button type="button" onClick={handleClear} aria-label="Clear search" className="absolute inset-e-2 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none rounded"><FontAwesomeIcon icon={faXmark} className="h-3 w-3" aria-hidden="true" /></button>
       )}
     </div>
   );

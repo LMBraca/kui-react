@@ -56,7 +56,7 @@ export function DeviceConnectionTimeline({
       body: parts.length || e.detail ? (
         <span className="text-xs text-text-secondary">
           {parts.join(' · ')}
-          {e.detail ? <code className="ml-1 rounded bg-surface-sunken px-1">{e.detail}</code> : null}
+          {e.detail ? <code className="ms-1 rounded bg-surface-sunken px-1">{e.detail}</code> : null}
         </span>
       ) : undefined,
       icon: <FontAwesomeIcon icon={meta.icon} className="h-3 w-3" aria-hidden="true" />,

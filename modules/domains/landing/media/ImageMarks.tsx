@@ -27,7 +27,7 @@ export function resolveMarks(marks: ImageMark[] | undefined): Array<{ label: str
 type ImageMarksProps = {
   marks?: ImageMark[];
   size?: 'md' | 'lg';
-  /** Where in the picture: the bottom-left corner by default. */
+  /** Where in the picture: the bottom-left corner by default. Left = the start side; mirrors right to left. */
   position?: 'bottom-left' | 'top-left' | 'bottom-right';
   className?: string;
 };
@@ -46,7 +46,7 @@ export function ImageMarks({ marks, size = 'lg', position = 'bottom-left', class
       data-image-marks
       className={cn(
         'pointer-events-none absolute z-10 flex flex-wrap gap-2',
-        position === 'top-left' ? 'left-3 top-3' : position === 'bottom-right' ? 'bottom-3 right-3' : 'bottom-3 left-3',
+        position === 'top-left' ? 'inset-s-3 top-3' : position === 'bottom-right' ? 'bottom-3 inset-e-3' : 'bottom-3 inset-s-3',
         className,
       )}
     >

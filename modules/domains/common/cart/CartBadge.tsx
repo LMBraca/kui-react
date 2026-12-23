@@ -30,7 +30,7 @@ export function CartBadge({ cart, onClick, className }: CartBadgeProps) {
       {totalQty > 0 && (
         <span
           aria-hidden="true"
-          className="absolute -top-1 -right-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-fg tabular-nums shadow"
+          className="absolute -top-1 -inset-e-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-fg tabular-nums shadow"
         >
           {totalQty > 99 ? '99+' : totalQty}
         </span>

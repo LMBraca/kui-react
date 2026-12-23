@@ -72,7 +72,7 @@ export default function OrdersPage() {
                   {order.items.map((item, idx) => (
                     <li key={idx} className="flex items-center justify-between gap-2 py-2.5 text-sm">
                       <span className="text-text-primary flex-1 min-w-0 truncate">
-                        <span className="text-text-secondary mr-1">×{item.quantity}</span>
+                        <span className="text-text-secondary me-1">×{item.quantity}</span>
                         {item.name}
                       </span>
                       <span className="text-text-secondary shrink-0">
@@ -88,7 +88,7 @@ export default function OrdersPage() {
                     <p>Subtotal: {formatPrice(order.subtotal, order.currency)}</p>
                     <p>Delivery: {order.deliveryFee === 0 ? 'Free' : formatPrice(order.deliveryFee, order.currency)}</p>
                   </div>
-                  <div className="text-right">
+                  <div className="text-end">
                     <p className="text-xs text-text-secondary">Total</p>
                     <p className="text-base font-bold text-text-primary">
                       {formatPrice(order.total, order.currency)}

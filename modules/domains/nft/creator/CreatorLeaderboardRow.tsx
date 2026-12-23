@@ -56,7 +56,7 @@ export function CreatorLeaderboardRow({ rank, creator, changePct, className }: C
         <p className="truncate text-xs text-text-secondary">@{creator.handle}</p>
       </div>
 
-      <div className="shrink-0 text-right">
+      <div className="shrink-0 text-end">
         <p className="inline-flex items-center gap-1 text-sm font-semibold text-text-primary tabular-nums">
           <FontAwesomeIcon icon={faEthereum} className="w-3 h-3 text-text-secondary" aria-hidden="true" />
           {creator.totalVolumeEth >= 1000

@@ -72,7 +72,7 @@ export function PlaylistHeaderCard({
               <FontAwesomeIcon icon={faList} className="w-10 h-10 text-primary" aria-hidden="true" />
             </div>
           )}
-          <div className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded bg-[rgba(0,0,0,0.7)] px-2 py-1 text-xs font-semibold text-white">
+          <div className="absolute bottom-2 inset-s-2 flex items-center gap-1.5 rounded bg-[rgba(0,0,0,0.7)] px-2 py-1 text-xs font-semibold text-white">
             <FontAwesomeIcon icon={faList} className="w-3 h-3" aria-hidden="true" />
             {videoCount} videos
           </div>

@@ -47,8 +47,8 @@ export default function BlogDomainPage() {
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 -z-10">
             <div className="absolute inset-0 bg-[radial-gradient(45%_45%_at_70%_10%,_var(--primary-subtle),_transparent_65%)]" />
-            <div className="absolute -top-24 right-8 h-80 w-80 rounded-full bg-primary/15 blur-3xl motion-safe:animate-[blog-float_16s_ease-in-out_infinite]" />
-            <div className="absolute top-32 -left-16 h-72 w-72 rounded-full bg-info/10 blur-3xl motion-safe:animate-[blog-float_20s_ease-in-out_infinite]" />
+            <div className="absolute -top-24 inset-e-8 h-80 w-80 rounded-full bg-primary/15 blur-3xl motion-safe:animate-[blog-float_16s_ease-in-out_infinite]" />
+            <div className="absolute top-32 -inset-s-16 h-72 w-72 rounded-full bg-info/10 blur-3xl motion-safe:animate-[blog-float_20s_ease-in-out_infinite]" />
           </div>
 
           <div className="mx-auto max-w-6xl px-6 pt-12 pb-16">

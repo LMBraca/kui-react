@@ -40,13 +40,13 @@ export function VenueCard({ venue, eventCount, href, className }: Props) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
         {/* city badge */}
-        <div className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+        <div className="absolute bottom-3 inset-s-3 flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
           <FontAwesomeIcon icon={faLocationDot} className="w-3 h-3" aria-hidden="true" /> {venue.city}
         </div>
 
         {/* event count */}
         {eventCount != null && eventCount > 0 && (
-          <div className="absolute bottom-3 right-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
+          <div className="absolute bottom-3 inset-e-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
             {eventCount} etkinlik
           </div>
         )}

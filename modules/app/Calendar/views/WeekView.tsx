@@ -53,7 +53,7 @@ export function WeekView({
             <div
               key={d.toISOString()}
               className={cn(
-                'px-2 py-2 text-center border-l border-border first:border-l-0',
+                'px-2 py-2 text-center border-s border-border first:border-s-0',
               )}
             >
               <div className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
@@ -75,13 +75,13 @@ export function WeekView({
       {/* All-day strip */}
       {hasAllDay && (
         <div className="grid grid-cols-[3.5rem_repeat(7,minmax(0,1fr))] border-b border-border bg-surface-base">
-          <div className="px-2 py-1.5 text-[10px] font-medium uppercase tracking-wide text-text-secondary text-right border-r border-border">
+          <div className="px-2 py-1.5 text-[10px] font-medium uppercase tracking-wide text-text-secondary text-end border-e border-border">
             {locale.messages.allDay}
           </div>
           {days.map((d, i) => (
             <div
               key={d.toISOString()}
-              className="border-l border-border first:border-l-0 p-1 flex flex-col gap-0.5 min-h-[28px]"
+              className="border-s border-border first:border-s-0 p-1 flex flex-col gap-0.5 min-h-[28px]"
             >
               {allDayByDay[i].map((e) => (
                 <EventCard

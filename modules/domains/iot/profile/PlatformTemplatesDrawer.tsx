@@ -81,7 +81,7 @@ export function PlatformTemplatesDrawer({ open, onClose, onOpen }: PlatformTempl
     {
       key: 'name', header: m.platformTemplates.name, sortable: true, sortKey: 'name',
       render: (t) => (t.profileId ? (
-        <button type="button" className="text-left font-medium text-primary hover:underline" aria-label={fill(m.platformTemplates.openProfile, { name: t.name })}
+        <button type="button" className="text-start font-medium text-primary hover:underline" aria-label={fill(m.platformTemplates.openProfile, { name: t.name })}
           onClick={() => { onClose(); onOpen(t.profileId!); }}>{t.name}</button>
       ) : <span className="font-medium text-text-primary">{t.name}</span>),
     },

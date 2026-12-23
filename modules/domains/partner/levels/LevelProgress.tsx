@@ -119,7 +119,7 @@ export function LevelProgress({ progress, locale, percentFormat, messages, class
                     <span className="font-medium text-text-primary">{currencyName(p)}</span>
                     <span className="tabular-nums text-text-secondary">
                       {text}
-                      {reached && <span className="ml-2 text-success-fg">· {m.reached}</span>}
+                      {reached && <span className="ms-2 text-success-fg">· {m.reached}</span>}
                     </span>
                   </div>
                   {hasThreshold && (

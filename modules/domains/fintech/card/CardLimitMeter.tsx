@@ -47,7 +47,7 @@ export function CardLimitMeter({
         <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">{label}</p>
         <p className="text-sm font-semibold text-text-primary tabular-nums">
           {formatMoney(spent, currency)}
-          <span className="ml-1 font-normal text-text-secondary">
+          <span className="ms-1 font-normal text-text-secondary">
             / {formatMoney(limit, currency)}
           </span>
         </p>

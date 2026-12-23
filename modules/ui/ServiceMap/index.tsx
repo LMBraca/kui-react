@@ -455,12 +455,12 @@ function MapCanvas({ width, height, layout, nodeById, edgeData, selected, onSele
       </svg>
       {!hideControls && (
         <>
-          <div className="absolute end-2 top-2 flex flex-col gap-1">
+          <div className="absolute inset-e-2 top-2 flex flex-col gap-1">
             <CtrlButton label={msg.zoomIn} icon={faMagnifyingGlassPlus} onClick={() => zoomAt(1.2, width / 2, height / 2)} />
             <CtrlButton label={msg.zoomOut} icon={faMagnifyingGlassMinus} onClick={() => zoomAt(1 / 1.2, width / 2, height / 2)} />
             <CtrlButton label={msg.fit} icon={faExpand} onClick={fit} />
           </div>
-          <p id={`${uid}-hint`} className="pointer-events-none absolute bottom-1.5 start-2 max-w-[70%] text-xs text-text-disabled">{msg.hint}</p>
+          <p id={`${uid}-hint`} className="pointer-events-none absolute bottom-1.5 inset-s-2 max-w-[70%] text-xs text-text-disabled">{msg.hint}</p>
         </>
       )}
       {hideControls && <p id={`${uid}-hint`} className="sr-only">{msg.hint}</p>}

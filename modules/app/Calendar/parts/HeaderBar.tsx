@@ -72,7 +72,7 @@ export function HeaderBar({
             onClick={onPrev}
             aria-label={messages.previous}
             className={cn(
-              'inline-flex items-center justify-center w-8 h-8 rounded-l-md',
+              'inline-flex items-center justify-center w-8 h-8 rounded-s-md',
               'text-text-secondary hover:bg-surface-overlay hover:text-text-primary',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
             )}
@@ -84,7 +84,7 @@ export function HeaderBar({
             onClick={onNext}
             aria-label={messages.next}
             className={cn(
-              'inline-flex items-center justify-center w-8 h-8 rounded-r-md border-l border-border',
+              'inline-flex items-center justify-center w-8 h-8 rounded-e-md border-s border-border',
               'text-text-secondary hover:bg-surface-overlay hover:text-text-primary',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
             )}

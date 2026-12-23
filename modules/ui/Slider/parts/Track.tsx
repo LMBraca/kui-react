@@ -10,6 +10,11 @@
 // and the CSS transition is disabled so the track follows the finger
 // 1:1. On pointerup the inline offset is cleared and the transition
 // is re-enabled so the snap animation runs.
+//
+// Right to left the slide row mirrors (slide 0 at the right), so the index
+// offset turns positive: `--kui-slide-sign` is -1 there (an `rtl:` class, so
+// it follows the page direction without a measure). The drag offset is a
+// pointer distance in px and stays physical.
 
 import { cn } from '@/libs/utils/cn';
 
@@ -33,7 +38,7 @@ export function Track({
   pointerHandlers,
   children,
 }: TrackProps) {
-  const baseTransform = `translateX(-${current * 100}%)`;
+  const baseTransform = `translateX(calc(var(--kui-slide-sign, 1) * -${current * 100}%))`;
   const transform =
     offsetPx != null ? `${baseTransform} translateX(${offsetPx}px)` : baseTransform;
 
@@ -46,6 +51,7 @@ export function Track({
         // `touch-pan-y` lets vertical page scrolls pass through but reserves
         // horizontal gestures for the slider drag handler.
         'touch-pan-y select-none',
+        'rtl:[--kui-slide-sign:-1]',
         isDragging && 'cursor-grabbing'
       )}
       style={{ transform }}

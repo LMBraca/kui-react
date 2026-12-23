@@ -249,7 +249,8 @@ export function GaugeChart({
     body = (
       <div className="flex w-full flex-col justify-center gap-2" style={{ width: fixedWidth }}>
         {valueBlock('clamp(1.5rem, min(14cqi, 30cqb), 3rem)', 'start')}
-        <div className="relative w-full" style={{ paddingTop: needle && needleStyle === 'marker' ? 7 : 0 }}>
+        {/* The bar and its scale are a drawn LTR surface (min on the left): they do not mirror right to left. */}
+        <div dir="ltr" className="relative w-full" style={{ paddingTop: needle && needleStyle === 'marker' ? 7 : 0 }}>
           {outerBands && (
             <div className="relative mb-1 h-1 w-full" aria-hidden="true">
               {segments.map((s, i) => (
@@ -264,7 +265,7 @@ export function GaugeChart({
                 style={{ left: pctOf(s.from, 1), width: pctOf(s.to - s.from, 1), background: s.color, opacity: bandOpacity }} />
             ))}
             {hasValue && fraction > 0 && (
-              <span className={cn('absolute inset-y-0 left-0', roundedCaps ? 'rounded-full' : 'rounded-sm')} data-part="bar"
+              <span className={cn('absolute inset-y-0 inset-s-0', roundedCaps ? 'rounded-full' : 'rounded-sm')} data-part="bar"
                 style={{ width: pctOf(fraction, 1), background: barColor, transition: transition('width, background-color') }} />
             )}
           </div>
@@ -284,9 +285,9 @@ export function GaugeChart({
           )}
         </div>
         {(showMinMax || (tickLabels && tickFractions.length > 0)) && (
-          <div className="relative h-3 w-full" style={scaleTextStyle}>
-            {showMinMax && <span className={cn(scaleCls, 'absolute left-0 top-0')} data-part="min">{scaleText(min)}</span>}
-            {showMinMax && <span className={cn(scaleCls, 'absolute right-0 top-0')} data-part="max">{scaleText(max)}</span>}
+          <div dir="ltr" className="relative h-3 w-full" style={scaleTextStyle}>
+            {showMinMax && <span className={cn(scaleCls, 'absolute inset-s-0 top-0')} data-part="min">{scaleText(min)}</span>}
+            {showMinMax && <span className={cn(scaleCls, 'absolute inset-e-0 top-0')} data-part="max">{scaleText(max)}</span>}
             {tickLabels && tickFractions.filter((f) => !showMinMax || (f > 0 && f < 1)).map((f) => (
               <span key={f} className={cn(scaleCls, 'absolute top-0 -translate-x-1/2')} style={{ left: pctOf(f, 1) }} data-part="tick-label">
                 {scaleText(min + span * f)}
@@ -346,20 +347,21 @@ export function GaugeChart({
       <div className="relative h-full min-h-0" style={{ paddingBottom: level ? bulb / 2 : 0, ...scaleTextStyle }}>
         <div className="relative h-full" style={{ minWidth: 28 }}>
           {tickFractions.map((f) => (
-            <span key={f} className="absolute left-0 h-px w-1.5" data-part="tick" style={{ bottom: pctOf(f, 1), background: ticksStroke }} />
+            <span key={f} className="absolute inset-s-0 h-px w-1.5" data-part="tick" style={{ bottom: pctOf(f, 1), background: ticksStroke }} />
           ))}
-          {showMinMax && <span className={cn(scaleCls, 'absolute left-2.5 translate-y-1/2')} style={{ bottom: 0 }} data-part="min">{scaleText(min)}</span>}
-          {showMinMax && <span className={cn(scaleCls, 'absolute left-2.5 -translate-y-1/2')} style={{ top: 0 }} data-part="max">{scaleText(max)}</span>}
+          {showMinMax && <span className={cn(scaleCls, 'absolute inset-s-2.5 translate-y-1/2')} style={{ bottom: 0 }} data-part="min">{scaleText(min)}</span>}
+          {showMinMax && <span className={cn(scaleCls, 'absolute inset-s-2.5 -translate-y-1/2')} style={{ top: 0 }} data-part="max">{scaleText(max)}</span>}
           {tickLabels && tickFractions.filter((f) => !showMinMax || (f > 0 && f < 1)).map((f) => (
-            <span key={f} className={cn(scaleCls, 'absolute left-2.5 translate-y-1/2')} style={{ bottom: pctOf(f, 1) }} data-part="tick-label">
+            <span key={f} className={cn(scaleCls, 'absolute inset-s-2.5 translate-y-1/2')} style={{ bottom: pctOf(f, 1) }} data-part="tick-label">
               {scaleText(min + span * f)}
             </span>
           ))}
         </div>
       </div>
     ) : null;
+    // A drawn LTR surface (tube, bands, needle and scale placed left to right): it does not mirror right to left.
     body = (
-      <div className="flex h-full min-h-0 w-full items-stretch gap-2 py-1.5" style={{ width: fixedWidth, height: fill ? undefined : (fixedWidth ?? 200) * 0.9 }}>
+      <div dir="ltr" className="flex h-full min-h-0 w-full items-stretch gap-2 py-1.5" style={{ width: fixedWidth, height: fill ? undefined : (fixedWidth ?? 200) * 0.9 }}>
         {column}
         {scaleCol}
         <div className="flex min-w-0 flex-1 items-end justify-end pb-0.5">
@@ -419,8 +421,9 @@ export function GaugeChart({
     const sizer: CSSProperties = fill
       ? { width: `min(100cqw, calc((100cqh - ${reserve}px) * ${ratio.toFixed(4)}))`, aspectRatio: `${ratio.toFixed(4)}` }
       : { width: fixedWidth, aspectRatio: `${ratio.toFixed(4)}` };
+    // The dial is a drawn LTR surface (min on the left, values clockwise): it does not mirror right to left.
     body = (
-      <div className="relative" style={{ ...sizer, containerType: 'inline-size', marginBottom: reserve }}>
+      <div dir="ltr" className="relative" style={{ ...sizer, containerType: 'inline-size', marginBottom: reserve }}>
         <svg viewBox={`${box.x.toFixed(2)} ${box.y.toFixed(2)} ${box.w.toFixed(2)} ${box.h.toFixed(2)}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
           <path d={anglePath(a0, a1)} fill="none" stroke={track} strokeWidth={t} strokeLinecap={cap} data-part="track" />
           {!outerBands && segments.map((s, i) => (

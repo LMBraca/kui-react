@@ -63,6 +63,7 @@ export function TelemetryTimeSeriesChart({
         {yUnit && <span className="text-xs text-text-secondary">Unit: {yUnit}</span>}
       </div>
       <Line
+        dir="ltr"
         data={chartData}
         aria-label={title}
         options={{

@@ -24,7 +24,7 @@ function FaqAccordionItem({ item, isOpen, onToggle }: FaqAccordionItemProps) {
         aria-controls={answerId}
         onClick={onToggle}
         className={cn(
-          'flex w-full items-center justify-between gap-4 py-5 text-left',
+          'flex w-full items-center justify-between gap-4 py-5 text-start',
           'text-sm font-semibold text-text-primary transition-colors hover:text-primary',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-sm',
         )}

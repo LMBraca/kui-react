@@ -70,7 +70,7 @@ export function ReviewCard({
               <Badge variant="success" size="sm">
                 <FontAwesomeIcon
                   icon={faCircleCheck}
-                  className="w-3 h-3 mr-1"
+                  className="w-3 h-3 me-1"
                   aria-hidden="true"
                 />
                 Verified

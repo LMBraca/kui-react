@@ -19,7 +19,7 @@ export function LinkHitsDialog({ title, hits, here, onPick, onClose }: {
         {hits.map((h) => (
           <li key={`${h.flow}:${h.node}`}>
             <button type="button" data-testid="flow-link-hit" onClick={() => onPick(h)}
-              className="w-full truncate rounded-md px-2.5 py-1.5 text-left text-sm text-text-primary transition-colors hover:bg-primary-subtle hover:text-primary focus-visible:bg-primary-subtle focus-visible:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+              className="w-full truncate rounded-md px-2.5 py-1.5 text-start text-sm text-text-primary transition-colors hover:bg-primary-subtle hover:text-primary focus-visible:bg-primary-subtle focus-visible:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
               {h.flow === (here.id ?? '') ? '' : `${h.flowName} › `}{h.name}
             </button>
           </li>

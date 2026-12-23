@@ -3,6 +3,7 @@ import { useEffect, useRef, type RefObject } from 'react';
 import type { CalendarMessages, CalendarTelemetry, Event } from '../types';
 import { addDays } from '../date-utils';
 import { useCalStore } from '../store';
+import { isRtlElement } from '@/modules/ui/_shared/dom';
 import { changeRange, createDayRange, dayRangeText, rangeKeyAction, selectionKeyStep } from './dayRange';
 
 type Options = {
@@ -55,8 +56,10 @@ export function useMonthRangeKeys({
     function onKey(e: KeyboardEvent) {
       const target = e.target as HTMLElement;
       const bar = target.closest<HTMLElement>('[data-cal-range-bar]');
+      // Right to left the days run the other way along a week row, so Left and Right swap.
+      const rtl = isRtlElement(grid);
       if (bar) {
-        const action = rangeKeyAction(e);
+        const action = rangeKeyAction(e, rtl);
         const event = action && events.find((x) => x.id === bar.dataset.eventId);
         if (!action || !event) return;
         e.preventDefault();
@@ -68,7 +71,7 @@ export function useMonthRangeKeys({
         return;
       }
       if (!target.hasAttribute('data-cal-month-day')) return;
-      const step = selectionKeyStep(e);
+      const step = selectionKeyStep(e, rtl);
       if (step) {
         e.preventDefault();
         const from = anchor.current ?? date;

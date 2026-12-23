@@ -132,7 +132,7 @@ export function AssetsMapDrawer({ open = true, onClose, summary, error, onRetry,
         type="button"
         aria-current={s.assetId === selectedId ? 'true' : undefined}
         onClick={() => { setSelectedId(s.assetId); setFocus((f) => ({ id: s.assetId, seq: (f?.seq ?? 0) + 1 })); }}
-        className="flex w-full min-w-0 items-start gap-2 rounded text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus max-sm:min-h-10"
+        className="flex w-full min-w-0 items-start gap-2 rounded text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus max-sm:min-h-10"
       >
         <span aria-hidden="true" className={cn('mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full', TONE_DOT[siteTone(s)])} />
         <span className="min-w-0 flex-1">
@@ -159,7 +159,7 @@ export function AssetsMapDrawer({ open = true, onClose, summary, error, onRetry,
           {markers.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
               {markers.length > 0 && (
-                <Button variant="outline" size="sm" className={cn('ml-auto', TOUCH)} onClick={() => { setFocus(null); setFitRound((n) => n + 1); }}
+                <Button variant="outline" size="sm" className={cn('ms-auto', TOUCH)} onClick={() => { setFocus(null); setFitRound((n) => n + 1); }}
                   iconLeft={<FontAwesomeIcon icon={faExpand} className="h-3 w-3" aria-hidden="true" />}>
                   {m.assets.mapFitAll}
                 </Button>
@@ -184,7 +184,7 @@ export function AssetsMapDrawer({ open = true, onClose, summary, error, onRetry,
                 />
               )}
               {alarms && markers.length > 0 && (
-                <div className="pointer-events-none absolute bottom-2 left-2 z-10 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-surface-raised/90 px-2.5 py-1.5 text-xs text-text-secondary shadow-sm" aria-label={m.assets.mapLegend}>
+                <div className="pointer-events-none absolute bottom-2 inset-s-2 z-10 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-surface-raised/90 px-2.5 py-1.5 text-xs text-text-secondary shadow-sm" aria-label={m.assets.mapLegend}>
                   <Legend dot={TONE_DOT.error} label={m.assets.mapLegendCritical} />
                   <Legend dot={TONE_DOT.warning} label={m.assets.mapLegendMinor} />
                   <Legend dot={TONE_DOT.info} label={m.severity.INFO} />
@@ -243,7 +243,7 @@ function SiteCard({ site, line, onClose, onListAssets, onOpenSite, alarmsHref }:
   return (
     <section
       aria-label={site.name}
-      className="absolute inset-x-2 top-2 z-10 space-y-2 rounded-xl border border-border bg-surface-raised p-3 shadow-lg sm:left-auto sm:right-2 sm:w-80"
+      className="absolute inset-x-2 top-2 z-10 space-y-2 rounded-xl border border-border bg-surface-raised p-3 shadow-lg sm:inset-s-auto sm:inset-e-2 sm:w-80"
       data-testid="assets-map-site"
     >
       <div className="flex items-start gap-2">

@@ -96,7 +96,7 @@ export function FilterPopover<T extends Record<string, unknown>>({
           aria-label={formatMessage(msgs.columnFilter ?? 'Filter {column}', { column: heading })}
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            'absolute top-full left-0 mt-1 z-[70] min-w-[12rem] rounded-lg border border-border bg-surface-raised shadow-xl p-3',
+            'absolute top-full inset-s-0 mt-1 z-[70] min-w-[12rem] rounded-lg border border-border bg-surface-raised shadow-xl p-3',
           )}
         >
           {column.filter?.kind === 'select' ? (

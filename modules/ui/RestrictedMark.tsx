@@ -24,7 +24,7 @@ export function RestrictedMark({ label = 'Restricted', variant = 'inline', showL
       <span
         title={label}
         className={cn(
-          'absolute right-3 top-3 z-[1] inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-base/90 text-text-primary shadow-sm backdrop-blur-sm',
+          'absolute inset-e-3 top-3 z-[1] inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-base/90 text-text-primary shadow-sm backdrop-blur-sm',
           showLabel ? 'h-8 px-3 text-xs font-semibold' : 'h-8 w-8 justify-center',
           className
         )}

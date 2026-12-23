@@ -96,7 +96,7 @@ function PassengerForm({
       <button
         type="button"
         onClick={onToggle}
-        className="w-full flex items-center gap-3 px-5 py-4 text-left hover:bg-surface-overlay transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus"
+        className="w-full flex items-center gap-3 px-5 py-4 text-start hover:bg-surface-overlay transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus"
       >
         <div className={cn(
           'flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold',
@@ -162,7 +162,7 @@ function PassengerForm({
           <div className="space-y-1.5">
             <span className="block text-sm font-medium text-text-primary">
               Document Type
-              <span className="text-error ml-1" aria-hidden="true">*</span>
+              <span className="text-error ms-1" aria-hidden="true">*</span>
             </span>
             <div className="flex rounded-lg border border-border overflow-hidden">
               {(['PASSPORT', 'ID'] as DocType[]).map((type) => (
@@ -379,7 +379,7 @@ export function FlightBookingFlow({ flight }: FlightBookingFlowProps) {
         {/* What's included */}
         <div className="bg-surface-raised border border-border rounded-xl p-6">
           <h2 className="text-base font-semibold text-text-primary mb-4">
-            <FontAwesomeIcon icon={faSuitcase} className="w-4 h-4 mr-2 text-primary" aria-hidden="true" />
+            <FontAwesomeIcon icon={faSuitcase} className="w-4 h-4 me-2 text-primary" aria-hidden="true" />
             What&apos;s Included
           </h2>
           <ul className="space-y-2">

@@ -35,7 +35,7 @@ export function TaskListSide({
 }: TaskListSideProps) {
   return (
     <div
-      className="gantt-task-side shrink-0 border-r border-border bg-surface-base"
+      className="gantt-task-side shrink-0 border-e border-border bg-surface-base"
       style={{ width: SIDE_PANEL_WIDTH }}
     >
       {/* Column header — height MUST match TimelineHeader (h-12 / 48px). */}
@@ -46,7 +46,7 @@ export function TaskListSide({
       >
         <span className="flex-1 truncate">{messages.taskColumn}</span>
         <span className="w-24 truncate">{messages.ownerColumn}</span>
-        <span className="w-10 text-right tabular-nums">{messages.progressColumn}</span>
+        <span className="w-10 text-end tabular-nums">{messages.progressColumn}</span>
       </div>
       {/* Rows */}
       <div style={{ minHeight: totalHeight }}>
@@ -66,7 +66,7 @@ export function TaskListSide({
               style={{ height: ROW_HEIGHT }}
             >
               {/* Indent + expand chevron */}
-              <div className="flex items-center flex-1 min-w-0" style={{ paddingLeft: depth * 16 }}>
+              <div className="flex items-center flex-1 min-w-0" style={{ paddingInlineStart: depth * 16 }}>
                 {hasChildren ? (
                   <button
                     type="button"
@@ -74,7 +74,7 @@ export function TaskListSide({
                     aria-expanded={!isCollapsed}
                     aria-label={isCollapsed ? `Expand ${task.name}` : `Collapse ${task.name}`}
                     className={cn(
-                      'inline-flex items-center justify-center w-5 h-5 mr-1 rounded',
+                      'inline-flex items-center justify-center w-5 h-5 me-1 rounded',
                       'text-text-secondary hover:text-text-primary hover:bg-surface-overlay',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
                     )}
@@ -86,12 +86,12 @@ export function TaskListSide({
                     />
                   </button>
                 ) : (
-                  <span className="inline-block w-5 mr-1" aria-hidden="true" />
+                  <span className="inline-block w-5 me-1" aria-hidden="true" />
                 )}
                 {task.isMilestone && (
                   <FontAwesomeIcon
                     icon={faDiamond}
-                    className="w-2.5 h-2.5 mr-1.5 rotate-45 text-primary"
+                    className="w-2.5 h-2.5 me-1.5 rotate-45 text-primary"
                     aria-hidden="true"
                   />
                 )}
@@ -125,7 +125,7 @@ export function TaskListSide({
                 )}
                 <span className="truncate">{task.owner ?? '—'}</span>
               </span>
-              <span className="w-10 text-right text-xs tabular-nums text-text-secondary">
+              <span className="w-10 text-end text-xs tabular-nums text-text-secondary">
                 {progress}%
               </span>
             </div>

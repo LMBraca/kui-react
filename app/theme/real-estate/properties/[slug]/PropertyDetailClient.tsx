@@ -86,14 +86,14 @@ export function PropertyDetailClient({
                   <button
                     onClick={prevImg}
                     aria-label="Previous image"
-                    className="absolute left-4 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="absolute inset-s-4 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     <FontAwesomeIcon icon={faChevronLeft} className="w-4 h-4" aria-hidden="true" />
                   </button>
                   <button
                     onClick={nextImg}
                     aria-label="Next image"
-                    className="absolute right-4 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="absolute inset-e-4 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     <FontAwesomeIcon icon={faChevronRight} className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -118,7 +118,7 @@ export function PropertyDetailClient({
               )}
 
               {/* Image counter */}
-              <div className="absolute bottom-4 right-4 px-2.5 py-1 rounded-lg bg-black/60 text-white text-xs font-medium">
+              <div className="absolute bottom-4 inset-e-4 px-2.5 py-1 rounded-lg bg-black/60 text-white text-xs font-medium">
                 {activeImg + 1} / {images.length}
               </div>
             </>
@@ -129,7 +129,7 @@ export function PropertyDetailClient({
           )}
 
           {/* Top-left: back link */}
-          <div className="absolute top-4 left-4">
+          <div className="absolute top-4 inset-s-4">
             <Link
               href="/theme/real-estate/properties"
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/50 text-white text-sm hover:bg-black/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -140,7 +140,7 @@ export function PropertyDetailClient({
           </div>
 
           {/* Top-right: actions */}
-          <div className="absolute top-4 right-4 flex gap-2">
+          <div className="absolute top-4 inset-e-4 flex gap-2">
             <button
               onClick={() => setSaved(!saved)}
               aria-label={saved ? 'Remove from saved' : 'Save property'}
@@ -292,7 +292,7 @@ export function PropertyDetailClient({
                 />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="bg-white rounded-xl px-4 py-2 shadow-md text-sm text-text-secondary border border-border">
-                    <FontAwesomeIcon icon={faLocationDot} className="w-4 h-4 text-primary mr-1.5" aria-hidden="true" />
+                    <FontAwesomeIcon icon={faLocationDot} className="w-4 h-4 text-primary me-1.5" aria-hidden="true" />
                     {property.district ? `${property.district}, ` : ''}{property.city}
                   </div>
                 </div>
@@ -331,11 +331,11 @@ export function PropertyDetailClient({
 
               <div className="space-y-2">
                 <Button variant="primary" fullWidth size="md" onClick={() => setContactOpen(true)}>
-                  <FontAwesomeIcon icon={faPhone} className="w-4 h-4 mr-2" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faPhone} className="w-4 h-4 me-2" aria-hidden="true" />
                   Request Viewing
                 </Button>
                 <Button variant="outline" fullWidth size="md" onClick={() => setContactOpen(true)}>
-                  <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4 mr-2" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4 me-2" aria-hidden="true" />
                   Send Message
                 </Button>
               </div>
@@ -442,7 +442,7 @@ export function PropertyDetailClient({
                   />
                 </div>
                 <Button variant="primary" fullWidth type="submit">
-                  <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4 mr-2" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4 me-2" aria-hidden="true" />
                   Send Message
                 </Button>
               </form>

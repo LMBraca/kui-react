@@ -50,7 +50,7 @@ export function RestaurantCard({ restaurant, href, className }: RestaurantCardPr
       <div className={cn('relative h-44 bg-gradient-to-br shrink-0', gradient)} aria-hidden="true">
         {/* Promo badge */}
         {restaurant.promoText && (
-          <span className="absolute top-3 left-3 inline-block rounded-md bg-[var(--text-primary)] px-2 py-1 text-xs font-bold text-[var(--surface-base)] tracking-wide">
+          <span className="absolute top-3 inset-s-3 inline-block rounded-md bg-[var(--text-primary)] px-2 py-1 text-xs font-bold text-[var(--surface-base)] tracking-wide">
             {restaurant.promoText}
           </span>
         )}

@@ -12,8 +12,8 @@
 export type Placement = 'top' | 'bottom' | 'left' | 'right';
 
 export const placementClasses: Record<Placement, string> = {
-  bottom: 'top-full left-0 mt-2',
-  top: 'bottom-full left-0 mb-2',
-  left: 'right-full top-0 mr-2',
-  right: 'left-full top-0 ml-2',
+  bottom: 'top-full inset-s-0 mt-2',
+  top: 'bottom-full inset-s-0 mb-2',
+  left: 'inset-e-full top-0 me-2',
+  right: 'inset-s-full top-0 ms-2',
 };

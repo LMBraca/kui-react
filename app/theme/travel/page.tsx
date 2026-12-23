@@ -80,25 +80,25 @@ export default function TravelHomePage() {
               {activeTab === 'stays' ? (
                 <div className="flex flex-wrap gap-2">
                   <div className="relative flex-[2] min-w-[200px]">
-                    <FontAwesomeIcon icon={faLocationDot} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+                    <FontAwesomeIcon icon={faLocationDot} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
                     <input
                       type="text"
                       placeholder="Where are you going?"
-                      className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
+                      className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
                       aria-label="Destination"
                     />
                   </div>
                   <div className="relative min-w-[152px]">
-                    <FontAwesomeIcon icon={faCalendar} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
-                    <input type="date" aria-label="Check-in date" className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus" />
+                    <FontAwesomeIcon icon={faCalendar} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+                    <input type="date" aria-label="Check-in date" className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus" />
                   </div>
                   <div className="relative min-w-[152px]">
-                    <FontAwesomeIcon icon={faCalendar} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
-                    <input type="date" aria-label="Check-out date" className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus" />
+                    <FontAwesomeIcon icon={faCalendar} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+                    <input type="date" aria-label="Check-out date" className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus" />
                   </div>
                   <div className="relative min-w-[160px]">
-                    <FontAwesomeIcon icon={faUsers} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
-                    <select aria-label="Guests" className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary appearance-none focus:outline-none focus:ring-2 focus:ring-border-focus">
+                    <FontAwesomeIcon icon={faUsers} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+                    <select aria-label="Guests" className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary appearance-none focus:outline-none focus:ring-2 focus:ring-border-focus">
                       <option>2 adults · 0 children</option>
                       <option>1 adult · 0 children</option>
                       <option>2 adults · 1 child</option>
@@ -119,20 +119,20 @@ export default function TravelHomePage() {
               ) : (
                 <div className="flex flex-wrap gap-2">
                   <div className="relative flex-1 min-w-[160px]">
-                    <FontAwesomeIcon icon={faLocationDot} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
-                    <input type="text" placeholder="From — city or airport" className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus" aria-label="Origin" />
+                    <FontAwesomeIcon icon={faLocationDot} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+                    <input type="text" placeholder="From — city or airport" className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus" aria-label="Origin" />
                   </div>
                   <div className="relative flex-1 min-w-[160px]">
-                    <FontAwesomeIcon icon={faLocationDot} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
-                    <input type="text" placeholder="To — city or airport" className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus" aria-label="Destination" />
+                    <FontAwesomeIcon icon={faLocationDot} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+                    <input type="text" placeholder="To — city or airport" className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus" aria-label="Destination" />
                   </div>
                   <div className="relative min-w-[152px]">
-                    <FontAwesomeIcon icon={faCalendar} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
-                    <input type="date" aria-label="Departure date" className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus" />
+                    <FontAwesomeIcon icon={faCalendar} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+                    <input type="date" aria-label="Departure date" className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus" />
                   </div>
                   <div className="relative min-w-[148px]">
-                    <FontAwesomeIcon icon={faUsers} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
-                    <select aria-label="Passengers" className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary appearance-none focus:outline-none focus:ring-2 focus:ring-border-focus">
+                    <FontAwesomeIcon icon={faUsers} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+                    <select aria-label="Passengers" className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary appearance-none focus:outline-none focus:ring-2 focus:ring-border-focus">
                       <option>1 adult</option>
                       <option>2 adults</option>
                       <option>3 adults</option>
@@ -188,7 +188,7 @@ export default function TravelHomePage() {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-3">
+              <div className="absolute bottom-0 inset-s-0 inset-e-0 p-3">
                 <p className="text-white font-bold text-sm leading-tight">{dest.name}</p>
                 <p className="text-white/70 text-xs">{dest.hotelCount.toLocaleString()} hotels</p>
               </div>
@@ -250,7 +250,7 @@ export default function TravelHomePage() {
       {/* ── Members CTA ── */}
       <section className="mx-auto max-w-7xl px-6 pb-16">
         <div className="rounded-2xl bg-primary px-8 py-12 flex flex-col md:flex-row items-center gap-8">
-          <div className="flex-1 text-center md:text-left">
+          <div className="flex-1 text-center md:text-start">
             <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-3 py-1 mb-4">
               <FontAwesomeIcon icon={faPercent} className="w-3.5 h-3.5 text-white" aria-hidden="true" />
               <span className="text-white text-xs font-bold tracking-widest uppercase">Member Exclusive</span>
@@ -270,7 +270,7 @@ export default function TravelHomePage() {
               aria-label="Email address"
             />
             <Button variant="accent" size="md">
-              <FontAwesomeIcon icon={faCircleCheck} className="w-4 h-4 mr-1.5" aria-hidden="true" />
+              <FontAwesomeIcon icon={faCircleCheck} className="w-4 h-4 me-1.5" aria-hidden="true" />
               Join Free
             </Button>
           </div>

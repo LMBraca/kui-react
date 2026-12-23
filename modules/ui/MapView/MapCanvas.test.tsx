@@ -13,4 +13,8 @@ describe('MapCanvas', () => {
     expect(screen.getByRole('region', { name: 'Devices' })).toBeInTheDocument();
     expect(screen.getByText('Karte wird geladen…')).toBeInTheDocument();
   });
+  it('is an LTR surface inside a right-to-left page', () => {
+    render(<div dir="rtl"><MapCanvas markers={[]} /></div>);
+    expect(screen.getByRole('region', { name: 'Map' })).toHaveAttribute('dir', 'ltr');
+  });
 });

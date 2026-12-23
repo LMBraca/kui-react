@@ -43,7 +43,7 @@ export function SectionView({
               >
                 {sub.section.label ?? sub.section.name}
                 {sub.section.capacity != null && (
-                  <span className="ml-1.5 text-[10px] opacity-60">
+                  <span className="ms-1.5 text-[10px] opacity-60">
                     {subAvail}/{sub.section.capacity}
                   </span>
                 )}

@@ -170,14 +170,14 @@ export default function ProductsPage() {
                 <div className="flex items-center gap-2 text-sm">
                   <span className="text-text-secondary hidden sm:inline">Sort by:</span>
                   <div className="relative">
-                    <select className="appearance-none pl-3 pr-7 py-1.5 rounded border border-border bg-surface-base text-sm text-text-primary hover:border-border-strong focus:outline-none focus:ring-2 focus:ring-border-focus cursor-pointer">
+                    <select className="appearance-none ps-3 pe-7 py-1.5 rounded border border-border bg-surface-base text-sm text-text-primary hover:border-border-strong focus:outline-none focus:ring-2 focus:ring-border-focus cursor-pointer">
                       {SORT_OPTIONS.map((opt) => (
                         <option key={opt}>{opt}</option>
                       ))}
                     </select>
                     <FontAwesomeIcon
                       icon={faChevronDown}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 text-text-secondary pointer-events-none"
+                      className="absolute inset-e-2 top-1/2 -translate-y-1/2 w-3 h-3 text-text-secondary pointer-events-none"
                       aria-hidden="true"
                     />
                   </div>

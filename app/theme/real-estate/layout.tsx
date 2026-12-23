@@ -198,7 +198,7 @@ export default function RealEstateThemeLayout({ children }: { children: React.Re
             <div className="flex items-center h-16 gap-2">
 
               {/* Logo */}
-              <Link href="/theme/real-estate" className="inline-flex items-center gap-2.5 shrink-0 mr-4">
+              <Link href="/theme/real-estate" className="inline-flex items-center gap-2.5 shrink-0 me-4">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-fg shadow-sm">
                   <FontAwesomeIcon icon={faBuilding} className="w-4 h-4" aria-hidden="true" />
                 </span>
@@ -305,7 +305,7 @@ export default function RealEstateThemeLayout({ children }: { children: React.Re
                 >
                   <FontAwesomeIcon icon={faFire} className="w-3.5 h-3.5 text-warning" aria-hidden="true" />
                   New Listings
-                  <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-warning text-white text-xs font-bold leading-none">8</span>
+                  <span className="ms-0.5 px-1.5 py-0.5 rounded-full bg-warning text-white text-xs font-bold leading-none">8</span>
                 </Link>
 
                 <Link
@@ -318,7 +318,7 @@ export default function RealEstateThemeLayout({ children }: { children: React.Re
               </nav>
 
               {/* Right actions */}
-              <div className="ml-auto flex items-center gap-2 shrink-0">
+              <div className="ms-auto flex items-center gap-2 shrink-0">
                 {/* Saved */}
                 <button
                   aria-label="Saved properties"
@@ -342,7 +342,7 @@ export default function RealEstateThemeLayout({ children }: { children: React.Re
                   size="sm"
                   className="hidden sm:inline-flex font-semibold shadow-sm"
                 >
-                  <FontAwesomeIcon icon={faBuilding} className="w-3.5 h-3.5 mr-1.5" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faBuilding} className="w-3.5 h-3.5 me-1.5" aria-hidden="true" />
                   List Property
                 </Button>
 
@@ -405,7 +405,7 @@ export default function RealEstateThemeLayout({ children }: { children: React.Re
                       <div className="flex flex-col gap-2 pt-4 border-t border-border">
                         <Button variant="outline" fullWidth size="sm">Sign In</Button>
                         <Button variant="primary" fullWidth size="sm">
-                          <FontAwesomeIcon icon={faBuilding} className="w-3.5 h-3.5 mr-1.5" aria-hidden="true" />
+                          <FontAwesomeIcon icon={faBuilding} className="w-3.5 h-3.5 me-1.5" aria-hidden="true" />
                           List Property
                         </Button>
                       </div>

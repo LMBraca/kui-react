@@ -75,7 +75,7 @@ export function CuisineHeroBanner({
         <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary-hover to-secondary" />
       )}
 
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-black/70 via-black/40 to-transparent" />
 
       <div className="relative flex flex-col gap-4 px-6 py-10 sm:px-10 sm:py-14 text-white">
         <span

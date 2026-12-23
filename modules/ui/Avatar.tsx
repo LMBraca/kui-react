@@ -80,7 +80,7 @@ export function Avatar({
       <span
         aria-label={status}
         className={cn(
-          'absolute bottom-0 right-0 rounded-full border-2 border-surface-base',
+          'absolute bottom-0 inset-e-0 rounded-full border-2 border-surface-base',
           statusColorMap[status],
           statusDotSizeMap[size]
         )}

@@ -9,6 +9,9 @@
 //   2. flick velocity (deltaX / deltaT) at release time — every 0.5 px/ms
 //      of velocity adds one extra slide to the navigation step.
 //
+// Right to left the slides run right to left too, so a drag to the right goes
+// to the next slide: the reading-order delta is the pointer delta negated.
+//
 // When `loop === false` and the user drags past the first/last slide, the
 // reported offset is multiplied by EDGE_RESISTANCE so the track visibly
 // "rubber-bands" but never escapes its bounds.
@@ -19,6 +22,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 import type { DragState } from '../types';
+import { isRtlElement } from '../../_shared/dom';
 
 /** Each 0.5 px/ms of release velocity adds one extra slide to the step. */
 const VELOCITY_PER_EXTRA_SLIDE = 0.5;
@@ -56,6 +60,8 @@ export function useDrag({
   const trackWidthRef = useRef(0);
   const samplesRef = useRef<PointerSample[]>([]);
   const activePointerRef = useRef<number | null>(null);
+  /** -1 when the track reads right to left (read at pointer down), else 1. */
+  const signRef = useRef(1);
 
   const onPointerDown = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
@@ -66,6 +72,7 @@ export function useDrag({
       const target = e.currentTarget;
       const rect = target.getBoundingClientRect();
       trackWidthRef.current = rect.width;
+      signRef.current = isRtlElement(target) ? -1 : 1;
       startXRef.current = e.clientX;
       startTimeRef.current = e.timeStamp;
       samplesRef.current = [{ x: e.clientX, t: e.timeStamp }];
@@ -96,8 +103,9 @@ export function useDrag({
 
       // Edge resistance: dampen drag past the first/last slide in non-loop mode.
       if (!loop) {
-        const atFirst = current === 0 && delta > 0;
-        const atLast = current === total - 1 && delta < 0;
+        const forward = delta * signRef.current; // < 0 drags towards the next slide
+        const atFirst = current === 0 && forward > 0;
+        const atLast = current === total - 1 && forward < 0;
         if (atFirst || atLast) delta *= EDGE_RESISTANCE;
       }
 
@@ -131,9 +139,10 @@ export function useDrag({
       const last = samples[samples.length - 1] ?? { x: e.clientX, t: e.timeStamp };
       const first = samples[0] ?? last;
 
-      const totalDelta = e.clientX - startXRef.current;
+      // In reading order: negated right to left, so a negative value still means "towards the next slide".
+      const totalDelta = (e.clientX - startXRef.current) * signRef.current;
       const dt = Math.max(1, last.t - first.t);
-      const velocity = (last.x - first.x) / dt; // px per ms, signed
+      const velocity = ((last.x - first.x) / dt) * signRef.current; // px per ms, signed
 
       const distance = Math.abs(totalDelta);
       const direction = totalDelta < 0 ? 1 : -1; // 1 = next, -1 = prev

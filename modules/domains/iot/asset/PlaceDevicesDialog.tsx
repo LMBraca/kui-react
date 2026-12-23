@@ -123,7 +123,7 @@ export function PlaceDevicesDialog({ open, asset, placedIds, onClose, onPlaced }
         message: [moving.length ? m.asset.placeMovesHint : null, unknown.length ? fill(m.asset.placeUnknownHint, { names: unknown.map((id) => names[id] ?? id).join(', ') }) : null]
           .filter(Boolean).join('\n'),
         details: moving.length ? (
-          <ul className="list-disc space-y-0.5 pl-5 text-sm">
+          <ul className="list-disc space-y-0.5 ps-5 text-sm">
             {moving.map((d) => <li key={d.id}>{fill(m.asset.placeMoveLine, { device: d.name, path: d.from })}</li>)}
           </ul>
         ) : undefined,

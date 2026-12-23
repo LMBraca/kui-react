@@ -260,12 +260,12 @@ const series: Series[] = [
               <div className="flex items-center gap-4 text-sm text-text-primary">
                 <span>MRR&nbsp;</span>
                 <SparkLine values={sparkValues} width={120} height={28} filled />
-                <span className="ml-2 font-medium text-success">+24%</span>
+                <span className="ms-2 font-medium text-success">+24%</span>
               </div>
               <div className="mt-3 flex items-center gap-4 text-sm text-text-primary">
                 <span>DAU&nbsp;</span>
                 <SparkLine values={[5, 7, 6, 9, 8, 11, 10, 13]} width={120} height={28} />
-                <span className="ml-2 font-medium text-success">+8%</span>
+                <span className="ms-2 font-medium text-success">+8%</span>
               </div>
             </Frame>
           ),

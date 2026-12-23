@@ -65,7 +65,7 @@ export function SecurityFleetView({ fleet, locale, messages, className }: Securi
       render: (r) => (
         <div className="flex flex-col gap-1">
           <Badge variant={STATE[r._state].variant} className="self-start whitespace-nowrap">
-            <FontAwesomeIcon icon={STATE[r._state].icon} className="mr-1" aria-hidden="true" />
+            <FontAwesomeIcon icon={STATE[r._state].icon} className="me-1" aria-hidden="true" />
             {word(`state_${r._state}`)}
           </Badge>
           {!r.reachable && r.error && <span className="text-xs text-text-secondary">{r.error}</span>}
@@ -110,7 +110,7 @@ export function SecurityFleetView({ fleet, locale, messages, className }: Securi
             {ORDER.filter((s) => counts[s] > 0).map((s) => (
               <li key={s}>
                 <Badge variant={STATE[s].variant}>
-                  <FontAwesomeIcon icon={STATE[s].icon} className="mr-1" aria-hidden="true" />
+                  <FontAwesomeIcon icon={STATE[s].icon} className="me-1" aria-hidden="true" />
                   {word(`state_${s}`)}: {fmt.int(counts[s])}
                 </Badge>
               </li>

@@ -51,7 +51,7 @@ export function AccessSubjectBadge({ type, messages }: { type: IotAccessSubjectT
   const { m } = useIotText(messages);
   return (
     <Badge variant={type === 'GROUP' ? 'primary' : 'neutral'} size="sm" className="whitespace-nowrap">
-      <FontAwesomeIcon icon={type === 'GROUP' ? faUserGroup : faUser} className="mr-1 h-2.5 w-2.5" aria-hidden="true" />
+      <FontAwesomeIcon icon={type === 'GROUP' ? faUserGroup : faUser} className="me-1 h-2.5 w-2.5" aria-hidden="true" />
       {subjectTypeLabel(type, m)}
     </Badge>
   );
@@ -62,7 +62,7 @@ export function AccessTargetBadge({ type, messages }: { type: IotAccessTargetTyp
   const { m } = useIotText(messages);
   return (
     <Badge variant={type === 'DEVICE' ? 'info' : 'neutral'} size="sm" className="whitespace-nowrap">
-      <FontAwesomeIcon icon={type === 'DEVICE' ? faMicrochip : faSitemap} className="mr-1 h-2.5 w-2.5" aria-hidden="true" />
+      <FontAwesomeIcon icon={type === 'DEVICE' ? faMicrochip : faSitemap} className="me-1 h-2.5 w-2.5" aria-hidden="true" />
       {targetTypeLabel(type, m)}
     </Badge>
   );

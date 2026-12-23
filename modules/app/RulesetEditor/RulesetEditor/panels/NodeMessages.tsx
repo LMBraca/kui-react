@@ -52,14 +52,14 @@ export function NodeMessages({ messages, bodies, activity, activityWindow, onTes
         <ul className="space-y-2">
           {rows.map((r) => (
             <li key={r.id} data-testid="panel-message"
-              className={cn('rounded-md border border-l-[3px] bg-surface-base px-2 py-1.5', r.error ? 'border-error bg-error-subtle' : 'border-border')}
-              style={r.error ? undefined : { borderLeftColor: r.dir === 'in' ? 'var(--border-strong)' : portColor(r.port ?? 'out') }}>
+              className={cn('rounded-md border border-s-[3px] bg-surface-base px-2 py-1.5', r.error ? 'border-error bg-error-subtle' : 'border-border')}
+              style={r.error ? undefined : { borderInlineStartColor: r.dir === 'in' ? 'var(--border-strong)' : portColor(r.port ?? 'out') }}>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-text-secondary">
                 <span className="tabular-nums">{clockMs(r.ts / 1000)}</span>
                 <span className="font-semibold text-text-primary">{r.dir === 'in' ? m.panelMessageIn : m.panelMessageOut(r.port)}</span>
                 {r.run && <span className="truncate font-mono" title={r.run}>{m.panelMessageRun(r.run.slice(0, 8))}</span>}
                 {bodies && onTest && r.dir === 'in' && r.msg !== undefined && (
-                  <button type="button" onClick={() => onTest(r)} className="ml-auto text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+                  <button type="button" onClick={() => onTest(r)} className="ms-auto text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
                     {m.panelMessageTest}
                   </button>
                 )}

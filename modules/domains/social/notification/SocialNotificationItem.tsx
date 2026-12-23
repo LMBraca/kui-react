@@ -62,7 +62,7 @@ export function SocialNotificationItem({ notification, onClick, className }: Soc
         />
         <span
           className={cn(
-            'absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-surface-base border-2 border-surface-base flex items-center justify-center',
+            'absolute -bottom-1 -inset-e-1 w-5 h-5 rounded-full bg-surface-base border-2 border-surface-base flex items-center justify-center',
           )}
         >
           <FontAwesomeIcon icon={icon} className={cn('w-2.5 h-2.5', iconClass)} aria-hidden="true" />

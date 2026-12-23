@@ -59,7 +59,7 @@ export function ContentScoreBar({
             {label}
           </span>
         )}
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ms-auto flex items-center gap-1.5">
           <span className={cn('text-xs font-medium', t.text)}>{t.label}</span>
           <span
             className={cn('text-sm font-bold tabular-nums leading-none', t.text)}

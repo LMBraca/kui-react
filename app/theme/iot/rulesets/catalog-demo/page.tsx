@@ -71,7 +71,7 @@ export default function CatalogDemoPage() {
           <span className="hidden text-xs text-text-secondary md:block" role="status">
             {graph.nodes.length} nodes · {graph.edges.length} edges · {graph.groups.length} {graph.groups.length === 1 ? 'group' : 'groups'}
           </span>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div className="ms-auto flex flex-wrap items-center gap-2">
             <Toggle id="demo-active" label="Chain is active" size="sm" checked={active} onChange={setActive} />
             <Button variant="outline" size="sm" onClick={() => setShowFile((v) => !v)} aria-pressed={showFile}>
               <FontAwesomeIcon icon={faFileCode} className="h-3.5 w-3.5" aria-hidden="true" />
@@ -122,7 +122,7 @@ export default function CatalogDemoPage() {
             />
           </div>
           {roltek && (
-            <aside aria-label="roltek-automation-1 file" className="hidden w-96 shrink-0 flex-col border-l border-border bg-surface-raised lg:flex">
+            <aside aria-label="roltek-automation-1 file" className="hidden w-96 shrink-0 flex-col border-s border-border bg-surface-raised lg:flex">
               <p className="border-b border-border px-3 py-2 text-xs font-semibold text-text-secondary">
                 roltek-automation-1 · {roltek.json.length.toLocaleString('en-GB')} characters
                 {roltek.omitted.length > 0 && ` · ${roltek.omitted.length} secret left out`}

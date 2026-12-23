@@ -60,13 +60,13 @@ export function TimeGrid({
   return (
     <div className="flex w-full overflow-x-auto" role="region" aria-label="Time grid">
       {/* Hour gutter */}
-      <div className="shrink-0 w-14 border-r border-border bg-surface-base">
+      <div className="shrink-0 w-14 border-e border-border bg-surface-base">
         <div className="h-8" aria-hidden="true" />
         {hours.map((h) => (
           <div
             key={h}
             style={{ height: HOUR_HEIGHT }}
-            className="text-[10px] text-text-secondary text-right pr-2 -mt-2 pt-0"
+            className="text-[10px] text-text-secondary text-end pe-2 -mt-2 pt-0"
           >
             {h === 0 ? '' : `${String(h).padStart(2, '0')}:00`}
           </div>
@@ -94,7 +94,7 @@ export function TimeGrid({
             <div
               key={day.toISOString()}
               data-cal-day-index={dayIndex}
-              className="flex-1 min-w-0 border-r border-border last:border-r-0 relative"
+              className="flex-1 min-w-0 border-e border-border last:border-e-0 relative"
             >
               {/* Header — actual labels live in WeekView / DayView; this keeps row heights aligned. */}
               <div className="h-8 border-b border-border bg-surface-raised flex items-center justify-center text-xs font-medium text-text-secondary" />
@@ -156,7 +156,7 @@ export function TimeGrid({
                       }}
                       style={{ top, height, left: 4, right: 4 }}
                       className={cn(
-                        'absolute rounded-md px-2 py-1 text-left text-[11px] leading-tight overflow-hidden cursor-grab active:cursor-grabbing',
+                        'absolute rounded-md px-2 py-1 text-start text-[11px] leading-tight overflow-hidden cursor-grab active:cursor-grabbing',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
                         styles.pill,
                         (isBeingMoved || isBeingResized) && 'opacity-60 ring-2 ring-border-focus',
@@ -174,7 +174,7 @@ export function TimeGrid({
                           aria-label="Resize"
                           onPointerDown={resizeDownFor(e)}
                           className={cn(
-                            'absolute left-1 right-1 bottom-0 h-1.5 rounded-b cursor-ns-resize',
+                            'absolute inset-s-1 inset-e-1 bottom-0 h-1.5 rounded-b cursor-ns-resize',
                             'bg-transparent hover:bg-black/10',
                           )}
                         />

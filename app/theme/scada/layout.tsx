@@ -75,7 +75,7 @@ function SidebarFooter({ collapsed }: { collapsed: boolean }) {
         <Avatar src="" name={SCADA_USER.name} size="sm" />
         {!collapsed && (
           <div className="flex flex-1 min-w-0 items-center justify-between">
-            <div className="min-w-0 text-left">
+            <div className="min-w-0 text-start">
               <p className="truncate text-sm font-medium text-text-primary">{SCADA_USER.name}</p>
               <p className="truncate text-xs text-text-secondary">{SCADA_USER.email}</p>
             </div>
@@ -84,7 +84,7 @@ function SidebarFooter({ collapsed }: { collapsed: boolean }) {
         )}
       </button>
       {open && (
-        <div className="absolute bottom-full left-0 right-0 z-50 mb-1 rounded-xl border border-border bg-surface-base py-1 shadow-lg">
+        <div className="absolute bottom-full inset-s-0 inset-e-0 z-50 mb-1 rounded-xl border border-border bg-surface-base py-1 shadow-lg">
           <div className="border-b border-border px-4 py-2.5">
             <p className="text-sm font-semibold text-text-primary">{SCADA_USER.name}</p>
             <p className="text-xs text-text-secondary">{SCADA_USER.email} · {SCADA_USER.role}</p>
@@ -137,7 +137,7 @@ export default function ScadaThemeLayout({ children }: { children: React.ReactNo
             <Button variant="ghost" size="xs" iconOnly aria-label="Events" as="a" href="/theme/scada#scada-events">
               <span className="relative">
                 <FontAwesomeIcon icon={faBell} className="w-4 h-4" aria-hidden="true" />
-                {SCADA_ALARM_COUNT > 0 && <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-warning ring-2 ring-surface-raised" />}
+                {SCADA_ALARM_COUNT > 0 && <span className="absolute -top-1 -inset-e-1 h-2 w-2 rounded-full bg-warning ring-2 ring-surface-raised" />}
               </span>
             </Button>
             <Avatar src="" name={SCADA_USER.name} size="xs" />

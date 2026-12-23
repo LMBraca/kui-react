@@ -142,6 +142,24 @@ describe('layouts and parts', () => {
     expect(screen.getByText('10|—|100')).toBeInTheDocument();
     expect(screen.getByRole('slider', { name: 'Speed' })).toHaveAttribute('aria-valuetext', '—');
   });
+  it('ControlSlider right to left: the fill and the tick marks run from the start side like the native range', () => {
+    const { container } = render(
+      <div dir="rtl"><ControlSlider value={50} min={0} max={100} tickMarks={3} ariaLabel="Speed" onCommit={vi.fn()} /></div>,
+    );
+    const input = screen.getByRole('slider', { name: 'Speed' });
+    expect(input.className).toContain('rtl:[--kui-range-to:left]');
+    expect(input.getAttribute('style')).toContain('to var(--kui-range-to, right)');
+    const mark = container.querySelector('[aria-hidden="true"].relative > span') as HTMLElement;
+    expect(mark.style.insetInlineStart).toMatch(/^calc\(9px/);
+    expect(mark.style.left).toBe('');
+    expect(mark.className).toContain('rtl:translate-x-1/2');
+  });
+  it('ControlSwitch: the thumb slides towards the end side right to left too', () => {
+    const { container } = render(<div dir="rtl"><ControlSwitch title="Heater" value onCommit={vi.fn()} /></div>);
+    const thumb = container.querySelector('.inset-s-0\\.5') as HTMLElement;
+    expect(thumb.className).toContain('translate-x-4');
+    expect(thumb.className).toContain('rtl:-translate-x-4');
+  });
   it('ControlSetpoint: the dial steps and renders its value through renderValue', async () => {
     const onCommit = vi.fn().mockResolvedValue(undefined);
     const { container } = render(

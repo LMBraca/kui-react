@@ -57,6 +57,23 @@ describe('RecordingTimeline', () => {
     expect(onPick).toHaveBeenLastCalledWith(at(5, 30));
   });
 
+  it('right to left the time scale stays left to right: earlier on the left, ArrowRight later, a click measured from the left', () => {
+    const onPick = vi.fn();
+    const { container } = render(
+      <div dir="rtl"><RecordingTimeline from={FROM} to={TO} coverage={COVERAGE} markers={[{ id: 'e1', at: at(5, 30), kind: null }]} cursor={at(12)} onPick={onPick} timeZone="UTC" /></div>,
+    );
+    const bar = screen.getByRole('slider');
+    expect(bar).toHaveAttribute('dir', 'ltr');
+    expect(getComputedStyle(bar).direction).toBe('ltr');
+    expect(container.querySelector('[data-kind="cursor"]')!.closest('[dir="ltr"]')).toBe(bar);
+    expect(screen.getByRole('button', { name: /^Event at / }).parentElement).toHaveAttribute('dir', 'ltr');
+    fireEvent.keyDown(bar, { key: 'ArrowRight' });
+    expect(onPick).toHaveBeenLastCalledWith(at(12, 1));
+    bar.getBoundingClientRect = () => ({ left: 0, width: 240, top: 0, height: 48, right: 240, bottom: 48, x: 0, y: 0, toJSON: () => ({}) });
+    fireEvent.click(bar, { clientX: 60 });
+    expect(onPick).toHaveBeenLastCalledWith(at(6));
+  });
+
   it('takes the host\'s words', () => {
     render(<RecordingTimeline from={FROM} to={TO} coverage={[]} cursor={null} onPick={() => undefined} messages={{ recording: { bar: 'Kayıt zaman çizelgesi', noFootage: 'Bu aralıkta kayıt yok.' } }} />);
     expect(screen.getByRole('slider', { name: 'Kayıt zaman çizelgesi' })).toBeInTheDocument();

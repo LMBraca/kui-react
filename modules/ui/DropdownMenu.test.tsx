@@ -81,7 +81,7 @@ describe('DropdownMenu', () => {
     const user = userEvent.setup();
     render(<DropdownMenu trigger={<button>Options</button>} items={ITEMS} align="right" />);
     await user.click(screen.getByText('Options'));
-    expect(screen.getByRole('menu').className).toContain('right-0');
+    expect(screen.getByRole('menu').className).toContain('inset-e-0');
   });
 
   it('moves focus into the menu (first item) on open', async () => {
@@ -252,6 +252,31 @@ describe('DropdownMenu', () => {
       spy.mockRestore();
     });
 
+    it('a portalled menu lines up with the start edge: the left edge left to right, the right edge right to left', async () => {
+      const spy = rect({ top: 10, bottom: 40, left: 100, right: 150 });
+      const vw = document.documentElement.clientWidth;
+      const user = userEvent.setup();
+      const { unmount } = render(<DropdownMenu portal trigger={<button>Options</button>} items={ITEMS} />);
+      await user.click(screen.getByText('Options'));
+      expect(screen.getByRole('menu').style.left).toBe('100px');
+      expect(screen.getByRole('menu').style.right).toBe('');
+      unmount();
+      render(<div dir="rtl"><DropdownMenu portal trigger={<button>Options</button>} items={ITEMS} /></div>);
+      await user.click(screen.getByText('Options'));
+      expect(screen.getByRole('menu').style.left).toBe('');
+      expect(screen.getByRole('menu').style.right).toBe(`${vw - 150}px`);
+      spy.mockRestore();
+    });
+
+    it('align="right" on a portalled menu right to left lines up with the end (left) edge', async () => {
+      const spy = rect({ top: 10, bottom: 40, left: 100, right: 150 });
+      const user = userEvent.setup();
+      render(<div dir="rtl"><DropdownMenu portal align="right" trigger={<button>Options</button>} items={ITEMS} /></div>);
+      await user.click(screen.getByText('Options'));
+      expect(screen.getByRole('menu').style.left).toBe('100px');
+      spy.mockRestore();
+    });
+
     describe('a portalled menu low in the window (next-boilerplate editors audit F6)', () => {
       const layout = (menuHeight: number, viewport: number) => {
         const h = vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(menuHeight);
@@ -378,7 +403,7 @@ describe('DropdownMenu', () => {
       await open({ items: [{ label: 'Overview', trailing: <span data-testid="badge">Home</span> }] });
       const badge = screen.getByTestId('badge');
       expect(screen.getByRole('menuitem', { name: /^Overview/ })).toContainElement(badge);
-      expect(badge.parentElement).toHaveClass('ml-auto');
+      expect(badge.parentElement).toHaveClass('ms-auto');
     });
 
     it('renders a footer under the entries, outside the menu list, and applies menuClassName to the panel', async () => {

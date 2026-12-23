@@ -50,7 +50,7 @@ export function SeatButton({
       >
         {seat.number}
         {seat.accessible && (
-          <FontAwesomeIcon icon={faWheelchair} className="absolute -top-1 -right-1 h-[7px] w-[7px]" aria-hidden="true" />
+          <FontAwesomeIcon icon={faWheelchair} className="absolute -top-1 -inset-e-1 h-[7px] w-[7px]" aria-hidden="true" />
         )}
       </button>
 
@@ -61,9 +61,9 @@ export function SeatButton({
                      whitespace-nowrap text-[11px] text-text-primary"
         >
           <span className="font-semibold">Sıra {seat.row} · Koltuk {seat.number}</span>
-          {seat.accessible && <span className="ml-1 text-info">· Engelsiz</span>}
-          {seat.companionSeat && <span className="ml-1 text-text-secondary">· Refakatçi</span>}
-          {held && <span className="ml-1 text-warning font-semibold">· Rezerve</span>}
+          {seat.accessible && <span className="ms-1 text-info">· Engelsiz</span>}
+          {seat.companionSeat && <span className="ms-1 text-text-secondary">· Refakatçi</span>}
+          {held && <span className="ms-1 text-warning font-semibold">· Rezerve</span>}
         </div>
       )}
     </div>

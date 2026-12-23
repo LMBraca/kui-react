@@ -79,7 +79,7 @@ export function SecurityScansView({ scans, locale, messages, onScan, scanning = 
             <Card key={k} title={label(`kind_${k}`, k)}>
               <div className="flex flex-col gap-2">
                 <Badge variant={STATE[s].variant} className="self-start">
-                  <FontAwesomeIcon icon={STATE[s].icon} className="mr-1" aria-hidden="true" />
+                  <FontAwesomeIcon icon={STATE[s].icon} className="me-1" aria-hidden="true" />
                   {stateText(s, n)}
                 </Badge>
                 <p className="text-sm text-text-secondary">{run?.at ? fillInsights(m.lastRun, { date: fmt.dateTime(run.at) }) : m.neverRun}</p>

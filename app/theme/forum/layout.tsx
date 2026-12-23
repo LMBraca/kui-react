@@ -38,7 +38,7 @@ export default function ForumThemeLayout({ children }: { children: React.ReactNo
             >
               <FontAwesomeIcon icon={faLayerGroup} className="w-5 h-5" aria-hidden="true" />
               <span className="text-lg font-bold tracking-tight">Agora</span>
-              <span className="text-primary-fg/50 text-xs hidden sm:inline ml-1">:: Open Developer Community</span>
+              <span className="text-primary-fg/50 text-xs hidden sm:inline ms-1">:: Open Developer Community</span>
             </Link>
             <div className="flex items-center gap-1.5 text-xs text-primary-fg/75">
               <FontAwesomeIcon icon={faCircleUser} className="w-3.5 h-3.5" aria-hidden="true" />
@@ -61,7 +61,7 @@ export default function ForumThemeLayout({ children }: { children: React.ReactNo
               </a>
             ))}
 
-            <div className="ml-auto flex items-center gap-1">
+            <div className="ms-auto flex items-center gap-1">
               <Button
                 as="a"
                 href="/theme/forum/topics/new"
@@ -103,7 +103,7 @@ export default function ForumThemeLayout({ children }: { children: React.ReactNo
               {' :: '}
               <strong className="text-text-primary">{BOARD_STATS.registeredOnline}</strong> registered, 0 hidden and{' '}
               <strong className="text-text-primary">{BOARD_STATS.guestOnline}</strong> guests
-              <span className="ml-2 text-text-disabled hidden sm:inline">
+              <span className="ms-2 text-text-disabled hidden sm:inline">
                 [ based on users active over the past 5 minutes ]
               </span>
             </div>

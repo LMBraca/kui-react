@@ -154,7 +154,7 @@ export default function EventsListingPage() {
         ))}
 
         {/* sold out toggle */}
-        <label className="flex items-center gap-1.5 text-xs font-medium text-text-secondary cursor-pointer ml-auto">
+        <label className="flex items-center gap-1.5 text-xs font-medium text-text-secondary cursor-pointer ms-auto">
           <input
             type="checkbox"
             checked={showSoldOut}

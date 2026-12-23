@@ -121,3 +121,12 @@ describe('CodeEditor M3: diagnostics, completion, hover', () => {
     expect(screen.queryByRole('listbox')).toBeNull();
   });
 });
+
+describe('CodeEditor right to left', () => {
+  it('the code surface stays LTR while the label follows the page', () => {
+    render(<div dir="rtl"><Controlled initial="x = 1" /></div>);
+    expect(box().closest('[dir]')).toHaveAttribute('dir', 'ltr');
+    expect(screen.getByText('Code').closest('[dir]')).toHaveAttribute('dir', 'rtl');
+    expect(getComputedStyle(box()).direction).toBe('ltr');
+  });
+});

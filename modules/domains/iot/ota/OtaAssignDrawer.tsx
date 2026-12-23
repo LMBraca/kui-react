@@ -248,7 +248,7 @@ export function OtaAssignDrawer({ open, onClose, adapter, pkg, packages, preset,
             {lines.skipped.length > 0 && (
               <>
                 <p>{fill(m.assign.previewSkipped, { n: lines.skipped.reduce((a, s) => a + s.n, 0) })}</p>
-                <ul className="list-disc pl-5">{lines.skipped.map((s) => <li key={s.reason}>{s.reason}: {s.n}</li>)}</ul>
+                <ul className="list-disc ps-5">{lines.skipped.map((s) => <li key={s.reason}>{s.reason}: {s.n}</li>)}</ul>
               </>
             )}
             <p className="text-text-secondary">{m.assign.previewMetered}</p>
@@ -262,7 +262,7 @@ export function OtaAssignDrawer({ open, onClose, adapter, pkg, packages, preset,
         tone="warning"
         title={chosen ? fill(m.assign.confirmTitle, { title: chosen.title, version: chosen.version, n: preview?.devices ?? 0 }) : ''}
         message={m.assign.confirmMessage}
-        details={lines ? <ul className="list-disc pl-5 text-sm">{lines.lines.map((l) => <li key={l}>{l}</li>)}{lines.skipped.map((s) => <li key={s.reason}>{s.reason}: {s.n}</li>)}</ul> : undefined}
+        details={lines ? <ul className="list-disc ps-5 text-sm">{lines.lines.map((l) => <li key={l}>{l}</li>)}{lines.skipped.map((s) => <li key={s.reason}>{s.reason}: {s.n}</li>)}</ul> : undefined}
         confirmLabel={m.assign.submit}
         cancelLabel={m.common.back}
         busy={busy}

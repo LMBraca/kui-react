@@ -58,11 +58,11 @@ export function ReputationBar({
           </p>
           <p className="text-lg font-bold text-text-primary tabular-nums">
             {reputation.toLocaleString()}
-            <span className="ml-1.5 text-sm font-medium text-text-secondary">· {current.label}</span>
+            <span className="ms-1.5 text-sm font-medium text-text-secondary">· {current.label}</span>
           </p>
         </div>
         {next ? (
-          <div className="text-right text-xs text-text-secondary">
+          <div className="text-end text-xs text-text-secondary">
             <p className="font-medium text-text-primary">{next.label}</p>
             <p className="tabular-nums">{toNext} to go</p>
           </div>

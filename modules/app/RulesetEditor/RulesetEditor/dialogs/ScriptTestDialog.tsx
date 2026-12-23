@@ -159,7 +159,7 @@ export function ScriptTestDialog({ nodeId, blockLabel, code: initialCode, sample
               {result.outputs.length === 0 && !result.error && <p className="text-text-secondary">{m.scriptTestNoOutput}</p>}
               <ul className="space-y-2">
                 {result.outputs.map((o, i) => (
-                  <li key={`${o.port}-${i}`} data-testid="script-test-output" className="rounded-md border border-l-[3px] border-border bg-surface-base px-2 py-1.5" style={{ borderLeftColor: portColor(o.port) }}>
+                  <li key={`${o.port}-${i}`} data-testid="script-test-output" className="rounded-md border border-s-[3px] border-border bg-surface-base px-2 py-1.5" style={{ borderInlineStartColor: portColor(o.port) }}>
                     <p className="mb-1 font-semibold text-text-primary">{m.scriptTestOutput(o.label || o.port)}</p>
                     <div className="overflow-x-auto font-mono text-[11px] leading-[1.45]"><JsonTree value={o.msg} name="msg" /></div>
                   </li>

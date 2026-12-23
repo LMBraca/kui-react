@@ -16,9 +16,9 @@ export const densityCellClass: Record<DataTableDensity, string> = {
 };
 
 export const alignClass = {
-  left: 'text-left',
+  left: 'text-start',
   center: 'text-center',
-  right: 'text-right',
+  right: 'text-end',
 } as const;
 
 /**

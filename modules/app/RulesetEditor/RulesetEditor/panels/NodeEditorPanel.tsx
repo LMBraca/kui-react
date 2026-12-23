@@ -153,7 +153,7 @@ export function NodeEditorPanel({
   const hasParams = Object.keys(decl?.params ?? {}).length > 0;
   return (
     <aside aria-label={m.panelLabel(nodeName(node, decl))} className={cn('flex flex-col overflow-hidden bg-surface-raised',
-      bare ? 'h-full min-h-0 w-full' : 'w-80 shrink-0 border-l border-border max-md:absolute max-md:inset-0 max-md:z-50 max-md:w-auto max-md:border-l-0')}>
+      bare ? 'h-full min-h-0 w-full' : 'w-80 shrink-0 border-s border-border max-md:absolute max-md:inset-0 max-md:z-50 max-md:w-auto max-md:border-s-0')}>
       {/* Header */}
       <div className="flex items-center gap-2.5 border-b border-border px-4 py-3">
         <div className={cn('flex h-7 w-7 shrink-0 items-center justify-center rounded-lg', look.headerBg)}>

@@ -64,7 +64,7 @@ export function RuleList({
       <EmptyState
         title={m.rules.empty}
         description={m.rules.emptyHint}
-        action={canManage && onAdd ? <Button size="sm" onClick={onAdd}><FontAwesomeIcon icon={faPlus} className="mr-2" />{m.rules.add}</Button> : undefined}
+        action={canManage && onAdd ? <Button size="sm" onClick={onAdd}><FontAwesomeIcon icon={faPlus} className="me-2" />{m.rules.add}</Button> : undefined}
         className={className}
       />
     );

@@ -113,7 +113,7 @@ export function DescriptionList({
           data-part="item"
         >
           <dt className={cn('text-sm text-text-secondary', inline && 'shrink-0')}>{item.label}</dt>
-          <dd className={cn('min-w-0 text-sm text-text-primary', inline && 'text-right')}>
+          <dd className={cn('min-w-0 text-sm text-text-primary', inline && 'text-end')}>
             <span className={cn('inline-flex max-w-full items-center gap-1', inline && 'justify-end')}>
               <span className={cn('min-w-0 break-words', item.mono && 'font-mono text-xs')}>
                 {isEmpty(item.value) ? <span className="text-text-disabled">{emptyValue}</span> : item.value}

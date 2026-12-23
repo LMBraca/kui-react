@@ -75,7 +75,7 @@ export default function TransferPage() {
             Your payment has been sent. {recipient || 'The recipient'} will be notified immediately.
           </p>
         </div>
-        <div className="rounded-2xl border border-border bg-surface-raised p-5 text-left space-y-3">
+        <div className="rounded-2xl border border-border bg-surface-raised p-5 text-start space-y-3">
           {[
             { label: 'To',          value: recipient || 'friend@example.com' },
             { label: 'Amount',      value: `${currency === 'TRY' ? '₺' : '$'}${numAmount.toFixed(2)}` },
@@ -130,7 +130,7 @@ export default function TransferPage() {
                   i + 1
                 )}
               </div>
-              <span className={`ml-1.5 text-xs font-medium hidden sm:inline ${i === stepIdx ? 'text-text-primary' : 'text-text-secondary'}`}>{s.label}</span>
+              <span className={`ms-1.5 text-xs font-medium hidden sm:inline ${i === stepIdx ? 'text-text-primary' : 'text-text-secondary'}`}>{s.label}</span>
               {i < STEPS.length - 1 && (
                 <div className={`w-8 sm:w-12 h-0.5 mx-2 ${i < stepIdx ? 'bg-primary' : 'bg-surface-sunken'}`} />
               )}
@@ -203,7 +203,7 @@ export default function TransferPage() {
                 <button onClick={() => setStep('recipient')} className="inline-flex items-center gap-1.5 text-primary hover:underline text-sm font-medium">
                   <FontAwesomeIcon icon={faArrowLeft} className="h-3.5 w-3.5" aria-hidden="true" /> Back
                 </button>
-                <div className="flex items-center gap-2 ml-auto rounded-full bg-surface-raised border border-border px-3 py-1.5">
+                <div className="flex items-center gap-2 ms-auto rounded-full bg-surface-raised border border-border px-3 py-1.5">
                   <FontAwesomeIcon icon={faUser} className="w-3.5 h-3.5 text-text-secondary" aria-hidden="true" />
                   <span className="text-sm font-medium text-text-primary truncate max-w-[180px]">{recipient}</span>
                 </div>
@@ -290,7 +290,7 @@ export default function TransferPage() {
                 <button type="button" onClick={() => setStep('amount')} className="inline-flex items-center gap-1.5 text-primary hover:underline text-sm font-medium">
                   <FontAwesomeIcon icon={faArrowLeft} className="h-3.5 w-3.5" aria-hidden="true" /> Back
                 </button>
-                <h2 className="text-base font-bold text-text-primary ml-auto">Review & Confirm</h2>
+                <h2 className="text-base font-bold text-text-primary ms-auto">Review & Confirm</h2>
               </div>
 
               {/* Summary card */}
@@ -351,7 +351,7 @@ export default function TransferPage() {
               <div className="flex items-center justify-center gap-1.5 text-xs text-text-secondary">
                 <FontAwesomeIcon icon={faLock} className="w-3 h-3 text-success-fg" aria-hidden="true" />
                 <span>Secured with 256-bit SSL encryption</span>
-                <FontAwesomeIcon icon={faShieldHalved} className="w-3 h-3 text-success-fg ml-2" aria-hidden="true" />
+                <FontAwesomeIcon icon={faShieldHalved} className="w-3 h-3 text-success-fg ms-2" aria-hidden="true" />
                 <span>PayFlow Buyer Protection</span>
               </div>
 

@@ -64,7 +64,7 @@ export default function OrdersPage() {
               key={order.paymentId}
               type="button"
               onClick={() => setSelected(selected?.paymentId === order.paymentId ? null : order)}
-              className="w-full text-left rounded-xl border border-border bg-surface-raised p-4 hover:border-primary transition-colors space-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="w-full text-start rounded-xl border border-border bg-surface-raised p-4 hover:border-primary transition-colors space-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <div className="space-y-0.5">

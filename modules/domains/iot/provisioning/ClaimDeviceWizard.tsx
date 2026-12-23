@@ -189,7 +189,7 @@ export function ClaimDeviceWizard({
             {source === 'scan' && (
               <Button type="button" variant="outline" disabled={busy} onClick={() => { setSource('type'); setProblem(null); }}>{m.switchType}</Button>
             )}
-            <Button type="submit" className="ml-auto" loading={busy}>{m.check}</Button>
+            <Button type="submit" className="ms-auto" loading={busy}>{m.check}</Button>
           </div>
         </form>
       )}
@@ -205,7 +205,7 @@ export function ClaimDeviceWizard({
             onChange={(e) => setName(e.target.value)} />
           <div className="flex gap-2">
             <Button type="button" variant="ghost" disabled={busy} onClick={restart}>{m.startOver}</Button>
-            <Button type="submit" className="ml-auto" loading={busy}>{m.add}</Button>
+            <Button type="submit" className="ms-auto" loading={busy}>{m.add}</Button>
           </div>
         </form>
       )}
@@ -217,7 +217,7 @@ export function ClaimDeviceWizard({
           </Callout>
           <div className="flex gap-2">
             {deviceHref && link(deviceHref(done), m.open)}
-            <Button className="ml-auto" variant="outline" size="sm" onClick={restart}>{m.another}</Button>
+            <Button className="ms-auto" variant="outline" size="sm" onClick={restart}>{m.another}</Button>
           </div>
         </div>
       )}

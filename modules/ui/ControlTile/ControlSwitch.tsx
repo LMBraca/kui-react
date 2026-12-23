@@ -79,9 +79,9 @@ export type ControlSwitchProps = {
 };
 
 const SIZES = {
-  sm: { track: 'h-4 w-7', thumb: 'h-3 w-3', on: 'translate-x-3' },
-  md: { track: 'h-5 w-9', thumb: 'h-4 w-4', on: 'translate-x-4' },
-  lg: { track: 'h-7 w-12', thumb: 'h-6 w-6', on: 'translate-x-5' },
+  sm: { track: 'h-4 w-7', thumb: 'h-3 w-3', on: 'translate-x-3 rtl:-translate-x-3' },
+  md: { track: 'h-5 w-9', thumb: 'h-4 w-4', on: 'translate-x-4 rtl:-translate-x-4' },
+  lg: { track: 'h-7 w-12', thumb: 'h-6 w-6', on: 'translate-x-5 rtl:-translate-x-5' },
 };
 
 /** ControlSwitch — a bound boolean written on toggle; shows the requested value while pending, rolls back on failure. */
@@ -141,7 +141,7 @@ export function ControlSwitch({
       <span
         aria-hidden="true"
         className={cn(
-          'absolute left-0.5 top-1/2 -translate-y-1/2 rounded-full shadow-sm transition-transform duration-200',
+          'absolute inset-s-0.5 top-1/2 -translate-y-1/2 rounded-full shadow-sm transition-transform duration-200',
           !thumbColor && 'bg-primary-fg',
           sz.thumb,
           shown && sz.on,

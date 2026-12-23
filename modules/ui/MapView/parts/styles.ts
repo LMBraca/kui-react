@@ -25,7 +25,7 @@ export const POPUP_CLASS = [
 
 /** The map container: token background and font, small attribution, kit-styled zoom buttons. */
 export const CANVAS_CLASS = [
-  '[&_.leaflet-control-attribution]:rounded-tl-md! [&_.leaflet-control-attribution]:bg-surface-raised/75! [&_.leaflet-control-attribution]:px-1.5!',
+  '[&_.leaflet-control-attribution]:rounded-ss-md! [&_.leaflet-control-attribution]:bg-surface-raised/75! [&_.leaflet-control-attribution]:px-1.5!',
   '[&_.leaflet-control-attribution]:text-[10px]! [&_.leaflet-control-attribution]:leading-4! [&_.leaflet-control-attribution]:text-text-secondary!',
   '[&_.leaflet-control-attribution_a]:text-text-secondary! [&_.leaflet-control-attribution_a:hover]:text-text-primary!',
   '[&_.leaflet-bar]:overflow-hidden [&_.leaflet-bar]:rounded-lg! [&_.leaflet-bar]:border! [&_.leaflet-bar]:border-border! [&_.leaflet-bar]:shadow-sm!',

@@ -45,7 +45,7 @@ export function RowActionsCell<T>({
   return (
     // The menu's clicks must not reach the row's own onClick (React bubbles through portals).
     <Cell
-      className={as === 'td' ? 'w-12 px-2 py-2 text-right' : 'inline-flex'}
+      className={as === 'td' ? 'w-12 px-2 py-2 text-end' : 'inline-flex'}
       onClick={(e) => e.stopPropagation()}
       data-part="row-actions"
     >

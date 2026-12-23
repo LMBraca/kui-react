@@ -67,34 +67,34 @@ export default function FlightsPage() {
           </h1>
           <div className="bg-surface-base rounded-2xl shadow-lg p-4 flex flex-wrap gap-2">
             <div className="relative flex-1 min-w-[160px]">
-              <FontAwesomeIcon icon={faLocationDot} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+              <FontAwesomeIcon icon={faLocationDot} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
               <input
                 type="text"
                 placeholder="From — city or IATA code"
                 value={origin}
                 onChange={(e) => setOrigin(e.target.value)}
-                className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
+                className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
                 aria-label="Origin"
               />
             </div>
             <div className="relative flex-1 min-w-[160px]">
-              <FontAwesomeIcon icon={faLocationDot} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+              <FontAwesomeIcon icon={faLocationDot} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
               <input
                 type="text"
                 placeholder="To — city or IATA code"
                 value={destination}
                 onChange={(e) => setDestination(e.target.value)}
-                className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
+                className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
                 aria-label="Destination"
               />
             </div>
             <div className="relative min-w-[152px]">
-              <FontAwesomeIcon icon={faCalendar} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
-              <input type="date" aria-label="Departure date" className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus" />
+              <FontAwesomeIcon icon={faCalendar} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+              <input type="date" aria-label="Departure date" className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus" />
             </div>
             <div className="relative min-w-[148px]">
-              <FontAwesomeIcon icon={faUsers} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
-              <select aria-label="Passengers" className="w-full pl-10 pr-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary appearance-none focus:outline-none focus:ring-2 focus:ring-border-focus">
+              <FontAwesomeIcon icon={faUsers} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden="true" />
+              <select aria-label="Passengers" className="w-full ps-10 pe-3 py-3 rounded-xl border border-border bg-surface-base text-sm text-text-primary appearance-none focus:outline-none focus:ring-2 focus:ring-border-focus">
                 <option>1 adult</option>
                 <option>2 adults</option>
                 <option>3 adults</option>
@@ -204,7 +204,7 @@ export default function FlightsPage() {
                 className="bg-surface-raised border border-border rounded-xl overflow-hidden flex flex-col sm:flex-row hover:shadow-md hover:border-border-strong transition-all duration-200"
               >
                 {/* Airline strip */}
-                <div className="sm:w-40 shrink-0 flex flex-row sm:flex-col items-center justify-center gap-2 p-4 border-b sm:border-b-0 sm:border-r border-border bg-surface-base">
+                <div className="sm:w-40 shrink-0 flex flex-row sm:flex-col items-center justify-center gap-2 p-4 border-b sm:border-b-0 sm:border-e border-border bg-surface-base">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-subtle">
                     <FontAwesomeIcon icon={faPlane} className="w-4 h-4 text-primary" aria-hidden="true" />
                   </div>
@@ -257,8 +257,8 @@ export default function FlightsPage() {
                 </div>
 
                 {/* Price column */}
-                <div className="sm:w-44 shrink-0 flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-3 p-4 border-t sm:border-t-0 sm:border-l border-border bg-surface-base">
-                  <div className="sm:text-right">
+                <div className="sm:w-44 shrink-0 flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-3 p-4 border-t sm:border-t-0 sm:border-s border-border bg-surface-base">
+                  <div className="sm:text-end">
                     <p className="text-xs text-text-secondary">from</p>
                     <p className="text-2xl font-extrabold text-text-primary leading-none">
                       ${flight.price.toLocaleString()}

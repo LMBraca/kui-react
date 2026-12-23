@@ -84,7 +84,7 @@ export default function MediaThemeLayout({ children }: { children: React.ReactNo
             <div className="flex items-center gap-3 h-16">
 
               {/* Logo */}
-              <Link href="/theme/media" className="inline-flex items-center gap-2 shrink-0 mr-1">
+              <Link href="/theme/media" className="inline-flex items-center gap-2 shrink-0 me-1">
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-error text-white">
                   <FontAwesomeIcon icon={faPlay} className="w-4 h-4 translate-x-0.5" aria-hidden="true" />
                 </span>
@@ -115,7 +115,7 @@ export default function MediaThemeLayout({ children }: { children: React.ReactNo
               </div>
 
               {/* Auth */}
-              <div className="ml-auto flex items-center gap-2 shrink-0">
+              <div className="ms-auto flex items-center gap-2 shrink-0">
                 <Button variant="ghost" size="sm" className="hidden sm:inline-flex text-text-secondary hover:text-text-primary">
                   Sign In
                 </Button>
@@ -181,7 +181,7 @@ export default function MediaThemeLayout({ children }: { children: React.ReactNo
                 >
                   <FontAwesomeIcon icon={item.icon} className="w-3.5 h-3.5" aria-hidden="true" />
                   {item.label}
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-t" />
+                  <span className="absolute bottom-0 inset-s-0 inset-e-0 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform ltr:origin-left rtl:origin-right rounded-t" />
                 </a>
               ))}
             </nav>

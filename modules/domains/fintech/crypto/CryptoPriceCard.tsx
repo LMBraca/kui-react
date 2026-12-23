@@ -71,6 +71,7 @@ export function CryptoPriceCard({
 
       <div className="h-12">
         <Line
+          dir="ltr"
           data={chartData}
           options={{
             responsive: true,
@@ -85,7 +86,7 @@ export function CryptoPriceCard({
       <p className="text-lg font-bold text-text-primary">
         {quoteCurrency === 'USD' ? '$' : quoteCurrency === 'TRY' ? '₺' : ''}
         {price.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-        <span className="text-xs text-text-secondary font-normal ml-1">{quoteCurrency}</span>
+        <span className="text-xs text-text-secondary font-normal ms-1">{quoteCurrency}</span>
       </p>
     </div>
   );

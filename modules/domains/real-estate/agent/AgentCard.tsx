@@ -42,7 +42,7 @@ export function AgentCard({ agent, className }: AgentCardProps) {
           <p className="text-xs text-text-secondary mt-0.5">Real Estate Agent</p>
           {agent.listingCount != null && (
             <Badge variant="primary" size="sm" className="mt-1.5">
-              <FontAwesomeIcon icon={faBuilding} className="w-3 h-3 mr-1" aria-hidden="true" />
+              <FontAwesomeIcon icon={faBuilding} className="w-3 h-3 me-1" aria-hidden="true" />
               {agent.listingCount} listing{agent.listingCount !== 1 ? 's' : ''}
             </Badge>
           )}

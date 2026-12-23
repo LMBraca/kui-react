@@ -73,10 +73,11 @@ export function FloorPriceChart({ points, height = 220, className }: FloorPriceC
         </span>
       </div>
 
+      {/* a drawn chart: its labels keep their left to right anchors right to left */}
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="w-full"
-        style={{ height }}
+        style={{ height, direction: 'ltr' }}
         preserveAspectRatio="none"
         role="img"
         aria-label="Floor price chart"

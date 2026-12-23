@@ -96,10 +96,10 @@ export function MortgageCalculator({ defaultPrice = 1_000_000, currency = 'TRY',
                 onChange={(e) => setRateStr(e.target.value)}
                 min={0}
                 step={0.1}
-                className="w-full pl-3 pr-8 py-2 rounded-lg border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus transition"
+                className="w-full ps-3 pe-8 py-2 rounded-lg border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus transition"
                 aria-label="Interest rate"
               />
-              <FontAwesomeIcon icon={faPercent} className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-disabled" aria-hidden="true" />
+              <FontAwesomeIcon icon={faPercent} className="absolute inset-e-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-disabled" aria-hidden="true" />
             </div>
           </div>
           <div>
@@ -110,14 +110,14 @@ export function MortgageCalculator({ defaultPrice = 1_000_000, currency = 'TRY',
               <select
                 value={years}
                 onChange={(e) => setYears(Number(e.target.value))}
-                className="w-full pl-3 pr-8 py-2 rounded-lg border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus transition appearance-none"
+                className="w-full ps-3 pe-8 py-2 rounded-lg border border-border bg-surface-base text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus transition appearance-none"
                 aria-label="Loan term in years"
               >
                 {[5, 10, 15, 20, 25, 30].map((y) => (
                   <option key={y} value={y}>{y} yrs</option>
                 ))}
               </select>
-              <FontAwesomeIcon icon={faCalendar} className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-disabled pointer-events-none" aria-hidden="true" />
+              <FontAwesomeIcon icon={faCalendar} className="absolute inset-e-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-disabled pointer-events-none" aria-hidden="true" />
             </div>
           </div>
         </div>

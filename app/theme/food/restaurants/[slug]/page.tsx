@@ -111,7 +111,7 @@ export default async function RestaurantDetailPage({ params }: Props) {
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-lg font-semibold text-text-primary">
                 Menu
-                <Badge variant="neutral" size="sm" className="ml-2">{menuItems.length} items</Badge>
+                <Badge variant="neutral" size="sm" className="ms-2">{menuItems.length} items</Badge>
               </h2>
             </div>
 
@@ -154,7 +154,7 @@ export default async function RestaurantDetailPage({ params }: Props) {
                         {CART_ITEMS.map((ci, idx) => (
                           <li key={idx} className="flex items-center justify-between gap-2 py-2.5 text-sm">
                             <span className="text-text-primary flex-1 min-w-0 truncate">
-                              <span className="text-text-secondary mr-1">×{ci.quantity}</span>
+                              <span className="text-text-secondary me-1">×{ci.quantity}</span>
                               {ci.name}
                             </span>
                             <span className="text-text-primary font-medium shrink-0">

@@ -52,6 +52,7 @@ export function PortfolioDonutChart({ assets, className }: PortfolioDonutChartPr
       </div>
       <div className="mx-auto max-w-xs">
         <Doughnut
+          dir="ltr"
           data={chartData}
           aria-label="Portfolio allocation chart"
           options={{

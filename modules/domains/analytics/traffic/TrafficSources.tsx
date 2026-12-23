@@ -21,32 +21,32 @@ function ChannelCard({ r, fmt, m }: TrafficCtx) {
       {rows.length ? (
         <div className="flex flex-col gap-4">
           <div className="flex h-3 w-full gap-[2px] overflow-hidden rounded-full" aria-hidden="true">
-            {rows.map((c) => (c.share > 0 ? <span key={c.key} className="h-full first:rounded-l-full last:rounded-r-full" style={{ width: `${c.share * 100}%`, background: c.color }} title={`${trafficLabel(m, 'channel', c.key)} ${fmt.share(c.share)}`} /> : null))}
+            {rows.map((c) => (c.share > 0 ? <span key={c.key} className="h-full first:rounded-s-full last:rounded-e-full" style={{ width: `${c.share * 100}%`, background: c.color }} title={`${trafficLabel(m, 'channel', c.key)} ${fmt.share(c.share)}`} /> : null))}
           </div>
           <table className="w-full border-collapse text-sm">
             <caption className="sr-only">{m.channels}</caption>
             <thead className="text-xs text-text-secondary">
               <tr>
-                <th scope="col" className="py-1 text-left font-medium">{m.channel}</th>
-                <th scope="col" className="py-1 text-right font-medium">{m.sessions}</th>
-                <th scope="col" className="py-1 text-right font-medium">{m.share}</th>
-                <th scope="col" className="hidden py-1 text-right font-medium @2xl:table-cell">{m.visitors}</th>
-                <th scope="col" className="hidden py-1 text-right font-medium @2xl:table-cell">{m.conversions}</th>
+                <th scope="col" className="py-1 text-start font-medium">{m.channel}</th>
+                <th scope="col" className="py-1 text-end font-medium">{m.sessions}</th>
+                <th scope="col" className="py-1 text-end font-medium">{m.share}</th>
+                <th scope="col" className="hidden py-1 text-end font-medium @2xl:table-cell">{m.visitors}</th>
+                <th scope="col" className="hidden py-1 text-end font-medium @2xl:table-cell">{m.conversions}</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
               {rows.map((c) => (
                 <tr key={c.key} className="border-t border-border">
-                  <th scope="row" className="py-1.5 text-left font-normal text-text-primary">
+                  <th scope="row" className="py-1.5 text-start font-normal text-text-primary">
                     <span className="inline-flex items-center gap-2">
                       <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: c.color }} />
                       {trafficLabel(m, 'channel', c.key)}
                     </span>
                   </th>
-                  <td className="py-1.5 text-right">{fmt.int(c.sessions)}</td>
-                  <td className="py-1.5 text-right font-medium text-text-primary">{fmt.share(c.share)}</td>
-                  <td className="hidden py-1.5 text-right @2xl:table-cell">{fmt.int(c.visitors)}</td>
-                  <td className="hidden py-1.5 text-right @2xl:table-cell">{fmt.int(c.conversions)}</td>
+                  <td className="py-1.5 text-end">{fmt.int(c.sessions)}</td>
+                  <td className="py-1.5 text-end font-medium text-text-primary">{fmt.share(c.share)}</td>
+                  <td className="hidden py-1.5 text-end @2xl:table-cell">{fmt.int(c.visitors)}</td>
+                  <td className="hidden py-1.5 text-end @2xl:table-cell">{fmt.int(c.conversions)}</td>
                 </tr>
               ))}
             </tbody>

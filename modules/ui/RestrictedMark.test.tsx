@@ -14,7 +14,7 @@ describe('RestrictedMark', () => {
   it('overlay: sits on the corner of its relative parent, lock only by default', () => {
     render(<RestrictedMark variant="overlay" label="Only for partners" />);
     const mark = screen.getByTitle('Only for partners');
-    expect(mark).toHaveClass('absolute', 'right-3', 'top-3', 'w-8');
+    expect(mark).toHaveClass('absolute', 'inset-e-3', 'top-3', 'w-8');
     expect(screen.getByText('Only for partners')).toHaveClass('sr-only');
   });
 

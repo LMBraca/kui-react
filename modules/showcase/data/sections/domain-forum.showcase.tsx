@@ -94,7 +94,7 @@ function withUsage(entry: Omit<ShowcaseComponent, 'sourceCode'>, usage: string):
 function DemoPost({ solution, author, body }: { solution: boolean; author: string; body: string }) {
   return (
     <article className={cn('flex overflow-hidden rounded border border-border', solution && acceptedSolutionClasses.card)}>
-      <div className={cn('w-28 shrink-0 border-r border-border bg-surface-raised p-3 text-center text-xs font-bold text-primary', solution && acceptedSolutionClasses.author)}>
+      <div className={cn('w-28 shrink-0 border-e border-border bg-surface-raised p-3 text-center text-xs font-bold text-primary', solution && acceptedSolutionClasses.author)}>
         {author}
       </div>
       <div className={cn('flex min-w-0 flex-1 flex-col bg-surface-base', solution && 'bg-transparent')}>

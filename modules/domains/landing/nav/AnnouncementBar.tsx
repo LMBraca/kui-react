@@ -79,7 +79,7 @@ export function AnnouncementBar({
           aria-label="Dismiss announcement"
           onClick={() => setVisible(false)}
           className={cn(
-            'absolute right-3 top-1/2 -translate-y-1/2',
+            'absolute inset-e-3 top-1/2 -translate-y-1/2',
             'flex items-center justify-center w-6 h-6 rounded-full',
             'transition-colors focus-visible:outline-none focus-visible:ring-2',
             v.close,

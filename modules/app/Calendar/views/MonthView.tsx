@@ -99,9 +99,9 @@ export function MonthView({
               aria-selected={isToday}
               aria-label={locale.messages.cellLabel(dateLabel, dayEvents.length)}
               className={cn(
-                'min-h-[88px] border-b border-r border-border p-1 flex flex-col gap-0.5',
-                'last-of-type:border-r-0',
-                (i + 1) % 7 === 0 && 'border-r-0',
+                'min-h-[88px] border-b border-e border-border p-1 flex flex-col gap-0.5',
+                'last-of-type:border-e-0',
+                (i + 1) % 7 === 0 && 'border-e-0',
                 !inMonth && 'bg-surface-raised/50',
               )}
             >

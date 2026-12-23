@@ -221,20 +221,20 @@ export function MultiSelect({
           )}
           <FontAwesomeIcon
             icon={open ? faChevronUp : faChevronDown}
-            className="ml-auto w-3 h-3 text-text-disabled"
+            className="ms-auto w-3 h-3 text-text-disabled"
             aria-hidden="true"
           />
         </div>
 
         {open && (
-          <div className="absolute z-20 w-full rounded-md border border-border bg-surface-raised shadow-lg overflow-hidden top-full left-0 mt-1">
+          <div className="absolute z-20 w-full rounded-md border border-border bg-surface-raised shadow-lg overflow-hidden top-full inset-s-0 mt-1">
             {(searchable || onSearch) && (
               <div className="p-2 border-b border-border">
                 <div className="relative">
                   <FontAwesomeIcon
                     icon={faMagnifyingGlass}
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-text-disabled"
+                    className="pointer-events-none absolute inset-s-2 top-1/2 -translate-y-1/2 w-3 h-3 text-text-disabled"
                   />
                   <input
                     ref={searchRef}
@@ -246,7 +246,7 @@ export function MultiSelect({
                     aria-autocomplete="list"
                     aria-controls={listboxId}
                     className={cn(
-                      'block w-full rounded-md border border-border bg-surface-base pl-7 pr-3 py-1.5 text-sm',
+                      'block w-full rounded-md border border-border bg-surface-base ps-7 pe-3 py-1.5 text-sm',
                       'text-text-primary placeholder:text-text-disabled',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus'
                     )}

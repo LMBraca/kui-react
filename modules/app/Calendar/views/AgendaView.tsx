@@ -77,7 +77,7 @@ export function AgendaView({
         <div className="relative flex-1">
           <FontAwesomeIcon
             icon={faMagnifyingGlass}
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-secondary"
+            className="absolute inset-s-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-secondary"
             aria-hidden="true"
           />
           <input
@@ -87,7 +87,7 @@ export function AgendaView({
             placeholder={locale.messages.search}
             aria-label={locale.messages.search}
             className={cn(
-              'w-full pl-8 pr-8 py-1.5 text-xs rounded-md',
+              'w-full ps-8 pe-8 py-1.5 text-xs rounded-md',
               'border border-border bg-surface-base text-text-primary',
               'placeholder:text-text-disabled',
               'focus:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
@@ -98,7 +98,7 @@ export function AgendaView({
               type="button"
               onClick={() => setQuery('')}
               aria-label={locale.messages.close}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-5 h-5 rounded text-text-secondary hover:bg-surface-overlay hover:text-text-primary"
+              className="absolute inset-e-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-5 h-5 rounded text-text-secondary hover:bg-surface-overlay hover:text-text-primary"
             >
               <FontAwesomeIcon icon={faXmark} className="w-2.5 h-2.5" aria-hidden="true" />
             </button>
@@ -144,7 +144,7 @@ export function AgendaView({
                             onEventClick?.(e, (ev.currentTarget as HTMLElement).getBoundingClientRect())
                           }
                           className={cn(
-                            'flex items-center gap-3 w-full px-3 py-2 text-left',
+                            'flex items-center gap-3 w-full px-3 py-2 text-start',
                             'border-b border-border last:border-b-0 hover:bg-surface-overlay',
                             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus',
                           )}

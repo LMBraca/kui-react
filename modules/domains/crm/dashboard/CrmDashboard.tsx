@@ -143,7 +143,7 @@ function KpiDelta({ delta }: { delta: NonNullable<CrmKpi['delta']> }) {
         ? 'text-success-fg bg-success-subtle'
         : 'text-error-fg bg-error-subtle';
   return (
-    <p className="absolute bottom-3 start-5 end-5 flex flex-wrap items-center gap-1.5 text-xs" data-part="delta" data-direction={delta.direction}>
+    <p className="absolute bottom-3 inset-s-5 inset-e-5 flex flex-wrap items-center gap-1.5 text-xs" data-part="delta" data-direction={delta.direction}>
       <span className={cn('inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 font-medium', tone)}>
         <FontAwesomeIcon icon={icon} className="h-3 w-3" aria-hidden="true" />
         {delta.value}

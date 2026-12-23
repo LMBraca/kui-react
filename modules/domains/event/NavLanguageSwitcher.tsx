@@ -59,7 +59,7 @@ export function NavLanguageSwitcher({
                       onChange?.(l.id);
                       setOpen(false);
                     }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-left transition-colors"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-start transition-colors"
                     style={{
                       color: active ? '#fff' : 'rgba(255,255,255,0.6)',
                       background: active ? 'rgba(59,130,246,0.15)' : 'transparent',
@@ -70,7 +70,7 @@ export function NavLanguageSwitcher({
                   >
                     <span className="text-base leading-none">{l.flag}</span>
                     <span>{l.label}</span>
-                    {active && <FontAwesomeIcon icon={faCheck} className="ml-auto w-3 h-3 text-blue-400" aria-hidden="true" />}
+                    {active && <FontAwesomeIcon icon={faCheck} className="ms-auto w-3 h-3 text-blue-400" aria-hidden="true" />}
                   </button>
                 </li>
               );

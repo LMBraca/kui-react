@@ -80,7 +80,7 @@ export function CodeBlock({ code, language, title, copyable = true, className }:
       className={cn(
         'kui-code__copy rounded-md border border-white/20 bg-white/[0.08] px-2 py-[0.1875rem] text-[0.6875rem] font-semibold leading-[1.4] text-[#e5e7eb] transition-opacity duration-150',
         'focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
-        title ? 'opacity-100' : 'absolute end-2 top-2 opacity-0 group-hover:opacity-100'
+        title ? 'opacity-100' : 'absolute inset-e-2 top-2 opacity-0 group-hover:opacity-100'
       )}
     >
       {copied ? 'Copied' : 'Copy'}

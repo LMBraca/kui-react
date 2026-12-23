@@ -75,7 +75,7 @@ export default function CommerceHomePage() {
           <div key={slide.title} className="relative bg-surface-raised overflow-hidden">
             {/* Accent blob */}
             <div
-              className="absolute inset-y-0 right-0 w-1/2 opacity-10 rounded-l-[6rem]"
+              className="absolute inset-y-0 inset-e-0 w-1/2 opacity-10 rounded-s-[6rem]"
               style={{ backgroundColor: `${slide.accent}` }}
               aria-hidden="true"
             />
@@ -154,7 +154,7 @@ export default function CommerceHomePage() {
               )}
               {/* Gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-3">
+              <div className="absolute bottom-0 inset-s-0 inset-e-0 p-3">
                 <p className="text-sm font-semibold text-white">{cat.title}</p>
                 <p className="text-[10px] text-white/70 mt-0.5 flex items-center gap-1">
                   Shop now
@@ -191,9 +191,9 @@ export default function CommerceHomePage() {
       {/* ── Promo banner ── */}
       <section className="mx-auto max-w-7xl px-6 pb-12">
         <div className="rounded-2xl bg-[var(--success-fg)] px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center sm:text-left">
+          <div className="space-y-2 text-center sm:text-start">
             <Badge variant="warning" size="sm">
-              <FontAwesomeIcon icon={faTruck} className="w-3 h-3 mr-1" aria-hidden="true" />
+              <FontAwesomeIcon icon={faTruck} className="w-3 h-3 me-1" aria-hidden="true" />
               Free Shipping
             </Badge>
             <h2 className="text-2xl font-extrabold text-[var(--text-inverse)]">

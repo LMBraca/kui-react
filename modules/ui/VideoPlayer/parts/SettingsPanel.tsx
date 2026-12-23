@@ -61,7 +61,8 @@ export const SettingsPanel = forwardRef<HTMLDivElement, SettingsPanelProps>(func
   return (
     <div
       ref={ref}
-      className="absolute bottom-14 right-4 w-60 bg-black/90 backdrop-blur-md rounded-xl border border-white/10 shadow-2xl overflow-hidden z-20"
+      // Above the gear button, which sits at the right of the LTR controls bar in both directions: physical on purpose.
+      className="absolute bottom-14 [right:1rem] w-60 bg-black/90 backdrop-blur-md rounded-xl border border-white/10 shadow-2xl overflow-hidden z-20"
     >
       {view === 'main' && (
         <>

@@ -214,7 +214,7 @@ export function TemplateUpdateBanner({ profile, canApply, dirty, confirmApply, o
         className="w-[44rem]"
         footer={canApply ? (
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
-            {dirty && <p className="text-xs text-text-secondary sm:mr-auto">{m.templateUpdate.unsaved}</p>}
+            {dirty && <p className="text-xs text-text-secondary sm:me-auto">{m.templateUpdate.unsaved}</p>}
             <div className="flex justify-end gap-2">
               <Button variant="ghost" size="sm" disabled={busy} onClick={() => setOpen(false)}>{m.common.cancel}</Button>
               <Button variant="primary" size="sm" loading={busy} disabled={dirty} onClick={() => void apply()}>{applyLabel}</Button>

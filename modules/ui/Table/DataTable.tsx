@@ -1014,7 +1014,7 @@ function TableFrame<T extends Record<string, unknown>>({
                     <th
                       scope="rowgroup"
                       colSpan={totalCols}
-                      className={unstyled ? undefined : cn(densityCellClass[density], 'text-left text-xs font-semibold uppercase tracking-wider text-text-secondary')}
+                      className={unstyled ? undefined : cn(densityCellClass[density], 'text-start text-xs font-semibold uppercase tracking-wider text-text-secondary')}
                     >
                       {groupHeader(run.key, run.rows)}
                     </th>
@@ -1480,8 +1480,8 @@ function LegacyServerView<T extends Record<string, unknown>>(
                     className={cn(
                       'px-6 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider',
                       col.align === 'center' && 'text-center',
-                      col.align === 'right' && 'text-right',
-                      !col.align && 'text-left',
+                      col.align === 'right' && 'text-end',
+                      !col.align && 'text-start',
                     )}
                   >
                     {col.header}
@@ -1515,7 +1515,7 @@ function LegacyServerView<T extends Record<string, unknown>>(
                         className={cn(
                           'px-6 py-4 text-text-primary',
                           col.align === 'center' && 'text-center',
-                          col.align === 'right' && 'text-right',
+                          col.align === 'right' && 'text-end',
                         )}
                       >
                         {col.render

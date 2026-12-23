@@ -63,7 +63,7 @@ export function CommentItem({ comment, replies = [], onSubmitReply, depth = 0, c
           </div>
         )}
         {replies.length > 0 && (
-          <div className="mt-4 space-y-4 pl-4">
+          <div className="mt-4 space-y-4 ps-4">
             {replies.map((reply) => (
               <CommentItem
                 key={reply.commentId}

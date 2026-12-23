@@ -81,6 +81,7 @@ export function RevenueBarChart({ className }: { className?: string }) {
       className={className}
     >
       <Bar
+        dir="ltr"
         data={BAR_DATA}
         aria-label="Revenue vs Expenses chart"
         options={{
@@ -124,6 +125,7 @@ export function UserActivityLineChart({ className }: { className?: string }) {
       className={className}
     >
       <Line
+        dir="ltr"
         data={LINE_DATA}
         aria-label="User Activity chart"
         options={{
@@ -164,6 +166,7 @@ export function SalesByCategoryDoughnut({ className }: { className?: string }) {
     >
       <div className="mx-auto max-w-xs">
         <Doughnut
+          dir="ltr"
           data={DOUGHNUT_DATA}
           aria-label="Sales by Category chart"
           options={{
@@ -206,6 +209,7 @@ export function ProductComparisonRadar({ className }: { className?: string }) {
       className={className}
     >
       <Radar
+        dir="ltr"
         data={RADAR_DATA}
         aria-label="Product Comparison chart"
         options={{
@@ -245,6 +249,7 @@ export function RegionalSalesPolar({ className }: { className?: string }) {
     >
       <div className="mx-auto max-w-xs">
         <PolarArea
+          dir="ltr"
           data={POLAR_DATA}
           aria-label="Regional Sales chart"
           options={{

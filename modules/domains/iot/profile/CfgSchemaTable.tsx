@@ -188,7 +188,7 @@ export function CfgSchemaTable({ value, onChange, fromFirmware, readOnly, error,
     <div className={cn('space-y-2', className)}>
       {fromFirmware && (
         <p className="flex flex-wrap items-center gap-2 text-xs text-text-secondary">
-          <Badge variant="info" size="sm"><FontAwesomeIcon icon={faMicrochip} className="mr-1 h-3 w-3" aria-hidden="true" />{fill(m.schema.fromFirmware, { label: fromFirmware })}</Badge>
+          <Badge variant="info" size="sm"><FontAwesomeIcon icon={faMicrochip} className="me-1 h-3 w-3" aria-hidden="true" />{fill(m.schema.fromFirmware, { label: fromFirmware })}</Badge>
           {m.schema.readOnlyHint}
         </p>
       )}

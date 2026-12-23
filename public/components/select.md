@@ -98,7 +98,7 @@ export function Select({ id, label, options, placeholder, hint, error, disabled,
   return (
     <div className={cn('space-y-1', className)}>
       <label htmlFor={id} className="block text-sm font-medium text-text-primary">
-        {label}{required && <span className="text-error ml-1" aria-hidden="true">*</span>}
+        {label}{required && <span className="text-error ms-1" aria-hidden="true">*</span>}
       </label>
       <select id={id} disabled={disabled} required={required} aria-describedby={describedBy} aria-invalid={!!error}
         className={cn('block w-full rounded-md border px-3 py-2 text-sm transition-colors appearance-none bg-surface-base text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-surface-sunken', error ? 'border-error ring-1 ring-error bg-error-subtle' : 'border-border')} {...props}>

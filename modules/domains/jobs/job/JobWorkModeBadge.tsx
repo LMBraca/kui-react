@@ -23,7 +23,7 @@ export function JobWorkModeBadge({ workMode, remoteToo = false, size = 'md', cla
   const also = remoteToo && workMode !== 'REMOTE';
   return (
     <Badge variant={also ? modeMeta.REMOTE.variant : meta.variant} size={size} className={className}>
-      <FontAwesomeIcon icon={meta.icon} className="mr-1 w-3 h-3" aria-hidden="true" />
+      <FontAwesomeIcon icon={meta.icon} className="me-1 w-3 h-3" aria-hidden="true" />
       {also ? `${meta.label} or remote` : meta.label}
     </Badge>
   );

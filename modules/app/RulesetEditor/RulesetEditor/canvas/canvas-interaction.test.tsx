@@ -397,3 +397,12 @@ describe('mini map and view helpers', () => {
     expect(revealView([{ x: 5000, y: 0, w: 10, h: 10 }], { x: 0, y: 0, k: 1 }, { w: 0, h: 0 })).toBeNull();
   });
 });
+
+describe('right to left', () => {
+  it('keeps the drawn graph left to right while the editor around it mirrors', () => {
+    render(<div dir="rtl"><RulesetEditor initialNodes={NODES} initialEdges={EDGES} chainName="Chain" /></div>);
+    expect(world()).toHaveAttribute('dir', 'ltr');
+    expect(world().className).toContain('[left:0]');
+    expect(screen.getByLabelText('Rule chain canvas')).not.toHaveAttribute('dir');
+  });
+});

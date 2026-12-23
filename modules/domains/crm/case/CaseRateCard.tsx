@@ -194,7 +194,7 @@ export function CaseRateCard({
               data-part="cases-link"
             >
               {m.showCases}
-              <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
+              <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3" aria-hidden="true" />
             </a>
           )}
         </div>

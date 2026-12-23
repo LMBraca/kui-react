@@ -47,7 +47,7 @@ export function AppShell({
   return (
     <div className={cn('relative flex h-screen overflow-hidden bg-surface-base print:block print:h-auto print:overflow-visible print:bg-transparent', className)} {...rest}>
       {sidebar && (
-        <aside className={cn('relative hidden lg:flex flex-col h-full min-h-0 shrink-0 border-r border-border bg-surface-raised print:hidden', asideClassName)}>
+        <aside className={cn('relative hidden lg:flex flex-col h-full min-h-0 shrink-0 border-e border-border bg-surface-raised print:hidden', asideClassName)}>
           {logoContent && (
             <div className={cn(
               'absolute inset-x-0 top-0 z-10 flex items-center h-14 border-b border-border bg-surface-raised overflow-hidden',

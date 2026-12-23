@@ -77,7 +77,7 @@ export function SocialProfileCard({
               >
                 <FontAwesomeIcon
                   icon={following ? faUserMinus : faUserPlus}
-                  className="w-3.5 h-3.5 mr-1.5"
+                  className="w-3.5 h-3.5 me-1.5"
                   aria-hidden="true"
                 />
                 {following ? 'Following' : 'Follow'}

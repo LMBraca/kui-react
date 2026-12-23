@@ -90,7 +90,7 @@ export function AuthSchemeCard({
   );
 
   const base = cn(
-    'block rounded-xl border border-border bg-surface-raised p-4 text-left',
+    'block rounded-xl border border-border bg-surface-raised p-4 text-start',
     interactive && 'transition-shadow hover:shadow-md hover:border-border-focus focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
     className,
   );

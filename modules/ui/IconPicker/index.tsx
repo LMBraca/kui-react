@@ -21,6 +21,7 @@ import { cn } from '@/libs/utils/cn';
 import { useFocusTrap } from '../Overlays/shared/useFocusTrap';
 import { useDismiss } from '../Overlays/shared/useDismiss';
 import { useKeepInViewport } from '../Overlays/shared/useKeepInViewport';
+import { isRtlElement } from '../_shared/dom';
 import {
   findSolidIcon,
   iconNameOf,
@@ -206,9 +207,11 @@ export function IconPicker({
     const cur = Math.min(active, total - 1);
     const r = rows.findIndex((row) => row.includes(cur));
     const c = r === -1 ? 0 : rows[r].indexOf(cur);
+    // The icon grid mirrors right to left, so the arrow towards the next icon swaps.
+    const step = isRtlElement(e.currentTarget) ? -1 : 1;
     switch (e.key) {
-      case 'ArrowRight': e.preventDefault(); moveTo(cur + 1); break;
-      case 'ArrowLeft': e.preventDefault(); moveTo(cur - 1); break;
+      case 'ArrowRight': e.preventDefault(); moveTo(cur + step); break;
+      case 'ArrowLeft': e.preventDefault(); moveTo(cur - step); break;
       case 'ArrowDown': {
         e.preventDefault();
         const row = rows[r + 1];
@@ -252,7 +255,7 @@ export function IconPicker({
         aria-labelledby={label ? `${labelId} ${valueId}` : undefined}
         onClick={() => (open ? close() : openPanel())}
         className={cn(
-          'flex w-full items-center gap-2 rounded-md border border-border bg-surface-base px-3 py-2 text-left text-sm text-text-primary transition-colors',
+          'flex w-full items-center gap-2 rounded-md border border-border bg-surface-base px-3 py-2 text-start text-sm text-text-primary transition-colors',
           'hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
           'disabled:opacity-50 disabled:cursor-not-allowed',
         )}
@@ -277,12 +280,12 @@ export function IconPicker({
           role="dialog"
           aria-label={msg.dialog}
           tabIndex={-1}
-          className="absolute left-0 top-full z-[70] mt-2 w-[20rem] max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-surface-raised p-2 shadow-xl focus-visible:outline-none"
+          className="absolute inset-s-0 top-full z-[70] mt-2 w-[20rem] max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-surface-raised p-2 shadow-xl focus-visible:outline-none"
         >
           <div className="relative">
             <FontAwesomeIcon
               icon={faMagnifyingGlass}
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-disabled"
+              className="pointer-events-none absolute inset-s-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-disabled"
               aria-hidden="true"
             />
             <input
@@ -304,7 +307,7 @@ export function IconPicker({
               }}
               onKeyDown={onSearchKey}
               className={cn(
-                'block w-full rounded-md border border-border bg-surface-base py-1.5 pl-8 pr-2 text-sm text-text-primary placeholder:text-text-disabled',
+                'block w-full rounded-md border border-border bg-surface-base py-1.5 ps-8 pe-2 text-sm text-text-primary placeholder:text-text-disabled',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
               )}
             />

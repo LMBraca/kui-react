@@ -72,7 +72,7 @@ export function OAuthFlowDiagram({
           <p className="text-base font-semibold text-text-primary mt-0.5">{flowLabel[flow]}</p>
         </div>
         <Badge variant="primary" size="sm">
-          <FontAwesomeIcon icon={faShieldHalved} className="w-3 h-3 mr-1" aria-hidden="true" />
+          <FontAwesomeIcon icon={faShieldHalved} className="w-3 h-3 me-1" aria-hidden="true" />
           {flow}
         </Badge>
       </div>

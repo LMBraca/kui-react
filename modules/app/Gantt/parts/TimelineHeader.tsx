@@ -29,7 +29,7 @@ export function TimelineHeader({ scale, className }: TimelineHeaderProps) {
           role="columnheader"
           aria-colindex={i + 1}
           className={cn(
-            'flex flex-col items-center justify-center shrink-0 border-r border-border',
+            'flex flex-col items-center justify-center shrink-0 border-e border-border',
             'text-text-secondary select-none',
           )}
           style={{ width: col.width }}

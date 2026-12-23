@@ -19,6 +19,7 @@ type AppDrawerProps = {
   searchable?: boolean;
   trigger?: React.ReactNode;
   title?: string;
+  /** Edge the drawer opens from: left = the start side; mirrors right to left. */
   side?: 'left' | 'right';
 };
 

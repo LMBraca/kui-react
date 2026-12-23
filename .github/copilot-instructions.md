@@ -40,6 +40,7 @@ npm run registry:snapshot
    - `aria-hidden="true"` on decorative `<FontAwesomeIcon>`
 7. **Spread `...rest`** to the root element.
 8. **No business logic in `modules/ui/`.** Data fetching, routing, external calls belong in `modules/app/` or `modules/domains/`.
+9. Right to left: logical sides only (`ms-`/`ps-`/`inset-s-`/`text-start`/`border-s`, never `ml-`/`pl-`/`left-`/`text-left`/`border-l`; `npm run audit:rtl`). A drawn surface that never mirrors carries `dir="ltr"`.
 
 ## Where new code goes
 

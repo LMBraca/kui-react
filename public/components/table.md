@@ -64,7 +64,7 @@ export function Table({ columns, rows, caption, emptyMessage = 'No results found
       <table className="w-full text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead className="bg-surface-sunken border-b border-border">
-          <tr>{columns.map((col) => <th key={col.key} scope="col" className="px-4 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider text-left">{col.header}</th>)}</tr>
+          <tr>{columns.map((col) => <th key={col.key} scope="col" className="px-4 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider text-start">{col.header}</th>)}</tr>
         </thead>
         <tbody className="divide-y divide-border bg-surface-base">
           {rows.length === 0 ? (

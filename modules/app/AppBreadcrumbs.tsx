@@ -83,7 +83,7 @@ export function AppBreadcrumbs({
               <DropdownMenu
                 trigger={
                   <Button variant="ghost" size="xs" aria-label="View full path">
-                    Full path <FontAwesomeIcon icon={faChevronDown} className="w-2.5 h-2.5 ml-0.5" />
+                    Full path <FontAwesomeIcon icon={faChevronDown} className="w-2.5 h-2.5 ms-0.5" />
                   </Button>
                 }
                 items={dropdownItems}

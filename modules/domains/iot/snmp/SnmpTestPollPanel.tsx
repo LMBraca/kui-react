@@ -90,7 +90,7 @@ export function SnmpTestPollPanel({ devices, onPoll, mapping, onAdd, onResult, l
     return { ...vb, i, mappedKey: p?.key ?? null, mappedValue: p?.value ?? null, rate: !!p?.rate };
   });
   const columns: Column<Row>[] = [
-    { key: 'oid', header: m.test.oid, sortable: true, render: (r) => <span><code className="font-mono text-xs">{r.oid}</code>{r.name && <span className="ml-1.5 text-xs text-text-secondary">{r.name}</span>}</span> },
+    { key: 'oid', header: m.test.oid, sortable: true, render: (r) => <span><code className="font-mono text-xs">{r.oid}</code>{r.name && <span className="ms-1.5 text-xs text-text-secondary">{r.name}</span>}</span> },
     { key: 'type', header: m.test.snmpType, sortable: true, hideBelow: 'sm', render: (r) => <code className="font-mono text-xs">{r.type}</code> },
     {
       key: 'value', header: m.test.raw, searchValue: (r) => String(r.value ?? r.error ?? ''),

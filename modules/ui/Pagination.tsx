@@ -166,7 +166,7 @@ export function Pagination({
       )}
 
       {showJumpTo && (
-        <form onSubmit={handleJump} className="flex items-center gap-1.5 ml-2">
+        <form onSubmit={handleJump} className="flex items-center gap-1.5 ms-2">
           <label htmlFor="pagination-jump" className="text-xs text-text-secondary whitespace-nowrap">
             {l.goTo}
           </label>

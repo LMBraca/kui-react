@@ -1290,7 +1290,7 @@ import { PaymentSummaryCard } from '@/modules/domains/common/payment/PaymentSumm
   <p>مرحبا بالعالم</p>
 </DirectionProvider>`,
       variants: [
-        { title: 'RTL (Arabic)', layout: 'stack' as const, preview: <DirectionProviderRTLDemo />, code: `<DirectionProvider lang="ar">\n  <p className="text-right">مرحبا بالعالم — Hello World</p>\n</DirectionProvider>` },
+        { title: 'RTL (Arabic)', layout: 'stack' as const, preview: <DirectionProviderRTLDemo />, code: `<DirectionProvider lang="ar">\n  <p className="text-end">مرحبا بالعالم — Hello World</p>\n</DirectionProvider>` },
         { title: 'LTR (English)', layout: 'stack' as const, preview: <DirectionProviderLTRDemo />, code: `<DirectionProvider lang="en">\n  <p>Hello World — مرحبا بالعالم</p>\n</DirectionProvider>` },
       ],
     },
@@ -2033,7 +2033,7 @@ function CreditCardFormErrorDemo() {
 function NotFoundPageDefaultDemo() {
   return (
     <div className="w-full overflow-hidden rounded-lg border border-border" style={{ height: 340 }}>
-      <div className="scale-[0.55] origin-top-left" style={{ width: '182%', height: '182%' }}>
+      <div className="scale-[0.55] ltr:origin-top-left rtl:origin-top-right" style={{ width: '182%', height: '182%' }}>
         <NotFoundPage
           className="min-h-0 py-10"
           homeHref="#"
@@ -2046,7 +2046,7 @@ function NotFoundPageDefaultDemo() {
 function NotFoundPageCustomDemo() {
   return (
     <div className="w-full overflow-hidden rounded-lg border border-border" style={{ height: 340 }}>
-      <div className="scale-[0.55] origin-top-left" style={{ width: '182%', height: '182%' }}>
+      <div className="scale-[0.55] ltr:origin-top-left rtl:origin-top-right" style={{ width: '182%', height: '182%' }}>
         <NotFoundPage
           className="min-h-0 py-10"
           title="Resource Not Found"
@@ -2107,7 +2107,7 @@ function ChatBoxDefaultDemo() {
           { id: 'm2', role: 'user', text: 'I have a question about my order.', timestamp: '09:01' },
           { id: 'm3', role: 'agent', text: 'Sure! Please share your order number and I\'ll look it up for you.', timestamp: '09:01' },
         ]}
-        className="absolute bottom-4 right-4"
+        className="absolute bottom-4 inset-e-4"
       />
     </div>
   );
@@ -2119,7 +2119,7 @@ function ChatBoxEmptyDemo() {
       <ChatBox
         title="Sales Chat"
         subtitle="Ask us anything"
-        className="absolute bottom-4 right-4"
+        className="absolute bottom-4 inset-e-4"
       />
     </div>
   );

@@ -71,7 +71,7 @@ export function ForumCategoryCard({ category, href, restricted, className }: For
           </span>
         )}
         {category.lastActivityAt && (
-          <span className="flex items-center gap-1 ml-auto">
+          <span className="flex items-center gap-1 ms-auto">
             <FontAwesomeIcon icon={faClock} className="w-3 h-3" aria-hidden="true" />
             {formatRelativeTime(category.lastActivityAt)}
           </span>

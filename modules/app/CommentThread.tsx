@@ -147,7 +147,7 @@ function CommentNode({
               type="button"
               onClick={() => onDelete(comment.id)}
               className={cn(
-                'inline-flex items-center gap-1 ml-auto transition-colors hover:text-error',
+                'inline-flex items-center gap-1 ms-auto transition-colors hover:text-error',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded',
               )}
             >
@@ -200,7 +200,7 @@ function CommentNode({
         )}
 
         {comment.replies && comment.replies.length > 0 && (
-          <ul className="mt-3 space-y-3 border-l border-border pl-4">
+          <ul className="mt-3 space-y-3 border-s border-border ps-4">
             {comment.replies.map((child) => (
               <CommentNode
                 key={child.id}

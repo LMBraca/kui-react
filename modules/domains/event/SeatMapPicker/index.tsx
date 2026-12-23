@@ -121,7 +121,7 @@ export function SeatMapPicker({
             </span>
           </div>
           <div
-            className="mx-auto mt-0 h-4 border-l border-r border-border opacity-30"
+            className="mx-auto mt-0 h-4 border-s border-e border-border opacity-30"
             style={{ maxWidth: 240 }}
           />
         </div>
@@ -143,7 +143,7 @@ export function SeatMapPicker({
             >
               {node.section.label ?? node.section.name}
               {node.pricing && (
-                <span className="ml-1.5 text-xs font-normal opacity-70">
+                <span className="ms-1.5 text-xs font-normal opacity-70">
                   {node.pricing.price === 0
                     ? 'Ücretsiz'
                     : `₺${node.pricing.price.toLocaleString('tr-TR')}`}

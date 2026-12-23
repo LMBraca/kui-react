@@ -206,7 +206,7 @@ export function CodeEditor({
           {sorted.map((mk, i) => (
             <li key={`${mk.line}:${mk.column ?? 0}:${i}`}>
               <button type="button" onClick={() => goTo(mk)} data-severity={mk.severity}
-                className={cn('flex w-full items-start gap-1.5 rounded px-1 py-0.5 text-left text-xs hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus', MARKER_TONE[mk.severity])}>
+                className={cn('flex w-full items-start gap-1.5 rounded px-1 py-0.5 text-start text-xs hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus', MARKER_TONE[mk.severity])}>
                 <FontAwesomeIcon icon={MARKER_ICON[mk.severity]} className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>
                   {m.markerAt(mk.line, mk.column, mk.message)}

@@ -33,7 +33,7 @@ export function CalendarLegend({ messages, onToggle, className }: CalendarLegend
         className,
       )}
     >
-      <span className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary mr-1">
+      <span className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary me-1">
         {messages.calendars}
       </span>
       {calendars.map((cal) => {

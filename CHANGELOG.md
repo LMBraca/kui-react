@@ -22,6 +22,30 @@ All notable changes to this project will be documented here. Format follows [Kee
   icon needs 3:1).
 
 ### Added
+- Right to left. Every component, theme page and the showcase take logical sides, so a page (or a part of one) with
+  `dir="rtl"` mirrors: 1,228 physical Tailwind classes in 467 files became `ms-`/`me-`, `ps-`/`pe-`,
+  `inset-s-`/`inset-e-`, `text-start`/`text-end`, `border-s`/`border-e`, `rounded-s`/`rounded-e`, `float-start`, and
+  `origin-left` an `ltr:`/`rtl:` pair (`npm run fix:rtl`, scripts/rtl-logical-classes.mjs). `npm run audit:rtl` (CI,
+  and lint-staged on commit) keeps physical sides out; scripts/rtl-physical.allow.json lists what may keep them.
+  - Base CSS (styles/index.css): code, keys and `pre` read left to right; a filled e-mail, URL or phone field reads
+    left to right; direction icons (arrow, chevron, angle(s), caret, reply, share, undo/redo, sign in/out) point the
+    other way, except one a class already turns (`rotate-*`, `scale-x-*`) or marked `kui-no-flip`. Written with `[dir]`
+    attributes: Tailwind's compiler turns `:dir(rtl)` into `:lang()` lists, which `dir="rtl"` alone never matches.
+  - Slides and thumbs mirror (Toggle, ControlSwitch, Drawer, Slider track and drag, product gallery strip, showcase
+    mobile sidebar); Progress, RangeSlider and ControlSlider fills and marks use inline-start; TreeView, TableOfContents
+    and the Gantt task list indent on the start side; OrgChart rails; Tooltip arrow.
+  - Horizontal arrow keys follow the reading direction (`isRtlElement`): TabGroup, CodeTabs, TreeView, OrgChart,
+    IconPicker, DatePicker, Calendar (day grid, range keys), KanbanBoard (Alt+arrows), ImageGallery lightbox,
+    SchemaForm segmented choice, showcase preview/code divider.
+  - `left`/`right` props (Drawer `side`, DropdownMenu/UserMenu/MegaMenu `align`, Tooltip/Popover `placement`, Toast
+    position, legend position) mean the start/end side and mirror; DropdownMenu's portalled menu swaps sides.
+  - Drawn surfaces never mirror and carry `dir="ltr"`: charts (ResponsiveContainer `dir`, GaugeChart, BurnChart,
+    Chart.js charts in domains), CodeEditor, DiffViewer, LogViewer, JsonTree/JSON editors, VideoPlayer timeline and
+    controls, maps (MapView, WorldMap, VenueLeafletMap), the Gantt timeline, the ruleset canvas, seat plans,
+    BeforeAfter, the camera recording timeline, the logo placement stage.
+  - Showcase: an LTR / RTL switch in the top bar (`?dir=rtl` on load, remembered on the device).
+  - Not yet: WidgetKit (its markup is a parity contract with kui-ejs and KUInative and changes in all three
+    together; its progress card follows ui/Progress already). AGENTS.md rule 12. Tests for every behaviour above.
 - Jobs: several locations and "also remote". `JobSchema` takes `locations` (up to 10, "city, country") in place of
   `location`, and `remoteToo` for a job done at one of them or remotely; `JobMeta` shows the line from
   `jobLocationLine` ("İzmir, Türkiye · Remote"), `JobWorkModeBadge` with `remoteToo` says "On-site or remote" in the

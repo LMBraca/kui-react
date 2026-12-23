@@ -44,7 +44,7 @@ export function FormField<T extends FieldValues>({
         htmlFor={name}
         className={cn(
           'text-sm font-medium text-text-primary',
-          required && "after:content-['*'] after:ml-0.5 after:text-error",
+          required && "after:content-['*'] after:ms-0.5 after:text-error",
         )}
       >
         {label}

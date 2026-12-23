@@ -107,7 +107,7 @@ export function useToast() {
 // ─── Toaster (region root) ─────────────────────────────────────────────────
 
 export type ToasterProps = {
-  /** Default position for toasts that don't specify their own. */
+  /** Default position for toasts that don't specify their own (`left` / `right` = start / end; mirrors right to left). */
   position?: ToastPosition;
   /** Maximum concurrent toasts (default 5). Older toasts dismiss FIFO. */
   max?: number;
@@ -182,11 +182,11 @@ export function ToastRegion({
   // toast cards (rare) keep working. New code should mount <Toaster /> once.
   // We forward to <Region> with an empty item list and just render children.
   const positionClass: Record<ToastPosition, string> = {
-    'top-right':     'top-4 right-4 items-end',
-    'top-left':      'top-4 left-4 items-start',
+    'top-right':     'top-4 inset-e-4 items-end',
+    'top-left':      'top-4 inset-s-4 items-start',
     'top-center':    'top-4 left-1/2 -translate-x-1/2 items-center',
-    'bottom-right':  'bottom-4 right-4 items-end',
-    'bottom-left':   'bottom-4 left-4 items-start',
+    'bottom-right':  'bottom-4 inset-e-4 items-end',
+    'bottom-left':   'bottom-4 inset-s-4 items-start',
     'bottom-center': 'bottom-4 left-1/2 -translate-x-1/2 items-center',
   };
   return (

@@ -38,10 +38,10 @@ export function GiftVoucher({ title, subtitle, businessName, amounts, currency =
     <section className={cn('@container w-full text-text-primary', className)}>
       <div className="mx-auto grid max-w-5xl items-center gap-10 @3xl:grid-cols-2">
         <div aria-hidden="true" className="relative aspect-[1.6] overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-secondary p-6 text-primary-fg shadow-xl">
-          <FontAwesomeIcon icon={faGift} className="absolute -right-4 -top-4 h-32 w-32 opacity-15" />
+          <FontAwesomeIcon icon={faGift} className="absolute -inset-e-4 -top-4 h-32 w-32 opacity-15" />
           <p className="text-sm font-semibold uppercase tracking-widest opacity-90">{labels?.card ?? 'Gift voucher'}</p>
           <p className="mt-1 text-lg font-bold">{businessName}</p>
-          {amount !== undefined && <p className="absolute bottom-6 left-6 text-4xl font-bold tabular-nums">{currency}{fmt(amount)}</p>}
+          {amount !== undefined && <p className="absolute bottom-6 inset-s-6 text-4xl font-bold tabular-nums">{currency}{fmt(amount)}</p>}
         </div>
         <div>
           {title && <h2 className="text-3xl font-bold">{title}</h2>}

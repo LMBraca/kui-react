@@ -26,7 +26,7 @@ export function EndpointRow({ path, operation, defaultOpen = false, className }:
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className={cn(
-          'flex w-full items-center gap-3 px-4 py-3 text-left',
+          'flex w-full items-center gap-3 px-4 py-3 text-start',
           'bg-surface-raised hover:bg-surface-overlay transition-colors',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
           open && 'border-b border-border',

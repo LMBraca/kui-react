@@ -61,11 +61,11 @@ function BarRange({ min, median, max }: { min: number; median: number; max: numb
     <div className="relative h-2 bg-surface-sunken rounded-full my-1 w-full">
       <div
         className="absolute h-full rounded-full bg-primary/30"
-        style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
+        style={{ insetInlineStart: `${leftPct}%`, width: `${widthPct}%` }}
       />
       <div
         className="absolute h-4 w-1 bg-primary rounded-full top-1/2 -translate-y-1/2"
-        style={{ left: `${medPct}%` }}
+        style={{ insetInlineStart: `${medPct}%` }}
         aria-label={`Median: ${fmt(median)}`}
       />
     </div>
@@ -167,7 +167,7 @@ export default function SalariesPage() {
               <p className="text-2xl font-extrabold mt-1">{card.value}</p>
               <div className="mt-2">
                 <Badge variant={card.badge} size="sm">
-                  <FontAwesomeIcon icon={faArrowTrendUp} className="w-3 h-3 mr-1" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faArrowTrendUp} className="w-3 h-3 me-1" aria-hidden="true" />
                   {card.yoy}
                 </Badge>
               </div>
@@ -186,7 +186,7 @@ export default function SalariesPage() {
               <ul className="space-y-1">
                 {LEVELS.map((lvl) => (
                   <li key={lvl}>
-                    <button className={`w-full text-left px-2 py-1.5 rounded-lg text-sm transition-colors ${lvl === 'All' ? 'bg-primary-subtle text-primary font-medium' : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay'}`}>
+                    <button className={`w-full text-start px-2 py-1.5 rounded-lg text-sm transition-colors ${lvl === 'All' ? 'bg-primary-subtle text-primary font-medium' : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay'}`}>
                       {lvl}
                     </button>
                   </li>
@@ -199,7 +199,7 @@ export default function SalariesPage() {
               <ul className="space-y-1">
                 {CATEGORIES.map((cat) => (
                   <li key={cat}>
-                    <button className={`w-full text-left px-2 py-1.5 rounded-lg text-sm transition-colors ${cat === 'All' ? 'bg-primary-subtle text-primary font-medium' : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay'}`}>
+                    <button className={`w-full text-start px-2 py-1.5 rounded-lg text-sm transition-colors ${cat === 'All' ? 'bg-primary-subtle text-primary font-medium' : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay'}`}>
                       {cat}
                     </button>
                   </li>
@@ -212,7 +212,7 @@ export default function SalariesPage() {
               <ul className="space-y-1">
                 {LOCATIONS.map((loc) => (
                   <li key={loc}>
-                    <button className="w-full text-left px-2 py-1.5 rounded-lg text-sm text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition-colors">
+                    <button className="w-full text-start px-2 py-1.5 rounded-lg text-sm text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition-colors">
                       {loc}
                     </button>
                   </li>
@@ -246,8 +246,8 @@ export default function SalariesPage() {
                 <span>Role</span>
                 <span>Level</span>
                 <span>Salary Range (USD / year)</span>
-                <span className="text-right">YoY</span>
-                <span className="text-right">Jobs</span>
+                <span className="text-end">YoY</span>
+                <span className="text-end">Jobs</span>
               </div>
 
               <ul className="divide-y divide-border bg-surface-base">
@@ -270,7 +270,7 @@ export default function SalariesPage() {
                       <div className="flex items-center justify-between text-xs text-text-secondary">
                         <span>
                           <Badge variant="success" size="sm">
-                            <FontAwesomeIcon icon={faArrowTrendUp} className="w-2.5 h-2.5 mr-1" aria-hidden="true" />
+                            <FontAwesomeIcon icon={faArrowTrendUp} className="w-2.5 h-2.5 me-1" aria-hidden="true" />
                             +{row.yoy}% YoY
                           </Badge>
                         </span>
@@ -306,14 +306,14 @@ export default function SalariesPage() {
                         <BarRange min={row.min} median={row.median} max={row.max} />
                       </div>
 
-                      <div className="text-right">
+                      <div className="text-end">
                         <Badge variant="success" size="sm">
-                          <FontAwesomeIcon icon={faArrowTrendUp} className="w-2.5 h-2.5 mr-1" aria-hidden="true" />
+                          <FontAwesomeIcon icon={faArrowTrendUp} className="w-2.5 h-2.5 me-1" aria-hidden="true" />
                           +{row.yoy}%
                         </Badge>
                       </div>
 
-                      <div className="text-right text-sm text-text-secondary font-medium">
+                      <div className="text-end text-sm text-text-secondary font-medium">
                         {row.jobCount.toLocaleString()}
                       </div>
                     </div>

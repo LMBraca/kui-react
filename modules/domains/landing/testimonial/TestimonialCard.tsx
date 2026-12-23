@@ -67,7 +67,7 @@ export function TestimonialCard({ testimonial, className }: TestimonialCardProps
           <img
             src={testimonial.companyLogo}
             alt={testimonial.companyName ?? ''}
-            className="ml-auto h-6 w-auto object-contain opacity-60"
+            className="ms-auto h-6 w-auto object-contain opacity-60"
           />
         )}
       </div>

@@ -80,7 +80,7 @@ function SidebarFooter({ collapsed }: { collapsed: boolean }) {
         )}
       </button>
       {open && (
-        <div className="absolute bottom-full left-0 right-0 mb-1 rounded-xl border border-border bg-surface-base shadow-lg py-1 z-50">
+        <div className="absolute bottom-full inset-s-0 inset-e-0 mb-1 rounded-xl border border-border bg-surface-base shadow-lg py-1 z-50">
           <div className="border-b border-border px-4 py-2.5">
             <p className="text-sm font-semibold text-text-primary">Alex Müller</p>
             <p className="text-xs text-text-secondary">alex@acme.io · OWNER</p>

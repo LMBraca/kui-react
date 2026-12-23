@@ -324,7 +324,7 @@ export function SubscriptionPlanCard({
                 )}
               >
                 {o.label}
-                {o.badge && <span className="ml-1.5 text-xs font-semibold text-success-fg">{o.badge}</span>}
+                {o.badge && <span className="ms-1.5 text-xs font-semibold text-success-fg">{o.badge}</span>}
               </button>
             );
           })}

@@ -202,7 +202,7 @@ export function LocaleSwitcher({
           aria-label={msg.label}
           className={cn(
             'absolute top-full z-20 mt-1 min-w-48 max-w-xs rounded-md border border-border bg-surface-raised p-1 shadow-lg',
-            alignEnd ? 'end-0' : 'start-0',
+            alignEnd ? 'inset-e-0' : 'inset-s-0',
           )}
         >
           {locales.map((opt) => <li key={opt.code}>{renderOption(opt)}</li>)}

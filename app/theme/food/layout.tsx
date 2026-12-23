@@ -125,7 +125,7 @@ export default function FoodThemeLayout({ children }: { children: React.ReactNod
               </div>
 
               {/* Cart + mobile hamburger */}
-              <div className="ml-auto md:ml-0 flex items-center gap-2 shrink-0">
+              <div className="ms-auto md:ms-0 flex items-center gap-2 shrink-0">
                 {/* Cart with badge */}
                 <Link
                   href="/theme/food/cart"
@@ -203,7 +203,7 @@ export default function FoodThemeLayout({ children }: { children: React.ReactNod
           <div className="hidden md:block border-t border-border bg-surface-raised">
             <div className="mx-auto max-w-7xl px-4 sm:px-6">
               <nav className="flex items-center gap-1 py-2 overflow-x-auto" aria-label="Cuisine quick links">
-                <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary mr-3 shrink-0">
+                <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary me-3 shrink-0">
                   Cuisines
                 </span>
                 {CUISINE_LINKS.map((c) => (

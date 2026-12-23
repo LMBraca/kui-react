@@ -82,7 +82,7 @@ export function ProductCard({ product, href, className }: ProductCardProps) {
           </div>
         )}
         {discount != null && discount > 0 && (
-          <span className="absolute top-2 left-2 rounded px-1.5 py-0.5 text-[10px] font-bold bg-error text-[var(--text-inverse)]">
+          <span className="absolute top-2 inset-s-2 rounded px-1.5 py-0.5 text-[10px] font-bold bg-error text-[var(--text-inverse)]">
             -{discount}%
           </span>
         )}
@@ -105,7 +105,7 @@ export function ProductCard({ product, href, className }: ProductCardProps) {
           {product.salePrice != null ? (
             <>
               <span className="text-sm text-text-secondary">
-                <span className="text-[10px] align-top leading-none mr-0.5">$</span>
+                <span className="text-[10px] align-top leading-none me-0.5">$</span>
                 <span className="text-lg font-bold text-text-primary">
                   {Math.floor(product.salePrice)}
                 </span>
@@ -117,7 +117,7 @@ export function ProductCard({ product, href, className }: ProductCardProps) {
             </>
           ) : (
             <span className="text-sm text-text-secondary">
-              <span className="text-[10px] align-top leading-none mr-0.5">$</span>
+              <span className="text-[10px] align-top leading-none me-0.5">$</span>
               <span className="text-lg font-bold text-text-primary">
                 {Math.floor(product.basePrice)}
               </span>

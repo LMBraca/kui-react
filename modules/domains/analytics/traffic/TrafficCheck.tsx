@@ -25,7 +25,7 @@ export function TrafficCheckCallout({ check, m, fmt }: { check: TrafficCheck | n
   if (state !== 'error' && state !== 'warning') return null;
   return (
     <Callout variant={state === 'error' ? 'danger' : 'warning'} title={state === 'error' ? m.checkTitleError : m.checkTitleWarning} className="my-0" data-traffic-check={state}>
-      <ul className="flex list-disc flex-col gap-1 pl-5">
+      <ul className="flex list-disc flex-col gap-1 ps-5">
         {problems.map((p) => <li key={p}>{checkProblemText(m, check, p)}</li>)}
       </ul>
       <p className="mt-2 text-xs opacity-80">{fillInsights(m.checkAt, { date: fmt.dateTime(check.at), cached: checkCacheText(m, check.cached) })}</p>

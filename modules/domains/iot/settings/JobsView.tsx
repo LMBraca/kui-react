@@ -96,7 +96,7 @@ export function JobsView({ adapter, jobHref, onOpenJob, baselinesHref, onOpenBas
             baselinesHref ? <Button as="a" href={baselinesHref} variant="outline">{m.fleet.baselinesButton}</Button> : <Button variant="outline" onClick={onOpenBaselines}>{m.fleet.baselinesButton}</Button>
           )}
           {withSupport && <Button variant="outline" onClick={() => setSupporting(true)}>{m.support.button}</Button>}
-          {canManage && <Button onClick={() => setCreating(true)}><FontAwesomeIcon icon={faPlus} className="mr-1.5" aria-hidden="true" />{m.fleet.newJob}</Button>}
+          {canManage && <Button onClick={() => setCreating(true)}><FontAwesomeIcon icon={faPlus} className="me-1.5" aria-hidden="true" />{m.fleet.newJob}</Button>}
         </div>
       </header>
       {notice && <Callout variant="tip">{notice}</Callout>}

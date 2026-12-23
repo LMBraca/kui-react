@@ -117,7 +117,7 @@ export function ConsentCheckbox({
             {label}
             {required && (
               <>
-                <span aria-hidden="true" className="ml-0.5 text-error">*</span>
+                <span aria-hidden="true" className="ms-0.5 text-error">*</span>
                 <span className="sr-only"> {m.required}</span>
               </>
             )}
@@ -139,7 +139,7 @@ export function ConsentCheckbox({
         </div>
       </div>
       {showError && (
-        <p id={errorId} role="alert" className="pl-7 text-xs text-error">
+        <p id={errorId} role="alert" className="ps-7 text-xs text-error">
           {error ?? m.requiredError}
         </p>
       )}

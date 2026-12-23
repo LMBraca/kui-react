@@ -214,7 +214,7 @@ export default function EventThemeLayout({ children }: { children: React.ReactNo
             </form>
 
             {/* Desktop auth */}
-            <div className="hidden lg:flex items-center gap-2 ml-auto shrink-0">
+            <div className="hidden lg:flex items-center gap-2 ms-auto shrink-0">
               <a
                 href="#"
                 className="px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
@@ -241,7 +241,7 @@ export default function EventThemeLayout({ children }: { children: React.ReactNo
               onClick={() => setMenuOpen((p) => !p)}
               aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
               aria-expanded={menuOpen}
-              className="lg:hidden ml-auto flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="lg:hidden ms-auto flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               style={{ border: '1px solid rgba(255,255,255,0.14)', color: 'rgba(255,255,255,0.7)' }}
             >
               <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} className="w-5 h-5" aria-hidden="true" />
@@ -268,7 +268,7 @@ export default function EventThemeLayout({ children }: { children: React.ReactNo
                   {cat.icon && <span className="text-sm leading-none">{cat.icon}</span>}
                   {cat.label}
                   <span
-                    className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left"
+                    className="absolute bottom-0 inset-s-3 inset-e-3 h-[2px] rounded-full scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ltr:origin-left rtl:origin-right"
                     style={{ background: 'linear-gradient(90deg,#3b82f6,#6366f1)' }}
                   />
                 </a>

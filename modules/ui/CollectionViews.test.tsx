@@ -119,4 +119,15 @@ describe('OrgChart', () => {
     await user.keyboard('{ArrowUp}');
     expect(root).toHaveFocus();
   });
+
+  it('right to left the siblings mirror: left moves to the next sibling, right back to the previous', async () => {
+    const user = userEvent.setup();
+    render(<div dir="rtl"><Chart defaultExpandedDepth={1} /></div>);
+    const grace = screen.getByText('Grace').closest('[role="treeitem"]') as HTMLElement;
+    grace.focus();
+    await user.keyboard('{ArrowLeft}');
+    expect(screen.getByText('Katherine').closest('[role="treeitem"]')).toHaveFocus();
+    await user.keyboard('{ArrowRight}');
+    expect(grace).toHaveFocus();
+  });
 });

@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -553,6 +553,7 @@ Always use `cn()` when building className strings. Never concatenate strings dir
 9. **`disabled:opacity-50 disabled:cursor-not-allowed`** — standard disabled styling.
 10. **Spread `...rest`** — pass remaining HTML attributes to the root element.
 11. **No business logic in `ui/`** — data fetching, routing, and external calls belong in `app/` or `domain/`.
+12. **Right to left**: logical sides only (`ms-`/`me-`, `ps-`/`pe-`, `inset-s-`/`inset-e-`, `text-start`/`text-end`, `border-s`/`border-e`, `rounded-s`/`rounded-e`), never `ml-`/`pl-`/`left-`/`text-left`/`border-l` (`npm run audit:rtl`, `npm run fix:rtl`). A slide (`translate-x-*`) gets its `rtl:` partner; horizontal arrow keys swap under RTL (`isRtlElement`); a drawn surface that never mirrors (chart, code, media timeline, canvas, map) carries `dir="ltr"`. `left`/`right` props mean the start/end side. Direction icons flip by themselves (base CSS); `kui-no-flip` opts out.
 
 ---
 

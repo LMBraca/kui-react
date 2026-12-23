@@ -18,7 +18,7 @@ export function PromoProductCard({ product, onSelect, className }: PromoProductC
       onClick={() => onSelect(product)}
       aria-label={`View and customize ${product.name}`}
       className={cn(
-        'group flex flex-col overflow-hidden rounded-xl border border-border bg-surface-base text-left',
+        'group flex flex-col overflow-hidden rounded-xl border border-border bg-surface-base text-start',
         'transition-all duration-200 hover:border-primary hover:shadow-lg',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
         className,
@@ -33,7 +33,7 @@ export function PromoProductCard({ product, onSelect, className }: PromoProductC
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         {product.isFeatured && (
-          <span className="absolute left-2 top-2">
+          <span className="absolute inset-s-2 top-2">
             <Badge variant="primary" size="sm">Featured</Badge>
           </span>
         )}
@@ -52,7 +52,7 @@ export function PromoProductCard({ product, onSelect, className }: PromoProductC
         <div className="mt-auto space-y-1.5 pt-1">
           <p className="text-sm font-semibold text-text-primary">
             {priceRangeLabel(product.minimumPrice, product.maximumPrice)}
-            <span className="ml-1 text-xs font-normal text-text-secondary">/ unit</span>
+            <span className="ms-1 text-xs font-normal text-text-secondary">/ unit</span>
           </p>
           <p className="flex items-center gap-1.5 text-xs text-text-secondary">
             <FontAwesomeIcon icon={faBoxesStacked} className="h-3 w-3" aria-hidden="true" />
@@ -64,7 +64,7 @@ export function PromoProductCard({ product, onSelect, className }: PromoProductC
           View product
           <FontAwesomeIcon
             icon={faArrowRight}
-            className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
+            className="h-3 w-3 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
             aria-hidden="true"
           />
         </span>

@@ -106,7 +106,7 @@ export default function AgentsPage() {
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="text-xl font-bold text-text-primary">{topAgent.name}</h3>
                   <Badge variant="warning" size="sm">
-                    <FontAwesomeIcon icon={faMedal} className="w-3 h-3 mr-1" aria-hidden="true" />
+                    <FontAwesomeIcon icon={faMedal} className="w-3 h-3 me-1" aria-hidden="true" />
                     Top Rated
                   </Badge>
                 </div>
@@ -135,7 +135,7 @@ export default function AgentsPage() {
                 </a>
               </div>
             </div>
-            <div className="shrink-0 text-center sm:text-right space-y-2">
+            <div className="shrink-0 text-center sm:text-end space-y-2">
               <div className="rounded-xl border border-border bg-surface-base px-4 py-3">
                 <p className="text-2xl font-bold text-primary">{topAgent.listingCount}</p>
                 <p className="text-xs text-text-secondary">Active listings</p>
@@ -172,7 +172,7 @@ export default function AgentsPage() {
                   />
                   {agent.rating != null && agent.rating >= 4.8 && (
                     <Badge variant="warning" size="sm" className="mb-1">
-                      <FontAwesomeIcon icon={faMedal} className="w-3 h-3 mr-1" aria-hidden="true" />
+                      <FontAwesomeIcon icon={faMedal} className="w-3 h-3 me-1" aria-hidden="true" />
                       Top Rated
                     </Badge>
                   )}

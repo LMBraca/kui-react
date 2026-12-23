@@ -25,7 +25,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
   const isOwnProfile = id === ME.userId;
 
   return (
-    <div className="bg-surface-base border-r border-border min-h-full">
+    <div className="bg-surface-base border-e border-border min-h-full">
       {/* Header */}
       <div className="sticky top-0 z-10 bg-surface-base/90 backdrop-blur-sm border-b border-border px-4 py-3">
         <h1 className="text-base font-bold text-text-primary">{user.name}</h1>

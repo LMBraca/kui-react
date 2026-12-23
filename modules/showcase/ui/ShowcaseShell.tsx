@@ -14,6 +14,7 @@ import { GithubButton } from './GithubButton';
 import { SidebarBrand } from './SidebarBrand';
 import { LayoutSwitcher, layoutFromSearch, type VariantLayout } from './LayoutSwitcher';
 import { VariantLayoutContext } from './VariantLayoutContext';
+import { DirectionSwitcher } from './DirectionSwitcher';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHouse } from '@fortawesome/free-solid-svg-icons';
 
@@ -91,8 +92,9 @@ export function ShowcaseShell({ children }: { children: React.ReactNode }) {
         }
         topbar={
           <AppTopBar>
-            <div className="ml-auto flex items-center gap-1">
+            <div className="ms-auto flex items-center gap-1">
               <LayoutSwitcher value={variantLayout} onChange={setVariantLayout} />
+              <DirectionSwitcher />
               <GithubButton />
               <ThemeSwitcher />
               <UserMenu

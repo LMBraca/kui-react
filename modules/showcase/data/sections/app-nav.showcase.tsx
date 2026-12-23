@@ -153,7 +153,7 @@ export function AppNav({ logo, navItems = [], children, sticky = false, bordered
           </a>
         ))}
       </nav>
-      {children && <div className="flex items-center gap-2 ml-auto shrink-0">{children}</div>}
+      {children && <div className="flex items-center gap-2 ms-auto shrink-0">{children}</div>}
     </header>
   );
 }`,

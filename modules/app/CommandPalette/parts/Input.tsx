@@ -23,7 +23,7 @@ export const CommandPaletteInput = forwardRef<HTMLInputElement, CommandPaletteIn
       <div className="relative flex items-center">
         <span
           aria-hidden="true"
-          className="absolute left-3 text-text-disabled pointer-events-none text-sm"
+          className="absolute inset-s-3 text-text-disabled pointer-events-none text-sm"
         >
           <FontAwesomeIcon icon={faMagnifyingGlass} className="w-3.5 h-3.5" />
         </span>
@@ -42,7 +42,7 @@ export const CommandPaletteInput = forwardRef<HTMLInputElement, CommandPaletteIn
           placeholder={placeholder}
           autoComplete="off"
           className={cn(
-            'block w-full rounded-md border border-border bg-surface-base pl-9 pr-3 py-2 text-sm',
+            'block w-full rounded-md border border-border bg-surface-base ps-9 pe-3 py-2 text-sm',
             'text-text-primary placeholder:text-text-disabled',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:border-border-focus',
             'transition-colors'

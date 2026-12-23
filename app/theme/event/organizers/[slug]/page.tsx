@@ -108,7 +108,7 @@ export default async function OrganizerDetailPage({ params }: Props) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
         <h2 className="text-lg font-bold text-text-primary mb-6">
           Etkinlikler
-          <span className="ml-2 text-sm font-normal text-text-secondary">({events.length})</span>
+          <span className="ms-2 text-sm font-normal text-text-secondary">({events.length})</span>
         </h2>
 
         {events.length > 0 ? (

@@ -137,7 +137,7 @@ export default function NftCreatePage() {
                   type="button"
                   onClick={() => setType(mode)}
                   className={cn(
-                    'rounded-xl border p-4 text-left transition-colors',
+                    'rounded-xl border p-4 text-start transition-colors',
                     type === mode
                       ? 'border-primary bg-primary-subtle'
                       : 'border-border bg-surface-base hover:bg-surface-overlay',

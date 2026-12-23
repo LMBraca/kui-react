@@ -52,7 +52,7 @@ function SchemaNode({ name, schema, required = false, depth = 0, defaultOpen = t
   const enumValues = schema.enum as unknown[] | undefined;
 
   return (
-    <div className={cn('text-sm', depth > 0 && 'ml-4 border-l border-border pl-3')}>
+    <div className={cn('text-sm', depth > 0 && 'ms-4 border-s border-border ps-3')}>
       <div
         className={cn(
           'flex flex-wrap items-start gap-x-2 gap-y-0.5 py-1',
@@ -73,13 +73,13 @@ function SchemaNode({ name, schema, required = false, depth = 0, defaultOpen = t
         {name && (
           <span className="font-mono font-semibold text-text-primary">
             {name}
-            {required && <span className="ml-0.5 text-error" title="required">*</span>}
+            {required && <span className="ms-0.5 text-error" title="required">*</span>}
           </span>
         )}
 
         <span className={cn('font-mono text-xs', typeColor)}>
           {typeLabel}
-          {schema.format && <span className="text-text-disabled ml-0.5">({schema.format})</span>}
+          {schema.format && <span className="text-text-disabled ms-0.5">({schema.format})</span>}
           {type === 'array' && schema.items && (
             <span className="text-text-disabled">
               {'['}
@@ -108,7 +108,7 @@ function SchemaNode({ name, schema, required = false, depth = 0, defaultOpen = t
       </div>
 
       {enumValues && enumValues.length > 0 && (
-        <div className="ml-6 mb-1 flex flex-wrap gap-1">
+        <div className="ms-6 mb-1 flex flex-wrap gap-1">
           {enumValues.map((v, i) => (
             <code key={i} className="rounded bg-surface-overlay px-1.5 py-0.5 text-xs font-mono text-text-primary border border-border">
               {JSON.stringify(v)}
@@ -118,7 +118,7 @@ function SchemaNode({ name, schema, required = false, depth = 0, defaultOpen = t
       )}
 
       {(schema.minLength != null || schema.maxLength != null || schema.pattern) && (
-        <div className="ml-6 mb-1 flex flex-wrap gap-2 text-xs text-text-disabled">
+        <div className="ms-6 mb-1 flex flex-wrap gap-2 text-xs text-text-disabled">
           {schema.minLength != null && <span>minLength: {schema.minLength}</span>}
           {schema.maxLength != null && <span>maxLength: {schema.maxLength}</span>}
           {schema.pattern && <span>pattern: <code className="font-mono">{schema.pattern}</code></span>}
@@ -126,7 +126,7 @@ function SchemaNode({ name, schema, required = false, depth = 0, defaultOpen = t
       )}
 
       {(schema.minimum != null || schema.maximum != null) && (
-        <div className="ml-6 mb-1 flex flex-wrap gap-2 text-xs text-text-disabled">
+        <div className="ms-6 mb-1 flex flex-wrap gap-2 text-xs text-text-disabled">
           {schema.minimum != null && <span>min: {schema.minimum}</span>}
           {schema.maximum != null && <span>max: {schema.maximum}</span>}
           {schema.multipleOf != null && <span>multipleOf: {schema.multipleOf}</span>}
@@ -134,19 +134,19 @@ function SchemaNode({ name, schema, required = false, depth = 0, defaultOpen = t
       )}
 
       {schema.allOf && (
-        <div className="ml-6 mt-1">
+        <div className="ms-6 mt-1">
           <span className="text-xs font-semibold text-text-disabled uppercase tracking-wide">allOf</span>
           {schema.allOf.map((s, i) => <SchemaNode key={i} schema={s} depth={depth + 1} defaultOpen={false} />)}
         </div>
       )}
       {schema.anyOf && (
-        <div className="ml-6 mt-1">
+        <div className="ms-6 mt-1">
           <span className="text-xs font-semibold text-text-disabled uppercase tracking-wide">anyOf</span>
           {schema.anyOf.map((s, i) => <SchemaNode key={i} schema={s} depth={depth + 1} defaultOpen={false} />)}
         </div>
       )}
       {schema.oneOf && (
-        <div className="ml-6 mt-1">
+        <div className="ms-6 mt-1">
           <span className="text-xs font-semibold text-text-disabled uppercase tracking-wide">oneOf</span>
           {schema.oneOf.map((s, i) => <SchemaNode key={i} schema={s} depth={depth + 1} defaultOpen={false} />)}
         </div>

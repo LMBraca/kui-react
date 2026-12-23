@@ -76,8 +76,10 @@ export function RecordingTimeline({ from, to, coverage, gaps = [], clips = [], m
 
   return (
     <div className={cn('space-y-1', className)}>
+      {/* the bar, the markers and the hours are a drawn time scale: earlier on the left in both directions, ArrowRight later */}
       <div
         role="slider"
+        dir="ltr"
         tabIndex={0}
         aria-label={t.bar}
         aria-describedby={legendId}
@@ -100,7 +102,7 @@ export function RecordingTimeline({ from, to, coverage, gaps = [], clips = [], m
         ))}
         {cursor && <div data-kind="cursor" className="pointer-events-none absolute inset-y-0 w-0.5 bg-text-primary" style={{ left: `${pct(at)}%` }} />}
       </div>
-      <div className="relative h-5">
+      <div className="relative h-5" dir="ltr">
         {markers.map((mk) => (
           <button
             key={mk.id}
@@ -113,7 +115,7 @@ export function RecordingTimeline({ from, to, coverage, gaps = [], clips = [], m
           />
         ))}
       </div>
-      <div className="relative h-4 text-[11px] text-text-secondary" aria-hidden="true">
+      <div className="relative h-4 text-[11px] text-text-secondary" dir="ltr" aria-hidden="true">
         {ticks.map((v) => <span key={v} className="absolute -translate-x-1/2" style={{ left: `${pct(v)}%` }}>{hhmm.format(new Date(v))}</span>)}
       </div>
       <p id={legendId} className="sr-only">{t.legend}</p>

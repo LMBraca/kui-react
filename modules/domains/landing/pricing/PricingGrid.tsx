@@ -70,13 +70,13 @@ export function PricingGrid({
               <span
                 className={cn(
                   'inline-block h-4 w-4 rounded-full bg-white shadow transition-transform',
-                  interval === 'YEARLY' ? 'translate-x-6' : 'translate-x-1',
+                  interval === 'YEARLY' ? 'translate-x-6 rtl:-translate-x-6' : 'translate-x-1 rtl:-translate-x-1',
                 )}
               />
             </button>
             <span className={cn('text-sm font-medium', interval === 'YEARLY' ? 'text-text-primary' : 'text-text-secondary')}>
               Yearly
-              <span className="ml-1.5 rounded-full bg-success-subtle px-2 py-0.5 text-xs font-semibold text-success-fg">
+              <span className="ms-1.5 rounded-full bg-success-subtle px-2 py-0.5 text-xs font-semibold text-success-fg">
                 Save 20%
               </span>
             </span>

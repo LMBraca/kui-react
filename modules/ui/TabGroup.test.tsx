@@ -88,6 +88,17 @@ describe('TabGroup', () => {
     expect(screen.getByRole('tab', { name: 'Delta' })).toHaveAttribute('aria-selected', 'true');
   });
 
+  it('right to left ArrowLeft moves to the next tab and ArrowRight to the previous one', async () => {
+    const user = userEvent.setup();
+    render(<div dir="rtl"><TabGroup tabs={TABS} defaultTab="b" /></div>);
+    screen.getByRole('tab', { name: 'Beta' }).focus();
+    await user.keyboard('{ArrowLeft}');
+    expect(screen.getByRole('tab', { name: 'Delta' })).toHaveAttribute('aria-selected', 'true');
+    screen.getByRole('tab', { name: 'Beta' }).focus();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: 'Alpha' })).toHaveAttribute('aria-selected', 'true');
+  });
+
   it('Home jumps to the first enabled tab, End to the last enabled tab', async () => {
     const user = userEvent.setup();
     render(<TabGroup tabs={TABS} defaultTab="b" />);

@@ -83,7 +83,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex items-center gap-2 h-14">
 
-            <Link href={BASE} className="flex items-center gap-2 flex-shrink-0 mr-3">
+            <Link href={BASE} className="flex items-center gap-2 flex-shrink-0 me-3">
               <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-primary text-primary-fg">
                 <FontAwesomeIcon icon={faBolt} className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
@@ -143,7 +143,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
               </Link>
             </nav>
 
-            <div className="ml-auto flex items-center gap-1.5">
+            <div className="ms-auto flex items-center gap-1.5">
               <a href="#" className="hidden sm:inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
                 Sign in
               </a>
@@ -165,7 +165,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen((v) => !v)}
                 className={cn(
-                  'lg:hidden ml-1 flex items-center justify-center w-9 h-9 rounded-lg border border-border',
+                  'lg:hidden ms-1 flex items-center justify-center w-9 h-9 rounded-lg border border-border',
                   'text-text-secondary hover:bg-surface-overlay transition-colors',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
                 )}
@@ -199,7 +199,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
                     />
                   </button>
                   {mobileExpanded === group.id && (
-                    <div className="ml-3 mt-0.5 mb-1 border-l-2 border-border pl-3 space-y-0.5">
+                    <div className="ms-3 mt-0.5 mb-1 border-s-2 border-border ps-3 space-y-0.5">
                       {group.items.map((item) => (
                         <a key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5 px-2 py-2 rounded-lg text-sm text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition-colors">
                           <FontAwesomeIcon icon={item.icon} className="w-3.5 h-3.5 text-primary flex-shrink-0" aria-hidden="true" />

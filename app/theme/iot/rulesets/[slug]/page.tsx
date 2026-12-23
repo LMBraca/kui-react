@@ -63,7 +63,7 @@ export default function RulesetEditorPage({ params }: { params: Promise<{ slug: 
           {chain.active ? 'Active' : 'Inactive'}
         </Badge>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-2">
           <span role="status" className={unsaved ? 'hidden md:block text-xs text-warning' : 'hidden md:block text-xs text-success-fg'}>{unsaved ? 'Unsaved changes' : saved}</span>
           <span className="hidden md:block text-xs text-text-secondary">
             {(unsaved ?? chain).nodes.length} nodes · {(unsaved ?? chain).edges.length} edges

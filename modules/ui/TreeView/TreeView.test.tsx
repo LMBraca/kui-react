@@ -103,7 +103,7 @@ describe('TreeView move — pointer', () => {
     const release = dragTo('index', 40, 1 * ROW_H + 3);
     const line = document.querySelector('[data-tree-node-id="components"] > [data-tree-drop-indicator="before"]') as HTMLElement;
     expect(line).not.toBeNull();
-    expect(line.style.left).toBe('1.25rem');
+    expect(line.style.insetInlineStart).toBe('1.25rem');
     expect(rowOf('index').className).toContain('opacity-50');
     expect(document.querySelector('[data-tree-drag-preview]')).toHaveTextContent('index.ts');
     release();
@@ -128,7 +128,20 @@ describe('TreeView move — pointer', () => {
     render(<TreeView label="Files" nodes={NODES} onMove={onMove} />);
     const release = dragTo('index', 5, 5 * ROW_H + 27);
     const line = document.querySelector('[data-tree-node-id="guide"] > [data-tree-drop-indicator="after"]') as HTMLElement;
-    expect(line.style.left).toBe('0rem');
+    expect(line.style.insetInlineStart).toBe('0rem');
+    release();
+    expect(onMove).toHaveBeenCalledWith(['index'], { parentId: null, index: 2 });
+  });
+
+  it('right to left the tree indents from the right: moving the pointer right climbs out of the group', () => {
+    const onMove = vi.fn();
+    render(<div dir="rtl"><TreeView label="Files" nodes={NODES} onMove={onMove} /></div>);
+    expect(rowOf('Button').style.paddingInlineStart).toBe('2.5rem');
+    // 5 px from the right edge (the start side) of a 300 px row.
+    const release = dragTo('index', 295, 5 * ROW_H + 27);
+    const line = document.querySelector('[data-tree-node-id="guide"] > [data-tree-drop-indicator="after"]') as HTMLElement;
+    expect(line.style.insetInlineStart).toBe('0rem');
+    expect((document.querySelector('[data-tree-drag-preview]') as HTMLElement).className).toContain('[left:0]');
     release();
     expect(onMove).toHaveBeenCalledWith(['index'], { parentId: null, index: 2 });
   });
@@ -254,6 +267,28 @@ describe('TreeView move — keyboard', () => {
     key('ArrowRight');
     expect(onMove).toHaveBeenLastCalledWith(['index'], { parentId: 'components', index: 1 });
     expect(status()).toBe('index.ts moved to position 2 of 2 in components');
+  });
+
+  it('right to left Alt+ArrowRight moves out and Alt+ArrowLeft moves in', () => {
+    const onMove = vi.fn();
+    render(<div dir="rtl"><TreeView label="Files" nodes={NODES} onMove={onMove} /></div>);
+    focusRow('index');
+    key('ArrowRight');
+    expect(onMove).toHaveBeenLastCalledWith(['index'], { parentId: null, index: 1 });
+    key('ArrowLeft');
+    expect(onMove).toHaveBeenLastCalledWith(['index'], { parentId: 'components', index: 1 });
+  });
+
+  it('right to left ArrowLeft expands and ArrowRight collapses', () => {
+    render(<div dir="rtl"><TreeView label="Files" nodes={NODES} /></div>);
+    focusRow('docs');
+    const docs = rowOf('docs').parentElement!;
+    // The click that focused it toggled the group closed.
+    expect(docs).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.keyDown(screen.getByRole('tree'), { key: 'ArrowLeft' });
+    expect(docs).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.keyDown(screen.getByRole('tree'), { key: 'ArrowRight' });
+    expect(docs).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('does nothing at a boundary; canDrop refusal is announced and nothing moves', () => {

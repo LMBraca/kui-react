@@ -456,7 +456,7 @@ export function CommandBindingEditorDrawer({ open, binding, fixed, canManage = f
             ? (
               <div role="alert" className="rounded-md border border-warning bg-warning-subtle p-3 text-sm">
                 <p className="font-medium">{m.controls.problems}</p>
-                <ul className="mt-1 list-disc pl-5">{problems.map((p, i) => <li key={`${p.reason}-${i}`}>{p.message}</li>)}</ul>
+                <ul className="mt-1 list-disc ps-5">{problems.map((p, i) => <li key={`${p.reason}-${i}`}>{p.message}</li>)}</ul>
               </div>
             )
             : <p role="status" className="text-sm text-success-fg">{m.controls.checkOk}</p>

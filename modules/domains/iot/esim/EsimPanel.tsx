@@ -145,7 +145,7 @@ export function EsimPanel({ adapter, deviceId, can = {}, inDrawer = false, pollM
               size="sm" variant="outline" disabled={!!readBlocked || busy} title={readBlocked}
               onClick={() => { setAskedAt(Date.now()); void start({ kind: 'refresh' }, m.unsupported.asked); }}
             >
-              <FontAwesomeIcon icon={faRotate} className="mr-1.5" aria-hidden="true" />{m.unsupported.readAgain}
+              <FontAwesomeIcon icon={faRotate} className="me-1.5" aria-hidden="true" />{m.unsupported.readAgain}
             </Button>
           ) : undefined}
         />
@@ -293,7 +293,7 @@ export function EsimPanel({ adapter, deviceId, can = {}, inDrawer = false, pollM
               size="sm" variant="outline" disabled={!!refreshBlocked || busy} title={refreshBlocked}
               onClick={() => void start({ kind: 'refresh' }, m.profiles.refreshed)}
             >
-              <FontAwesomeIcon icon={faRotate} className="mr-1.5" aria-hidden="true" />{m.profiles.refresh}
+              <FontAwesomeIcon icon={faRotate} className="me-1.5" aria-hidden="true" />{m.profiles.refresh}
             </Button>
             {can.manage && (
               <Button size="sm" variant="primary" disabled={!!addBlocked} title={addBlocked} onClick={() => setAdding(true)}>{m.profiles.add}</Button>

@@ -196,7 +196,7 @@ export default async function CatalogProductPage({ params }: PageProps) {
                 >
                   <p className="flex items-center justify-between text-sm font-semibold text-text-primary">
                     {u.title}
-                    <FontAwesomeIcon icon={faArrowRight} className="h-3.5 w-3.5 text-text-secondary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    <FontAwesomeIcon icon={faArrowRight} className="h-3.5 w-3.5 text-text-secondary transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
                   </p>
                   <p className="mt-1 text-sm text-text-secondary">{u.text}</p>
                 </a>

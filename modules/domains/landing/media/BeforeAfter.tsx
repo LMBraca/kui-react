@@ -41,13 +41,14 @@ function Picture({ src, alt }: { src?: string | null; alt: string }) {
 function Slider({ pair, before, after, aspect }: { pair: BeforeAfterPair; before: string; after: string; aspect: string }) {
   const [at, setAt] = useState(50);
   return (
-    <div className={cn('relative overflow-hidden rounded-xl', aspect)} data-before-after>
+    // a drawn compare: before on the left, after on the right, the handle moving with the pointer in both directions
+    <div className={cn('relative overflow-hidden rounded-xl', aspect)} dir="ltr" data-before-after>
       <Picture src={pair.before} alt={pair.beforeAlt ?? before} />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${at}%)` }}>
         <Picture src={pair.after} alt={pair.afterAlt ?? after} />
       </div>
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-semibold text-white">{before}</span>
-      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-semibold text-white">{after}</span>
+      <span className="pointer-events-none absolute inset-s-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-semibold text-white">{before}</span>
+      <span className="pointer-events-none absolute inset-e-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-semibold text-white">{after}</span>
       <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow" style={{ left: `${at}%` }} aria-hidden="true">
         <span className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-text-primary shadow-lg">
           <FontAwesomeIcon icon={faLeftRight} className="h-4 w-4" />

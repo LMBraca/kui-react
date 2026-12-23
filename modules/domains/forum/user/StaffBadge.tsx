@@ -24,7 +24,7 @@ export function StaffBadge({ org, colour, label, className, style, title, ...res
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full py-px pl-1.5 pr-2 text-[0.6875rem] font-bold whitespace-nowrap',
+        'inline-flex items-center gap-1 rounded-full py-px ps-1.5 pe-2 text-[0.6875rem] font-bold whitespace-nowrap',
         'bg-[var(--staff)] ring-2 ring-[color-mix(in_srgb,var(--staff)_25%,transparent)]',
         colour ? 'text-white' : 'text-primary-fg',
         className,

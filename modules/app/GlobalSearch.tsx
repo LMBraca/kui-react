@@ -92,7 +92,7 @@ export function GlobalSearch({
           id={listboxId}
           role="listbox"
           aria-label="Search results"
-          className="absolute top-full mt-1.5 left-0 right-0 z-50 rounded-lg border border-border bg-surface-raised shadow-xl overflow-hidden max-h-72 overflow-y-auto"
+          className="absolute top-full mt-1.5 inset-s-0 inset-e-0 z-50 rounded-lg border border-border bg-surface-raised shadow-xl overflow-hidden max-h-72 overflow-y-auto"
         >
           {loading ? (
             <div className="px-4 py-6 text-center text-sm text-text-secondary animate-pulse">
@@ -119,7 +119,7 @@ export function GlobalSearch({
                       onClick={() => handleSelect(r)}
                       onMouseEnter={() => setHighlighted(idx)}
                       className={cn(
-                        'flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors',
+                        'flex w-full items-center gap-3 px-3 py-2.5 text-start transition-colors',
                         'focus-visible:outline-none',
                         idx === highlighted
                           ? 'bg-primary-subtle text-primary'

@@ -54,7 +54,7 @@ export function TopicCloud({
         const inner = (
           <>
             <span>{t.label}</span>
-            <span className="ml-1 text-[0.6em] font-mono text-text-secondary">
+            <span className="ms-1 text-[0.6em] font-mono text-text-secondary">
               {t.count}
             </span>
           </>

@@ -1,8 +1,8 @@
 // modules/ui/DatePicker/hooks/useKeyboardNav.ts
 //
 // Keyboard map (WAI-ARIA APG Date Picker dialog pattern):
-//   ArrowLeft  → previous day
-//   ArrowRight → next day
+//   ArrowLeft  → previous day (next day right to left, where the week row mirrors)
+//   ArrowRight → next day (previous day right to left)
 //   ArrowUp    → previous week
 //   ArrowDown  → next week
 //   PageUp     → previous month
@@ -36,6 +36,8 @@ export type CalendarKeyOpts = {
   min?: Date;
   max?: Date;
   disabledDates?: DisabledDates;
+  /** The grid reads right to left (its week rows mirror): ArrowLeft / ArrowRight swap. */
+  rtl?: boolean;
 };
 
 /**
@@ -47,17 +49,17 @@ export function handleCalendarKey(
   e: { key: string; shiftKey?: boolean; preventDefault?: () => void },
   opts: CalendarKeyOpts,
 ): CalendarKeyResult | null {
-  const { current, weekStartsOn, min, max, disabledDates } = opts;
+  const { current, weekStartsOn, min, max, disabledDates, rtl = false } = opts;
   let next: Date | null = null;
   let shouldSelect = false;
   let shouldClose = false;
 
   switch (e.key) {
     case 'ArrowLeft':
-      next = addDays(current, -1);
+      next = addDays(current, rtl ? 1 : -1);
       break;
     case 'ArrowRight':
-      next = addDays(current, 1);
+      next = addDays(current, rtl ? -1 : 1);
       break;
     case 'ArrowUp':
       next = addDays(current, -7);

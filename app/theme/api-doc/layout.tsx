@@ -134,7 +134,7 @@ export default function ApiDocLayout({ children }: { children: React.ReactNode }
                   type="button"
                   onClick={() => handleTagClick(tag)}
                   className={cn(
-                    'flex-1 flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-xs font-semibold',
+                    'flex-1 flex items-center gap-2 px-2 py-1.5 rounded-lg text-start text-xs font-semibold',
                     'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
                     isActive
                       ? 'bg-primary-subtle text-primary'
@@ -166,21 +166,21 @@ export default function ApiDocLayout({ children }: { children: React.ReactNode }
 
               {/* Tag description tooltip-style */}
               {!isCollapsed && tagDef?.description && (
-                <p className="px-2 pb-1 text-[10px] text-text-disabled leading-tight line-clamp-2 ml-5">
+                <p className="px-2 pb-1 text-[10px] text-text-disabled leading-tight line-clamp-2 ms-5">
                   {tagDef.description}
                 </p>
               )}
 
               {/* Endpoint list */}
               {!isCollapsed && (
-                <ul className="mt-0.5 mb-1 space-y-0.5 pl-1">
+                <ul className="mt-0.5 mb-1 space-y-0.5 ps-1">
                   {entries.map((entry) => (
                     <li key={entry.operationId}>
                       <button
                         type="button"
                         onClick={() => handleEndpointClick(tag, entry.operationId)}
                         className={cn(
-                          'flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left',
+                          'flex w-full items-center gap-2 rounded-lg px-2 py-1 text-start',
                           'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
                           'text-text-secondary hover:bg-surface-overlay hover:text-text-primary group',
                         )}
@@ -271,7 +271,7 @@ export default function ApiDocLayout({ children }: { children: React.ReactNode }
       </div>
 
       {/* Right: version info */}
-      <div className="ml-auto flex items-center gap-3 shrink-0">
+      <div className="ms-auto flex items-center gap-3 shrink-0">
         <span className="hidden sm:block text-xs font-mono text-text-disabled">
           OpenAPI {SAMPLE_SPEC.openapi}
         </span>

@@ -52,7 +52,7 @@ export function PropertyCard({ property, href, className }: PropertyCardProps) {
           </div>
         )}
         {/* Badge overlay */}
-        <div className="absolute top-3 left-3 flex gap-1.5">
+        <div className="absolute top-3 inset-s-3 flex gap-1.5">
           <PropertyTypeBadge type={property.type} size="sm" />
           <ListingTypeBadge type={property.listingType} size="sm" />
         </div>

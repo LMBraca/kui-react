@@ -71,7 +71,7 @@ const ICON_VIEWS =
  *  camera to that orthographic preset, dragging orbits the scene. */
 function NavCubeOverlay() {
   return (
-    <div className="absolute right-3 top-3 h-24 w-24">
+    <div className="absolute inset-e-3 top-3 h-24 w-24">
       <NavCube />
     </div>
   );
@@ -115,7 +115,7 @@ function ZoomSliderOverlay() {
     };
   }, [viewer]);
   // top = navcube top (12) + navcube height (96) + 20 gap.
-  return <div ref={hostRef} className="absolute right-3 top-[128px] h-7 w-24" />;
+  return <div ref={hostRef} className="absolute inset-e-3 top-[128px] h-7 w-24" />;
 }
 
 /** Adds a couple of controls to the viewer's pre-created default toolbar (a
@@ -240,7 +240,7 @@ function ZoomSliderOverlay() {
       el.remove();
     };
   }, [viewer]);
-  return <div ref={ref} className="absolute right-3 top-[128px] h-7 w-24" />;
+  return <div ref={ref} className="absolute inset-e-3 top-[128px] h-7 w-24" />;
 }
 
 // Add controls to the viewer's pre-created default toolbar pill.
@@ -275,7 +275,7 @@ export function BimViewer() {
         <ModelLoader source="/models/site.ifc" />
         <ToolbarWidgets />
         {/* NavCube fills its positioned wrapper. */}
-        <div className="absolute right-3 top-3 h-24 w-24">
+        <div className="absolute inset-e-3 top-3 h-24 w-24">
           <NavCube />
         </div>
         <ZoomSliderOverlay />

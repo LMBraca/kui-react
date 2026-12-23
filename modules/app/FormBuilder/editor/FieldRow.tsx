@@ -70,7 +70,7 @@ export function FieldRow({
           type="button"
           onClick={() => onSelect(field.id)}
           className={cn(
-            'flex-1 min-w-0 flex items-start text-left',
+            'flex-1 min-w-0 flex items-start text-start',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-md',
           )}
         >
@@ -96,7 +96,7 @@ export function FieldRow({
         </button>
       </div>
 
-      <div className="absolute right-1 top-1 flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+      <div className="absolute inset-e-1 top-1 flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); onDuplicate(field.id); }}

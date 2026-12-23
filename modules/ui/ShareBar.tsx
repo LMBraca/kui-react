@@ -146,7 +146,7 @@ export function ShareBar({
       </div>
 
       <Modal open={open} onClose={() => setOpen(false)} title={l.dialogTitle} size="sm">
-        <div className="mb-4 flex items-center gap-2 rounded-lg border border-border bg-surface-base py-1.5 pl-3 pr-1.5 text-text-secondary">
+        <div className="mb-4 flex items-center gap-2 rounded-lg border border-border bg-surface-base py-1.5 ps-3 pe-1.5 text-text-secondary">
           <FontAwesomeIcon icon={faLink} className="h-4 w-4 shrink-0" aria-hidden="true" />
           <input
             id={inputId}

@@ -15,7 +15,7 @@ export type ProgressBarProps = {
 
 export function ProgressBar({ progress, colorClass }: ProgressBarProps) {
   return (
-    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-black/5">
+    <div className="absolute bottom-0 inset-s-0 inset-e-0 h-0.5 bg-black/5">
       <div
         className={cn('h-full rounded-full transition-none', colorClass)}
         style={{ width: `${progress}%`, opacity: 0.5 }}

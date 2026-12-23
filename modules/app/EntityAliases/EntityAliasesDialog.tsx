@@ -149,7 +149,7 @@ export function EntityAliasesDialog({
                 </button>
               </div>
               <p className="mt-1">{m.removeBlocked(blocked.name)}</p>
-              <ul className="mt-1 list-disc pl-5">
+              <ul className="mt-1 list-disc ps-5">
                 {blocked.widgets.map((w) => <li key={w}>{w}</li>)}
               </ul>
             </div>

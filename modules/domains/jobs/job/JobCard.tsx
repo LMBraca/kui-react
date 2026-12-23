@@ -85,7 +85,7 @@ export function JobCard({ job, href, external = false, onClick, showBadges = tru
       <button
         type="button"
         onClick={onClick}
-        className={cn(baseClass, 'text-left w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus')}
+        className={cn(baseClass, 'text-start w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus')}
       >
         {body}
       </button>

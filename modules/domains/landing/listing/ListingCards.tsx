@@ -101,7 +101,7 @@ export function ListingCards({
                 {status && (
                   <span
                     className={cn(
-                      'absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide shadow',
+                      'absolute inset-s-3 top-3 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide shadow',
                       closed ? 'bg-text-primary text-surface-base' : 'bg-primary text-primary-fg',
                     )}
                   >
@@ -114,7 +114,7 @@ export function ListingCards({
                 {l.price && (
                   <p>
                     <span className="text-2xl font-bold tabular-nums [overflow-wrap:anywhere]">{l.price}</span>
-                    {l.period && <span className="ml-1 text-sm text-text-secondary">{l.period}</span>}
+                    {l.period && <span className="ms-1 text-sm text-text-secondary">{l.period}</span>}
                   </p>
                 )}
                 <h3 className="text-lg font-semibold leading-snug">{l.title}</h3>

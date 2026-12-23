@@ -150,7 +150,7 @@ export function CountrySelector({
                 aria-selected={active}
                 onClick={() => { onChange(opt.iso2); setOpen(false); }}
                 className={cn(
-                  'flex w-full items-center gap-2 px-3 py-2 text-sm text-left transition-colors',
+                  'flex w-full items-center gap-2 px-3 py-2 text-sm text-start transition-colors',
                   'focus-visible:outline-none focus-visible:bg-surface-overlay',
                   active
                     ? 'bg-primary-subtle text-primary font-medium'
@@ -176,7 +176,7 @@ export function CountrySelector({
       {label && (
         <label htmlFor={id} className="block text-sm font-medium text-text-primary">
           {label}
-          {required && <><span className="text-error ml-1" aria-hidden="true">*</span><span className="sr-only">(required)</span></>}
+          {required && <><span className="text-error ms-1" aria-hidden="true">*</span><span className="sr-only">(required)</span></>}
         </label>
       )}
       <div ref={triggerRef} className="relative w-full">

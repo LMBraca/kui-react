@@ -104,7 +104,7 @@ export default function WorkspaceDemoPage() {
         <FontAwesomeIcon icon={faArrowLeft} className="h-3 w-3" aria-hidden="true" /> Rulesets
       </Link>
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <h1 className="mr-2 text-xl font-semibold text-text-primary">Flow workspace</h1>
+        <h1 className="me-2 text-xl font-semibold text-text-primary">Flow workspace</h1>
         <Button size="sm" onClick={save} data-testid="ws-demo-save">Save{dirty ? ' *' : ''}</Button>
         <Button size="sm" variant="outline" onClick={someoneElseSaves}>Someone else saves</Button>
         {message && <span className="text-xs text-text-secondary" role="status">{message}</span>}
@@ -114,7 +114,7 @@ export default function WorkspaceDemoPage() {
           <Button key={f.id} size="sm" variant={f === current ? 'primary' : 'outline'} onClick={() => openFromList(f)} data-testid={`ws-demo-open-${f.id}`}>{f.name}</Button>
         ))}
       </div>
-      <ul className="mb-2 list-disc pl-5 text-xs text-text-secondary">{TRY.map((t) => <li key={t}>{t}</li>)}</ul>
+      <ul className="mb-2 list-disc ps-5 text-xs text-text-secondary">{TRY.map((t) => <li key={t}>{t}</li>)}</ul>
       <div className="min-h-0 flex-1 overflow-hidden rounded-lg border border-border">
         <FlowWorkspace
           ref={wsRef}

@@ -48,7 +48,7 @@ export function ProcessingStatusIndicator({
           {label ?? meta.label}
         </span>
         {progress !== undefined && (
-          <span className={cn(s.text, 'text-text-secondary ml-auto tabular-nums')}>
+          <span className={cn(s.text, 'text-text-secondary ms-auto tabular-nums')}>
             {Math.round(progress)}%
           </span>
         )}

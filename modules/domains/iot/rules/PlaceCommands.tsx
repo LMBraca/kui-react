@@ -83,7 +83,7 @@ export function PlaceCommands({ scope, canSend, onSend, messages, className }: P
       {command && Object.keys(schema).length ? <SchemaForm schema={schema} values={values} errors={errors} onChange={setValues} debounceMs={0} messages={{ on: m.rules.on, off: m.rules.off }} /> : null}
       <div className="flex items-center gap-3">
         <Button size="sm" disabled={!canSend || !command} loading={busy} onClick={() => void send()}>
-          <FontAwesomeIcon icon={faPaperPlane} className="mr-2" />{m.rules.commandSend}
+          <FontAwesomeIcon icon={faPaperPlane} className="me-2" />{m.rules.commandSend}
         </Button>
         {done ? <span role="status" className="text-sm text-success-fg">{done}</span> : null}
         {failed ? <span role="alert" className="text-sm text-error-fg">{failed}</span> : null}

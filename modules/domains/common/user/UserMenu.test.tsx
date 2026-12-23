@@ -116,8 +116,8 @@ describe('UserMenu', () => {
   });
 
   it('passes className to the root', () => {
-    const { container } = render(<UserMenu user={USER} className="ml-auto" />);
-    expect(container.firstElementChild).toHaveClass('relative', 'inline-block', 'ml-auto');
+    const { container } = render(<UserMenu user={USER} className="ms-auto" />);
+    expect(container.firstElementChild).toHaveClass('relative', 'inline-block', 'ms-auto');
   });
 
   it('wires hrefs, handlers and labels of the built-in items', async () => {

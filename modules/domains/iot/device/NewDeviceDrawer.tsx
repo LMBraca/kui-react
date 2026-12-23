@@ -128,7 +128,7 @@ export function NewDeviceDrawer({ open, profiles, deviceHref, onClose, onCreated
   }
 
   const backButton = ways.length > 1
-    ? <Button variant="ghost" size="sm" className="mr-auto" onClick={back} disabled={locked}>{m.newDevice.back}</Button>
+    ? <Button variant="ghost" size="sm" className="me-auto" onClick={back} disabled={locked}>{m.newDevice.back}</Button>
     : null;
   const href = created ? deviceHref(created.device.deviceId) : '';
 
@@ -156,7 +156,7 @@ export function NewDeviceDrawer({ open, profiles, deviceHref, onClose, onCreated
                   <button
                     type="button"
                     onClick={() => setPicked(c.id)}
-                    className="flex w-full flex-col items-start gap-0.5 rounded-lg border border-border bg-surface-raised px-4 py-3 text-left transition-colors hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                    className="flex w-full flex-col items-start gap-0.5 rounded-lg border border-border bg-surface-raised px-4 py-3 text-start transition-colors hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                   >
                     <span className="text-sm font-medium text-text-primary">{c.label}</span>
                     {c.description && <span className="text-xs text-text-secondary">{c.description}</span>}
@@ -179,7 +179,7 @@ export function NewDeviceDrawer({ open, profiles, deviceHref, onClose, onCreated
       className={created ? 'w-[36rem]' : undefined}
       footer={created ? (
         <div className="flex flex-wrap items-center justify-end gap-2">
-          {secretPending && <p id={`${formId}-store-first`} className="mr-auto text-xs text-text-secondary">{m.newDevice.storeFirst}</p>}
+          {secretPending && <p id={`${formId}-store-first`} className="me-auto text-xs text-text-secondary">{m.newDevice.storeFirst}</p>}
           <Button variant="ghost" size="sm" onClick={close} disabled={secretPending} aria-describedby={secretPending ? `${formId}-store-first` : undefined}>
             {m.common.close}
           </Button>

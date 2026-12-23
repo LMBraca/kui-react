@@ -129,7 +129,7 @@ export function CookieConsent({
           className={cn(
             'max-w-2xl rounded-2xl border border-border bg-surface-raised p-5 shadow-xl',
             !inline && 'fixed inset-x-4 bottom-4 z-[60] mx-auto',
-            !inline && position === 'bottom-start' && 'sm:right-auto sm:mx-0 sm:max-w-md',
+            !inline && position === 'bottom-start' && 'sm:inset-e-auto sm:mx-0 sm:max-w-md',
             className
           )}
         >
@@ -139,7 +139,7 @@ export function CookieConsent({
             {policyUrl && <a href={policyUrl} className="font-medium text-primary underline-offset-2 hover:underline">{t.policy}</a>}
           </p>
           <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
-            <Button variant="ghost" onClick={openSettings} className="sm:mr-auto">{t.settings}</Button>
+            <Button variant="ghost" onClick={openSettings} className="sm:me-auto">{t.settings}</Button>
             {/* Reject and accept carry the same weight: refusing must be as easy as accepting. */}
             <Button variant="primary" onClick={() => decide(allChoices(categories, false))}>{t.rejectAll}</Button>
             <Button variant="primary" onClick={() => decide(allChoices(categories, true))}>{t.acceptAll}</Button>

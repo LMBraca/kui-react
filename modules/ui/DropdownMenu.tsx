@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 import { useFocusTrap } from './Overlays/shared/useFocusTrap';
 import { usePortal } from './Overlays/shared/usePortal';
 import { useKeepInViewport } from './Overlays/shared/useKeepInViewport';
+import { isRtlElement } from './_shared/dom';
 
 export type DropdownMenuItem = {
   type?: 'item';
@@ -146,7 +147,8 @@ export function mergeMenuItems(base: readonly DropdownItem[], extra: readonly Dr
   return out;
 }
 
-type Anchor = { top: number; bottom: number; left: number; right: number };
+/** The trigger's viewport rect, and whether it reads right to left (then `align` mirrors). */
+type Anchor = { top: number; bottom: number; left: number; right: number; rtl: boolean };
 
 /** Gap between the trigger and the open menu (px), and the margin kept to the viewport edge when a menu is capped to the space it has. */
 const MENU_GAP = 4;
@@ -174,6 +176,7 @@ export function DropdownMenu({
   header?: React.ReactNode;
   /** Rendered under the entries, above a top border (a "Manage…" link, a hint). */
   footer?: React.ReactNode;
+  /** Edge of the trigger the menu lines up with. `left` = the start edge, `right` = the end edge; mirrors right to left. */
   align?: 'left' | 'right';
   /**
    * Which side of the trigger the menu opens on. `top` is for a trigger at the bottom edge (a panel footer, a bottom bar): the
@@ -250,8 +253,9 @@ export function DropdownMenu({
   }, [open]);
 
   const place = useCallback(() => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (rect) setAnchor({ top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right });
+    const el = containerRef.current;
+    const rect = el?.getBoundingClientRect();
+    if (rect) setAnchor({ top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, rtl: isRtlElement(el) });
   }, []);
 
   // A menu opened from outside (controlled `open`) measures its trigger before it paints.
@@ -355,7 +359,7 @@ export function DropdownMenu({
     }
     const reasonId = item.disabled && item.disabledReason ? `${menuId}-reason-${i}` : undefined;
     const itemClassName = cn(
-      'flex w-full items-center gap-2 px-3 py-2 text-sm text-left transition-colors',
+      'flex w-full items-center gap-2 px-3 py-2 text-sm text-start transition-colors',
       'focus-visible:outline-none focus-visible:bg-surface-overlay',
       item.danger
         ? 'text-error hover:bg-error-subtle'
@@ -376,7 +380,7 @@ export function DropdownMenu({
           item.label
         )}
         {present(item.trailing) && (
-          <span className="ml-auto flex shrink-0 items-center pl-2">{item.trailing}</span>
+          <span className="ms-auto flex shrink-0 items-center ps-2">{item.trailing}</span>
         )}
       </>
     );
@@ -440,7 +444,9 @@ export function DropdownMenu({
   const split = searching || present(footer);
   const up = placement === 'top';
   const floatingStyle = (a: Anchor): React.CSSProperties => {
-    const side: React.CSSProperties = align === 'right' ? { right: document.documentElement.clientWidth - a.right } : { left: a.left };
+    // Viewport coordinates, so physical left/right; `align` names the start/end edge, which swap right to left.
+    const rightEdge = (align === 'right') !== a.rtl;
+    const side: React.CSSProperties = rightEdge ? { right: document.documentElement.clientWidth - a.right } : { left: a.left };
     if (!up) return { top: a.bottom + MENU_GAP, ...side };
     return {
       bottom: document.documentElement.clientHeight - a.top + MENU_GAP,
@@ -459,7 +465,7 @@ export function DropdownMenu({
           ? 'fixed z-[110] min-w-[10rem] rounded-lg border border-border bg-surface-raised shadow-lg py-1'
           : cn('absolute z-[60] min-w-[10rem] rounded-lg border border-border bg-surface-raised shadow-lg py-1', up ? 'bottom-full mb-1' : 'mt-1'),
         floating && up && 'overflow-y-auto',
-        !floating && (align === 'right' ? 'right-0' : 'left-0'),
+        !floating && (align === 'right' ? 'inset-e-0' : 'inset-s-0'),
         menuClassName
       )}
       style={floating && anchor ? floatingStyle(anchor) : undefined}
@@ -475,7 +481,7 @@ export function DropdownMenu({
             <FontAwesomeIcon
               icon={faMagnifyingGlass}
               aria-hidden="true"
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-text-disabled"
+              className="pointer-events-none absolute inset-s-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-text-disabled"
             />
             <input
               ref={searchRef}
@@ -488,7 +494,7 @@ export function DropdownMenu({
               autoComplete="off"
               spellCheck={false}
               className={cn(
-                'w-full rounded-md border border-border bg-surface-base py-1.5 pl-7 pr-2 text-sm text-text-primary',
+                'w-full rounded-md border border-border bg-surface-base py-1.5 ps-7 pe-2 text-sm text-text-primary',
                 'placeholder:text-text-disabled',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus'
               )}

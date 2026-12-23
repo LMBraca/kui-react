@@ -75,7 +75,7 @@ export function EdgeMoveProgress({ move, unitName, link, now, onTryAgain, onClos
       <div className="space-y-3">
         <p className="text-sm text-text-primary">{fill(attach ? m.progress.revertedBody : m.progress.revertedDetachBody, { ...vars, window: windowText(windowS, lang) })}</p>
         <Callout variant="warning" title={m.progress.checkTitle}>
-          <ul className="list-disc space-y-1 pl-5">{checks.map((c) => <li key={c}>{c}</li>)}</ul>
+          <ul className="list-disc space-y-1 ps-5">{checks.map((c) => <li key={c}>{c}</li>)}</ul>
         </Callout>
         <EdgeConnectionBadge link={link ?? (attach ? { via: 'direct' } : { via: 'edge', edgeId: move.edgeId, edgeName: move.edgeName })} messages={m} />
       </div>

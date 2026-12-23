@@ -111,7 +111,7 @@ export function DeviceRateLimitsAction({ adapter, deviceId, defaultOpen = false,
   return (
     <>
       <Button size="sm" variant="outline" onClick={show} aria-haspopup="dialog" data-rate-limits-action={deviceId}>
-        <FontAwesomeIcon icon={faGaugeHigh} className="mr-1.5" aria-hidden="true" />{m.action.open}
+        <FontAwesomeIcon icon={faGaugeHigh} className="me-1.5" aria-hidden="true" />{m.action.open}
       </Button>
       <Drawer open={open} onClose={() => setOpen(false)} title={m.action.title} closeLabel={m.common.close} className="w-full sm:max-w-2xl">
         {open && (view

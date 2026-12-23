@@ -395,7 +395,7 @@ function ListTable({ label, node, rows, onChange, path, cls, locked, description
     ...(list?.warning ? [{
       key: '__warn',
       header: c.m.list.warning,
-      render: (r: Row) => (r.__warn ? <Badge size="sm" variant="warning"><FontAwesomeIcon icon={faTriangleExclamation} className="mr-1" aria-hidden="true" />{c.m.wan.badge}</Badge> : null),
+      render: (r: Row) => (r.__warn ? <Badge size="sm" variant="warning"><FontAwesomeIcon icon={faTriangleExclamation} className="me-1" aria-hidden="true" />{c.m.wan.badge}</Badge> : null),
     } as Column<Row>] : []),
   ];
   const filterFields: DataTableFilterField<Row>[] = columnsWanted.flatMap((k): DataTableFilterField<Row>[] => {
@@ -463,7 +463,7 @@ function ListTable({ label, node, rows, onChange, path, cls, locked, description
         pageSize={25}
         headerActions={!locked && (
           <Button size="sm" variant="outline" onClick={() => open(null)} disabled={full} title={full ? fill(c.m.list.full, { max: node.maxItems ?? 0 }) : undefined}>
-            <FontAwesomeIcon icon={faPlus} className="mr-1.5" aria-hidden="true" />{c.m.list.add}
+            <FontAwesomeIcon icon={faPlus} className="me-1.5" aria-hidden="true" />{c.m.list.add}
           </Button>
         )}
       />

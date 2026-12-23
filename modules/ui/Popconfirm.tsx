@@ -15,6 +15,7 @@ type PopconfirmProps = {
   confirmLabel?: string;
   cancelLabel?: string;
   danger?: boolean;
+  /** `left` = the start side, `right` = the end side; mirrors right to left. */
   placement?: Placement;
   onConfirm: () => void;
   onCancel?: () => void;

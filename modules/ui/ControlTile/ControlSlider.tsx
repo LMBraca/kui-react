@@ -149,7 +149,8 @@ export function ControlSlider({
   const thick = clampPx(thickness, 2, 16, 6);
   const thumb = clampPx(thumbSize, 8, 32, 18);
   const inputStyle = {
-    backgroundImage: `linear-gradient(to ${vertical ? 'top' : 'right'}, ${main} ${pct}%, ${track} ${pct}%)`,
+    // A horizontal native range mirrors right to left, so its fill turns with it (`rtl:[--kui-range-to:left]`).
+    backgroundImage: `linear-gradient(to ${vertical ? 'top' : 'var(--kui-range-to, right)'}, ${main} ${pct}%, ${track} ${pct}%)`,
     '--kui-slider-thumb': main,
     '--kui-slider-thumb-size': `${thumb}px`,
     ...(vertical
@@ -183,6 +184,7 @@ export function ControlSlider({
       style={inputStyle}
       className={cn(
         'm-0 cursor-pointer appearance-none rounded-full',
+        !vertical && 'rtl:[--kui-range-to:left]',
         '[&::-webkit-slider-thumb]:h-[var(--kui-slider-thumb-size)] [&::-webkit-slider-thumb]:w-[var(--kui-slider-thumb-size)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-surface-base [&::-webkit-slider-thumb]:bg-[var(--kui-slider-thumb)] [&::-webkit-slider-thumb]:shadow',
         '[&::-moz-range-thumb]:h-[var(--kui-slider-thumb-size)] [&::-moz-range-thumb]:w-[var(--kui-slider-thumb-size)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-surface-base [&::-moz-range-thumb]:bg-[var(--kui-slider-thumb)]',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base',
@@ -199,8 +201,8 @@ export function ControlSlider({
       {Array.from({ length: marks }, (_, i) => {
         const at = `calc(${inset}px + (100% - ${thumb}px) * ${i / (marks - 1)})`;
         return (
-          <span key={i} className={cn('absolute flex items-center gap-1', vertical ? 'left-0 translate-y-1/2 flex-row' : 'top-0 -translate-x-1/2 flex-col')}
-            style={vertical ? { bottom: at } : { left: at }}>
+          <span key={i} className={cn('absolute flex items-center gap-1', vertical ? 'inset-s-0 translate-y-1/2 flex-row' : 'top-0 -translate-x-1/2 rtl:translate-x-1/2 flex-col')}
+            style={vertical ? { bottom: at } : { insetInlineStart: at }}>
             <span className={cn('bg-border-strong', vertical ? 'h-px w-1.5' : 'h-1.5 w-px')} />
             {tickLabels && <span className="whitespace-nowrap text-[11px] leading-none tabular-nums text-text-secondary">{fmt(markValue(i))}</span>}
           </span>

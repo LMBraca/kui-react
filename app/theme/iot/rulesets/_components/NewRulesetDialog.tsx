@@ -15,7 +15,7 @@ import {
 } from '@/modules/app/RulesetEditor/transfer';
 
 const cardCls = cn(
-  'flex h-full w-full flex-col items-start gap-1 rounded-xl border border-border bg-surface-base p-3 text-left transition-colors',
+  'flex h-full w-full flex-col items-start gap-1 rounded-xl border border-border bg-surface-base p-3 text-start transition-colors',
   'hover:border-primary hover:bg-primary-subtle',
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
 );
@@ -166,7 +166,7 @@ export function NewRulesetDialog({ open, chains, templates, onClose, onCreate }:
       footer={
         <div className="flex w-full flex-wrap items-center justify-end gap-2">
           {template && (
-            <Button variant="ghost" size="sm" className="mr-auto" onClick={() => { setTemplate(null); setErrors({}); }}>
+            <Button variant="ghost" size="sm" className="me-auto" onClick={() => { setTemplate(null); setErrors({}); }}>
               <FontAwesomeIcon icon={faArrowLeft} className="h-3 w-3" aria-hidden="true" /> Templates
             </Button>
           )}

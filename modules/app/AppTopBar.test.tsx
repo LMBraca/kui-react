@@ -35,7 +35,7 @@ describe('AppTopBar', () => {
       </AppTopBar>,
     );
     expect(container.firstElementChild!.textContent).toBe('Logoswitchersearchbell');
-    expect(document.querySelector('[data-region="end"]')!.className).toContain('ml-auto');
+    expect(document.querySelector('[data-region="end"]')!.className).toContain('ms-auto');
   });
 
   it('a region whose items are all hidden renders nothing', () => {

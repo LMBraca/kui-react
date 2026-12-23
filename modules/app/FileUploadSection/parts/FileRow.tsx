@@ -41,7 +41,7 @@ export function FileRow({ item, removeLabel, onRemove }: FileRowProps) {
       )}
       <span className="flex-1 truncate min-w-0">
         <span className="font-medium">{item.file.name}</span>
-        <span className="ml-2 text-xs text-text-secondary">{formatBytes(item.file.size)}</span>
+        <span className="ms-2 text-xs text-text-secondary">{formatBytes(item.file.size)}</span>
         {/* TODO M3: progress bar:
             {item.status === 'uploading' && (
               <div className="w-full mt-1 h-1 rounded-full bg-surface-sunken overflow-hidden">

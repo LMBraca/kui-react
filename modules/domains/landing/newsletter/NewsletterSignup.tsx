@@ -43,7 +43,7 @@ export function NewsletterSignup({ title, subtitle, onSubscribe, privacyHref, la
     state === 'done' ? (
       <p role="status" className={cn('rounded-xl bg-primary-subtle font-medium', footer ? 'p-3 text-[0.8125rem]' : 'mt-6 p-4')}>{labels?.success ?? 'Thank you! Please check your inbox to confirm.'}</p>
     ) : (
-      <form onSubmit={submit} noValidate className={cn('text-left', !footer && 'mt-6')}>
+      <form onSubmit={submit} noValidate className={cn('text-start', !footer && 'mt-6')}>
         <div className="flex flex-col gap-2 sm:flex-row">
           <label htmlFor={`${uid}-email`} className="sr-only">{labels?.email ?? 'E-mail address'}</label>
           <input id={`${uid}-email`} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)}
@@ -53,7 +53,7 @@ export function NewsletterSignup({ title, subtitle, onSubscribe, privacyHref, la
             {labels?.button ?? 'Subscribe'}
           </button>
         </div>
-        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 opacity-0" />
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute inset-s-[-9999px] h-0 w-0 opacity-0" />
         <label className={cn('mt-3 flex items-start gap-2 text-text-secondary', footer ? 'text-xs leading-normal' : 'text-sm')}>
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required className="mt-0.5 h-4 w-4 shrink-0 accent-primary" />
           <span>

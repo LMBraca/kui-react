@@ -105,7 +105,7 @@ export default async function ArtistDetailPage({ params }: Props) {
               <div>
                 <h2 className="text-base font-bold text-text-primary mb-4">
                   Yaklaşan Etkinlikler
-                  <span className="ml-2 text-xs font-normal text-text-secondary">({events.length})</span>
+                  <span className="ms-2 text-xs font-normal text-text-secondary">({events.length})</span>
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {events.map((event) => (

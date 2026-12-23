@@ -60,7 +60,7 @@ export default function SettingsPage() {
   const [allowDMs, setAllowDMs] = useState(true);
 
   return (
-    <div className="px-4 py-6 bg-surface-base border-r border-border min-h-full">
+    <div className="px-4 py-6 bg-surface-base border-e border-border min-h-full">
       <DocumentTitle text={`Settings — ${THEME_TITLES.social}`} />
       <div className="flex items-center gap-2 mb-6">
         <FontAwesomeIcon icon={faGear} className="w-5 h-5 text-primary" aria-hidden="true" />

@@ -97,7 +97,7 @@ export default function CommerceThemeLayout({ children }: { children: React.Reac
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-1 ml-6" aria-label="Main navigation">
+            <nav className="hidden lg:flex items-center gap-1 ms-6" aria-label="Main navigation">
               {NAV_LINKS.map((item) => (
                 <a
                   key={item.label}
@@ -115,7 +115,7 @@ export default function CommerceThemeLayout({ children }: { children: React.Reac
             {searchOpen ? (
               <div className="flex items-center gap-2 flex-1 max-w-sm">
                 <div className="flex flex-1 items-center rounded-lg bg-[var(--text-inverse)] px-3 py-1.5 shadow-inner">
-                  <FontAwesomeIcon icon={faMagnifyingGlass} className="w-3.5 h-3.5 text-text-secondary shrink-0 mr-2" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faMagnifyingGlass} className="w-3.5 h-3.5 text-text-secondary shrink-0 me-2" aria-hidden="true" />
                   <input
                     autoFocus
                     type="search"
@@ -175,7 +175,7 @@ export default function CommerceThemeLayout({ children }: { children: React.Reac
                 <Badge
                   variant="warning"
                   size="sm"
-                  className="absolute -top-1 -right-1 !px-1.5 !py-0 !text-[9px] !min-w-[16px] !h-4 flex items-center justify-center"
+                  className="absolute -top-1 -inset-e-1 !px-1.5 !py-0 !text-[9px] !min-w-[16px] !h-4 flex items-center justify-center"
                 >
                   {cartCount}
                 </Badge>

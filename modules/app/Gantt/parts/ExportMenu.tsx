@@ -52,7 +52,7 @@ export function ExportMenu({ formats, onExport }: ExportMenuProps) {
       <div
         role="menu"
         className={cn(
-          'absolute right-0 top-full mt-1 min-w-[160px] z-20',
+          'absolute inset-e-0 top-full mt-1 min-w-[160px] z-20',
           'rounded-md border border-border bg-surface-base shadow-lg p-1',
         )}
       >
@@ -66,7 +66,7 @@ export function ExportMenu({ formats, onExport }: ExportMenuProps) {
               onExport(f);
             }}
             className={cn(
-              'w-full text-left px-2 py-1.5 rounded text-xs',
+              'w-full text-start px-2 py-1.5 rounded text-xs',
               'text-text-primary hover:bg-surface-overlay',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
             )}

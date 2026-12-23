@@ -79,7 +79,7 @@ export function ReviewSubmitForm({
       <div className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-text-primary">
           Overall rating
-          <span className="text-error ml-1" aria-hidden="true">*</span>
+          <span className="text-error ms-1" aria-hidden="true">*</span>
           <span className="sr-only">(required)</span>
         </span>
         <StarRating

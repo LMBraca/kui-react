@@ -104,7 +104,7 @@ export default async function TopicDetailPage({ params }: { params: Promise<{ sl
           {category?.title ?? 'Topics'}
         </Button>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-2">
           {topic.status === 'OPEN' && (
             <Button as="a" href="/theme/forum" variant="primary" size="xs"
               iconLeft={<FontAwesomeIcon icon={faReply} className="w-3 h-3" aria-hidden="true" />}
@@ -165,7 +165,7 @@ export default async function TopicDetailPage({ params }: { params: Promise<{ sl
                   {/* User sidebar */}
                   <div
                     className={cn(
-                      'w-32 sm:w-40 shrink-0 bg-surface-raised border-r border-border px-3 py-3 flex flex-col items-center gap-2 text-center',
+                      'w-32 sm:w-40 shrink-0 bg-surface-raised border-e border-border px-3 py-3 flex flex-col items-center gap-2 text-center',
                       isSolution && acceptedSolutionClasses.author,
                     )}
                   >
@@ -340,11 +340,11 @@ export default async function TopicDetailPage({ params }: { params: Promise<{ sl
                   >
                     {t.title}
                   </Link>
-                  <span className="text-text-secondary ml-2">
+                  <span className="text-text-secondary ms-2">
                     by <Link href="/theme/forum" className="text-primary hover:underline">{t.authorName}</Link>
                   </span>
                 </div>
-                <div className="flex items-center gap-3 text-text-secondary ml-4 shrink-0">
+                <div className="flex items-center gap-3 text-text-secondary ms-4 shrink-0">
                   <TopicStatusBadge status={t.status} size="sm" />
                   {t.solutionPostId && <TopicSolvedBadge size="sm" />}
                   <span className="hidden sm:inline">{t.replyCount} replies</span>

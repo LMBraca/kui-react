@@ -111,9 +111,9 @@ export function MonthRangeView({
               aria-describedby={draggable ? `${hintId}-cell` : undefined}
               onPointerDown={draggable ? onCellPointerDown : undefined}
               className={cn(
-                'min-h-[88px] border-b border-r border-border p-1 flex flex-col gap-0.5',
-                'last-of-type:border-r-0',
-                (i + 1) % 7 === 0 && 'border-r-0',
+                'min-h-[88px] border-b border-e border-border p-1 flex flex-col gap-0.5',
+                'last-of-type:border-e-0',
+                (i + 1) % 7 === 0 && 'border-e-0',
                 !inMonth && 'bg-surface-raised/50',
                 'data-[cal-ghost]:bg-primary/10',
                 draggable &&

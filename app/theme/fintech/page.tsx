@@ -212,7 +212,7 @@ export default function FintechDashboardPage() {
                       <p className="text-xs text-text-secondary">Available</p>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-end">
                     <p className="text-sm font-bold text-text-primary">
                       {wallet.availableBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                     </p>

@@ -203,7 +203,7 @@ export default function ContactPage() {
                       </select>
                       <FontAwesomeIcon
                         icon={faChevronDown}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-secondary pointer-events-none"
+                        className="absolute inset-e-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-secondary pointer-events-none"
                         aria-hidden="true"
                       />
                     </div>
@@ -226,7 +226,7 @@ export default function ContactPage() {
                 </div>
 
                 <Button variant="primary" type="submit" size="md">
-                  <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4 mr-2" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4 me-2" aria-hidden="true" />
                   Send Message
                 </Button>
               </form>
@@ -317,14 +317,14 @@ export default function ContactPage() {
               <div key={i} className="rounded-xl border border-border bg-surface-base overflow-hidden">
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                  className="w-full flex items-center justify-between px-5 py-4 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                   aria-expanded={openFaq === i}
                 >
                   <span className="text-sm font-semibold text-text-primary">{faq.q}</span>
                   <FontAwesomeIcon
                     icon={faChevronDown}
                     className={cn(
-                      'w-4 h-4 text-text-secondary transition-transform shrink-0 ml-4',
+                      'w-4 h-4 text-text-secondary transition-transform shrink-0 ms-4',
                       openFaq === i && 'rotate-180'
                     )}
                     aria-hidden="true"

@@ -71,7 +71,7 @@ export function BarList({
             </span>
             <span className="shrink-0 tabular-nums text-text-secondary">
               {valueFormatter(r.value)}
-              {showPercent && <span className="ml-1.5 text-xs text-text-disabled">{((r.value / sum) * 100).toFixed(1)}%</span>}
+              {showPercent && <span className="ms-1.5 text-xs text-text-disabled">{((r.value / sum) * 100).toFixed(1)}%</span>}
             </span>
           </div>
         );
