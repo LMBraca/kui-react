@@ -58,6 +58,12 @@ export { ChartFrame } from './primitives/ChartFrame';
 export { Thresholds } from './primitives/Thresholds';
 export { AxisTitles } from './primitives/AxisTitles';
 
+// ── Editors ────────────────────────────────────────────────────────
+export { CurveEditor, DEFAULT_CURVE_EDITOR_MESSAGES } from './CurveEditor';
+export type { CurveEditorProps, CurveEditorMessages } from './CurveEditor';
+export { samePoints, movePoint, addPoint, removePoint, toLimits } from './curve-logic';
+export type { CurvePoint, CurveLimits } from './curve-logic';
+
 // ── Theme + types ──────────────────────────────────────────────────
 export { defaultPalette, paletteColor, chartTheme, animationDuration } from './theme';
 export type {
