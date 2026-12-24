@@ -381,8 +381,8 @@ export const IOT_MESSAGES = {
     failed: 'The device could not be created.',
     nameRequired: 'A name is required.',
     choose: 'What are you adding?',
-    other: 'Other device',
-    otherHint: 'Any other device: give it a name and a profile, and it gets an access token.',
+    other: 'MQTT / HTTP device',
+    otherHint: 'Any device that sends its data over MQTT or HTTP: give it a name and a profile, and it gets an access token.',
     back: 'Choose another way',
   },
   editDevice: {

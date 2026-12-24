@@ -303,7 +303,7 @@ describe('DeviceListView', () => {
     expect(await screen.findByText(/No credential was issued/)).toHaveTextContent('Give it one with "Set credential" on its Credentials tab.');
   });
 
-  it('offers the host\'s ways to add a device beside "Other device", each in the drawer with "Choose another way" back to the choice', async () => {
+  it('offers the host\'s ways to add a device beside "MQTT / HTTP device", each in the drawer with "Choose another way" back to the choice', async () => {
     const user = userEvent.setup();
     const adapter = createFakeAdapter();
     const choice = {
@@ -321,10 +321,20 @@ describe('DeviceListView', () => {
     // never "Back": the host's screen may have a Back of its own (a wizard's previous step)
     expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Choose another way' }));
-    await user.click(screen.getByRole('button', { name: /Other device/ }));
+    await user.click(screen.getByRole('button', { name: /MQTT \/ HTTP device/ }));
     expect(screen.getByRole('button', { name: 'Create device' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Choose another way' }));
     expect(screen.getByRole('button', { name: /Vendor device/ })).toBeInTheDocument();
+  });
+
+  it('puts "MQTT / HTTP device" second, after the host\'s first way and before the others, and names both protocols', async () => {
+    const user = userEvent.setup();
+    const ways = ['First way', 'Second way', 'Third way'].map((label, i) => ({ id: `w${i}`, label, render: () => <p>{label}</p> }));
+    wrap(<DeviceListView hrefs={{ device: (id) => id }} addChoices={ways} now={NOW} />, { adapter: createFakeAdapter() });
+    await user.click(await screen.findByRole('button', { name: /New device/ }));
+    const names = within(within(screen.getByRole('dialog')).getByRole('list')).getAllByRole('button').map((b) => b.textContent ?? '');
+    expect(names.map((n) => n.replace(/(device|way).*$/, '$1'))).toEqual(['First way', 'MQTT / HTTP device', 'Second way', 'Third way']);
+    expect(names[1]).toMatch(/MQTT or HTTP/);
   });
 
   it('opens a host choice at once when the role cannot create, and shows no New device without either', async () => {

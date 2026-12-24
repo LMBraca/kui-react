@@ -82,6 +82,8 @@ All notable changes to this project will be documented here. Format follows [Kee
   applications use the same stages. kui-ejs and KUInative have no application status component: nothing to mirror.
 
 ### Changed
+- IoT New device drawer: "Other device" is now "MQTT / HTTP device", its hint names both protocols, and it is offered
+  second, right after the host's first way and before the specialised ones (camera, LoRaWAN …). Test.
 - One icon set everywhere: Font Awesome Free Solid. Text glyphs and emoji that stood in for icons (× ✓ ↑ ↓ ↗ ⇤ ♿ ☰ …) and the
   hand-drawn line icons are Font Awesome now: WidgetKit table toolbar and pager (`table-logic` `ICON_*` are `IconDrawing`s,
   `{ viewBox, d }`, filled), the change chip (`deltaModel` returns `icon` beside the `arrow` text), external-link marks, scene

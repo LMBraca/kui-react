@@ -22,7 +22,7 @@ import { IssuedSecretNotice } from './DeviceCredentialPanel';
  * submit button (Enter in a field creates), disabled while it runs, so a double click cannot send it twice (1.14, 1.24).
  *
  * A host may offer other ways to add a device (`choices`: claiming a vendor's device with the code on its screen, …). The drawer
- * then opens on a choice between them and "Other device" (the form above, only with `canCreate`); a single way opens at once.
+ * then opens on a choice between them and "MQTT / HTTP device" (the form above, only with `canCreate`); a single way opens at once.
  * A host choice draws its own screen inside the drawer; "Choose another way" returns to the choice. It is not named "Back": a host's
  * screen may have steps and a Back of its own, and two buttons of one name doing different things lose what was typed.
  */
@@ -42,9 +42,9 @@ export type NewDeviceDrawerProps = {
   onCreated?: (created: CreatedDevice['device']) => void;
   /** A host choice added a device (the list re-reads). */
   onAdded?: () => void;
-  /** The host's ways to add a device, offered before "Other device". */
+  /** The host's ways to add a device, offered before "MQTT / HTTP device". */
   choices?: readonly DeviceAddChoice[];
-  /** Whether "Other device" (the create form) is offered. Default true. */
+  /** Whether "MQTT / HTTP device" (the create form) is offered. Default true. */
   canCreate?: boolean;
   /** Opens a link in the host's router (a plain click on Open device); without it the link is a plain link. */
   onOpen?: (href: string) => void;
@@ -57,6 +57,12 @@ function plainClick(e: React.MouseEvent): boolean {
 
 /** The create form's id among the choices. */
 const OTHER = '_other';
+
+/** The host's ways with the plain MQTT / HTTP device put second (first when the host offers no way). */
+function withOtherSecond<T>(hostWays: T[], other: T | null): T[] {
+  if (other === null) return hostWays;
+  return [...hostWays.slice(0, 1), other, ...hostWays.slice(1)];
+}
 
 export function NewDeviceDrawer({ open, profiles, deviceHref, onClose, onCreated, onAdded, choices = [], canCreate = true, onOpen }: NewDeviceDrawerProps) {
   const adapter = useIotAdapter();
@@ -80,7 +86,8 @@ export function NewDeviceDrawer({ open, profiles, deviceHref, onClose, onCreated
   const secretPending = issued && !stored;
   // nothing closes the drawer while the create runs or while a new secret waits to be stored
   const locked = busy || secretPending;
-  const ways = [...choices.map((c) => c.id), ...(canCreate ? [OTHER] : [])];
+  // the plain MQTT / HTTP device comes second: right after the host's first way, before the specialised ones (camera, LoRaWAN …)
+  const ways = withOtherSecond(choices.map((c) => c.id), canCreate ? OTHER : null);
   // with one way there is nothing to choose: it opens at once
   const [picked, setPicked] = useState<string | null>(ways.length === 1 ? ways[0] : null);
   const choice = choices.find((c) => c.id === picked);
@@ -150,8 +157,8 @@ export function NewDeviceDrawer({ open, profiles, deviceHref, onClose, onCreated
           <div className="space-y-3">
             <p className="text-sm text-text-secondary">{m.newDevice.choose}</p>
             <ul className="space-y-2">
-              {[...choices.map((c) => ({ id: c.id, label: c.label, description: c.description })),
-                ...(canCreate ? [{ id: OTHER, label: m.newDevice.other, description: m.newDevice.otherHint }] : [])].map((c) => (
+              {withOtherSecond(choices.map((c) => ({ id: c.id, label: c.label, description: c.description })),
+                canCreate ? { id: OTHER, label: m.newDevice.other, description: m.newDevice.otherHint } : null).map((c) => (
                 <li key={c.id}>
                   <button
                     type="button"

@@ -37,7 +37,7 @@ import { NewDeviceDrawer, type DeviceAddChoice } from './NewDeviceDrawer';
  * follows when it changes (Back, Forward, a pasted link).
  *
  * The header's actions beside "New device", all from the host: `addChoices` (more ways to add a device, offered in the New device
- * drawer before "Other device", the create form; "New device" shows with either), `renderQuarantine` (the host's approval view
+ * drawer before "MQTT / HTTP device", the create form; "New device" shows with either), `renderQuarantine` (the host's approval view
  * for the devices waiting in quarantine: an "Awaiting approval (n)" button opens it in a drawer, in place of the "Quarantined (n)"
  * quick filter) and `moreActions` (a "⋯" menu). A row has an Edit button (`canEditDevice` and `devices.update`) that opens the
  * `EditDeviceDrawer` without opening the quick view.
