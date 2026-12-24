@@ -364,6 +364,20 @@
         "KUInative"
       ],
       "reason": "New for OWUOW's desktop app (P2-07): an async single choice in the ControlTile frame (power mode, fan mode, keyboard effect, charge type), with a reason per unavailable option. Its only consumer is a Tauri webview on React. The WidgetKit control kinds stay button, switch, slider and setpoint, so the sibling kits have no surface that draws it; it joins them when a WidgetKit choice kind is decided."
+    },
+    {
+      "id": "curve-editor",
+      "name": "CurveEditor",
+      "layer": "ui",
+      "path": "modules/ui/Chart/CurveEditor.tsx",
+      "presentIn": [
+        "kui-react"
+      ],
+      "absentIn": [
+        "kui-ejs",
+        "KUInative"
+      ],
+      "reason": "New for OWUOW's desktop app (P2-22): an editable curve of points in the ControlTile frame, with keyboard, pointer and a paired number list (WCAG 2.2 SC 2.5.7), pure logic in Chart/curve-logic.ts. Its only consumer is a Tauri webview on React, and the WidgetKit control kinds have no curve, so the sibling kits have no surface that draws it. Not created elsewhere unless asked (OWUOW P2-24)."
     }
   ]
 }

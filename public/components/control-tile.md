@@ -17,6 +17,7 @@ Async controls: a frame (`ControlTile`) plus `ControlButton`, `ControlSwitch`, `
 
 ## Used by
 
+- `curve-editor`
 - `widget-kit`
 
 ## Accessibility

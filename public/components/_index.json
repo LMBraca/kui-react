@@ -275,6 +275,12 @@
     "category": "Molecule",
     "file": "time-series-chart.md"
   },
+  "curve-editor": {
+    "name": "CurveEditor",
+    "layer": "ui",
+    "category": "Molecule",
+    "file": "curve-editor.md"
+  },
   "card": {
     "name": "Card",
     "layer": "ui",

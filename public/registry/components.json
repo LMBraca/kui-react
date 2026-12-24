@@ -3,7 +3,7 @@
   "name": "kui-react",
   "version": "0.1.0",
   "registryVersion": "1.0.0",
-  "generatedAt": "2026-12-24T08:22:14.206Z",
+  "generatedAt": "2026-12-24T12:34:32.059Z",
   "description": "Machine-readable catalog of every component, theme, design token, and convention in the kui-react library. Consume this from an AI assistant to know what exists, where it lives, and how to use it.",
   "layers": {
     "ui": "modules/ui/ — Primitive, locally-stateful components (atoms + molecules). No business logic. Every file starts with 'use client' and imports cn from @/libs/utils/cn.",
@@ -1894,6 +1894,7 @@
         "--text-secondary"
       ],
       "usedBy": [
+        "curve-editor",
         "widget-kit"
       ]
     },
@@ -2025,7 +2026,10 @@
         "toggle",
         "range-slider"
       ],
-      "designTokens": []
+      "designTokens": [],
+      "usedBy": [
+        "curve-editor"
+      ]
     },
     {
       "id": "chart",
@@ -2090,6 +2094,7 @@
       ],
       "usedBy": [
         "burn-chart",
+        "curve-editor",
         "widget-kit"
       ]
     },
@@ -2227,6 +2232,88 @@
         "--border",
         "--text-secondary",
         "--surface-raised"
+      ]
+    },
+    {
+      "id": "curve-editor",
+      "name": "CurveEditor",
+      "layer": "ui",
+      "category": "Molecule",
+      "filePath": "modules/ui/Chart/CurveEditor.tsx",
+      "abbr": "Ce",
+      "description": "An editable curve of points over two numeric axes, in the ControlTile frame. Drag a point, move it with the keys, or type its numbers in the paired list, which is the single-pointer way WCAG 2.2 SC 2.5.7 asks for. A drag writes once on release; keys write once when idle or when focus leaves; Escape cancels. Points keep their order, stay `minXGap` apart and, with `monotonic`, never fall as x rises. A read-back that differs is drawn dashed with a legend. All text comes from `messages` and every number from `xFormat` / `yFormat`. SVG; part of the Chart library (`@/modules/ui/Chart`), logic in `curve-logic.ts`.",
+      "source": "'use client';\nimport { CurveEditor } from '@/modules/ui/Chart';\n\n<CurveEditor\n  title=\"Response curve\"\n  value={points}\n  onCommit={async (next) => { await api.setCurve(next); }}\n  xDomain={[20, 100]} yDomain={[20, 100]}\n  minPoints={2} maxPoints={8} monotonic\n  marker={{ x: reading, label: `Now ${reading}` }}\n  verticalLines={[{ x: 40, label: 'low' }, { x: 70, label: 'high' }]}\n  xFormat={(n) => `${n}°`} yFormat={(n) => `${n}%`}\n/>",
+      "variants": [
+        {
+          "title": "Add, move and remove, with a live marker and limit lines",
+          "code": "<CurveEditor title=\"Response curve\" value={points} onCommit={write} xDomain={[20, 100]} yDomain={[20, 100]}\n  minPoints={2} maxPoints={8} monotonic marker={{ x: 57, label: 'Now 57' }}\n  verticalLines={[{ x: 40, label: 'low' }, { x: 70, label: 'high' }]} xLabel=\"Input\" yLabel=\"Output\" />"
+        },
+        {
+          "title": "A fixed count, stepped, with a read-back that differs",
+          "code": "<CurveEditor title=\"Fixed four points, stepped\" value={points} reported={readBack} onCommit={write}\n  xDomain={[20, 100]} yDomain={[20, 100]} minPoints={4} maxPoints={4} monotonic interpolation=\"step\" />"
+        }
+      ],
+      "status": "beta",
+      "since": "2026-12",
+      "whenToUse": "A setting that is a curve the user shapes: points over a numeric input and output, written to something slow.",
+      "whenNotToUse": "One number (ControlSlider) or a range (RangeSlider). A chart that is only read (LineChart).",
+      "composes": [
+        "control-tile",
+        "chart",
+        "use-async-control"
+      ],
+      "relatedTo": [
+        "chart",
+        "control-tile",
+        "range-slider"
+      ],
+      "a11y": {
+        "wcagLevel": "AA",
+        "ariaPatterns": [
+          "slider",
+          "group",
+          "table",
+          "status"
+        ],
+        "keyboardInteractions": [
+          {
+            "keys": "Tab / Shift+Tab",
+            "action": "Next or previous point, then the number list"
+          },
+          {
+            "keys": "Left / Right",
+            "action": "x by one step, held between the neighbours"
+          },
+          {
+            "keys": "Up / Down",
+            "action": "y by one step, held in the domain (and between the neighbours when monotonic)"
+          },
+          {
+            "keys": "Shift+arrow, PageUp, PageDown",
+            "action": "Ten steps"
+          },
+          {
+            "keys": "Home / End",
+            "action": "Lowest or highest y allowed for this point"
+          },
+          {
+            "keys": "Delete / Backspace",
+            "action": "Remove the point while above minPoints; focus moves to a neighbour"
+          },
+          {
+            "keys": "Escape",
+            "action": "Cancel the gesture and return to the last written curve"
+          }
+        ],
+        "notes": "Each point is role=\"slider\" with aria-valuetext naming both values and its position; ARIA sliders are one-dimensional, so the number list is the fallback. Point targets are 24 px. Read-only keeps points focusable and readable, and shows the reason as text. Honours prefers-reduced-motion and forced colours."
+      },
+      "designTokens": [
+        "--primary",
+        "--text-primary",
+        "--text-secondary",
+        "--border-focus",
+        "--surface-raised",
+        "--warning"
       ]
     },
     {
