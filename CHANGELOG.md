@@ -14,8 +14,29 @@ All notable changes to this project will be documented here. Format follows [Kee
   tab button has no `type`, so inside a form choosing a tab submits it (kui-ejs's TabGroup already says `type="button"`); in
   the Add attributes drawer this shows "A key is required." on Multiple's fresh rows (IoT matrix I8). The leave guard does
   not ask on browser Back (automation matrix E29) or before a link of the host app around the editor (E11).
+  All ten are fixed now (below, under Fixed) and their tests are ordinary `it`s.
 
 ### Fixed
+- RulesetEditor, the defects the automation editor's e2e matrix found (its rows E<n>):
+  - Separate actions are separate undo steps (E7). Adding, pasting, duplicating, connecting, rewiring, deleting, grouping and
+    moving no longer pass a history key, so two of them within a second are no longer joined; only typing in one field is.
+  - A repeated Ctrl+V no longer lands on the copy before it (E10): `pasteClip` steps a copy that would lie exactly on blocks
+    already there down and right (`PASTE_STEP`, 32 px, the step Duplicate uses) until it lies on none.
+  - The canvas menu keeps inside the part of its container the window shows, not the whole container, so on a phone, a
+    tablet or a short window a menu opened near the edge no longer runs off the screen (E16).
+  - A save in one tab no longer throws away another tab's unsaved draft of the same flow (E23). A draft names the editor
+    that wrote it (`Draft.by`, optional, so drafts kept before still read) and `DraftStore.clear(key, owners)` removes only
+    an owner's: a save, an undo back to the saved state and Discard clear this editor's draft and the one it was offered.
+  - A value field set to JSON flags text that does not parse ("Invalid JSON …"), as the JSON field does; the text is still
+    kept as written (E9).
+  - The leave guard asks on the browser's Back and before a link of the host app around the editor (the side menu, a
+    breadcrumb) leaves (E29, E11), through the new `libs/hooks/useNavigationGuard`: capture listeners on the document
+    (clicks) and the window (`popstate`) run before the host's router, so it never sees a held click or step; "Leave" lets
+    it go on. Steps and links within the page are not asked about.
+- IoT kit: AlarmRuleSetEditor's leave guard is `useNavigationGuard` too (its link guard moved there), so Back with unsaved
+  rules now asks as well.
+- TabGroup's and DetailHeader's tab buttons are `type="button"`: inside a form, choosing a tab no longer submits it (the
+  IoT matrix's I8: the Add attributes drawer showed "A key is required." on Multiple's fresh rows).
 - Dark mode: text on the primary and secondary colours is dark (`--primary-fg`, `--secondary-fg` `#0f172a`, as
   `--accent-fg` already was) and the pressed shades are light (`--primary-active` `#bfdbfe`, `--secondary-active`
   `#ddd6fe`), so they carry it. White on the dark theme's light blue and violet measured 2.54:1 and 2.72:1 (1.80 and 1.85

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CLIPBOARD_FORMAT, copySelection, duplicateNodes, parseClip, pasteClip, serializeClip } from './clipboard';
+import { CLIPBOARD_FORMAT, copySelection, duplicateNodes, PASTE_STEP, parseClip, pasteClip, serializeClip } from './clipboard';
 import type { Graph, GraphEdge, GraphNode } from './types';
 
 const node = (nodeId: string, x: number, y: number, extra: Partial<GraphNode> = {}): GraphNode => ({ nodeId, type: 'cond.compare', label: nodeId, x, y, ...extra });
@@ -73,6 +73,15 @@ describe('pasteClip', () => {
     const once = pasteClip(base, clip, { x: 0, y: 0 }, 160).graph;
     const twice = pasteClip(once, clip, { x: 0, y: 0 }, 160);
     expect(twice.ids).toEqual(['n6', 'n7']);
+  });
+  it('steps a copy that would lie on blocks already there down and right, and leaves a free spot as it is', () => {
+    // centred on (180, 0) the clip lands exactly on a and b
+    const onTop = pasteClip(base, clip, { x: 180, y: 0 }, 160).graph;
+    expect(onTop.nodes.slice(3).map((n) => [n.x, n.y])).toEqual([[PASTE_STEP.x, PASTE_STEP.y], [200 + PASTE_STEP.x, PASTE_STEP.y]]);
+    const again = pasteClip(onTop, clip, { x: 180, y: 0 }, 160).graph;
+    expect(again.nodes.slice(5).map((n) => [n.x, n.y])).toEqual([[2 * PASTE_STEP.x, 2 * PASTE_STEP.y], [200 + 2 * PASTE_STEP.x, 2 * PASTE_STEP.y]]);
+    const free = pasteClip(base, clip, { x: 1000, y: 500 }, 160).graph;
+    expect(free.nodes.slice(3).map((n) => [n.x, n.y])).toEqual([[820, 500], [1020, 500]]);
   });
 });
 

@@ -22,7 +22,7 @@ export function usePaletteDrop({ getGraph, apply, catalog, toWorld }: {
   function addAt(type: string, pt: Point): string {
     if (type === FLOW_INPUT) return fixedFlowInputId(getGraph().nodes) ?? '';
     const node = newNode(catalog, type, pt, getGraph().nodes, { width: NODE_W, headerHeight: NODE_HEADER_H });
-    apply((g) => ({ ...g, nodes: [...g.nodes, node] }), 'add');
+    apply((g) => ({ ...g, nodes: [...g.nodes, node] }));
     return node.nodeId;
   }
 

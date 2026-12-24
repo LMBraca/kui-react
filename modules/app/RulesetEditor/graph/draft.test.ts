@@ -68,6 +68,20 @@ describe('draft store', () => {
     expect(mem.data.size).toBe(0);
   });
 
+  it('clears with owners only a draft one of them wrote, or one that names no writer', () => {
+    const mem = memory();
+    const s = createDraftStore(() => mem);
+    s.write('k', 'a', 'b', 0, 'tab-b');
+    expect(s.read('k', 'b')?.by).toBe('tab-b');
+    s.clear('k', ['tab-a']);
+    expect(s.read('k', 'b'), 'another tab\'s draft stays').not.toBeNull();
+    s.clear('k', ['tab-a', 'tab-b']);
+    expect(mem.data.size).toBe(0);
+    s.write('k', 'a', 'b');
+    s.clear('k', ['tab-a']);
+    expect(mem.data.size, 'a draft kept before writers were recorded').toBe(0);
+  });
+
   it('refuses a draft over the size cap and leaves the old one alone', () => {
     const mem = memory();
     const s = createDraftStore(() => mem);

@@ -37,7 +37,7 @@ export function useEdgeConnect({ getGraph, apply, catalog, readOnly, setMouse }:
     if (!toPort) return;
     // a refused connection (to itself, to a block without input, a duplicate) simply does nothing
     if (!connect(graph, catalog, from.nodeId, from.portId, nodeId, toPort)) return;
-    apply((g) => connect(g, catalog, from.nodeId, from.portId, nodeId, toPort) ?? g, 'connect');
+    apply((g) => connect(g, catalog, from.nodeId, from.portId, nodeId, toPort) ?? g);
   }
 
   function onInputPortUp(e: React.PointerEvent, nodeId: string, portId: string) {

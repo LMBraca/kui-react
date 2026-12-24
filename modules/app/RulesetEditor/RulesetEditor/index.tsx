@@ -556,7 +556,7 @@ export function RulesetEditor({
     }
     else if (!nodeDrag.dragging && pan.current && !pan.current.moved) selectOnly(null);
     // one history step for a whole drag
-    if (nodeDrag.endDrag()) ed.commit('move');
+    if (nodeDrag.endDrag()) ed.commit();
     pan.current = null;
   }
 
@@ -625,14 +625,14 @@ export function RulesetEditor({
   function deleteNodes(all: string[]) {
     const ids = deletableIds(ed.getGraph().nodes, all);
     if (readOnly || !ids.length) return;
-    ed.apply((g) => removeNodes(g, ids), 'delete');
+    ed.apply((g) => removeNodes(g, ids));
     selectOnly(null);
     if (editingNodeId && ids.includes(editingNodeId)) setEditingNodeId(null);
     if (debugNodeId && ids.includes(debugNodeId)) setDebugNodeId(null);
   }
 
   function deleteEdge(edgeId: string) {
-    ed.apply((g) => removeEdge(g, edgeId), 'delete-edge');
+    ed.apply((g) => removeEdge(g, edgeId));
     setSelectedEdgeId(null);
   }
 
@@ -655,7 +655,7 @@ export function RulesetEditor({
     const clip = clipRef.current ?? loadClip();
     if (!clip || readOnly) return;
     const out = pasteClip(ed.getGraph(), clip, at, NODE_W);
-    ed.apply(() => out.graph, 'paste');
+    ed.apply(() => out.graph);
     setSelectedList(out.ids);
     setSelectedEdgeId(null);
   }
@@ -663,7 +663,7 @@ export function RulesetEditor({
   function duplicate(ids: string[]) {
     const out = duplicateNodes(ed.getGraph(), ids, undefined, secretTestOf(catalog));
     if (!out.ids.length) return;
-    ed.apply(() => out.graph, 'duplicate');
+    ed.apply(() => out.graph);
     setSelectedList(out.ids);
   }
 
@@ -671,8 +671,8 @@ export function RulesetEditor({
     const edit = groupEdit;
     setGroupEdit(null);
     if (!edit) return;
-    if (edit.kind === 'new') ed.apply((g) => ({ ...g, groups: addGroup(g.groups, edit.ids, name, color).groups }), 'group');
-    else ed.apply((g) => ({ ...g, groups: updateGroup(g.groups, edit.groupId, { name, color }) }), 'group');
+    if (edit.kind === 'new') ed.apply((g) => ({ ...g, groups: addGroup(g.groups, edit.ids, name, color).groups }));
+    else ed.apply((g) => ({ ...g, groups: updateGroup(g.groups, edit.groupId, { name, color }) }));
   }
 
   /** put a node of a picked block in the middle of a connection */
@@ -691,7 +691,7 @@ export function RulesetEditor({
       onPick: (type) => {
         if (type === FLOW_INPUT) return; // a flow has its fixed Flow input: it is never added
         const node = newNode(catalog, type, mid, ed.getGraph().nodes, { width: NODE_W, headerHeight: NODE_HEADER_H });
-        ed.apply((g) => insertOnEdge(g, catalog, edgeId, node) ?? g, 'insert');
+        ed.apply((g) => insertOnEdge(g, catalog, edgeId, node) ?? g);
         selectOnly(node.nodeId);
       },
     });
@@ -723,7 +723,7 @@ export function RulesetEditor({
         { kind: 'item', label: m.menuSelectNodes, icon: faSquareCheck, onSelect: () => setSelectedList(group.nodeIds) },
         ...(readOnly ? [] : [
           { kind: 'item', label: m.menuEditGroup, icon: faPenToSquare, onSelect: () => setGroupEdit({ kind: 'edit', groupId: tabId }) },
-          { kind: 'item', label: m.menuUngroup, icon: faObjectUngroup, onSelect: () => ed.apply((g) => ({ ...g, groups: ungroup(g.groups, tabId) }), 'ungroup') },
+          { kind: 'item', label: m.menuUngroup, icon: faObjectUngroup, onSelect: () => ed.apply((g) => ({ ...g, groups: ungroup(g.groups, tabId) })) },
         ] as ContextMenuItem[]),
       ];
     }
@@ -746,10 +746,10 @@ export function RulesetEditor({
         ...(readOnly ? [] : [
           { kind: 'item', label: m.menuCut(copyCount || ids.length), hint: hint('cut'), icon: faScissors, disabled: !copyCount, onSelect: () => cutNodes(ids) },
           { kind: 'item', label: m.menuDuplicate(copyCount || ids.length), hint: hint('duplicate'), icon: faClone, disabled: !copyCount, onSelect: () => duplicate(ids) },
-          { kind: 'item', label: ids.every((id) => nodes.find((x) => x.nodeId === id)?.disabled) ? m.menuWakeUp : m.menuSkip, icon: faEyeSlash, onSelect: () => ed.apply((g) => toggleDisabled(g, ids), 'skip') },
+          { kind: 'item', label: ids.every((id) => nodes.find((x) => x.nodeId === id)?.disabled) ? m.menuWakeUp : m.menuSkip, icon: faEyeSlash, onSelect: () => ed.apply((g) => toggleDisabled(g, ids)) },
           { kind: 'separator' },
           { kind: 'item', label: m.menuGroup, icon: faObjectGroup, onSelect: () => setGroupEdit({ kind: 'new', ids }) },
-          ...(member ? [{ kind: 'item', label: m.menuUngroup, icon: faObjectUngroup, onSelect: () => ed.apply((g) => ({ ...g, groups: ungroup(g.groups, member.groupId) }), 'ungroup') } as ContextMenuItem] : []),
+          ...(member ? [{ kind: 'item', label: m.menuUngroup, icon: faObjectUngroup, onSelect: () => ed.apply((g) => ({ ...g, groups: ungroup(g.groups, member.groupId) })) } as ContextMenuItem] : []),
           ...(extra.length ? [{ kind: 'separator' } as ContextMenuItem, ...extra] : []),
           { kind: 'separator' },
           { kind: 'item', label: m.menuDelete(deleteCount || ids.length), hint: hint('delete'), icon: faTrash, danger: true, disabled: !deleteCount, onSelect: () => deleteNodes(ids) },
@@ -801,7 +801,7 @@ export function RulesetEditor({
   /* a comment card at a world point, its panel open to type the text in */
   function addNote(at: Point) {
     const node = newNode(catalog, NOTE_TYPE, at, ed.getGraph().nodes, { width: NODE_W, headerHeight: NODE_HEADER_H });
-    ed.apply((g) => ({ ...g, nodes: [...g.nodes, node] }), 'add');
+    ed.apply((g) => ({ ...g, nodes: [...g.nodes, node] }));
     setSelectedList([node.nodeId]);
     setSelectedEdgeId(null);
     setEditingNodeId(node.nodeId);
@@ -1091,7 +1091,7 @@ export function RulesetEditor({
         const src = edge && nodes.find((n) => n.nodeId === edge.sourceNodeId);
         return edge && src ? (
           <PortDialog blockLabel={src.label} ports={edgeSourcePorts(ed.getGraph(), catalog, portEditEdge)}
-            onSubmit={(port) => { const id = portEditEdge; setPortEditEdge(null); ed.apply((g) => changeEdgePort(g, catalog, id, port) ?? g, 'edge-port'); }}
+            onSubmit={(port) => { const id = portEditEdge; setPortEditEdge(null); ed.apply((g) => changeEdgePort(g, catalog, id, port) ?? g); }}
             onClose={() => setPortEditEdge(null)} />
         ) : null;
       })()}

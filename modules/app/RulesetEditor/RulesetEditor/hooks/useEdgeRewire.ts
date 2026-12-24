@@ -33,7 +33,7 @@ export function useEdgeRewire({ getGraph, apply, catalog, readOnly, setMouse }: 
     setRewiring(null);
     if (!r || readOnly) return;
     if (!rewireEdge(getGraph(), catalog, r.edgeId, r.end, nodeId, port)) return;
-    apply((g) => rewireEdge(g, catalog, r.edgeId, r.end, nodeId, port) ?? g, 'rewire');
+    apply((g) => rewireEdge(g, catalog, r.edgeId, r.end, nodeId, port) ?? g);
   }
 
   /** the pointer was released: find the port (or the block) under it, as a touch pointer stays captured where it began */

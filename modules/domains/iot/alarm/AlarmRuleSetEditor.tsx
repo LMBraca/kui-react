@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBolt, faPen, faPlug, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { cn } from '@/libs/utils/cn';
+import { useNavigationGuard } from '@/libs/hooks/useNavigationGuard';
 import { Badge } from '@/modules/ui/Badge';
 import { Button } from '@/modules/ui/Button';
 import { Callout } from '@/modules/ui/Callout';
@@ -33,8 +34,8 @@ import { AlarmSeverityBadge } from './AlarmSeverityBadge';
  * The profile's telemetry keys (read through `profiles.get` when the host offers it, again when a drawer opens, so keys renamed on the
  * Telemetry keys tab count) are offered in the drawer, and a rule reading a key the profile does not declare is marked "Unknown key".
  * While changes are unsaved the bar says how many rules changed; reloading or closing the page asks the browser first, and a link to
- * another page of the app asks here first (`useLeaveGuard`, N5: a capture listener, so the host's router never sees the click; after
- * "Leave" the click goes on, through any guard of the host's own). When the profile editor renames keys and the host rewrites the rules
+ * another page of the app and the browser's Back ask here first (`useLeaveGuard`, N5: capture listeners, so the host's router never sees
+ * the click or the step; after "Leave" they go on, through any guard of the host's own). When the profile editor renames keys and the host rewrites the rules
  * (`onProfileKeyRenames`), the rules held here, unsaved edits included, take the new keys, so a later save never puts the old keys back;
  * the rules are read again and a rule's new version is taken only when the host's rule is exactly the old one renamed (anything else
  * moved meanwhile: the set is `stale`). A refusal of one rule names that rule.
@@ -102,45 +103,8 @@ export function adoptRenamed(before: readonly AlarmRuleRecord[], listed: readonl
   return [...listed];
 }
 
-/**
- * While `active`, a plain click on a link to another page of the app asks first (`confirm` answers true to leave). A capture listener on
- * the document runs before the host's router; a click another guard already stopped is left alone. After "Leave" the same link is
- * clicked again past this guard (a host guard of its own still has its say); a link gone from the page meanwhile is followed by the
- * browser. Links in the same page (another `?tab=`) and new tabs are never asked about. Answers whether the viewer chose to leave.
- */
-export function useLeaveGuard(active: boolean, confirm: () => Promise<boolean>): () => boolean {
-  const activeRef = useRef(active);
-  const confirmRef = useRef(confirm);
-  const leavingRef = useRef(false);
-  useEffect(() => { activeRef.current = active; confirmRef.current = confirm; });
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    let replaying: Element | null = null;
-    const onClick = (e: MouseEvent) => {
-      if (!activeRef.current || leavingRef.current || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const anchor = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
-      if (!anchor || anchor === replaying || (anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return;
-      const to = new URL(anchor.href, window.location.href);
-      if (to.origin !== window.location.origin || to.pathname === window.location.pathname) return;
-      e.preventDefault();
-      e.stopPropagation();
-      void confirmRef.current().then((ok) => {
-        if (!ok) return;
-        if (anchor.isConnected) {
-          replaying = anchor;
-          try { anchor.click(); } finally { replaying = null; }
-        } else {
-          leavingRef.current = true;
-          window.location.assign(to.href);
-        }
-      });
-    };
-    document.addEventListener('click', onClick, true);
-    return () => document.removeEventListener('click', onClick, true);
-  }, []);
-  // whether "Leave" sent the browser away (a reload prompt then would ask twice); stable, so it can sit in an effect's dependencies
-  return useCallback(() => leavingRef.current, []);
-}
+/** The guard of the rules page: a link to another page of the app and the browser's Back ask first (`useNavigationGuard`). */
+export const useLeaveGuard = useNavigationGuard;
 
 /** A row of the rules table: the rule and its position in the set (edits and removals go by position). */
 type RuleRow = { i: number; r: AlarmRuleDefinition };
@@ -234,7 +198,7 @@ export function AlarmRuleSetEditor({ profileId, className }: AlarmRuleSetEditorP
   const capsFailed = caps.ready && caps.failed;
   const dirty = base !== null && JSON.stringify(base) !== JSON.stringify(rules);
 
-  // unsaved rules are lost on a link to another page, a reload or a closed tab: a link asks here first (N5), the browser asks for the rest
+  // unsaved rules are lost on a link to another page, Back, a reload or a closed tab: a link and Back ask here first (N5), the browser asks for the rest
   const leaving = useLeaveGuard(dirty && !!canEdit, () => confirmDialog({
     title: m.alarmRules.leaveTitle, message: m.alarmRules.leaveBody, tone: 'warning', confirmLabel: m.alarmRules.leave, cancelLabel: m.alarmRules.stay,
   }).then((ok) => !!ok));

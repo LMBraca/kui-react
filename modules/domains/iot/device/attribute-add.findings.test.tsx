@@ -1,6 +1,6 @@
 /**
- * I8 of the next-boilerplate IoT customer-path e2e matrix (docs/audits/2026-12-23-iot-customer-path-matrix.md), pinned with
- * `it.fails`: green while the defect is there, red the day it is fixed; then turn `it.fails` into `it`.
+ * I8 of the next-boilerplate IoT customer-path e2e matrix (docs/audits/2026-12-23-iot-customer-path-matrix.md), fixed
+ * 2026-12-24 in ui/TabGroup.tsx (a tab button is `type="button"`).
  */
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
@@ -10,9 +10,9 @@ import { IOT_MESSAGES } from '../messages';
 import { DeviceAttributeTable } from './DeviceAttributeTable';
 
 describe('I8: Add attributes, Multiple', () => {
-  // BUG (AttributeAddDrawer.tsx through ui/TabGroup.tsx, medium): choosing Multiple submits the drawer's form (the tab button
-  // has no type), so its empty row shows "A key is required." before anything was typed.
-  it.fails('shows no error on fresh rows before Save', async () => {
+  // Was I8: choosing Multiple submitted the drawer's form (the tab button had no type), so its empty row showed "A key is
+  // required." before anything was typed.
+  it('shows no error on fresh rows before Save', async () => {
     const user = userEvent.setup();
     const onSaveMany = vi.fn(async () => undefined);
     render(

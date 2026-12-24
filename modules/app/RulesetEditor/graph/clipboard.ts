@@ -59,20 +59,30 @@ function place<N extends GraphNode, E extends GraphEdge>(graph: Graph<N, E>, cli
   return { graph: { ...graph, nodes, edges }, ids: [...idMap.values()] };
 }
 
+/** how far a paste that would land on blocks already there steps down and right, as Duplicate does */
+export const PASTE_STEP: Point = { x: 32, y: 32 };
+
 /**
  * Paste a clip: nodes get new ids, keep their relative positions and are centred on a point;
  * connections are remapped. Groups are not copied. Returns the new graph and the ids of the new nodes.
+ * A copy that would lie exactly on a block already there (a second Ctrl+V on the same view) steps down and right
+ * until it lies on none, so repeated pastes do not look like one block.
  */
 export function pasteClip<N extends GraphNode, E extends GraphEdge>(graph: Graph<N, E>, clip: ClipPayload, center: Point, nodeWidth: number): { graph: Graph<N, E>; ids: string[] } {
   const x0 = Math.min(...clip.nodes.map((n) => n.x));
   const x1 = Math.max(...clip.nodes.map((n) => n.x + nodeWidth));
   const y0 = Math.min(...clip.nodes.map((n) => n.y));
   const y1 = Math.max(...clip.nodes.map((n) => n.y));
-  return place(graph, clip, center.x - (x0 + x1) / 2, center.y - (y0 + y1) / 2);
+  let dx = center.x - (x0 + x1) / 2;
+  let dy = center.y - (y0 + y1) / 2;
+  const taken = new Set(graph.nodes.map((n) => `${n.x},${n.y}`));
+  const lands = (ddx: number, ddy: number) => clip.nodes.some((n) => n.type !== FLOW_INPUT && taken.has(`${snapPos(n.x + ddx)},${snapPos(n.y + ddy)}`));
+  for (let i = 0; i < 100 && lands(dx, dy); i++) { dx += PASTE_STEP.x; dy += PASTE_STEP.y; }
+  return place(graph, clip, dx, dy);
 }
 
 /** Duplicate nodes (with the connections between them) a little to the lower right. */
-export function duplicateNodes<N extends GraphNode, E extends GraphEdge>(graph: Graph<N, E>, ids: Iterable<string>, offset: Point = { x: 32, y: 32 }, secretTest: SecretTest = secretByName): { graph: Graph<N, E>; ids: string[] } {
+export function duplicateNodes<N extends GraphNode, E extends GraphEdge>(graph: Graph<N, E>, ids: Iterable<string>, offset: Point = PASTE_STEP, secretTest: SecretTest = secretByName): { graph: Graph<N, E>; ids: string[] } {
   const clip = copySelection(graph, ids, secretTest);
   return clip ? place(graph, clip, offset.x, offset.y) : { graph, ids: [] };
 }

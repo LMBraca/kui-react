@@ -28,7 +28,8 @@ export type History = {
   replace: (snapshot: string) => void;
   /**
    * Add a step. Returns false when nothing changed. A push with the same key as the one before it,
-   * within one second, joins that step instead (typing in a field is one step).
+   * within one second, joins that step instead (typing in a field is one step). Pass a key only for a run of
+   * pushes that is one action to the person; separate actions (add, paste, connect, delete) pass none.
    */
   push: (snapshot: string, key?: string, now?: number) => boolean;
   undo: () => string | null;

@@ -11,7 +11,7 @@ export type ContextMenuItem =
 /** how the menu closed: a pointer outside it, Escape, or an item picked */
 export type ContextMenuClose = 'away' | 'escape' | 'pick';
 
-/** Right-click / long-press menu, positioned inside its container (x, y in the
+/** Right-click / long-press menu, positioned inside the part of its container the window shows (x, y in the
  *  container's pixels). Arrow keys move, Enter picks, Escape or a click outside closes.
  *  `anchor` is the button that opened it: a press on it is not "outside", the button toggles the menu itself. */
 export function ContextMenu({ x, y, items, onClose, anchor }: {
@@ -24,14 +24,17 @@ export function ContextMenu({ x, y, items, onClose, anchor }: {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x, y });
 
-  /* keep it inside the container */
+  /* keep it inside the part of the container the window shows: an editor larger than the window (a phone, a tablet, a short
+     desktop window) must not push a menu opened near the window's edge off the screen */
   useLayoutEffect(() => {
     const el = ref.current, parent = el?.parentElement;
     if (!el || !parent) return;
-    const pw = parent.clientWidth, ph = parent.clientHeight;
+    const r = parent.getBoundingClientRect();
+    const left = Math.max(0, -r.left), top = Math.max(0, -r.top);
+    const right = Math.min(parent.clientWidth, window.innerWidth - r.left), bottom = Math.min(parent.clientHeight, window.innerHeight - r.top);
     setPos({
-      x: x + el.offsetWidth > pw - 4 ? Math.max(4, pw - el.offsetWidth - 4) : x,
-      y: y + el.offsetHeight > ph - 4 ? Math.max(4, ph - el.offsetHeight - 4) : y,
+      x: x + el.offsetWidth > right - 4 ? Math.max(left + 4, right - el.offsetWidth - 4) : Math.max(x, left + 4),
+      y: y + el.offsetHeight > bottom - 4 ? Math.max(top + 4, bottom - el.offsetHeight - 4) : Math.max(y, top + 4),
     });
     el.querySelector<HTMLButtonElement>('button:not([disabled])')?.focus({ preventScroll: true });
   }, [x, y]);

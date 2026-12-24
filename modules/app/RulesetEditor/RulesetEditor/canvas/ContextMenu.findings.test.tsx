@@ -1,6 +1,6 @@
 /**
- * E16 of the next-boilerplate automation editor's e2e matrix (docs/audits/2026-12-23-automation-editor-matrix.md), pinned with
- * `it.fails`: green while the defect is there, red the day it is fixed; then turn `it.fails` into `it`.
+ * E16 of the next-boilerplate automation editor's e2e matrix (docs/audits/2026-12-23-automation-editor-matrix.md), fixed
+ * 2026-12-24 (it was pinned with `it.fails` first).
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
@@ -9,10 +9,10 @@ import { ContextMenu } from './ContextMenu';
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('E16: the canvas menu near the edge of the window', () => {
-  // BUG (canvas/ContextMenu.tsx, the layout effect, medium): the menu keeps itself inside its container (`parentElement`), not
-  // the window. Where the editor is larger than the window (a phone, a tablet, a short desktop window), a menu opened near the
-  // right or bottom edge of the window runs off the screen.
-  it.fails('stays inside the window when its container is larger than the window', () => {
+  // Was E16: the menu kept itself inside its container (`parentElement`), not the window. Where the editor is larger than the
+  // window (a phone, a tablet, a short desktop window), a menu opened near the right or bottom edge of the window ran off the
+  // screen. It now keeps inside the part of the container the window shows.
+  it('stays inside the window when its container is larger than the window', () => {
     const W = 1000, H = 700, MENU_W = 220, MENU_H = 300;
     vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(W);
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(H);

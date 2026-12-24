@@ -330,6 +330,16 @@ function ListField(props: FieldProps) {
   );
 }
 
+/** The JSON kind of a value field keeps its text as written; text that does not parse is flagged as the JSON field does. */
+function JsonValueText({ id, text, readOnly, onChange }: { id: string; text: string; readOnly?: boolean; onChange: (text: string) => void }) {
+  const m = useMessages();
+  const parsed = parseJsonDraft(text);
+  return (
+    <Textarea id={id} label={m.formValue} rows={3} className="font-mono" value={text} readOnly={readOnly}
+      error={parsed.ok ? undefined : m.formInvalidJson(parsed.error)} onChange={(e) => onChange(e.target.value)} />
+  );
+}
+
 function ValueField({ id, name, spec, value, onChange, readOnly, error }: FieldProps) {
   const m = useMessages();
   const kindLabels: Record<ValueKind, string> = { num: m.formKindNum, str: m.formKindStr, bool: m.formKindBool, json: m.formKindJson, path: m.formKindPath, expr: m.formKindExpr, env: m.formKindEnv, now: m.formKindNow };
@@ -348,8 +358,7 @@ function ValueField({ id, name, spec, value, onChange, readOnly, error }: FieldP
           : kind === 'bool' ? <div className="pt-7"><Toggle id={`${id}-v`} label="" ariaLabel={m.formValue} size="sm" checked={current.v === true} disabled={readOnly} onChange={set} /></div>
           : kind === 'num' ? <Input id={`${id}-v`} label={m.formValue} type="number" step="any" value={current.v == null ? '' : String(current.v)} readOnly={readOnly}
               onChange={(e) => { const n = numberFromText(e.target.value); if (n !== null) set(n ?? ''); }} />
-          : kind === 'json' ? <Textarea id={`${id}-v`} label={m.formValue} rows={3} className="font-mono" value={typeof current.v === 'string' ? current.v : JSON.stringify(current.v ?? '')} readOnly={readOnly}
-              onChange={(e) => set(e.target.value)} />
+          : kind === 'json' ? <JsonValueText id={`${id}-v`} text={typeof current.v === 'string' ? current.v : JSON.stringify(current.v ?? '')} readOnly={readOnly} onChange={set} />
           : <Input id={`${id}-v`} label={m.formValue} className={cn(kind !== 'str' && 'font-mono')} value={current.v == null ? '' : String(current.v)} readOnly={readOnly}
               onChange={(e) => set(e.target.value)} />}
       </div>

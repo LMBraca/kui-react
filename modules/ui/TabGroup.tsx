@@ -158,6 +158,7 @@ export function TabGroup({
           return (
             <button
               key={tab.id}
+              type="button"
               role="tab"
               id={`tab-btn-${tab.id}`}
               aria-selected={isActive}

@@ -66,6 +66,7 @@ export function DetailHeader({
               return (
                 <button
                   key={tab.value}
+                  type="button"
                   role="tab"
                   aria-selected={isActive}
                   aria-disabled={tab.disabled}

@@ -7,6 +7,9 @@ import type { RulesetGraph } from '../hooks/useGraphEditor';
 
 const keep0 = (graph: RulesetGraph) => graph;
 
+/** names one open editor in the drafts it writes (`Draft.by`): unique enough among the tabs of one browser */
+const newWriterId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+
 export type DraftOffer = { draft: Draft; stale: boolean };
 
 export type UseDraft = {
@@ -56,6 +59,10 @@ type Options = {
 export function useDraft({ id, initial: initialRaw, readOnly = false, getGraph, replaceGraph, store: storeProp, secretTest = secretByName, onDirtyChange, normalize = keep0 }: Options): UseDraft {
   const store = useMemo(() => storeProp ?? createDraftStore(undefined, secretTest), [storeProp, secretTest]);
   const key = draftKey(id);
+  const [writer] = useState(newWriterId);
+  /* the writer of the draft offered on opening: what this editor may clear besides its own */
+  const offeredBy = useRef<string | undefined>(undefined);
+  const owners = useCallback(() => (offeredBy.current ? [writer, offeredBy.current] : [writer]), [writer]);
   const [initial] = useState(() => normalize(initialRaw));
   const [initSnap] = useState(() => snapshotOf(initial));
   const baseGraph = useRef(initial);
@@ -82,7 +89,7 @@ export function useDraft({ id, initial: initialRaw, readOnly = false, getGraph, 
     if (timer.current !== null) { window.clearTimeout(timer.current); timer.current = null; }
   }, []);
 
-  const write = useCallback(() => store.write(key, current.current, baseSnap.current), [store, key]);
+  const write = useCallback(() => store.write(key, current.current, baseSnap.current, undefined, writer), [store, key, writer]);
 
   /* a draft found on opening is offered (read in an effect: storage is not there on the server) */
   useEffect(() => {
@@ -90,6 +97,7 @@ export function useDraft({ id, initial: initialRaw, readOnly = false, getGraph, 
     const draft = store.read(key, baseSnap.current);
     if (!draft) return;
     const next = { draft, stale: store.isStale(draft, baseSnap.current) };
+    offeredBy.current = draft.by;
     offerRef.current = next;
     setOffer(next);
   }, [store, key, readOnly]);
@@ -99,9 +107,9 @@ export function useDraft({ id, initial: initialRaw, readOnly = false, getGraph, 
     if (timer.current !== null) {
       window.clearTimeout(timer.current);
       timer.current = null;
-      if (dirtyRef.current && !readOnly) store.write(key, current.current, baseSnap.current);
+      if (dirtyRef.current && !readOnly) store.write(key, current.current, baseSnap.current, undefined, writer);
     }
-  }, [store, key, readOnly]);
+  }, [store, key, readOnly, writer]);
 
   /* the tab is closed or reloaded within the delay: write at once (an unmount does not run then) */
   useEffect(() => {
@@ -110,12 +118,12 @@ export function useDraft({ id, initial: initialRaw, readOnly = false, getGraph, 
       if (timer.current !== null && dirtyRef.current) {
         window.clearTimeout(timer.current);
         timer.current = null;
-        store.write(key, current.current, baseSnap.current);
+        store.write(key, current.current, baseSnap.current, undefined, writer);
       }
     };
     window.addEventListener('pagehide', flush);
     return () => window.removeEventListener('pagehide', flush);
-  }, [store, key, readOnly]);
+  }, [store, key, readOnly, writer]);
 
   const onGraphChange = useCallback((graph: RulesetGraph) => {
     if (readOnly) return;
@@ -125,7 +133,7 @@ export function useDraft({ id, initial: initialRaw, readOnly = false, getGraph, 
       // undone back to the saved state: nothing to keep
       stopTimer();
       setDirty(false);
-      if (!offerRef.current) store.clear(key);
+      if (!offerRef.current) store.clear(key, owners());
       return;
     }
     // the first change after a draft was offered replaces it
@@ -133,7 +141,7 @@ export function useDraft({ id, initial: initialRaw, readOnly = false, getGraph, 
     setDirty(true);
     stopTimer();
     timer.current = window.setTimeout(() => { timer.current = null; if (dirtyRef.current) write(); }, DRAFT_DELAY_MS);
-  }, [readOnly, stopTimer, setDirty, store, key, hideOffer, write]);
+  }, [readOnly, stopTimer, setDirty, store, key, hideOffer, write, owners]);
 
   const keep = useCallback(() => {
     if (readOnly || !dirtyRef.current) return true;
@@ -158,9 +166,9 @@ export function useDraft({ id, initial: initialRaw, readOnly = false, getGraph, 
   }, [hideOffer, replaceGraph, setDirty, normalize]);
 
   const discard = useCallback(() => {
-    store.clear(key);
+    store.clear(key, owners());
     hideOffer();
-  }, [store, key, hideOffer]);
+  }, [store, key, hideOffer, owners]);
 
   const markSaved = useCallback((graph?: RulesetGraph) => {
     const g = normalize(graph ?? getGraph() ?? baseGraph.current);
@@ -168,10 +176,11 @@ export function useDraft({ id, initial: initialRaw, readOnly = false, getGraph, 
     baseSnap.current = snapshotOf(g);
     current.current = baseSnap.current;
     stopTimer();
-    store.clear(key);
+    // only this editor's draft (or the one it was offered): another tab's unsaved draft of the flow stays
+    store.clear(key, owners());
     hideOffer();
     setDirty(false);
-  }, [getGraph, stopTimer, store, key, hideOffer, setDirty, normalize]);
+  }, [getGraph, stopTimer, store, key, hideOffer, setDirty, normalize, owners]);
 
   const rebase = useCallback((graphRaw: RulesetGraph) => {
     const graph = normalize(graphRaw);

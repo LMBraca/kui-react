@@ -1,6 +1,6 @@
 /**
- * E23 of the next-boilerplate automation editor's e2e matrix (docs/audits/2026-12-23-automation-editor-matrix.md), pinned with
- * `it.fails`: green while the defect is there, red the day it is fixed; then turn `it.fails` into `it`.
+ * E23 of the next-boilerplate automation editor's e2e matrix (docs/audits/2026-12-23-automation-editor-matrix.md), fixed
+ * 2026-12-24 (it was pinned with `it.fails` first).
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
@@ -25,10 +25,9 @@ function tab(store: ReturnType<typeof createDraftStore>) {
 }
 
 describe('E23: two tabs of one browser on the same flow', () => {
-  // BUG (graph/draft.ts draftKey + workspace/useDraft.ts markSaved, medium): the draft key is the flow id only, so two tabs share
-  // one entry. A save in tab A clears it, and the unsaved draft tab B wrote is gone: if B's tab is then closed or crashes, its
-  // edit is lost although the draft was written.
-  it.fails('a save in one tab leaves the other tab\'s unsaved draft in place', () => {
+  // Was E23: the draft key is the flow id only, so two tabs share one entry, and a save in tab A cleared it: the unsaved draft
+  // tab B wrote was gone. The entry now names its writer, and a save clears only the saving editor's own draft.
+  it('a save in one tab leaves the other tab\'s unsaved draft in place', () => {
     vi.useFakeTimers();
     const storage = sharedStorage();
     const store = createDraftStore(() => storage);

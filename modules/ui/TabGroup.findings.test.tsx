@@ -1,6 +1,6 @@
 /**
  * The cause of I8 of the next-boilerplate IoT customer-path e2e matrix (docs/audits/2026-12-23-iot-customer-path-matrix.md),
- * pinned with `it.fails`: green while the defect is there, red the day it is fixed; then turn `it.fails` into `it`.
+ * fixed 2026-12-24: a tab button is `type="button"`.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
@@ -8,10 +8,9 @@ import userEvent from '@testing-library/user-event';
 import { TabGroup } from './TabGroup';
 
 describe('TabGroup inside a form', () => {
-  // BUG (TabGroup.tsx, the tab <button>, medium): a tab button has no `type`, so inside a form it is a submit button: choosing
-  // a tab submits the form. In the IoT kit's Add attributes drawer this runs the save's checks, and the fresh empty rows of
-  // Multiple show "A key is required." before anything was typed.
-  it.fails('choosing a tab does not submit the form', async () => {
+  // Was I8: a tab button had no `type`, so inside a form it submitted the form. In the IoT kit's Add attributes drawer that ran
+  // the save's checks, and the fresh empty rows of Multiple showed "A key is required." before anything was typed.
+  it('choosing a tab does not submit the form', async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
     render(

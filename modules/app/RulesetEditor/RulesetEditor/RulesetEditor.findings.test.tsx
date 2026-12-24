@@ -1,7 +1,7 @@
 /**
  * Defects the next-boilerplate automation editor's e2e matrix found in this editor (its audit
- * docs/audits/2026-12-23-automation-editor-matrix.md, rows E<n>). Each one is pinned with `it.fails`: the test states what the
- * editor should do, so it is green while the defect is there and goes red the day it is fixed. Then turn `it.fails` into `it`.
+ * docs/audits/2026-12-23-automation-editor-matrix.md, rows E<n>). Each was first pinned with `it.fails`; fixed 2026-12-24, so each is
+ * now an ordinary test of what the editor does.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
@@ -45,10 +45,9 @@ async function key(canvas: HTMLElement, keys: string) {
 }
 
 describe('E7: separate actions are separate undo steps', () => {
-  // BUG (usePaletteDrop.ts addAt, medium): every add commits with the history key 'add', and steps with the same key within
-  // HISTORY_MERGE_MS (1 s) join, so two blocks added within a second are undone together. The joining is meant for typing in one
-  // field, not for separate actions.
-  it.fails('two blocks added within a second are undone one at a time', async () => {
+  // Was E7: every add committed with the history key 'add', and steps with the same key within HISTORY_MERGE_MS (1 s) join, so
+  // two blocks added within a second were undone together. Separate actions now pass no key; only typing in one field joins.
+  it('two blocks added within a second are undone one at a time', async () => {
     const user = userEvent.setup();
     const { last } = setup();
     await user.click(screen.getByRole('button', { name: 'Add Filter node' }));
@@ -58,8 +57,8 @@ describe('E7: separate actions are separate undo steps', () => {
     expect(last()?.nodes).toHaveLength(4);
   });
 
-  // BUG (index.tsx paste, medium): the same with 'paste': twenty quick pastes are one undo step.
-  it.fails('two pastes within a second are undone one at a time', async () => {
+  // Was E7 too: the same with 'paste', twenty quick pastes were one undo step.
+  it('two pastes within a second are undone one at a time', async () => {
     const { canvas, last } = setup();
     clickNode('Sink');
     await key(canvas, '{Control>}c{/Control}');
@@ -72,9 +71,9 @@ describe('E7: separate actions are separate undo steps', () => {
 });
 
 describe('E10: a repeated paste does not land on the one before', () => {
-  // BUG (index.tsx paste + graph/clipboard.ts pasteClip, low): Ctrl+V centres every copy on the canvas centre, so repeated
-  // pastes lie exactly on top of each other and look like one block. Duplicate already steps each copy down and right.
-  it.fails('a second Ctrl+V puts its copy beside the first one', async () => {
+  // Was E10: Ctrl+V centred every copy on the canvas centre, so repeated pastes lay exactly on top of each other and looked
+  // like one block. pasteClip now steps a copy that would land on a block down and right, as Duplicate does.
+  it('a second Ctrl+V puts its copy beside the first one', async () => {
     const { canvas, last } = setup();
     clickNode('Sink');
     await key(canvas, '{Control>}c{/Control}');
