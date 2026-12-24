@@ -350,6 +350,20 @@
         "KUInative"
       ],
       "reason": "New for next-boilerplate data_import (the CSV import wizard: file, columns, check, result with undo and a target's one-time download). Its only consumer is next-boilerplate's Imports page, which vendors it from here; the owner's rule for this task is kui-react only, and neither kui-ejs nor KUInative has an import surface yet."
+    },
+    {
+      "id": "control-choice",
+      "name": "ControlChoice",
+      "layer": "ui",
+      "path": "modules/ui/ControlTile/ControlChoice.tsx",
+      "presentIn": [
+        "kui-react"
+      ],
+      "absentIn": [
+        "kui-ejs",
+        "KUInative"
+      ],
+      "reason": "New for OWUOW's desktop app (P2-07): an async single choice in the ControlTile frame (power mode, fan mode, keyboard effect, charge type), with a reason per unavailable option. Its only consumer is a Tauri webview on React. The WidgetKit control kinds stay button, switch, slider and setpoint, so the sibling kits have no surface that draws it; it joins them when a WidgetKit choice kind is decided."
     }
   ]
 }
