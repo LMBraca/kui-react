@@ -124,6 +124,35 @@ describe('CurveEditor', () => {
     expect(onCommit).toHaveBeenCalledWith([{ x: 40, y: 30 }, { x: 79, y: 90 }, { x: 80, y: 90 }]);
   });
 
+  it('a move held by a limit is reported each key press; a drag reports when the limit changes and marks its edge', async () => {
+    const onClamp = vi.fn();
+    const { container } = editor({ onClamp });
+    const first = await waitFor(() => point(1));
+    fireEvent.keyDown(first, { key: 'PageDown' });
+    expect(onClamp).not.toHaveBeenCalled();
+    fireEvent.keyDown(first, { key: 'PageDown' });
+    fireEvent.keyDown(first, { key: 'ArrowDown' });
+    expect(onClamp).toHaveBeenCalledTimes(2);
+    expect(onClamp).toHaveBeenLastCalledWith({ index: 0, axis: 'y', at: 20, side: 'low', limit: 'domain' });
+    // A key press never draws the edge: that is for a drag.
+    expect(container.querySelector('[data-curve-clamp]')).toBeNull();
+    fireEvent.keyDown(first, { key: 'Escape' });
+
+    onClamp.mockClear();
+    const p = point(2);
+    const svg = (p as unknown as SVGGElement).ownerSVGElement!;
+    fireEvent.pointerDown(p, { button: 0, pointerId: 1, clientX: 0, clientY: 0 });
+    fireEvent.pointerMove(svg, { pointerId: 1, clientX: 300, clientY: 0 });
+    expect(onClamp).toHaveBeenLastCalledWith({ index: 1, axis: 'y', at: 90, side: 'high', limit: 'neighbour' });
+    expect(container.querySelector('[data-curve-clamp="y"]')).not.toBeNull();
+    for (const x of [400, 470]) fireEvent.pointerMove(svg, { pointerId: 1, clientX: x, clientY: 0 });
+    expect(onClamp).toHaveBeenCalledTimes(2);
+    expect(onClamp).toHaveBeenLastCalledWith({ index: 1, axis: 'x', at: 79, side: 'high', limit: 'gap' });
+    expect(container.querySelector('[data-curve-clamp="x"]')).not.toBeNull();
+    fireEvent.pointerUp(svg, { pointerId: 1 });
+    expect(container.querySelector('[data-curve-clamp]')).toBeNull();
+  });
+
   it('a rejected write rolls the curve back and says why', async () => {
     const onCommit = vi.fn().mockRejectedValue(new Error('refused: curve_too_low'));
     editor({ onCommit });
