@@ -10,6 +10,10 @@ All notable changes to this project will be documented here. Format follows [Kee
   the copy before it; the canvas menu keeps inside its container, not the window; a save in one tab clears another tab's
   unsaved draft of the same flow; a value field set to JSON does not flag text that does not parse. Each goes red when its
   defect is fixed (`*.findings.test.ts(x)`).
+- TabGroup, RulesetEditor's useLeaveGuard and the IoT kit's Add attributes drawer: four more defects pinned the same way. A
+  tab button has no `type`, so inside a form choosing a tab submits it (kui-ejs's TabGroup already says `type="button"`); in
+  the Add attributes drawer this shows "A key is required." on Multiple's fresh rows (IoT matrix I8). The leave guard does
+  not ask on browser Back (automation matrix E29) or before a link of the host app around the editor (E11).
 
 ### Fixed
 - Dark mode: text on the primary and secondary colours is dark (`--primary-fg`, `--secondary-fg` `#0f172a`, as
