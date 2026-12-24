@@ -4,6 +4,13 @@ All notable changes to this project will be documented here. Format follows [Kee
 
 ## [Unreleased]
 
+### Tests
+- RulesetEditor: tests pinned with `it.fails` for six defects the next-boilerplate automation editor's e2e matrix found
+  (its rows E7, E9, E10, E16, E23): two blocks added or pasted within a second are one undo step; a repeated Ctrl+V lands on
+  the copy before it; the canvas menu keeps inside its container, not the window; a save in one tab clears another tab's
+  unsaved draft of the same flow; a value field set to JSON does not flag text that does not parse. Each goes red when its
+  defect is fixed (`*.findings.test.ts(x)`).
+
 ### Fixed
 - Dark mode: text on the primary and secondary colours is dark (`--primary-fg`, `--secondary-fg` `#0f172a`, as
   `--accent-fg` already was) and the pressed shades are light (`--primary-active` `#bfdbfe`, `--secondary-active`
