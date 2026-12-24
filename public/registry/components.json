@@ -3,7 +3,7 @@
   "name": "kui-react",
   "version": "0.1.0",
   "registryVersion": "1.0.0",
-  "generatedAt": "2026-12-23T15:40:25.049Z",
+  "generatedAt": "2026-12-25T03:32:56.849Z",
   "description": "Machine-readable catalog of every component, theme, design token, and convention in the kui-react library. Consume this from an AI assistant to know what exists, where it lives, and how to use it.",
   "layers": {
     "ui": "modules/ui/ — Primitive, locally-stateful components (atoms + molecules). No business logic. Every file starts with 'use client' and imports cn from @/libs/utils/cn.",
@@ -1908,8 +1908,8 @@
       "category": "Molecule",
       "filePath": "modules/ui/ControlTile/index.ts",
       "abbr": "Ct",
-      "description": "Async controls: a frame (`ControlTile`) plus `ControlButton`, `ControlSwitch`, `ControlSlider` and `ControlSetpoint`. Each takes the bound `value` and an `onCommit` that returns a Promise, and shows idle -> pending -> confirmed / mismatch / failed with the previous value restored on failure. The slider writes once on release. State machine: `useAsyncControl` (libs/hooks). No transport knowledge; all text is overridable through `messages`.",
-      "source": "'use client';\nimport { ControlSwitch, ControlSlider, ControlSetpoint, ControlButton } from '@/modules/ui/ControlTile';\n\n<ControlSwitch title=\"Heater\" value={on} onCommit={async (next) => { await api.setHeater(next); }} />\n<ControlSlider title=\"Fan speed\" value={speed} min={0} max={100} step={5} unit=\"%\" onCommit={(n) => api.setFan(n)} />\n<ControlSetpoint title=\"Target\" value={target} min={5} max={30} unit=\"°C\" onCommit={(n) => api.setTarget(n)} />\n<ControlButton label=\"Reboot\" confirm=\"typed\" confirmText=\"reboot\" onCommit={(c) => api.reboot(c)} />",
+      "description": "Async controls: a frame (`ControlTile`) plus `ControlButton`, `ControlSwitch`, `ControlSlider`, `ControlSetpoint` and `ControlChoice`. Each takes the bound `value` and an `onCommit` that returns a Promise, and shows idle -> pending -> confirmed / mismatch / failed with the previous value restored on failure. The slider writes once on release; the choice moves focus with the arrow keys and writes only on Space, Enter or a click, and keeps an unavailable option visible with its reason. State machine: `useAsyncControl` (libs/hooks). No transport knowledge; all text is overridable through `messages`.",
+      "source": "'use client';\nimport { ControlSwitch, ControlSlider, ControlSetpoint, ControlButton, ControlChoice } from '@/modules/ui/ControlTile';\n\n<ControlSwitch title=\"Heater\" value={on} onCommit={async (next) => { await api.setHeater(next); }} />\n<ControlSlider title=\"Fan speed\" value={speed} min={0} max={100} step={5} unit=\"%\" onCommit={(n) => api.setFan(n)} />\n<ControlSetpoint title=\"Target\" value={target} min={5} max={30} unit=\"°C\" onCommit={(n) => api.setTarget(n)} />\n<ControlButton label=\"Reboot\" confirm=\"typed\" confirmText=\"reboot\" onCommit={(c) => api.reboot(c)} />\n<ControlChoice title=\"Power mode\" value={mode} options={modes} onCommit={(m) => api.setMode(m)} />",
       "variants": [
         {
           "title": "Switch: pending then confirmed",
@@ -1930,6 +1930,14 @@
         {
           "title": "Set point: validated entry",
           "code": "<ControlSetpoint title=\"Target temperature\" value={t} min={5} max={30} step={0.5} unit=\"°C\" decimals={1} onCommit={write} />"
+        },
+        {
+          "title": "Choice: a list, with an unavailable option and its reason",
+          "code": "<ControlChoice title=\"Power mode\" value={mode} options={[\n  { value: 'quiet', label: 'Quiet', description: 'Fans slow, lower clocks' },\n  { value: 'balanced', label: 'Balanced' },\n  { value: 'performance', label: 'Performance', disabledReason: 'No trusted CPU temperature here, so this stays off.' },\n]} onCommit={write} />"
+        },
+        {
+          "title": "Choice: segmented, asking first",
+          "code": "<ControlChoice title=\"Power mode\" layout=\"segmented\" confirm=\"confirm\" value={mode} options={modes}\n  messages={{ confirmMessage: 'Set the power mode to {value}?' }} onCommit={write} />"
         },
         {
           "title": "Button: none / confirm / typed confirmation",
@@ -1957,6 +1965,7 @@
         "ariaPatterns": [
           "switch",
           "slider",
+          "radiogroup",
           "status"
         ],
         "notes": "The status line is an aria-live region; a failure is role=\"alert\". Pending sets aria-busy and disables the input. A bad set-point is a field error (aria-invalid + described-by) and sends nothing."

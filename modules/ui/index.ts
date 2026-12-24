@@ -32,12 +32,13 @@ export { Toggle } from './Toggle';
 export { TimeWindowPicker, DEFAULT_TIME_WINDOW_MESSAGES } from './TimeWindowPicker';
 export type { TimeWindowValue, TimeWindowMessages } from './TimeWindowPicker';
 export {
-  ControlTile, ControlButton, ControlSwitch, ControlSlider, ControlSetpoint,
-  DEFAULT_CONTROL_MESSAGES, asBoolean, toRange, validateSetpoint, snapToStep,
+  ControlTile, ControlButton, ControlSwitch, ControlSlider, ControlSetpoint, ControlChoice,
+  DEFAULT_CONTROL_MESSAGES, DEFAULT_CHOICE_MESSAGES, asBoolean, toRange, validateSetpoint, snapToStep,
 } from './ControlTile';
 export type {
   ControlTileProps, ControlMessages, ControlButtonProps, ControlButtonMessages, ControlConfirmation,
   ControlSwitchProps, ControlSliderProps, ControlSetpointProps, ControlSetpointMessages, NumericRange, SetpointCheck,
+  ControlChoiceProps, ControlChoiceOption, ControlChoiceValue, ControlChoiceMessages,
 } from './ControlTile';
 
 // Molecules

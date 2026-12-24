@@ -7,6 +7,8 @@ export type { ControlSwitchProps, ControlSwitchColors, ControlSwitchParts } from
 export { ControlSlider } from './ControlSlider';
 export type { ControlSliderProps, ControlSliderColors, ControlSliderParts } from './ControlSlider';
 export { ControlSetpoint } from './ControlSetpoint';
+export { ControlChoice, DEFAULT_CHOICE_MESSAGES } from './ControlChoice';
+export type { ControlChoiceProps, ControlChoiceOption, ControlChoiceValue, ControlChoiceMessages } from './ControlChoice';
 export type { ControlSetpointProps, ControlSetpointMessages } from './ControlSetpoint';
 export { asBoolean, asNumber, toRange, validateSetpoint, snapToStep, formatValue } from './control-logic';
 export type { NumericRange, SetpointCheck } from './control-logic';
