@@ -61,8 +61,8 @@ export { AxisTitles } from './primitives/AxisTitles';
 // ── Editors ────────────────────────────────────────────────────────
 export { CurveEditor, DEFAULT_CURVE_EDITOR_MESSAGES } from './CurveEditor';
 export type { CurveEditorProps, CurveEditorMessages } from './CurveEditor';
-export { samePoints, movePoint, addPoint, removePoint, toLimits } from './curve-logic';
-export type { CurvePoint, CurveLimits } from './curve-logic';
+export { samePoints, movePoint, addPoint, removePoint, toLimits, clampOf } from './curve-logic';
+export type { CurvePoint, CurveLimits, CurveClamp } from './curve-logic';
 
 // ── Theme + types ──────────────────────────────────────────────────
 export { defaultPalette, paletteColor, chartTheme, animationDuration } from './theme';

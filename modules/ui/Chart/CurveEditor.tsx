@@ -21,6 +21,7 @@ import { animationDuration } from './theme';
 import type { PlotRect } from './types';
 import {
   addPoint,
+  clampOf,
   fillMessage,
   invertX,
   invertY,
@@ -32,10 +33,11 @@ import {
   toLimits,
   xBounds,
   yBounds,
+  type CurveClamp,
   type CurvePoint,
 } from './curve-logic';
 
-export type { CurvePoint } from './curve-logic';
+export type { CurveClamp, CurvePoint } from './curve-logic';
 
 export type CurveEditorMessages = {
   /** A point's accessible name. `{index}`, `{count}`. */
@@ -93,6 +95,11 @@ export type CurveEditorProps = {
    * the draft in `value` and sends it itself (an Apply button), so the frame shows no Sending or Done.
    */
   onChange?: (next: CurvePoint[]) => void;
+  /**
+   * A key or drag move held short by a limit. Keys report each press; a drag reports when what holds
+   * it changes. The editor says nothing itself: the host announces it in its own words.
+   */
+  onClamp?: (c: CurveClamp) => void;
   xDomain: [number, number];
   yDomain: [number, number];
   xStep?: number;
@@ -179,7 +186,7 @@ function useCurveGesture(write: (pts: CurvePoint[]) => void) {
  * `role="slider"` with a 24 px target. A read-back that differs is drawn dashed, not by colour alone.
  */
 export function CurveEditor({
-  value, reported, onCommit, onChange, xDomain, yDomain, xStep, yStep, minPoints, maxPoints, minXGap, monotonic, interpolation = 'linear',
+  value, reported, onCommit, onChange, onClamp, xDomain, yDomain, xStep, yStep, minPoints, maxPoints, minXGap, monotonic, interpolation = 'linear',
   marker, verticalLines, requiredMarkers, xLabel, yLabel, xFormat = defaultNumber, yFormat = defaultNumber, valueText,
   title, readOnly = false, disabled = false, disabledReason, ariaLabel, height = 240, timeoutMs, framed = true, messages, className,
 }: CurveEditorProps) {
@@ -224,10 +231,18 @@ export function CurveEditor({
     setDrag({ pts, base: bound });
     gesture.track(pts);
   };
+  // While a drag is held at a limit, a short tick marks the edge it stopped at.
+  const [edge, setEdgeState] = useState<CurveClamp | null>(null);
+  const edgeRef = useRef<CurveClamp | null>(null);
+  const setEdge = (c: CurveClamp | null) => {
+    edgeRef.current = c;
+    setEdgeState(c);
+  };
   const cancel = () => {
     gesture.cancel();
     dragging.current = null;
     setDrag(null);
+    setEdge(null);
   };
 
   // Focus that must land after the next render (a removed point, a removed row).
@@ -264,13 +279,18 @@ export function CurveEditor({
     if (!p) return;
     const big = e.shiftKey ? SHIFT : 1;
     let next: CurvePoint[] | null = null;
+    const step = (to: Partial<CurvePoint>) => {
+      const c = clampOf(pts, i, to, L);
+      if (c) onClamp?.(c);
+      return movePoint(pts, i, to, L);
+    };
     switch (e.key) {
-      case 'ArrowLeft': next = movePoint(pts, i, { x: p.x - L.xStep * big }, L); break;
-      case 'ArrowRight': next = movePoint(pts, i, { x: p.x + L.xStep * big }, L); break;
-      case 'ArrowUp': next = movePoint(pts, i, { y: p.y + L.yStep * big }, L); break;
-      case 'ArrowDown': next = movePoint(pts, i, { y: p.y - L.yStep * big }, L); break;
-      case 'PageUp': next = movePoint(pts, i, { y: p.y + L.yStep * PAGE }, L); break;
-      case 'PageDown': next = movePoint(pts, i, { y: p.y - L.yStep * PAGE }, L); break;
+      case 'ArrowLeft': next = step({ x: p.x - L.xStep * big }); break;
+      case 'ArrowRight': next = step({ x: p.x + L.xStep * big }); break;
+      case 'ArrowUp': next = step({ y: p.y + L.yStep * big }); break;
+      case 'ArrowDown': next = step({ y: p.y - L.yStep * big }); break;
+      case 'PageUp': next = step({ y: p.y + L.yStep * PAGE }); break;
+      case 'PageDown': next = step({ y: p.y - L.yStep * PAGE }); break;
       case 'Insert': {
         const r = resizable ? addPoint(pts, L) : null;
         if (r) {
@@ -329,12 +349,20 @@ export function CurveEditor({
   const onPointerMove = (e: PointerEvent<SVGSVGElement>) => {
     const i = dragging.current;
     if (i === null) return;
-    const next = movePoint(shownRef.current, i, toData(e), L);
+    const to = toData(e);
+    const c = clampOf(shownRef.current, i, to, L);
+    const same = (a: CurveClamp | null, b: CurveClamp | null) => a?.axis === b?.axis && a?.side === b?.side && a?.limit === b?.limit && a?.at === b?.at;
+    if (!same(c, edgeRef.current)) {
+      setEdge(c);
+      if (c) onClamp?.(c);
+    }
+    const next = movePoint(shownRef.current, i, to, L);
     if (!samePoints(next, shownRef.current)) moveTo(next);
   };
   const onPointerUp = () => {
     if (dragging.current === null) return;
     dragging.current = null;
+    setEdge(null);
     gesture.flush();
   };
 
@@ -445,6 +473,19 @@ export function CurveEditor({
             className="forced-colors:stroke-[CanvasText]"
           />
         ))}
+        {edge && shown[edge.index] && (
+          <line
+            {...(edge.axis === 'y'
+              ? { x1: sx(shown[edge.index]!.x) - 10, x2: sx(shown[edge.index]!.x) + 10, y1: sy(edge.at), y2: sy(edge.at) }
+              : { x1: sx(edge.at), x2: sx(edge.at), y1: sy(shown[edge.index]!.y) - 10, y2: sy(shown[edge.index]!.y) + 10 })}
+            stroke="var(--text-primary)"
+            strokeWidth={2}
+            data-curve-clamp={edge.axis}
+            aria-hidden="true"
+            pointerEvents="none"
+            className="forced-colors:stroke-[CanvasText]"
+          />
+        )}
         {shown.map((p, i) => {
           const [xlo, xhi] = xBounds(shown, i, L);
           const cx = sx(p.x);

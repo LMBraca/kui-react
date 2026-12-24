@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addPoint, fillMessage, invertX, invertY, movePoint, normalize, removePoint, samePoints, scaleX, snap, toLimits, xBounds, yBounds } from './curve-logic';
+import { addPoint, clampOf, fillMessage, invertX, invertY, movePoint, normalize, removePoint, samePoints, scaleX, snap, toLimits, xBounds, yBounds } from './curve-logic';
 
 const L = toLimits({ xDomain: [20, 100], yDomain: [20, 100], minXGap: 1, monotonic: true });
 const CURVE = [
@@ -42,6 +42,21 @@ describe('curve-logic', () => {
     const free = toLimits({ xDomain: [20, 100], yDomain: [20, 100] });
     expect(movePoint(CURVE, 1, { y: 95 }, free)[1]).toEqual({ x: 60, y: 95 });
     expect(movePoint(CURVE, 1, { y: 5 }, free)[1]).toEqual({ x: 60, y: 20 });
+  });
+
+  it('clampOf names what held a move: the domain, a neighbour (monotonic) or the gap', () => {
+    expect(clampOf(CURVE, 0, { y: 10 }, L)).toEqual({ index: 0, axis: 'y', at: 20, side: 'low', limit: 'domain' });
+    expect(clampOf(CURVE, 1, { y: 95 }, L)).toEqual({ index: 1, axis: 'y', at: 90, side: 'high', limit: 'neighbour' });
+    expect(clampOf(CURVE, 1, { x: 85 }, L)).toEqual({ index: 1, axis: 'x', at: 79, side: 'high', limit: 'gap' });
+    expect(clampOf(CURVE, 0, { x: 10 }, L)).toEqual({ index: 0, axis: 'x', at: 20, side: 'low', limit: 'domain' });
+    // Both held: x is named first.
+    expect(clampOf(CURVE, 1, { x: 85, y: 95 }, L)?.axis).toBe('x');
+    expect(clampOf(CURVE, 1, { x: 61, y: 55 }, L)).toBeNull();
+    // A request that snaps inside the bounds was not held; nor is a missing point.
+    expect(clampOf(CURVE, 2, { y: 100.4 }, L)).toBeNull();
+    expect(clampOf(CURVE, 5, { y: 10 }, L)).toBeNull();
+    // Without monotonic, y is held only by the domain.
+    expect(clampOf(CURVE, 1, { y: 95 }, toLimits({ xDomain: [20, 100], yDomain: [20, 100] }))).toBeNull();
   });
 
   it('moving leaves the other points and the input as they were', () => {

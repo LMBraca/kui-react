@@ -106,6 +106,30 @@ export function movePoint(points: readonly CurvePoint[], i: number, to: Partial<
   return out;
 }
 
+/**
+ * A move held short of where it asked to go: the axis, the value it stopped at, the side, and what
+ * held it: the domain's edge, a neighbour's value (`monotonic`), or the gap to a neighbour (`minXGap`).
+ */
+export type CurveClamp = { index: number; axis: 'x' | 'y'; at: number; side: 'low' | 'high'; limit: 'domain' | 'neighbour' | 'gap' };
+
+/** What held point `i` short of `to` (after snapping to the steps), or null when it got there. */
+export function clampOf(points: readonly CurvePoint[], i: number, to: Partial<CurvePoint>, L: CurveLimits): CurveClamp | null {
+  if (!points[i]) return null;
+  for (const axis of ['x', 'y'] as const) {
+    const want = to[axis];
+    if (!finite(want)) continue;
+    const dom = axis === 'x' ? L.xDomain : L.yDomain;
+    const s = snap(want, dom[0], axis === 'x' ? L.xStep : L.yStep);
+    const [lo, hi] = axis === 'x' ? xBounds(points, i, L) : yBounds(points, i, L);
+    if (lo > hi || (s >= lo && s <= hi)) continue;
+    const side = s < lo ? 'low' : 'high';
+    const at = side === 'low' ? lo : hi;
+    const edge = side === 'low' ? dom[0] : dom[1];
+    return { index: i, axis, at, side, limit: at === edge ? 'domain' : axis === 'x' ? 'gap' : 'neighbour' };
+  }
+  return null;
+}
+
 /** A point added where there is most room: mid-way along the widest gap, else past an end. */
 export function addPoint(points: readonly CurvePoint[], L: CurveLimits): { points: CurvePoint[]; index: number } | null {
   if (points.length >= L.maxPoints) return null;
