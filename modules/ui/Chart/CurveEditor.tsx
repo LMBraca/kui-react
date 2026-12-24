@@ -57,6 +57,11 @@ export type CurveEditorMessages = {
   /** The legend entries: the curve, and the dashed read-back that differs from it. */
   curve: string;
   reported: string;
+  /** A typed number held to the bounds. `{min}`, `{max}` (formatted). */
+  clampedLow: string;
+  clampedHigh: string;
+  /** Why Remove is off at the least count. `{min}`. */
+  removeMin: string;
 };
 
 export const DEFAULT_CURVE_EDITOR_MESSAGES: CurveEditorMessages = {
@@ -71,6 +76,9 @@ export const DEFAULT_CURVE_EDITOR_MESSAGES: CurveEditorMessages = {
   range: 'From {min} to {max}',
   curve: 'Curve',
   reported: 'Reported',
+  clampedLow: 'Lowest allowed is {min}.',
+  clampedHigh: 'Highest allowed is {max}.',
+  removeMin: 'At least {min} points are needed.',
 };
 
 export type CurveEditorProps = {
@@ -78,8 +86,13 @@ export type CurveEditorProps = {
   value: CurvePoint[] | null | undefined;
   /** The read-back; while it differs from the value it is drawn dashed. */
   reported?: CurvePoint[] | null;
-  /** Called once per gesture; a rejection rolls the curve back. */
-  onCommit: (next: CurvePoint[]) => Promise<void>;
+  /** Written once per gesture; a rejection rolls the curve back. Not used with `onChange`. */
+  onCommit?: (next: CurvePoint[]) => Promise<void>;
+  /**
+   * Draft mode: called once per gesture with the new points, and nothing is written. The host keeps
+   * the draft in `value` and sends it itself (an Apply button), so the frame shows no Sending or Done.
+   */
+  onChange?: (next: CurvePoint[]) => void;
   xDomain: [number, number];
   yDomain: [number, number];
   xStep?: number;
@@ -97,6 +110,8 @@ export type CurveEditorProps = {
   marker?: { x: number; y?: number; label?: string };
   /** Limits along x, drawn with `Thresholds` (`orientation="vertical"`). */
   verticalLines?: Array<{ x: number; label?: string; color?: string }>;
+  /** Fixed minimums the curve must reach at a given x: hollow markers that cannot be moved. */
+  requiredMarkers?: Array<{ x: number; y: number }>;
   xLabel?: string;
   yLabel?: string;
   xFormat?: (n: number) => string;
@@ -118,8 +133,10 @@ export type CurveEditorProps = {
 };
 
 const KEY_IDLE_MS = 400;
-const MOVE_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', 'Delete', 'Backspace']);
-const LARGE = 10;
+const MOVE_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', 'Delete', 'Backspace', 'Insert']);
+/** Shift+arrow and PageUp/PageDown step sizes, in steps. */
+const SHIFT = 5;
+const PAGE = 10;
 
 /** One gesture writes once: pointer up, keys idle, or focus leaving. Escape drops it. */
 function useCurveGesture(write: (pts: CurvePoint[]) => void) {
@@ -162,8 +179,8 @@ function useCurveGesture(write: (pts: CurvePoint[]) => void) {
  * `role="slider"` with a 24 px target. A read-back that differs is drawn dashed, not by colour alone.
  */
 export function CurveEditor({
-  value, reported, onCommit, xDomain, yDomain, xStep, yStep, minPoints, maxPoints, minXGap, monotonic, interpolation = 'linear',
-  marker, verticalLines, xLabel, yLabel, xFormat = defaultNumber, yFormat = defaultNumber, valueText,
+  value, reported, onCommit, onChange, xDomain, yDomain, xStep, yStep, minPoints, maxPoints, minXGap, monotonic, interpolation = 'linear',
+  marker, verticalLines, requiredMarkers, xLabel, yLabel, xFormat = defaultNumber, yFormat = defaultNumber, valueText,
   title, readOnly = false, disabled = false, disabledReason, ariaLabel, height = 240, timeoutMs, framed = true, messages, className,
 }: CurveEditorProps) {
   const m = { ...DEFAULT_CURVE_EDITOR_MESSAGES, ...messages };
@@ -177,7 +194,7 @@ export function CurveEditor({
   );
   const bound = useMemo(() => normalize(value), [value]);
   const rep = useMemo(() => (reported == null ? reported : normalize(reported)), [reported]);
-  const ctl = useAsyncControl<CurvePoint[]>({ value: bound, reported: rep, commit: onCommit, timeoutMs, equals: samePoints });
+  const ctl = useAsyncControl<CurvePoint[]>({ value: bound, reported: rep, commit: onCommit ?? (async () => {}), timeoutMs, equals: samePoints });
   const committed = ctl.displayValue ?? bound;
 
   // The local draft of a gesture; dropped once the bound value changes underneath it.
@@ -198,7 +215,9 @@ export function CurveEditor({
 
   const write = (pts: CurvePoint[]) => {
     setDrag(null);
-    if (!samePoints(pts, committed)) ctl.set(pts);
+    if (samePoints(pts, committed)) return;
+    if (onChange) onChange(pts);
+    else ctl.set(pts);
   };
   const gesture = useCurveGesture(write);
   const moveTo = (pts: CurvePoint[]) => {
@@ -214,13 +233,14 @@ export function CurveEditor({
   // Focus that must land after the next render (a removed point, a removed row).
   const pointEls = useRef<Array<SVGGElement | null>>([]);
   const removeEls = useRef<Array<HTMLButtonElement | null>>([]);
+  const xInputs = useRef<Array<HTMLInputElement | null>>([]);
   const addEl = useRef<HTMLButtonElement | null>(null);
-  const focusNext = useRef<{ kind: 'point' | 'remove'; i: number } | null>(null);
+  const focusNext = useRef<{ kind: 'point' | 'remove' | 'input'; i: number } | null>(null);
   useEffect(() => {
     const f = focusNext.current;
     if (!f) return;
     focusNext.current = null;
-    const el = f.kind === 'point' ? pointEls.current[f.i] : (removeEls.current[f.i] ?? addEl.current);
+    const el = f.kind === 'point' ? pointEls.current[f.i] : f.kind === 'input' ? xInputs.current[f.i] : (removeEls.current[f.i] ?? addEl.current);
     el?.focus();
   });
   const [active, setActive] = useState<number | null>(null);
@@ -242,15 +262,23 @@ export function CurveEditor({
     const pts = shownRef.current;
     const p = pts[i];
     if (!p) return;
-    const big = e.shiftKey ? LARGE : 1;
+    const big = e.shiftKey ? SHIFT : 1;
     let next: CurvePoint[] | null = null;
     switch (e.key) {
       case 'ArrowLeft': next = movePoint(pts, i, { x: p.x - L.xStep * big }, L); break;
       case 'ArrowRight': next = movePoint(pts, i, { x: p.x + L.xStep * big }, L); break;
       case 'ArrowUp': next = movePoint(pts, i, { y: p.y + L.yStep * big }, L); break;
       case 'ArrowDown': next = movePoint(pts, i, { y: p.y - L.yStep * big }, L); break;
-      case 'PageUp': next = movePoint(pts, i, { y: p.y + L.yStep * LARGE }, L); break;
-      case 'PageDown': next = movePoint(pts, i, { y: p.y - L.yStep * LARGE }, L); break;
+      case 'PageUp': next = movePoint(pts, i, { y: p.y + L.yStep * PAGE }, L); break;
+      case 'PageDown': next = movePoint(pts, i, { y: p.y - L.yStep * PAGE }, L); break;
+      case 'Insert': {
+        const r = resizable ? addPoint(pts, L) : null;
+        if (r) {
+          next = r.points;
+          focusNext.current = { kind: 'point', i: r.index };
+        }
+        break;
+      }
       case 'Home': next = movePoint(pts, i, { y: yBounds(pts, i, L)[0] }, L); break;
       case 'End': next = movePoint(pts, i, { y: yBounds(pts, i, L)[1] }, L); break;
       default: {
@@ -312,6 +340,7 @@ export function CurveEditor({
 
   // The number list: text while typing, written on Enter or leaving the field, held in bounds.
   const [edits, setEdits] = useState<Record<string, string>>({});
+  const [clampNote, setClampNote] = useState<string | null>(null);
   const fieldKey = (i: number, axis: 'x' | 'y') => `${i}:${axis}`;
   const commitField = (i: number, axis: 'x' | 'y') => {
     const k = fieldKey(i, axis);
@@ -320,12 +349,19 @@ export function CurveEditor({
     setEdits(({ [k]: _, ...rest }) => rest);
     const v = Number(raw);
     if (raw.trim() === '' || !Number.isFinite(v) || !canEdit) return;
-    write(movePoint(shownRef.current, i, { [axis]: v }, L));
+    const pts = shownRef.current;
+    const [lo, hi] = axis === 'x' ? xBounds(pts, i, L) : yBounds(pts, i, L);
+    const f = axis === 'x' ? xFormat : yFormat;
+    // Held to the bounds, never accepted silently.
+    setClampNote(v < lo ? fillMessage(m.clampedLow, { min: f(lo), max: f(hi) }) : v > hi ? fillMessage(m.clampedHigh, { min: f(lo), max: f(hi) }) : null);
+    write(movePoint(pts, i, { [axis]: v }, L));
   };
   const add = () => {
     if (!canEdit) return;
     const r = addPoint(shownRef.current, L);
-    if (r) write(r.points);
+    if (!r) return;
+    focusNext.current = { kind: 'input', i: r.index };
+    write(r.points);
   };
   const remove = (i: number) => {
     if (!canEdit) return;
@@ -396,8 +432,21 @@ export function CurveEditor({
             )}
           </g>
         )}
+        {requiredMarkers?.filter((r) => inX(r.x) && inY(r.y)).map((r, i) => (
+          <path
+            key={`req-${i}`}
+            d={`M${sx(r.x)} ${sy(r.y) - 7}l7 7-7 7-7-7z`}
+            fill="var(--surface-raised)"
+            stroke="var(--text-primary)"
+            strokeWidth={1.5}
+            data-curve-required=""
+            aria-hidden="true"
+            pointerEvents="none"
+            className="forced-colors:stroke-[CanvasText]"
+          />
+        ))}
         {shown.map((p, i) => {
-          const [ylo, yhi] = yBounds(shown, i, L);
+          const [xlo, xhi] = xBounds(shown, i, L);
           const cx = sx(p.x);
           const cy = sy(p.y);
           return (
@@ -410,10 +459,9 @@ export function CurveEditor({
               tabIndex={0}
               aria-label={fillMessage(m.point, { index: i + 1, count: n })}
               aria-valuetext={fmt(i, p)}
-              aria-valuenow={p.y}
-              aria-valuemin={ylo}
-              aria-valuemax={yhi}
-              aria-orientation="vertical"
+              aria-valuenow={p.x}
+              aria-valuemin={xlo}
+              aria-valuemax={xhi}
               aria-readonly={locked || undefined}
               data-point={i}
               onKeyDown={onKeyDown(i)}
@@ -454,6 +502,7 @@ export function CurveEditor({
     return (
       <>
         <input
+          ref={axis === 'x' ? (el) => { xInputs.current[i] = el; } : undefined}
           type="number"
           inputMode="decimal"
           className="w-20 rounded-md border border-border bg-surface-base px-2 py-1 text-sm tabular-nums text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus read-only:bg-surface-sunken"
@@ -464,7 +513,10 @@ export function CurveEditor({
           readOnly={locked}
           aria-labelledby={`${listId}-r${i} ${listId}-${axis}`}
           aria-describedby={`${listId}-d${i}${axis}`}
-          onChange={(e) => setEdits((all) => ({ ...all, [k]: e.target.value }))}
+          onChange={(e) => {
+            setClampNote(null);
+            setEdits((all) => ({ ...all, [k]: e.target.value }));
+          }}
           onBlur={() => commitField(i, axis)}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
@@ -484,7 +536,7 @@ export function CurveEditor({
   };
 
   return (
-    <ControlTile title={title} state={ctl.state} error={ctl.error} readOnly={readOnly} onRetry={ctl.retry} messages={messages} framed={framed} className={className}>
+    <ControlTile title={title} state={ctl.state} error={ctl.error} readOnly={readOnly} onRetry={ctl.retry} messages={messages} framed={framed} reserveStatus={!onChange} className={className}>
       <div className="flex flex-col gap-2" data-curve-editor="">
         <ResponsiveContainer height={height}>{({ width, height: h }) => plot(width, h)}</ResponsiveContainer>
         {showReported && (
@@ -530,6 +582,7 @@ export function CurveEditor({
                       }}
                       type="button"
                       aria-label={fillMessage(m.remove, { index: i + 1 })}
+                      aria-describedby={n <= L.minPoints ? `${listId}-min` : undefined}
                       disabled={!canEdit || n <= L.minPoints}
                       onClick={() => remove(i)}
                       className="rounded-md px-2 py-1 text-xs text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus disabled:cursor-not-allowed disabled:text-text-disabled disabled:no-underline"
@@ -542,6 +595,16 @@ export function CurveEditor({
             ))}
           </tbody>
         </table>
+        {clampNote && (
+          <p role="status" className="text-xs text-text-secondary" data-curve-clamp="">
+            {clampNote}
+          </p>
+        )}
+        {resizable && n <= L.minPoints && (
+          <p id={`${listId}-min`} className="text-xs text-text-secondary">
+            {fillMessage(m.removeMin, { min: L.minPoints })}
+          </p>
+        )}
         {resizable && (
           <div>
             <button

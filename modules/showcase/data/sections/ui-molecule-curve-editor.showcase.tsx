@@ -71,7 +71,7 @@ export function buildCurveEditorData(): ShowcaseComponent[] {
       since: '2026-12',
       status: 'beta',
       description:
-        'An editable curve of points over two numeric axes, in the ControlTile frame. Drag a point, move it with the keys, or type its numbers in the paired list, which is the single-pointer way WCAG 2.2 SC 2.5.7 asks for. A drag writes once on release; keys write once when idle or when focus leaves; Escape cancels. Points keep their order, stay `minXGap` apart and, with `monotonic`, never fall as x rises. A read-back that differs is drawn dashed with a legend. All text comes from `messages` and every number from `xFormat` / `yFormat`. SVG; part of the Chart library (`@/modules/ui/Chart`), logic in `curve-logic.ts`.',
+        'An editable curve of points over two numeric axes, in the ControlTile frame. Drag a point, move it with the keys, or type its numbers in the paired list, which is the single-pointer way WCAG 2.2 SC 2.5.7 asks for. A drag writes once on release; keys write once when idle or when focus leaves; Escape cancels. Points keep their order, stay `minXGap` apart and, with `monotonic`, never fall as x rises. A read-back that differs is drawn dashed with a legend. With `onChange` in place of `onCommit` it is a draft editor: each gesture goes to the host, nothing is written, and the frame shows no Sending or Done, so the host can send the whole curve with its own Apply. `requiredMarkers` draws fixed minimums as hollow markers. All text comes from `messages` and every number from `xFormat` / `yFormat`. SVG; part of the Chart library (`@/modules/ui/Chart`), logic in `curve-logic.ts`.',
       filePath: 'modules/ui/Chart/CurveEditor.tsx',
       relatedTo: ['chart', 'control-tile', 'range-slider'],
       composes: ['control-tile', 'chart', 'use-async-control'],
@@ -85,12 +85,14 @@ export function buildCurveEditorData(): ShowcaseComponent[] {
           { keys: 'Tab / Shift+Tab', action: 'Next or previous point, then the number list' },
           { keys: 'Left / Right', action: 'x by one step, held between the neighbours' },
           { keys: 'Up / Down', action: 'y by one step, held in the domain (and between the neighbours when monotonic)' },
-          { keys: 'Shift+arrow, PageUp, PageDown', action: 'Ten steps' },
+          { keys: 'Shift+arrow', action: 'Five steps' },
+          { keys: 'PageUp / PageDown', action: 'y by ten steps' },
           { keys: 'Home / End', action: 'Lowest or highest y allowed for this point' },
           { keys: 'Delete / Backspace', action: 'Remove the point while above minPoints; focus moves to a neighbour' },
+          { keys: 'Insert', action: 'Add a point in the widest gap and focus it' },
           { keys: 'Escape', action: 'Cancel the gesture and return to the last written curve' },
         ],
-        notes: 'Each point is role="slider" with aria-valuetext naming both values and its position; ARIA sliders are one-dimensional, so the number list is the fallback. Point targets are 24 px. Read-only keeps points focusable and readable, and shows the reason as text. Honours prefers-reduced-motion and forced colours.',
+        notes: 'Each point is role="slider" with aria-valuenow as its x, its neighbours as the bounds, and aria-valuetext naming both values and its position; ARIA sliders are one-dimensional, so the number list is the fallback. Point targets are 24 px. Read-only keeps points focusable and readable, and shows the reason as text. Honours prefers-reduced-motion and forced colours.',
       },
       sourceCode: `'use client';
 import { CurveEditor } from '@/modules/ui/Chart';
