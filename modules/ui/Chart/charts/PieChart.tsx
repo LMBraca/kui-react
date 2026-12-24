@@ -192,7 +192,7 @@ export function PieChart({
 
   return (
     <ChartFrame legend={legend} position={legendPosition} className={className} fill={fill}>
-      <ResponsiveContainer height={height} fill={fill}>
+      <ResponsiveContainer height={height} fill={fill} dir="ltr">
         {({ width, height }) => {
           const outside = labels !== 'none' && labelPosition === 'outside';
           const longest = outside ? Math.max(0, ...slices.map((s) => labelOf(s).length)) : 0;

@@ -159,19 +159,19 @@ export function TicketCard({ ticket, event, section, orientation = 'horizontal',
         )}>
           <div className={cn(
             'absolute inset-0 border-dashed border-border',
-            isVertical ? 'border-t' : 'sm:border-l sm:border-t-0 border-t',
+            isVertical ? 'border-t' : 'sm:border-s sm:border-t-0 border-t',
           )} />
           <div className={cn(
             'absolute h-6 w-6 rounded-full bg-surface-base border border-border',
             isVertical
               ? '-top-3 left-1/2 -translate-x-1/2 -translate-y-0'
-              : '-left-3 sm:left-auto sm:-top-3 top-1/2 sm:top-auto -translate-y-1/2 sm:translate-y-0 sm:-translate-x-1/2',
+              : '-inset-s-3 sm:inset-s-auto sm:-top-3 top-1/2 sm:top-auto -translate-y-1/2 sm:translate-y-0 sm:-translate-x-1/2 sm:rtl:translate-x-1/2',
           )} />
           <div className={cn(
             'absolute h-6 w-6 rounded-full bg-surface-base border border-border',
             isVertical
               ? '-bottom-3 left-1/2 -translate-x-1/2 translate-y-0'
-              : '-right-3 sm:right-auto sm:-bottom-3 bottom-1/2 sm:bottom-auto -translate-y-1/2 sm:translate-y-0 sm:translate-x-1/2',
+              : '-inset-e-3 sm:inset-e-auto sm:-bottom-3 bottom-1/2 sm:bottom-auto -translate-y-1/2 sm:translate-y-0 sm:-translate-x-1/2 sm:rtl:translate-x-1/2',
           )} />
         </div>
 

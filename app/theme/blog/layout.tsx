@@ -36,7 +36,7 @@ export default function BlogDomainLayout({ children }: { children: React.ReactNo
         <div className="relative border-b border-border bg-surface-raised/90 backdrop-blur">
           <div className="absolute inset-0 -z-10">
             <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_0%_0%,_var(--primary-subtle)_0,_transparent_60%)]" />
-            <div className="absolute right-0 top-0 h-16 w-48 bg-info/20 blur-2xl" />
+            <div className="absolute inset-e-0 top-0 h-16 w-48 bg-info/20 blur-2xl" />
           </div>
 
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -64,7 +64,7 @@ export default function BlogDomainLayout({ children }: { children: React.ReactNo
                 ))}
               </nav>
 
-              <div className="ml-auto flex items-center gap-2">
+              <div className="ms-auto flex items-center gap-2">
                 <SearchBar
                   id="nav-search"
                   placeholder="Search the archive"

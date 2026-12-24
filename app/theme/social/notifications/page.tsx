@@ -25,7 +25,7 @@ export default function NotificationsPage() {
   }
 
   return (
-    <div className="bg-surface-base border-r border-border min-h-full">
+    <div className="bg-surface-base border-e border-border min-h-full">
       <DocumentTitle text={`Notifications — ${THEME_TITLES.social}`} />
       {/* Header */}
       <div className="sticky top-0 z-10 bg-surface-base/90 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center justify-between">
@@ -40,7 +40,7 @@ export default function NotificationsPage() {
         </div>
         {unreadCount > 0 && (
           <Button variant="ghost" size="xs" onClick={markAllRead}>
-            <FontAwesomeIcon icon={faCheckDouble} className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
+            <FontAwesomeIcon icon={faCheckDouble} className="w-3.5 h-3.5 me-1" aria-hidden="true" />
             Mark all read
           </Button>
         )}

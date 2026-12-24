@@ -170,7 +170,7 @@ export function BarChart({
 
   return (
     <ChartFrame legend={legend} position={legendPosition} className={className} fill={fill}>
-      <ResponsiveContainer height={height} fill={fill}>
+      <ResponsiveContainer height={height} fill={fill} dir="ltr">
         {({ width, height }) => {
           const valueLabels = hasLeft ? valueTicks.map(fmt) : [];
           const y2Labels = R ? R.ticks.map(fmt2) : undefined;

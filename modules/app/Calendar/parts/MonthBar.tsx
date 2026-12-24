@@ -27,7 +27,7 @@ export function monthBarLabel(event: Event, monthNames: string[]): string {
 }
 
 /**
- * One week-row segment of an event in the month view's bar layout. Sits in its first day's cell and overflows to the right
+ * One week-row segment of an event in the month view's bar layout. Sits in its first day's cell and overflows toward the end
  * over `span` days (BAR_WIDTH_CLASSES); `relative z-10` paints it above the following cells.
  */
 export function MonthBar({ segment, monthNames, draggable, dragging, hintId, onClick, onPointerDown }: MonthBarProps) {
@@ -47,7 +47,7 @@ export function MonthBar({ segment, monthNames, draggable, dragging, hintId, onC
       onClick={(e) => onClick?.(event, (e.currentTarget as HTMLElement).getBoundingClientRect())}
       onPointerDown={onPointerDown}
       className={cn(
-        'relative z-10 flex items-center gap-1.5 h-5 px-2 text-left text-[11px] leading-tight font-medium truncate',
+        'relative z-10 flex items-center gap-1.5 h-5 px-2 text-start text-[11px] leading-tight font-medium truncate',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
         'transition-colors motion-reduce:transition-none data-[cal-dragging]:opacity-60',
         BAR_WIDTH_CLASSES[span - 1],
@@ -63,14 +63,14 @@ export function MonthBar({ segment, monthNames, draggable, dragging, hintId, onC
         <span
           data-cal-range-handle="start"
           aria-hidden="true"
-          className="absolute inset-y-0 left-0 w-1.5 cursor-ew-resize hover:bg-text-primary/10"
+          className="absolute inset-y-0 inset-s-0 w-1.5 cursor-ew-resize hover:bg-text-primary/10"
         />
       )}
       {draggable && !continuesAfter && (
         <span
           data-cal-range-handle="end"
           aria-hidden="true"
-          className="absolute inset-y-0 right-0 w-1.5 cursor-ew-resize hover:bg-text-primary/10"
+          className="absolute inset-y-0 inset-e-0 w-1.5 cursor-ew-resize hover:bg-text-primary/10"
         />
       )}
     </button>

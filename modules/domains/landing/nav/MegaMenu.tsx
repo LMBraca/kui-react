@@ -98,6 +98,7 @@ type PanelProps = {
   id: string;
   onScheduleClose: () => void;
   width?: string;
+  /** Left = the start side; mirrors right to left. */
   align?: 'left' | 'center' | 'right';
   children: React.ReactNode;
   className?: string;
@@ -106,8 +107,8 @@ type PanelProps = {
 function Panel({ onOpen, id, onScheduleClose, width = 'w-[480px]', align = 'left', children, className }: PanelProps) {
   const alignClass =
     align === 'center' ? 'left-1/2 -translate-x-1/2' :
-    align === 'right'  ? 'right-0' :
-    'left-0';
+    align === 'right'  ? 'inset-e-0' :
+    'inset-s-0';
 
   return (
     <div
@@ -115,7 +116,7 @@ function Panel({ onOpen, id, onScheduleClose, width = 'w-[480px]', align = 'left
       onMouseLeave={onScheduleClose}
     >
       {/* Invisible bridge — closes the hover gap between trigger and panel */}
-      <div className="absolute top-full left-0 right-0 h-2 z-40" aria-hidden="true" />
+      <div className="absolute top-full inset-s-0 inset-e-0 h-2 z-40" aria-hidden="true" />
       <div
         className={cn(
           'absolute top-[calc(100%+8px)] z-50',

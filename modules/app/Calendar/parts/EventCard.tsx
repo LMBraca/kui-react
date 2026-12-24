@@ -33,7 +33,7 @@ export function EventCard({ event, variant = 'pill', onClick, className }: Event
       aria-label={ariaLabel}
       data-event-id={event.id}
       className={cn(
-        'flex items-center gap-1.5 w-full text-left truncate rounded-md',
+        'flex items-center gap-1.5 w-full text-start truncate rounded-md',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
         'transition-colors',
         variant === 'pill' && 'px-1.5 py-0.5 text-[11px] leading-tight',

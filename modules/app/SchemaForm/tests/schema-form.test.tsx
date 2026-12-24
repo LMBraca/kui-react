@@ -184,6 +184,23 @@ describe('validateSchemaValues', () => {
     fireEvent.keyDown(sm, { key: 'End' });
     expect(onChange).toHaveBeenLastCalledWith({ size: 'l' });
   });
+
+  it('right to left, Left picks the next option and Right the previous one', () => {
+    const onChange = vi.fn();
+    const s: Record<string, FieldSchema> = {
+      size: { label: 'Size', type: 'select', display: 'segmented', options: ['s', 'm', 'l'] },
+    };
+    render(<div dir="rtl"><SchemaForm schema={s} values={{ size: 'm' }} onChange={onChange} debounceMs={0} /></div>);
+    const [sm, md, lg] = screen.getAllByRole('radio');
+    fireEvent.keyDown(md, { key: 'ArrowLeft' });
+    expect(onChange).toHaveBeenLastCalledWith({ size: 'l' });
+    expect(lg).toHaveFocus();
+    fireEvent.keyDown(lg, { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith({ size: 'm' });
+    fireEvent.keyDown(md, { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith({ size: 's' });
+    expect(sm).toHaveFocus();
+  });
 });
 
 /**

@@ -173,7 +173,7 @@ export function ConversationTimeline({
             if (s.durationMs !== undefined) metrics.push(formatDurationMs(s.durationMs));
             return (
               <li key={s.id} data-step-type={s.type} data-dropped={dropped || undefined} data-status={s.status} className="relative flex gap-3 pb-5 last:pb-0">
-                {i < steps.length - 1 && <span aria-hidden="true" className="absolute inset-y-0 start-3.5 w-px bg-border" />}
+                {i < steps.length - 1 && <span aria-hidden="true" className="absolute inset-y-0 inset-s-3.5 w-px bg-border" />}
                 <span
                   aria-hidden="true"
                   className={cn(

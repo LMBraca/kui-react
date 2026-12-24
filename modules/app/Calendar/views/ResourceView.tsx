@@ -127,7 +127,7 @@ export function ResourceView({
         {lanes.map((lane) => (
           <div
             key={lane.id || '_unassigned'}
-            className="px-2 py-2 text-center border-l border-border text-[11px] font-semibold uppercase tracking-wider text-text-secondary truncate"
+            className="px-2 py-2 text-center border-s border-border text-[11px] font-semibold uppercase tracking-wider text-text-secondary truncate"
             title={lane.label}
           >
             {lane.label}
@@ -137,13 +137,13 @@ export function ResourceView({
 
       {/* Time grid */}
       <div className="flex w-full overflow-x-auto" role="region" aria-label="Time grid">
-        <div className="shrink-0 w-14 border-r border-border bg-surface-base">
+        <div className="shrink-0 w-14 border-e border-border bg-surface-base">
           <div className="h-0" aria-hidden="true" />
           {hours.map((h) => (
             <div
               key={h}
               style={{ height: HOUR_HEIGHT }}
-              className="text-[10px] text-text-secondary text-right pr-2 -mt-2 pt-0"
+              className="text-[10px] text-text-secondary text-end pe-2 -mt-2 pt-0"
             >
               {h === 0 ? '' : `${String(h).padStart(2, '0')}:00`}
             </div>
@@ -154,7 +154,7 @@ export function ResourceView({
           {lanes.map((lane) => (
             <div
               key={lane.id || '_unassigned'}
-              className="flex-1 min-w-0 border-r border-border last:border-r-0 relative"
+              className="flex-1 min-w-0 border-e border-border last:border-e-0 relative"
             >
               <div className="relative" style={{ height: totalHeight }}>
                 {hours.map((h) => {
@@ -192,7 +192,7 @@ export function ResourceView({
                       }}
                       style={{ top, height, left: 4, right: 4 }}
                       className={cn(
-                        'absolute rounded-md px-2 py-1 text-left text-[11px] leading-tight overflow-hidden',
+                        'absolute rounded-md px-2 py-1 text-start text-[11px] leading-tight overflow-hidden',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
                         styles.pill,
                         isConflict && 'ring-2 ring-error ring-offset-1 ring-offset-surface-base',

@@ -95,7 +95,7 @@ export default function ConversationThreadPage({
 
       <div className="grid gap-4 lg:grid-cols-[320px_1fr] rounded-xl border border-border bg-surface-base overflow-hidden">
         {/* Sidebar: conversations */}
-        <aside className="border-b border-border lg:border-b-0 lg:border-r lg:border-border" aria-label="All conversations">
+        <aside className="border-b border-border lg:border-b-0 lg:border-e lg:border-border" aria-label="All conversations">
           <header className="border-b border-border px-3 py-3">
             <div className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-raised px-2.5 py-1.5 w-full focus-within:ring-2 focus-within:ring-border-focus">
               <FontAwesomeIcon icon={faMagnifyingGlass} className="w-3 h-3 text-text-secondary" aria-hidden="true" />

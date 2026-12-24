@@ -47,7 +47,7 @@ export function SearchBar({
     <div className={cn('relative flex items-center', className)}>
       <span
         aria-hidden="true"
-        className="absolute left-3 text-text-disabled pointer-events-none"
+        className="absolute inset-s-3 text-text-disabled pointer-events-none"
       >
         <FontAwesomeIcon icon={faMagnifyingGlass} className="w-3.5 h-3.5" />
       </span>
@@ -63,11 +63,11 @@ export function SearchBar({
         autoComplete="off"
         data-testid={`searchbar-${id}`}
         className={cn(
-          'block w-full rounded-md border border-border bg-surface-base px-3 py-2 pl-8 text-sm',
+          'block w-full rounded-md border border-border bg-surface-base px-3 py-2 ps-8 text-sm',
           'text-text-primary placeholder:text-text-disabled',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:border-border-focus',
           'transition-colors',
-          currentValue && 'pr-8'
+          currentValue && 'pe-8'
         )}
       />
       {currentValue && (
@@ -75,7 +75,7 @@ export function SearchBar({
           type="button"
           onClick={handleClear}
           aria-label={clearLabel}
-          className="absolute right-1 inline-flex min-h-6 min-w-6 items-center justify-center text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
+          className="absolute inset-e-1 inline-flex min-h-6 min-w-6 items-center justify-center text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"
         >
           <FontAwesomeIcon icon={faXmark} className="w-3 h-3" />
         </button>

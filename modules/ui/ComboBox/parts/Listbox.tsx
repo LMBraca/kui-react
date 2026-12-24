@@ -89,7 +89,7 @@ export function Listbox({
       role="listbox"
       data-combobox-list
       onScroll={windowed ? (e) => setScrollTop((e.target as HTMLUListElement).scrollTop) : undefined}
-      className="absolute left-0 z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-border bg-surface-raised py-1 shadow-lg"
+      className="absolute inset-s-0 z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-border bg-surface-raised py-1 shadow-lg"
     >
       {loading ? (
         // Skeleton rows while async search is pending.
@@ -122,7 +122,7 @@ export function Listbox({
                   type="button"
                   disabled={option.disabled}
                   className={cn(
-                    'flex w-full items-start gap-2 px-3 py-2 text-left text-sm transition-colors',
+                    'flex w-full items-start gap-2 px-3 py-2 text-start text-sm transition-colors',
                     'focus-visible:outline-none',
                     isHighlighted ? 'bg-surface-overlay' : 'hover:bg-surface-overlay',
                     isSelected && 'font-medium text-primary',

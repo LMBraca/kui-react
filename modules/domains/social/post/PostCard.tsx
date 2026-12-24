@@ -181,7 +181,7 @@ export function PostCard({ post, className, onLike, onComment, onShare, onBookma
           aria-pressed={bookmarked}
           aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark'}
           className={cn(
-            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ml-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
+            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ms-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
             bookmarked
               ? 'text-primary bg-primary-subtle hover:bg-primary/10'
               : 'text-text-secondary hover:bg-surface-overlay hover:text-primary'

@@ -152,7 +152,7 @@ export function PromoBanner({
             type="button"
             aria-label={m.dismiss}
             onClick={() => { setDismissed(true); onDismiss(); }}
-            className="absolute end-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="absolute inset-e-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             data-part="dismiss"
           >
             <FontAwesomeIcon icon={faXmark} className="h-3.5 w-3.5" aria-hidden="true" />

@@ -110,7 +110,7 @@ export function Timetable({
                 ) : (
                   <ul className="flex flex-col gap-2">
                     {list.map((s, i) => (
-                      <li key={i} className="rounded-lg border-l-4 border-primary bg-surface-base px-3 py-2">
+                      <li key={i} className="rounded-lg border-s-4 border-primary bg-surface-base px-3 py-2">
                         <p className="whitespace-nowrap text-xs font-semibold tabular-nums text-primary">{s.start}{s.end ? `–${s.end}` : ''}</p>
                         <p className="font-semibold">{s.name}</p>
                         {(s.who || s.where) && <p className="text-xs text-text-secondary">{[s.who, s.where].filter(Boolean).join(' · ')}</p>}

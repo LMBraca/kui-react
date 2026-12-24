@@ -228,7 +228,7 @@ export function GanttBody({
       onKeyDown={handleKeyDown}
       aria-activedescendant={focusedTaskId ? `gantt-bar-${focusedTaskId}` : undefined}
     >
-      {/* Left: WBS panel */}
+      {/* Start side: WBS panel (mirrors right to left) */}
       <div
         ref={sideRef}
         onScroll={onSideScroll}
@@ -244,8 +244,8 @@ export function GanttBody({
         />
       </div>
 
-      {/* Right: timeline area */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      {/* End side: timeline area. A drawn time scale: it runs left to right in a right-to-left page too. */}
+      <div dir="ltr" className="flex-1 min-w-0 flex flex-col">
         <div ref={headerRef} className="overflow-hidden border-b border-border">
           <TimelineHeader scale={timeline} />
         </div>
@@ -261,7 +261,7 @@ export function GanttBody({
                 key={row.task.id}
                 aria-hidden="true"
                 className={cn(
-                  'absolute left-0 right-0 border-b border-border/60',
+                  'absolute inset-s-0 inset-e-0 border-b border-border/60',
                   idx % 2 === 1 ? 'bg-surface-overlay/40' : 'bg-transparent',
                 )}
                 style={{ top: idx * ROW_HEIGHT, height: ROW_HEIGHT, width: timeline.totalWidth }}

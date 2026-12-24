@@ -119,7 +119,7 @@ function AlertList({ alerts, fmt, m }: { alerts: TrafficAlertRow[]; fmt: Traffic
             <span className="tabular-nums text-text-secondary">{fmt.date(a.date)}</span>
             <span className="tabular-nums text-text-primary">{alertLine(m, a, fmt)}</span>
             {mostly !== '' && <span className="text-text-secondary">{mostly}</span>}
-            <span className="ml-auto inline-flex items-center gap-1 text-xs text-text-secondary">
+            <span className="ms-auto inline-flex items-center gap-1 text-xs text-text-secondary">
               <FontAwesomeIcon icon={faEnvelope} className="h-3 w-3" aria-hidden="true" />
               {a.notified ? m.alertNotified : m.alertNotNotified}
             </span>

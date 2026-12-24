@@ -58,12 +58,12 @@ export function OrganizerCard({ organizer, className }: Props) {
               rel="noopener noreferrer"
               className="hover:text-primary transition-colors"
             >
-              <FontAwesomeIcon icon={faGlobe} className="w-3.5 h-3.5 inline mr-1" aria-hidden="true" />Web sitesi
+              <FontAwesomeIcon icon={faGlobe} className="w-3.5 h-3.5 inline me-1" aria-hidden="true" />Web sitesi
             </a>
           )}
           {organizer.email && (
             <a href={`mailto:${organizer.email}`} className="hover:text-primary transition-colors">
-              <FontAwesomeIcon icon={faEnvelope} className="w-3.5 h-3.5 inline mr-1" aria-hidden="true" />{organizer.email}
+              <FontAwesomeIcon icon={faEnvelope} className="w-3.5 h-3.5 inline me-1" aria-hidden="true" />{organizer.email}
             </a>
           )}
         </div>

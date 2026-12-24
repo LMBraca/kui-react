@@ -71,7 +71,7 @@ export function Legend({ series, className, position = 'bottom', hiddenIds, onTo
               }}
             />
             <span className={cn('min-w-0', stretch && 'truncate', off && 'line-through')}>{s.name}</span>
-            {values?.[s.id] && <span className={cn('shrink-0 tabular-nums font-medium text-text-primary', stretch && 'ml-auto pl-2')}>{values[s.id]}</span>}
+            {values?.[s.id] && <span className={cn('shrink-0 tabular-nums font-medium text-text-primary', stretch && 'ms-auto ps-2')}>{values[s.id]}</span>}
           </>
         );
         return (
@@ -82,7 +82,7 @@ export function Legend({ series, className, position = 'bottom', hiddenIds, onTo
                 aria-pressed={!off}
                 onClick={() => onToggle(s.id)}
                 className={cn(
-                  'flex min-w-0 cursor-pointer items-center gap-2 rounded-sm text-left text-inherit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
+                  'flex min-w-0 cursor-pointer items-center gap-2 rounded-sm text-start text-inherit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
                   stretch && 'w-full',
                 )}
               >

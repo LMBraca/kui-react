@@ -96,7 +96,7 @@ export function DebugTab({ messages, chainId, nodeNames, selectedNodeId, flowId,
           className={selectCls} style={{ backgroundImage: chevron }}>
           {kinds.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
         </select>
-        <div className="ml-auto flex gap-2">
+        <div className="ms-auto flex gap-2">
           <button type="button" data-testid="insight-dbg-pause" aria-pressed={paused} aria-label={paused ? m.insResume : m.insPause}
             title={paused ? m.insResume : m.insPause} onClick={() => setPaused((p) => !p)}
             className={cn(iconBtn, paused && 'border-primary bg-primary-subtle text-primary hover:bg-primary-subtle')}>
@@ -122,12 +122,12 @@ export function DebugTab({ messages, chainId, nodeNames, selectedNodeId, flowId,
       >
         {shown.length ? shown.map((x) => (
           <div key={x.seq} data-kind={x.kind} className={cn(
-            'mb-1.5 rounded-[var(--radius-md)] border border-l-[3px] border-border border-l-primary bg-surface-base px-2 pb-2 pt-1.5 text-[0.75rem] leading-normal',
-            x.kind === 'error' && 'border-l-error bg-error-subtle', x.kind === 'warn' && 'border-l-warning bg-warning-subtle')}>
+            'mb-1.5 rounded-[var(--radius-md)] border border-s-[3px] border-border border-s-primary bg-surface-base px-2 pb-2 pt-1.5 text-[0.75rem] leading-normal',
+            x.kind === 'error' && 'border-s-error bg-error-subtle', x.kind === 'warn' && 'border-s-warning bg-warning-subtle')}>
             <div className="flex items-baseline justify-between gap-2 text-[0.6875rem] leading-normal text-text-secondary">
               <span className="tabular-nums">{clockMs(x.ts)}</span>
               <button type="button" title={m.insShowBlock} onClick={() => onReveal?.(rootNode(x.node))}
-                className={cn(metaBtn, 'ml-auto max-w-[60%] overflow-hidden text-ellipsis text-primary hover:underline')}>{x.flow && flowId && x.flow !== flowId ? `${x.flow} / ${who(x)}` : who(x)}</button>
+                className={cn(metaBtn, 'ms-auto max-w-[60%] overflow-hidden text-ellipsis text-primary hover:underline')}>{x.flow && flowId && x.flow !== flowId ? `${x.flow} / ${who(x)}` : who(x)}</button>
               <button type="button" data-testid="insight-dbg-copy" aria-label={m.insCopyOne} title={m.insCopyOne} onClick={() => copy(messageText(x, who(x)), 1)}
                 className={cn(metaBtn, 'flex-none px-0.5 text-xs font-medium leading-none text-text-secondary hover:text-primary focus-visible:text-primary')}>
                 <Ic icon={faCopy} />

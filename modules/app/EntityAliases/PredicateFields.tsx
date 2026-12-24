@@ -150,7 +150,7 @@ export function PredicateRow({
 
   return (
     <li className="space-y-2">
-      {index > 0 && <p className="pl-1 text-xs font-semibold uppercase tracking-wide text-text-secondary">{joinText}</p>}
+      {index > 0 && <p className="ps-1 text-xs font-semibold uppercase tracking-wide text-text-secondary">{joinText}</p>}
       <div className={cn('grid grid-cols-1 items-start gap-3 rounded-md border bg-surface-base p-3 sm:grid-cols-[11rem_1fr_auto]',
         err('op') ? 'border-error' : 'border-border')}>
         <Select messages={m.select}

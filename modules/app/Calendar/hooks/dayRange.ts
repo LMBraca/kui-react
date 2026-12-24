@@ -70,6 +70,12 @@ export function changeRange(range: DayRange, change: RangeChange, days: number):
   return resizeRangeEnd(range, days);
 }
 
+/** ArrowLeft / ArrowRight as a day step in a grid that reads left to right, or right to left with `rtl`; 0 for other keys. */
+export function horizontalStep(key: string, rtl = false): number {
+  const step = key === 'ArrowLeft' ? -1 : key === 'ArrowRight' ? 1 : 0;
+  return rtl && step ? -step : step;
+}
+
 type KeyLike = { key: string; altKey: boolean; shiftKey: boolean; ctrlKey: boolean; metaKey: boolean };
 
 /**
@@ -77,10 +83,11 @@ type KeyLike = { key: string; altKey: boolean; shiftKey: boolean; ctrlKey: boole
  * - Alt + Left / Right → move by a day; Alt + Up / Down → move by a week
  * - Shift + Left / Right → change the end by a day
  * - Alt + Shift + Left / Right → change the start by a day
+ * Left and right follow the grid's reading direction: with `rtl`, Right steps a day back and Left a day on.
  */
-export function rangeKeyAction(e: KeyLike): { change: RangeChange; days: number } | null {
+export function rangeKeyAction(e: KeyLike, rtl = false): { change: RangeChange; days: number } | null {
   if (e.ctrlKey || e.metaKey) return null;
-  const horizontal = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+  const horizontal = horizontalStep(e.key, rtl);
   const vertical = e.key === 'ArrowUp' ? -7 : e.key === 'ArrowDown' ? 7 : 0;
   if (e.altKey && e.shiftKey) return horizontal ? { change: 'resize-start', days: horizontal } : null;
   if (e.shiftKey) return horizontal ? { change: 'resize-end', days: horizontal } : null;
@@ -91,11 +98,11 @@ export function rangeKeyAction(e: KeyLike): { change: RangeChange; days: number 
   return null;
 }
 
-/** Shift + Arrow on a day cell: the number of days the selection's moving end steps, or 0. */
-export function selectionKeyStep(e: KeyLike): number {
+/** Shift + Arrow on a day cell: the number of days the selection's moving end steps, or 0 (`rtl`: Left and Right swap). */
+export function selectionKeyStep(e: KeyLike, rtl = false): number {
   if (!e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return 0;
-  if (e.key === 'ArrowLeft') return -1;
-  if (e.key === 'ArrowRight') return 1;
+  const horizontal = horizontalStep(e.key, rtl);
+  if (horizontal) return horizontal;
   if (e.key === 'ArrowUp') return -7;
   if (e.key === 'ArrowDown') return 7;
   return 0;

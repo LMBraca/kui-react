@@ -68,8 +68,8 @@ export function PaymentCardTile({
       aria-label={`${kind} ${scheme} card ending ${last4}`}
     >
       {/* Decorative shapes */}
-      <div className="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-white/10" aria-hidden="true" />
-      <div className="absolute -bottom-12 -left-8 h-32 w-32 rounded-full bg-white/5" aria-hidden="true" />
+      <div className="absolute -top-10 -inset-e-10 h-32 w-32 rounded-full bg-white/10" aria-hidden="true" />
+      <div className="absolute -bottom-12 -inset-s-8 h-32 w-32 rounded-full bg-white/5" aria-hidden="true" />
 
       <div className="relative flex items-start justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">

@@ -53,6 +53,11 @@ describe('WorldMap model', () => {
 describe('WorldMap', () => {
   const values = { tr: 120, de: 40, us: 30, sg: 10 };
 
+  it('the map is an LTR surface inside a right-to-left page', () => {
+    render(<div dir="rtl"><WorldMap values={values} locale="en-US" label="Visitors by country" valueLabel="Visitors" /></div>);
+    expect(screen.getByRole('group', { name: 'Visitors by country' }).parentElement).toHaveAttribute('dir', 'ltr');
+  });
+
   it('countries with data are focusable with a spoken label; the others are hidden', () => {
     const { container } = render(<WorldMap values={values} locale="en-US" label="Visitors by country" valueLabel="Visitors" />);
     expect(screen.getByRole('group', { name: 'Visitors by country' })).toBeTruthy();

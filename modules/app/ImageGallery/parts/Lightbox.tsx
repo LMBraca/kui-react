@@ -1,4 +1,5 @@
 'use client';
+import { useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faXmark,
@@ -32,13 +33,15 @@ export function Lightbox({
   onSelectIndex,
   onToggleZoom,
 }: LightboxProps) {
-  useLightboxKeyboard({ open: true, onClose, onPrev, onNext });
+  const rootRef = useRef<HTMLDivElement>(null);
+  useLightboxKeyboard({ open: true, onClose, onPrev, onNext, root: rootRef });
 
   const activeImage = images[activeIndex];
   if (!activeImage) return null;
 
   return (
     <div
+      ref={rootRef}
       role="dialog"
       aria-modal="true"
       aria-label="Image lightbox"
@@ -91,14 +94,14 @@ export function Lightbox({
             <button
               onClick={onPrev}
               aria-label="Previous image"
-              className="absolute left-3 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="absolute inset-s-3 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <FontAwesomeIcon icon={faChevronLeft} aria-hidden="true" />
             </button>
             <button
               onClick={onNext}
               aria-label="Next image"
-              className="absolute right-3 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="absolute inset-e-3 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <FontAwesomeIcon icon={faChevronRight} aria-hidden="true" />
             </button>

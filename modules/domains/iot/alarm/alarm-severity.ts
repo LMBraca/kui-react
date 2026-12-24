@@ -40,11 +40,11 @@ export type AlarmSeverityMeta = {
 };
 
 export const ALARM_SEVERITY_META: Record<AlarmSeverity, AlarmSeverityMeta> = {
-  CRITICAL: { label: 'Critical', icon: faFire,                badgeClass: 'bg-error text-text-inverse',                                   accentClass: 'bg-error',   countClass: 'bg-error text-text-inverse',                        rowBorderClass: 'border-l-error',   rank: 0 },
-  MAJOR:    { label: 'Major',    icon: faCircleExclamation,   badgeClass: 'bg-error-subtle text-error-fg ring-1 ring-inset ring-error',   accentClass: 'bg-error',   countClass: 'bg-error text-text-inverse',                        rowBorderClass: 'border-l-error',   rank: 1 },
-  MINOR:    { label: 'Minor',    icon: faTriangleExclamation, badgeClass: 'bg-warning-subtle text-warning-fg ring-1 ring-inset ring-warning', accentClass: 'bg-warning', countClass: 'border border-warning bg-warning-subtle text-warning-fg', rowBorderClass: 'border-l-warning', rank: 2 },
-  WARNING:  { label: 'Warning',  icon: faExclamation,         badgeClass: 'bg-warning-subtle text-warning-fg',                            accentClass: 'bg-warning', countClass: 'border border-warning bg-warning-subtle text-warning-fg', rowBorderClass: 'border-l-warning', rank: 3 },
-  INFO:     { label: 'Info',     icon: faCircleInfo,          badgeClass: 'bg-info-subtle text-info-fg',                                  accentClass: 'bg-info',    countClass: 'border border-info bg-info-subtle text-info-fg',          rowBorderClass: 'border-l-info',    rank: 4 },
+  CRITICAL: { label: 'Critical', icon: faFire,                badgeClass: 'bg-error text-text-inverse',                                   accentClass: 'bg-error',   countClass: 'bg-error text-text-inverse',                        rowBorderClass: 'border-s-error',   rank: 0 },
+  MAJOR:    { label: 'Major',    icon: faCircleExclamation,   badgeClass: 'bg-error-subtle text-error-fg ring-1 ring-inset ring-error',   accentClass: 'bg-error',   countClass: 'bg-error text-text-inverse',                        rowBorderClass: 'border-s-error',   rank: 1 },
+  MINOR:    { label: 'Minor',    icon: faTriangleExclamation, badgeClass: 'bg-warning-subtle text-warning-fg ring-1 ring-inset ring-warning', accentClass: 'bg-warning', countClass: 'border border-warning bg-warning-subtle text-warning-fg', rowBorderClass: 'border-s-warning', rank: 2 },
+  WARNING:  { label: 'Warning',  icon: faExclamation,         badgeClass: 'bg-warning-subtle text-warning-fg',                            accentClass: 'bg-warning', countClass: 'border border-warning bg-warning-subtle text-warning-fg', rowBorderClass: 'border-s-warning', rank: 3 },
+  INFO:     { label: 'Info',     icon: faCircleInfo,          badgeClass: 'bg-info-subtle text-info-fg',                                  accentClass: 'bg-info',    countClass: 'border border-info bg-info-subtle text-info-fg',          rowBorderClass: 'border-s-info',    rank: 4 },
 };
 
 /**

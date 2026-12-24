@@ -280,7 +280,7 @@ export default function PromozoneHomePage() {
           <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-base px-4 py-3 shadow-lg">
             <FontAwesomeIcon icon={faCircleCheck} className="h-4 w-4 text-[var(--success)]" aria-hidden="true" />
             <span className="text-sm text-text-primary">{toast}</span>
-            <Button variant="ghost" size="xs" className="ml-2" onClick={() => setIsDrawerOpen(true)}>
+            <Button variant="ghost" size="xs" className="ms-2" onClick={() => setIsDrawerOpen(true)}>
               View list
             </Button>
           </div>

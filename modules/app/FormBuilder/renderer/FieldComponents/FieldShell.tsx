@@ -28,7 +28,7 @@ export function FieldShell({
       <fieldset className="fb-field flex flex-col gap-1">
         <legend className="text-sm font-medium text-text-primary">
           {label}
-          {required && <span className="text-error ml-0.5" aria-hidden="true">*</span>}
+          {required && <span className="text-error ms-0.5" aria-hidden="true">*</span>}
         </legend>
         {children}
         {helperText && !error && (
@@ -45,7 +45,7 @@ export function FieldShell({
     <div className="fb-field flex flex-col gap-1">
       <label htmlFor={id} className="text-sm font-medium text-text-primary">
         {label}
-        {required && <span className="text-error ml-0.5" aria-hidden="true">*</span>}
+        {required && <span className="text-error ms-0.5" aria-hidden="true">*</span>}
       </label>
       {children}
       {helperText && !error && (

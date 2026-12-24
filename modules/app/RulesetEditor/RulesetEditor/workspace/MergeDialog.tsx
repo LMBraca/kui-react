@@ -64,7 +64,7 @@ export function MergedDialog({ info, result, theirs, onClose }: { info: Conflict
         {result.conflicts.length > 0 ? (
           <div>
             <p>{m.wsBothSides}</p>
-            <ul data-testid="flow-merge-conflicts" className="mt-1 list-disc space-y-0.5 pl-5">
+            <ul data-testid="flow-merge-conflicts" className="mt-1 list-disc space-y-0.5 ps-5">
               {result.conflicts.map((c) => (
                 <li key={`${c.kind}:${c.id}`}>{conflictName(c, c.deleted ? theirs : result.graph, m)}{c.deleted ? m.wsYouDeleted : ''}</li>
               ))}

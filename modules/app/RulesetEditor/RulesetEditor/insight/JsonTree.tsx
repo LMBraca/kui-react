@@ -22,14 +22,14 @@ function Label({ name }: { name: string | number | null | undefined }) {
  * A message value as the router's debug tab draws it: objects and arrays fold open, a key is bold, strings, numbers,
  * booleans and `null` have their own colours, a folded object shows the first three keys. The first level is open
  * when it has at most eight keys. Children are drawn only once a fold has been opened, so a large message stays cheap.
- * Everything is text, never HTML.
+ * Everything is text, never HTML. Like code, it reads left to right in a right-to-left page too (`dir="ltr"`).
  */
 export function JsonTree({ value, name, depth = 0 }: { value: unknown; name?: string | number | null; depth?: number }) {
   const m = useMessages();
   if (value === null || value === undefined || typeof value !== 'object') {
     const kind = value === null || value === undefined ? 'null' : typeof value === 'string' ? 'string' : typeof value === 'number' ? 'number' : 'boolean';
     const text = typeof value === 'string' ? `"${value}"` : String(value ?? 'null');
-    return <div><Label name={name} /><span className={LEAF[kind]}>{text}</span></div>;
+    return <div dir="ltr"><Label name={name} /><span className={LEAF[kind]}>{text}</span></div>;
   }
   const arr = Array.isArray(value);
   const keys = Object.keys(value);
@@ -44,14 +44,14 @@ export function JsonTree({ value, name, depth = 0 }: { value: unknown; name?: st
 function Fold({ name, head, peek, open, children }: { name?: string | number | null; head: string; peek: string; open: boolean; children: React.ReactNode }) {
   const [filled, setFilled] = useState(open);
   return (
-    <details open={open} onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open) setFilled(true); }}>
+    <details dir="ltr" open={open} onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open) setFilled(true); }}>
       <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden [[open]>&]:before:rotate-90">
         <span className="inline-flex w-[.9rem] justify-start text-text-secondary"><FontAwesomeIcon icon={faCaretRight} className="h-3 w-2 transition-transform duration-150 [[open]>summary_&]:rotate-90" aria-hidden="true" /></span>
         <Label name={name} />
         <span className="italic text-text-secondary">{head}</span>
         {peek && <span className="text-text-disabled">{peek}</span>}
       </summary>
-      {filled && <div className="ml-1 border-l border-dashed border-border pl-4">{children}</div>}
+      {filled && <div className="ms-1 border-s border-dashed border-border ps-4">{children}</div>}
     </details>
   );
 }

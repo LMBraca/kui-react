@@ -78,9 +78,9 @@ export function SavedPropertyCard({
         )}
 
         {dropped && (
-          <span className="absolute top-2 left-2">
+          <span className="absolute top-2 inset-s-2">
             <Badge variant="success" size="sm">
-              <FontAwesomeIcon icon={faTriangleExclamation} className="w-2.5 h-2.5 mr-1" aria-hidden="true" />
+              <FontAwesomeIcon icon={faTriangleExclamation} className="w-2.5 h-2.5 me-1" aria-hidden="true" />
               Price dropped {formatMoney(Math.abs(priceChangeAbs!), currency)}
             </Badge>
           </span>
@@ -91,7 +91,7 @@ export function SavedPropertyCard({
             type="button"
             onClick={(e) => { e.preventDefault(); onRemove(); }}
             aria-label="Remove from saved"
-            className="absolute top-2 right-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-error backdrop-blur transition-colors hover:bg-white hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="absolute top-2 inset-e-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-error backdrop-blur transition-colors hover:bg-white hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             <FontAwesomeIcon icon={faTrash} className="w-3.5 h-3.5" aria-hidden="true" />
           </button>

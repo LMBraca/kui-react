@@ -30,14 +30,15 @@ export function SeatGrid({
   const rotated = angle !== 0;
 
   return (
-    <div className={rotated ? 'flex items-center justify-center py-6 px-10' : 'overflow-x-auto pb-2'}>
+    // a drawn seat plan (seat 1 where the venue puts it): it does not mirror right to left
+    <div dir="ltr" className={rotated ? 'flex items-center justify-center py-6 px-10' : 'overflow-x-auto pb-2'}>
       <div
         className="inline-flex flex-col gap-1.5 min-w-max"
         style={rotated ? { transform: `rotate(${angle}deg)` } : undefined}
       >
         {[...rows.entries()].map(([row, rowSeats]) => (
           <div key={row} className="flex items-center gap-1.5">
-            <span className="w-5 shrink-0 text-right text-[10px] font-bold text-text-secondary">
+            <span className="w-5 shrink-0 text-end text-[10px] font-bold text-text-secondary">
               {row}
             </span>
             <div className="flex gap-1">

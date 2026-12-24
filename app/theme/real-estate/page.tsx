@@ -90,11 +90,11 @@ export default function RealEstateHomePage() {
           {/* Grid lines */}
           <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
           {/* Glow blobs */}
-          <div className="absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.35) 0%, transparent 70%)' }} />
-          <div className="absolute -bottom-20 right-0 h-[500px] w-[500px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.25) 0%, transparent 70%)' }} />
-          <div className="absolute top-0 right-1/4 h-[300px] w-[300px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%)' }} />
+          <div className="absolute -top-40 -inset-s-40 h-[600px] w-[600px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.35) 0%, transparent 70%)' }} />
+          <div className="absolute -bottom-20 inset-e-0 h-[500px] w-[500px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.25) 0%, transparent 70%)' }} />
+          <div className="absolute top-0 inset-e-1/4 h-[300px] w-[300px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%)' }} />
           {/* Decorative building silhouette */}
-          <svg className="absolute bottom-0 right-0 opacity-10 h-full w-auto" viewBox="0 0 600 500" fill="white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <svg className="absolute bottom-0 inset-e-0 opacity-10 h-full w-auto" viewBox="0 0 600 500" fill="white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect x="320" y="100" width="80" height="400" />
             <rect x="410" y="180" width="60" height="320" />
             <rect x="480" y="220" width="50" height="280" />
@@ -116,7 +116,7 @@ export default function RealEstateHomePage() {
         <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 w-full">
           <div className="max-w-2xl space-y-6">
             <Badge variant="warning" size="sm">
-              <FontAwesomeIcon icon={faFire} className="w-3 h-3 mr-1" aria-hidden="true" />
+              <FontAwesomeIcon icon={faFire} className="w-3 h-3 me-1" aria-hidden="true" />
               8 new listings added today
             </Badge>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
@@ -132,11 +132,11 @@ export default function RealEstateHomePage() {
               <div className="flex-1 relative">
                 <FontAwesomeIcon
                   icon={faLocationDot}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none"
+                  className="absolute inset-s-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none"
                   aria-hidden="true"
                 />
                 <select
-                  className="w-full pl-10 pr-4 py-2.5 bg-surface-raised rounded-xl text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus transition appearance-none"
+                  className="w-full ps-10 pe-4 py-2.5 bg-surface-raised rounded-xl text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus transition appearance-none"
                   aria-label="Select city"
                   defaultValue=""
                 >
@@ -171,7 +171,7 @@ export default function RealEstateHomePage() {
                 </select>
               </div>
               <Button variant="primary" size="md" className="shrink-0 px-6 rounded-xl">
-                <FontAwesomeIcon icon={faMagnifyingGlass} className="w-4 h-4 mr-2" aria-hidden="true" />
+                <FontAwesomeIcon icon={faMagnifyingGlass} className="w-4 h-4 me-2" aria-hidden="true" />
                 Search
               </Button>
             </div>
@@ -306,7 +306,7 @@ export default function RealEstateHomePage() {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-4">
+                <div className="absolute bottom-0 inset-s-0 inset-e-0 p-4">
                   <p className="text-white font-bold text-base leading-tight">{n.name}</p>
                   <p className="text-white/70 text-xs mt-0.5">{n.city} · {n.highlight}</p>
                   <div className="flex items-center justify-between mt-2">
@@ -330,7 +330,7 @@ export default function RealEstateHomePage() {
           {HOW_IT_WORKS.map((step, i) => (
             <div key={step.step} className="relative text-center space-y-4">
               {i < HOW_IT_WORKS.length - 1 && (
-                <div className="hidden sm:block absolute top-8 left-[calc(50%+3rem)] right-[calc(-50%+3rem)] h-px border-t-2 border-dashed border-border" />
+                <div className="hidden sm:block absolute top-8 inset-s-[calc(50%+3rem)] inset-e-[calc(-50%+3rem)] h-px border-t-2 border-dashed border-border" />
               )}
               <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary-subtle text-primary mx-auto">
                 <FontAwesomeIcon icon={step.icon} className="w-7 h-7" aria-hidden="true" />
@@ -413,7 +413,7 @@ export default function RealEstateHomePage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
                 <Button variant="accent" size="lg">
-                  <FontAwesomeIcon icon={faChartLine} className="w-4 h-4 mr-2" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faChartLine} className="w-4 h-4 me-2" aria-hidden="true" />
                   List Property — It&apos;s Free
                 </Button>
                 <Link

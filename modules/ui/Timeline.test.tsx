@@ -61,7 +61,7 @@ describe('Timeline', () => {
     expect(events[1]).toHaveAttribute('aria-current', 'step');
     expect(events[2].querySelector('span.border-dashed')).not.toBeNull();
     // the way to an upcoming step is dashed
-    expect(events[1].querySelector('span.border-l.border-dashed')).not.toBeNull();
+    expect(events[1].querySelector('span.border-s.border-dashed')).not.toBeNull();
   });
 
   it('draws its day headings on its own surface, in line with the events\' text, with a gap above the first marker', () => {
@@ -78,8 +78,8 @@ describe('Timeline', () => {
       expect(h.className).toContain('bg-surface-base');
       expect(h.className).not.toContain('/95');
       expect(h.className).not.toContain('backdrop-blur');
-      // the item's pl-1 + the 2.125rem marker + the gap-3
-      expect(h.className).toContain('pl-[3.125rem]');
+      // the item's ps-1 + the 2.125rem marker + the gap-3
+      expect(h.className).toContain('ps-[3.125rem]');
       expect(h.className).toContain('mb-2');
     }
     rerender(<Timeline timeZone="UTC" locale="en-US" items={items} surface="raised" />);

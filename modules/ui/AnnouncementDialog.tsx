@@ -134,7 +134,7 @@ export function AnnouncementDialog({
           </div>
         )}
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border px-6 py-4">
-          {position && <span className="mr-auto text-xs text-text-secondary">{position}</span>}
+          {position && <span className="me-auto text-xs text-text-secondary">{position}</span>}
           {link && (
             <a
               href={link.href}

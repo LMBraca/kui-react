@@ -9,7 +9,7 @@ export type ContextMenuItem =
       type?: 'item';
       label: string;
       icon?: React.ReactNode;
-      /** Keyboard shortcut displayed on the right, e.g. "⌘C" */
+      /** Keyboard shortcut displayed at the end of the row (the right; the left right to left), e.g. "⌘C" */
       shortcut?: string;
       onClick?: () => void;
       danger?: boolean;
@@ -252,7 +252,7 @@ export function ContextMenu({
                 onMouseEnter={() => setFocusedActionIdx(i)}
                 onMouseLeave={() => setFocusedActionIdx(-1)}
                 className={cn(
-                  'flex w-full items-center gap-2.5 px-3 py-2 text-sm text-left transition-colors select-none',
+                  'flex w-full items-center gap-2.5 px-3 py-2 text-sm text-start transition-colors select-none',
                   'focus-visible:outline-none',
                   item.danger
                     ? 'text-error hover:bg-error-subtle focus-visible:bg-error-subtle'
@@ -273,7 +273,7 @@ export function ContextMenu({
                 )}
                 <span className="flex-1 truncate">{item.label}</span>
                 {item.shortcut && (
-                  <kbd className="shrink-0 ml-6 text-[11px] font-mono text-text-disabled">
+                  <kbd className="shrink-0 ms-6 text-[11px] font-mono text-text-disabled">
                     {item.shortcut}
                   </kbd>
                 )}

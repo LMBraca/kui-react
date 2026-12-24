@@ -213,7 +213,7 @@ export default function WalletsPage() {
                       <p className="text-xs text-text-secondary mt-0.5">{CURRENCY_NAMES[wallet.currency]}</p>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-end">
                     <p className="text-sm font-bold text-text-secondary">{sym}{wallet.balance.toFixed(2)}</p>
                     <button className="text-xs text-primary font-semibold hover:underline mt-0.5">Unfreeze</button>
                   </div>

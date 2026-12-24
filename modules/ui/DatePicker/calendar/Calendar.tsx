@@ -25,6 +25,7 @@ import {
   startOfDay,
 } from '../hooks/useDateFns';
 import { handleCalendarKey } from '../hooks/useKeyboardNav';
+import { isRtlElement } from '../../_shared/dom';
 import { MonthSelect } from './MonthSelect';
 import { YearSelect } from './YearSelect';
 import type { DatePickerLocale, DisabledDates } from '../types';
@@ -115,6 +116,7 @@ export function Calendar({
       min,
       max,
       disabledDates,
+      rtl: isRtlElement(e.currentTarget),
     });
     if (!r) return;
     setFocus(r.focus);

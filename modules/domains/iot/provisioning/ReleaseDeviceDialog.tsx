@@ -40,7 +40,7 @@ export function ReleaseDeviceDialog({ open, serial, onConfirm, onCancel, busy, e
       onCancel={onCancel}
       onConfirm={({ value }) => onConfirm(value.trim() || null)}
       message={(
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 ps-5">
           {lines.map((line) => <li key={line}>{line}</li>)}
         </ul>
       )}

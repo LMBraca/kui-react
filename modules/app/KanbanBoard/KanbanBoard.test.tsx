@@ -50,6 +50,18 @@ describe('KanbanBoard', () => {
     expect(within(column('Won')).getByText('Acme renewal')).toBeInTheDocument();
   });
 
+  it('right to left: Alt + Left moves a card to the next column, Alt + Right does not go past the first', async () => {
+    const user = userEvent.setup();
+    const onCardMove = vi.fn();
+    render(<div dir="rtl"><KanbanBoard columns={COLUMNS} cards={CARDS} onCardMove={onCardMove} /></div>);
+    const card = screen.getByText('Acme renewal').closest('[data-card-id]') as HTMLElement;
+    card.focus();
+    await user.keyboard('{Alt>}{ArrowRight}{/Alt}');
+    expect(onCardMove).not.toHaveBeenCalled();
+    await user.keyboard('{Alt>}{ArrowLeft}{/Alt}');
+    expect(onCardMove).toHaveBeenCalledWith(expect.objectContaining({ id: 'c1', columnId: 'won' }), 'lead', 'won', 2);
+  });
+
   it('Alt + Down reorders within the column; a rejected move reverts', async () => {
     const user = userEvent.setup();
     const onCardMove = vi.fn().mockRejectedValueOnce(new Error('no'));

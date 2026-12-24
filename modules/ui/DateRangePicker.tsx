@@ -49,7 +49,7 @@ export function TimePicker({
         {label}
         {required && (
           <>
-            <span className="text-error ml-1" aria-hidden="true">*</span>
+            <span className="text-error ms-1" aria-hidden="true">*</span>
             <span className="sr-only">(required)</span>
           </>
         )}

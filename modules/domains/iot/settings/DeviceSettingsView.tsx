@@ -172,7 +172,7 @@ export function DeviceSettingsView({ adapter, deviceId, pollMs = 5000, initialSe
         defaultSort={[{ key: 'title', dir: 'asc' }]}
         headerActions={(
           <Button size="sm" variant="outline" onClick={() => setHistory(true)}>
-            <FontAwesomeIcon icon={faClockRotateLeft} className="mr-1.5" aria-hidden="true" />{m.editor.history}
+            <FontAwesomeIcon icon={faClockRotateLeft} className="me-1.5" aria-hidden="true" />{m.editor.history}
           </Button>
         )}
       />

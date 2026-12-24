@@ -40,7 +40,7 @@ export function Popup({ tooltip, renderLink }: PopupProps) {
           {tooltip.fields.map((f, i) => (
             <div key={i} className="flex min-h-6 items-center justify-between gap-4 border-t border-border py-0.5 text-xs">
               <dt className="truncate text-text-secondary">{f.label}</dt>
-              <dd className="m-0 shrink-0 text-right font-medium tabular-nums text-text-primary">{f.value}</dd>
+              <dd className="m-0 shrink-0 text-end font-medium tabular-nums text-text-primary">{f.value}</dd>
             </div>
           ))}
         </dl>

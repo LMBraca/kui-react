@@ -298,7 +298,7 @@ export function Drawer({ open, onClose, title, side = 'right', children, footer,
   return (
     <div className={cn('fixed inset-0 z-50 flex', !open && 'pointer-events-none')} aria-modal="true" role="dialog" aria-label={title}>
       <div className={cn('absolute inset-0 bg-black/50 transition-opacity duration-200', open ? 'opacity-100' : 'opacity-0')} onClick={onClose} aria-hidden="true" />
-      <div className={cn('relative flex flex-col w-80 max-w-full h-full bg-surface-raised shadow-xl transition-transform duration-200 focus-visible:outline-none', side === 'right' ? 'ml-auto border-l border-border' : 'mr-auto border-r border-border', open ? 'translate-x-0' : side === 'right' ? 'translate-x-full' : '-translate-x-full', className)}>
+      <div className={cn('relative flex flex-col w-80 max-w-full h-full bg-surface-raised shadow-xl transition-transform duration-200 focus-visible:outline-none', side === 'right' ? 'ms-auto border-s border-border' : 'me-auto border-e border-border', open ? 'translate-x-0' : side === 'right' ? 'translate-x-full' : '-translate-x-full', className)}>
         <div className="flex items-center justify-between gap-3 px-4 py-4 border-b border-border shrink-0">
           <h2 className="text-base font-semibold text-text-primary">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close drawer" className="text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded"><FontAwesomeIcon icon={faXmark} className="h-4 w-4" aria-hidden="true" /></button>
@@ -341,7 +341,7 @@ import { useRef, useState } from 'react';
 export function Tooltip({ content, placement = 'top', children, className }) {
   const [visible, setVisible] = useState(false);
   const id = useRef(\`tooltip-\${Math.random().toString(36).slice(2)}\`).current;
-  const placementClass = { top: 'bottom-full left-1/2 -translate-x-1/2 mb-1.5', bottom: 'top-full left-1/2 -translate-x-1/2 mt-1.5', left: 'right-full top-1/2 -translate-y-1/2 mr-1.5', right: 'left-full top-1/2 -translate-y-1/2 ml-1.5' }[placement];
+  const placementClass = { top: 'bottom-full left-1/2 -translate-x-1/2 mb-1.5', bottom: 'top-full left-1/2 -translate-x-1/2 mt-1.5', left: 'inset-e-full top-1/2 -translate-y-1/2 me-1.5', right: 'inset-s-full top-1/2 -translate-y-1/2 ms-1.5' }[placement];
   return (
     <span className={cn('relative inline-flex items-center', className)} onMouseEnter={() => setVisible(true)} onMouseLeave={() => setVisible(false)} onFocus={() => setVisible(true)} onBlur={() => setVisible(false)}>
       <span aria-describedby={id}>{children}</span>
@@ -442,10 +442,10 @@ export function DropdownMenu({ trigger, items, align = 'left', className }) {
     <div ref={containerRef} className={cn('relative inline-block', className)}>
       <div onClick={() => setOpen((p) => !p)} aria-haspopup="menu" aria-expanded={open}>{trigger}</div>
       {open && (
-        <div role="menu" className={cn('absolute z-50 mt-1 min-w-[10rem] rounded-lg border border-border bg-surface-raised shadow-lg py-1', align === 'right' ? 'right-0' : 'left-0')}>
+        <div role="menu" className={cn('absolute z-50 mt-1 min-w-[10rem] rounded-lg border border-border bg-surface-raised shadow-lg py-1', align === 'right' ? 'inset-e-0' : 'inset-s-0')}>
           {items.map((item, i) => item.type === 'separator' ? <div key={i} role="separator" className="my-1 border-t border-border" /> : (
             <button key={i} role="menuitem" type="button" disabled={item.disabled} onClick={() => { item.onClick?.(); setOpen(false); }}
-              className={cn('flex w-full items-center gap-2 px-3 py-2 text-sm text-left transition-colors focus-visible:outline-none focus-visible:bg-surface-overlay', item.danger ? 'text-error hover:bg-error-subtle' : 'text-text-primary hover:bg-surface-overlay', item.disabled && 'opacity-50 cursor-not-allowed')}>
+              className={cn('flex w-full items-center gap-2 px-3 py-2 text-sm text-start transition-colors focus-visible:outline-none focus-visible:bg-surface-overlay', item.danger ? 'text-error hover:bg-error-subtle' : 'text-text-primary hover:bg-surface-overlay', item.disabled && 'opacity-50 cursor-not-allowed')}>
               {item.icon && <span aria-hidden="true">{item.icon}</span>}{item.label}
             </button>
           ))}

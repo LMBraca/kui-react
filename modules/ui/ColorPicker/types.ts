@@ -70,6 +70,7 @@ export type ColorPickerProps = {
   showHexInput?: boolean;
   showNativePicker?: boolean;
   showNoColor?: boolean;
+  /** Edge of the trigger the popover lines up with. `left` = the start edge, `right` = the end edge; mirrors right to left. */
   align?: 'left' | 'right';
   triggerLabel?: string;
   className?: string;

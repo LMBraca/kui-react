@@ -289,6 +289,8 @@ export function CodeMirrorEngine({
   return (
     <div
       ref={wrapRef}
+      // Code is an LTR surface: gutter, text and minimap do not mirror right to left (popups are placed in px from the left).
+      dir="ltr"
       data-kui-codeeditor-engine="codemirror-fallback"
       data-language={language}
       data-theme={theme}
@@ -301,7 +303,7 @@ export function CodeMirrorEngine({
       )}
       style={{ minHeight }}
     >
-      <span ref={measureRef} aria-hidden="true" className="pointer-events-none invisible absolute left-0 top-0 whitespace-pre font-mono text-sm">0000000000</span>
+      <span ref={measureRef} aria-hidden="true" className="pointer-events-none invisible absolute inset-s-0 top-0 whitespace-pre font-mono text-sm">0000000000</span>
       {showLineNumbers && (
         <Gutter
           lineCount={lineCount}
@@ -373,7 +375,7 @@ export function CodeMirrorEngine({
               className={cn('flex cursor-pointer items-baseline gap-2 px-2 py-1', i === suggest.index ? 'bg-primary-subtle text-primary' : 'text-text-primary hover:bg-surface-raised')}
             >
               <span className="font-mono">{s.label}</span>
-              {s.detail && <span className="ml-auto truncate pl-3 font-sans text-[11px] text-text-secondary">{s.detail}</span>}
+              {s.detail && <span className="ms-auto truncate ps-3 font-sans text-[11px] text-text-secondary">{s.detail}</span>}
             </li>
           ))}
         </ul>

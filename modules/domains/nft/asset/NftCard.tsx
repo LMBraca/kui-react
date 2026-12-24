@@ -38,14 +38,14 @@ export function NftCard({ asset, href, className, onLike }: NftCardProps) {
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
-        <div className="absolute left-2 top-2 flex gap-1.5">
+        <div className="absolute inset-s-2 top-2 flex gap-1.5">
           <BlockchainBadge chain={asset.blockchain} size="sm" iconOnly />
         </div>
-        <div className="absolute right-2 top-2">
+        <div className="absolute inset-e-2 top-2">
           <RarityBadge tier={asset.rarityTier} size="sm" />
         </div>
         {isAuction && (
-          <span className="absolute left-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-warning px-2 py-0.5 text-[10px] font-semibold text-warning-fg">
+          <span className="absolute inset-s-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-warning px-2 py-0.5 text-[10px] font-semibold text-warning-fg">
             <FontAwesomeIcon icon={faGavel} className="w-2.5 h-2.5" aria-hidden="true" />
             Live auction
           </span>

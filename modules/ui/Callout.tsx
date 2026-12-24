@@ -46,7 +46,7 @@ export function Callout({ variant = 'note', title, icon, children, className, ..
     <aside
       data-callout={variant}
       aria-label={typeof heading === 'string' ? heading : v.label}
-      className={cn('my-4 rounded-lg border border-l-4 px-4 py-3 text-sm', v.container, className)}
+      className={cn('my-4 rounded-lg border border-s-4 px-4 py-3 text-sm', v.container, className)}
       {...rest}
     >
       {(heading !== null || glyph !== null) && (

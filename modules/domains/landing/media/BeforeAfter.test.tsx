@@ -14,6 +14,15 @@ describe('BeforeAfter', () => {
     expect(screen.getByText('Kitchen')).toBeInTheDocument();
   });
 
+  it('right to left the slider stays a left to right picture: before on the left, the cut from the left', () => {
+    const { container } = render(<div dir="rtl"><BeforeAfter pairs={P} /></div>);
+    const pair = container.querySelector('[data-before-after]') as HTMLElement;
+    expect(pair).toHaveAttribute('dir', 'ltr');
+    expect(getComputedStyle(screen.getByRole('slider')).direction).toBe('ltr');
+    fireEvent.change(screen.getByRole('slider', { name: 'Before / After' }), { target: { value: '30' } });
+    expect((pair.querySelector(':scope > div') as HTMLElement).style.clipPath).toBe('inset(0 0 0 30%)');
+  });
+
   it('side by side, with labels in another language, and nothing without pairs', () => {
     const { container, rerender } = render(<BeforeAfter pairs={P} mode="side-by-side" labels={{ before: 'Önce', after: 'Sonra' }} />);
     expect(screen.queryByRole('slider')).toBeNull();

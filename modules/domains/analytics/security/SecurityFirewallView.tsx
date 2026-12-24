@@ -78,7 +78,7 @@ export function SecurityFirewallView({ firewall, locale, messages, onModeChange,
       <Card title={m.firewallTitle}>
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3">
-            <Badge variant={mode.variant}><FontAwesomeIcon icon={mode.icon} className="mr-1" aria-hidden="true" />{word(`modeShort_${firewall.mode}`)}</Badge>
+            <Badge variant={mode.variant}><FontAwesomeIcon icon={mode.icon} className="me-1" aria-hidden="true" />{word(`modeShort_${firewall.mode}`)}</Badge>
             {firewall.mode === 'learn' && firewall.learnUntil && <span className="text-sm text-text-secondary">{fillInsights(m.learnUntil, { date: fmt.dateTime(firewall.learnUntil) })}</span>}
           </div>
           {onModeChange && (

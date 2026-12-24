@@ -31,7 +31,7 @@ export function CheckboxField({ field, value, error, onChange }: Props) {
         />
         <span>
           {field.label}
-          {field.required && <span className="text-error ml-0.5" aria-hidden="true">*</span>}
+          {field.required && <span className="text-error ms-0.5" aria-hidden="true">*</span>}
         </span>
       </label>
       {field.helperText && !error && (

@@ -82,4 +82,11 @@ describe('Input', () => {
     // includes the "(read-only)" suffix, so query by id.
     expect(document.getElementById('ro')).toHaveAttribute('readonly');
   });
+
+  it('an e-mail field with a leading icon keeps the icon side padded when its value reads left to right', () => {
+    render(<div dir="rtl"><Input id="mail" label="Email" type="email" prefixIcon={<span>@</span>} /></div>);
+    const input = screen.getByLabelText('Email');
+    expect(input.className).toContain('ps-9');
+    expect(input.className).toContain('rtl:[padding-right:2.25rem]');
+  });
 });

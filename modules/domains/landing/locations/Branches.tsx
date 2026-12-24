@@ -80,7 +80,7 @@ export function Branches({ title, subtitle, branches, showMap = true, labels, cl
                     type="button"
                     aria-pressed={on}
                     onClick={() => pick(i)}
-                    className="w-full text-left text-lg font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                    className="w-full text-start text-lg font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
                   >
                     {b.name}
                   </button>

@@ -89,21 +89,21 @@ function DailyChart({ c, fmt, m, locale }: { c: CombinedSearchReport; fmt: Insig
                 <caption className="sr-only">{m.perDay}</caption>
                 <thead className="sticky top-0 bg-surface-raised text-text-secondary">
                   <tr>
-                    <th scope="col" className="px-3 py-2 text-left font-semibold">{m.date}</th>
-                    <th scope="col" className="px-3 py-2 text-right font-semibold">{m.seriesSearches}</th>
-                    <th scope="col" className="px-3 py-2 text-right font-semibold">{m.seriesNoResults}</th>
-                    <th scope="col" className="px-3 py-2 text-right font-semibold">{m.clicks}</th>
-                    <th scope="col" className="px-3 py-2 text-right font-semibold">{m.searchers}</th>
+                    <th scope="col" className="px-3 py-2 text-start font-semibold">{m.date}</th>
+                    <th scope="col" className="px-3 py-2 text-end font-semibold">{m.seriesSearches}</th>
+                    <th scope="col" className="px-3 py-2 text-end font-semibold">{m.seriesNoResults}</th>
+                    <th scope="col" className="px-3 py-2 text-end font-semibold">{m.clicks}</th>
+                    <th scope="col" className="px-3 py-2 text-end font-semibold">{m.searchers}</th>
                   </tr>
                 </thead>
                 <tbody className="tabular-nums">
                   {c.days.map((d) => (
                     <tr key={d.date} className="border-t border-border">
-                      <th scope="row" className="px-3 py-1.5 text-left font-normal text-text-primary">{fmt.date(d.date)}</th>
-                      <td className="px-3 py-1.5 text-right">{fmt.int(d.searches)}</td>
-                      <td className="px-3 py-1.5 text-right">{fmt.int(d.zeroResult)}</td>
-                      <td className="px-3 py-1.5 text-right">{fmt.int(d.clicks)}</td>
-                      <td className="px-3 py-1.5 text-right">{fmt.int(d.searchers)}</td>
+                      <th scope="row" className="px-3 py-1.5 text-start font-normal text-text-primary">{fmt.date(d.date)}</th>
+                      <td className="px-3 py-1.5 text-end">{fmt.int(d.searches)}</td>
+                      <td className="px-3 py-1.5 text-end">{fmt.int(d.zeroResult)}</td>
+                      <td className="px-3 py-1.5 text-end">{fmt.int(d.clicks)}</td>
+                      <td className="px-3 py-1.5 text-end">{fmt.int(d.searchers)}</td>
                     </tr>
                   ))}
                 </tbody>

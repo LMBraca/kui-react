@@ -72,7 +72,7 @@ export function SparkLine({
       role="img"
       aria-label={ariaLabel}
     >
-      <ResponsiveContainer height={height} className="!w-full">
+      <ResponsiveContainer height={height} className="!w-full" dir="ltr">
         {({ width: w }) => {
           if (!s || s.data.length === 0) return <svg width={w} height={height} />;
           const n = s.data.length;

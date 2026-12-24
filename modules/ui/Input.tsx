@@ -69,6 +69,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({
 
   const hasSuffix = suffixIcon || (clearable && value) || isPassword;
   const hasPrefix = !!prefixIcon;
+  // A filled e-mail / web / phone field reads left to right even on a right-to-left page (base CSS), so its logical
+  // padding turns around while the icons stay where the page puts them: keep their side padded physically too.
+  const ltrValue = resolvedType === 'email' || resolvedType === 'url' || resolvedType === 'tel';
 
   const inputBaseClass = cn(
     'block w-full rounded-md border px-3 py-2 text-sm transition-colors',
@@ -79,8 +82,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({
     state === 'error'   && 'border-error ring-1 ring-error bg-error-subtle',
     state === 'success' && 'border-success ring-1 ring-success bg-success-subtle',
     state === 'default' && 'border-border bg-surface-base',
-    hasPrefix && 'pl-9',
-    (hasSuffix || isNumber) && 'pr-9',
+    hasPrefix && 'ps-9',
+    (hasSuffix || isNumber) && 'pe-9',
+    ltrValue && hasPrefix && 'rtl:[padding-right:2.25rem]',
+    ltrValue && hasSuffix && 'rtl:[padding-left:2.25rem]',
   );
 
   const charCount = typeof value === 'string' ? value.length : 0;
@@ -107,18 +112,18 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({
         {label}
         {required && (
           <>
-            <span className="text-error ml-1" aria-hidden="true">*</span>
+            <span className="text-error ms-1" aria-hidden="true">*</span>
             <span className="sr-only">(required)</span>
           </>
         )}
         {readOnly && (
-          <span className="ml-2 text-xs font-normal text-text-disabled">(read-only)</span>
+          <span className="ms-2 text-xs font-normal text-text-disabled">(read-only)</span>
         )}
       </label>
 
       <div className="relative">
         {prefixIcon && (
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-disabled pointer-events-none">
+          <span className="absolute inset-s-3 top-1/2 -translate-y-1/2 text-text-disabled pointer-events-none">
             {prefixIcon}
           </span>
         )}
@@ -147,7 +152,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({
             type="button"
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             onClick={() => setShowPassword((v) => !v)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none text-sm"
+            className="absolute inset-e-3 top-1/2 -translate-y-1/2 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none text-sm"
           >
             <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} className="w-3.5 h-3.5" />
           </button>
@@ -159,7 +164,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({
             type="button"
             aria-label="Clear"
             onClick={onClear}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none"
+            className="absolute inset-e-3 top-1/2 -translate-y-1/2 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none"
           >
             <FontAwesomeIcon icon={faXmark} className="w-3 h-3" />
           </button>
@@ -167,14 +172,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({
 
         {/* Suffix icon (only when no clear/password) */}
         {suffixIcon && !clearable && !isPassword && (
-          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-text-disabled pointer-events-none">
+          <span className="absolute inset-e-3 top-1/2 -translate-y-1/2 text-text-disabled pointer-events-none">
             {suffixIcon}
           </span>
         )}
 
         {/* Number stepper buttons */}
         {isNumber && !readOnly && (
-          <div className="absolute right-0 top-0 h-full flex flex-col border-l border-border overflow-hidden rounded-r-md">
+          <div className="absolute inset-e-0 top-0 h-full flex flex-col border-s border-border overflow-hidden rounded-e-md">
             <button
               type="button"
               aria-label="Increment"

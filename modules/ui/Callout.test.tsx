@@ -28,8 +28,8 @@ describe('Callout', () => {
     expect(container.querySelector('aside')).toHaveAttribute('data-callout', 'danger');
   });
 
-  it('keeps the thick left accent (border-l-4 must survive tailwind-merge after `border`)', () => {
+  it('keeps the thick start-side accent (border-s-4 must survive tailwind-merge after `border`)', () => {
     const { container } = render(<Callout>x</Callout>);
-    expect(container.querySelector('aside')!.className).toMatch(/\bborder-l-4\b/);
+    expect(container.querySelector('aside')!.className).toMatch(/\bborder-s-4\b/);
   });
 });

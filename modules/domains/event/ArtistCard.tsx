@@ -41,7 +41,7 @@ export function ArtistCard({ artist, eventCount, href, className }: Props) {
 
         {/* artist avatar overlapping bottom */}
         {artist.image && (
-          <div className="absolute bottom-3 left-4">
+          <div className="absolute bottom-3 inset-s-4">
             <img
               src={artist.image}
               alt=""
@@ -54,7 +54,7 @@ export function ArtistCard({ artist, eventCount, href, className }: Props) {
         {/* verified */}
         {artist.verified && (
           <div
-            className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-fg shadow"
+            className="absolute top-2 inset-e-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-fg shadow"
             title="Doğrulanmış sanatçı"
           >
             <FontAwesomeIcon icon={faCheck} className="w-3 h-3" aria-hidden="true" />
@@ -63,7 +63,7 @@ export function ArtistCard({ artist, eventCount, href, className }: Props) {
 
         {/* event count badge */}
         {eventCount != null && eventCount > 0 && (
-          <div className="absolute bottom-3 right-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
+          <div className="absolute bottom-3 inset-e-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
             {eventCount} etkinlik
           </div>
         )}

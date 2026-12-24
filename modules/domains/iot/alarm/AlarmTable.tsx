@@ -219,7 +219,7 @@ export function AlarmTable({
         rowId={(r) => r.id}
         onRowClick={onRowClick ? (r) => onRowClick(r) : undefined}
         rowState={(r) => (leaving.has(r.id) ? 'leaving' : undefined)}
-        rowClassName={(r) => cn('border-l-2', r.status === 'RESOLVED' ? 'border-l-transparent' : ALARM_SEVERITY_META[r.severity].rowBorderClass)}
+        rowClassName={(r) => cn('border-s-2', r.status === 'RESOLVED' ? 'border-s-transparent' : ALARM_SEVERITY_META[r.severity].rowBorderClass)}
         state={error ? 'error' : loading && !rows.length ? 'loading' : undefined}
         errorMessage={error || undefined}
         onRetry={onRetry}

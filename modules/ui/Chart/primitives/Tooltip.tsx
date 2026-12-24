@@ -82,7 +82,7 @@ export function ChartTooltip({
               style={{ backgroundColor: d.color }}
             />
             <span className="min-w-0 truncate" style={{ color: chartTheme.tooltipMutedText }}>{d.seriesName}</span>
-            <span className="ml-auto whitespace-nowrap pl-3 font-semibold tabular-nums">
+            <span className="ms-auto whitespace-nowrap ps-3 font-semibold tabular-nums">
               {d.valueLabel ?? (d.y === null ? '—' : d.y)}
             </span>
           </li>
@@ -91,7 +91,7 @@ export function ChartTooltip({
       {footer && (
         <div className="mt-1.5 flex items-center gap-2 border-t pt-1.5" style={{ borderColor: chartTheme.tooltipBorder }} data-tooltip-total="">
           <span style={{ color: chartTheme.tooltipMutedText }}>{footer.label}</span>
-          <span className="ml-auto whitespace-nowrap pl-3 font-semibold tabular-nums">{footer.value}</span>
+          <span className="ms-auto whitespace-nowrap ps-3 font-semibold tabular-nums">{footer.value}</span>
         </div>
       )}
     </div>

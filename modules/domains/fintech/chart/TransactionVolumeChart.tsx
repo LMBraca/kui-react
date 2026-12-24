@@ -67,6 +67,7 @@ export function TransactionVolumeChart({ data, className }: TransactionVolumeCha
         <p className="mt-0.5 text-xs text-text-secondary">Last 7 days by type</p>
       </div>
       <Bar
+        dir="ltr"
         data={chartData}
         aria-label="Transaction volume chart"
         options={{

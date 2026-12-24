@@ -140,7 +140,7 @@ export default function CompareModelsPage() {
           </p>
         </div>
         <Badge variant="info" size="md" dot>
-          <FontAwesomeIcon icon={faClockRotateLeft} className="w-3 h-3 mr-1" aria-hidden="true" />
+          <FontAwesomeIcon icon={faClockRotateLeft} className="w-3 h-3 me-1" aria-hidden="true" />
           Updated 17 May 2026
         </Badge>
       </div>
@@ -154,7 +154,7 @@ export default function CompareModelsPage() {
           >
             <div className="flex items-center justify-between">
               <Badge variant={i === 0 ? 'success' : 'neutral'} size="sm">
-                <FontAwesomeIcon icon={faTrophy} className="w-3 h-3 mr-1" aria-hidden="true" />
+                <FontAwesomeIcon icon={faTrophy} className="w-3 h-3 me-1" aria-hidden="true" />
                 #{i + 1} overall
               </Badge>
               <span className="font-mono text-2xl font-bold text-text-primary">

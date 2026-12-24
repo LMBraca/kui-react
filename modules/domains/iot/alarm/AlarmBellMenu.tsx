@@ -361,7 +361,7 @@ export function AlarmBellMenu({ hrefs, limit = 5, now, onNavigate, className }: 
 
   return (
     <Popover
-      className={cn('left-auto right-0 w-80 max-w-[calc(100vw-2rem)] p-0', className)}
+      className={cn('inset-s-auto inset-e-0 w-80 max-w-[calc(100vw-2rem)] p-0', className)}
       placement="bottom"
       trigger={(
         <Button variant="ghost" size="sm" iconOnly aria-label={label} data-testid="iot-alarm-bell">
@@ -371,7 +371,7 @@ export function AlarmBellMenu({ hrefs, limit = 5, now, onNavigate, className }: 
               <span
                 aria-hidden="true"
                 className={cn(
-                  'absolute -right-2 -top-2 min-w-4 rounded-full px-1 text-center text-[10px] font-bold leading-4 ring-2 ring-surface-raised',
+                  'absolute -inset-e-2 -top-2 min-w-4 rounded-full px-1 text-center text-[10px] font-bold leading-4 ring-2 ring-surface-raised',
                   countClassOf(bell.worst),
                 )}
               >

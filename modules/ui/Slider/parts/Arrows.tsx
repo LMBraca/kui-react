@@ -30,7 +30,7 @@ export function Arrows({ canPrev, canNext, onPrev, onNext }: ArrowsProps) {
           type="button"
           onClick={onPrev}
           aria-label="Previous slide"
-          className={cn(ARROW_BTN, 'left-3')}
+          className={cn(ARROW_BTN, 'inset-s-3')}
         >
           <FontAwesomeIcon icon={faChevronLeft} className="w-3 h-3" aria-hidden="true" />
         </button>
@@ -40,7 +40,7 @@ export function Arrows({ canPrev, canNext, onPrev, onNext }: ArrowsProps) {
           type="button"
           onClick={onNext}
           aria-label="Next slide"
-          className={cn(ARROW_BTN, 'right-3')}
+          className={cn(ARROW_BTN, 'inset-e-3')}
         >
           <FontAwesomeIcon icon={faChevronRight} className="w-3 h-3" aria-hidden="true" />
         </button>

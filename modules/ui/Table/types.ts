@@ -64,6 +64,7 @@ export type Column<T> = {
    * `row[key]`. Server and manual modes send the sort key outward instead.
    */
   sortValue?: (row: T) => string | number | Date | null | undefined;
+  /** Cell text alignment. `left` = the start side, `right` = the end side; mirrors right to left. */
   align?: 'left' | 'center' | 'right';
   sortable?: boolean;
   /** M1: per-column filter popover config. Set to truthy to enable. */

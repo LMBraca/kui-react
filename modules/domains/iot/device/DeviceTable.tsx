@@ -79,7 +79,7 @@ export type DeviceTableVariant = 'full' | 'plain';
 // The plain variant's look, kept in step with WidgetKit's table model (`views/table-logic.ts`, density `normal`, grid lines `rows`).
 const BAND = 'color-mix(in srgb, var(--text-primary) 5%, transparent)';
 const PLAIN_HEAD_STYLE: CSSProperties = { backgroundColor: 'var(--surface-raised)', backgroundImage: `linear-gradient(${BAND}, ${BAND})` };
-const PLAIN_HEAD = 'sticky top-0 z-10 h-8 whitespace-nowrap px-2 text-xs font-medium text-text-secondary first:rounded-l-md last:rounded-r-md';
+const PLAIN_HEAD = 'sticky top-0 z-10 h-8 whitespace-nowrap px-2 text-xs font-medium text-text-secondary first:rounded-s-md last:rounded-e-md';
 const PLAIN_CELL = 'h-9 border-b border-border px-2 py-0.5';
 const PLAIN_ROW = 'group/row [&:last-child>td]:border-b-0 hover:bg-[color-mix(in_srgb,var(--text-primary)_4%,transparent)]';
 const PLAIN_ROW_CLICKABLE = 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus';

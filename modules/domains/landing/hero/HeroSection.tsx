@@ -19,8 +19,8 @@ export function HeroSection({ hero, className }: HeroSectionProps) {
     >
       <div className="absolute inset-0 -z-10 pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_60%_0%,_var(--primary-subtle),_transparent_70%)]" />
-        <div className="absolute -top-32 right-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute top-40 -left-24 h-72 w-72 rounded-full bg-info/10 blur-3xl" />
+        <div className="absolute -top-32 inset-e-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
+        <div className="absolute top-40 -inset-s-24 h-72 w-72 rounded-full bg-info/10 blur-3xl" />
       </div>
 
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">

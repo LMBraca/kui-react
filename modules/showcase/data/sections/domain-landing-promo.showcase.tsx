@@ -144,7 +144,7 @@ export function buildLandingPromoData(): ShowcaseComponent[] {
                 <PromoBanner promo={{ headline: 'Free setup' }} layout="ribbon" tone="success" />
               </div>
               <div className="relative w-72">
-                <PromoBanner promo={{ headline: 'Summer: −20% first year' }} layout="ribbon" tone="warning" className="absolute -top-3 end-4 z-10" />
+                <PromoBanner promo={{ headline: 'Summer: −20% first year' }} layout="ribbon" tone="warning" className="absolute -top-3 inset-e-4 z-10" />
                 <PricingPlanCard plan={{ planId: 'pro', name: 'Pro', price: 29, currency: 'USD', interval: 'MONTHLY', features: ['Unlimited projects', 'Priority support'] }} />
               </div>
             </div>

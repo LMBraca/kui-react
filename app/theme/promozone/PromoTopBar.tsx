@@ -41,7 +41,7 @@ export function PromoTopBar({ quoteCount, search, onSearch, onOpenQuote }: Promo
         </a>
 
         {/* Nav (desktop) */}
-        <nav aria-label="Main menu" className="ml-4 hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main menu" className="ms-4 hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -58,7 +58,7 @@ export function PromoTopBar({ quoteCount, search, onSearch, onOpenQuote }: Promo
         </nav>
 
         {/* Arama (desktop) */}
-        <div className="ml-auto hidden w-56 md:block">
+        <div className="ms-auto hidden w-56 md:block">
           <SearchBar
             id="promo-search"
             placeholder="Search products…"
@@ -77,7 +77,7 @@ export function PromoTopBar({ quoteCount, search, onSearch, onOpenQuote }: Promo
           size="sm"
           iconOnly
           aria-label="Contact us on WhatsApp"
-          className="ml-auto text-[var(--success)] md:ml-2"
+          className="ms-auto text-[var(--success)] md:ms-2"
         >
           <FontAwesomeIcon icon={faWhatsapp} className="h-5 w-5" aria-hidden="true" />
         </Button>

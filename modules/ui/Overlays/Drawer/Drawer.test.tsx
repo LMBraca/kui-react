@@ -37,7 +37,7 @@ describe('Drawer', () => {
       </Drawer>,
     );
     const panel = screen.getByText('Filters').closest('[data-state]') as HTMLElement;
-    expect(panel.className).toContain('ml-auto');
+    expect(panel.className).toContain('ms-auto');
   });
 
   it('side="left" renders on the left', () => {
@@ -47,7 +47,22 @@ describe('Drawer', () => {
       </Drawer>,
     );
     const panel = screen.getByText('Nav').closest('[data-state]') as HTMLElement;
-    expect(panel.className).toContain('mr-auto');
+    expect(panel.className).toContain('me-auto');
+  });
+
+  it('while closing it slides out past its own edge, mirrored right to left', () => {
+    const { rerender } = render(
+      <Drawer open onClose={() => {}} title="Nav" side="left">content</Drawer>,
+    );
+    rerender(<Drawer open={false} onClose={() => {}} title="Nav" side="left">content</Drawer>);
+    const left = screen.getByText('Nav').closest('[data-state]') as HTMLElement;
+    expect(left).toHaveAttribute('data-state', 'closing');
+    expect(left.className).toContain('-translate-x-full');
+    expect(left.className).toContain('rtl:translate-x-full');
+    rerender(<Drawer open onClose={() => {}} title="Nav">content</Drawer>);
+    rerender(<Drawer open={false} onClose={() => {}} title="Nav">content</Drawer>);
+    const right = screen.getByText('Nav').closest('[data-state]') as HTMLElement;
+    expect(right.className).toContain('rtl:-translate-x-full');
   });
 
   it('calls onClose when Escape is pressed', async () => {

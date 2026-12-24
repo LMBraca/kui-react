@@ -81,13 +81,14 @@ export function StarRating({
             <FontAwesomeIcon
               key={starIndex}
               icon={filled ? faStar : half ? faStarHalfStroke : faStarRegular}
-              className={cn(starClass, filled || half ? 'text-warning' : 'text-text-disabled')}
+              // A half star fills from the start side, so it mirrors right to left (the global icon flip does not cover it).
+              className={cn(starClass, filled || half ? 'text-warning' : 'text-text-disabled', half && 'rtl:-scale-x-100')}
               aria-hidden="true"
             />
           );
         })}
         {caption && (
-          <span className="ml-2 text-sm text-text-secondary">{caption}</span>
+          <span className="ms-2 text-sm text-text-secondary">{caption}</span>
         )}
       </span>
     );
@@ -130,7 +131,7 @@ export function StarRating({
         );
       })}
       {caption && (
-        <span className="ml-2 text-sm text-text-secondary">{caption}</span>
+        <span className="ms-2 text-sm text-text-secondary">{caption}</span>
       )}
     </span>
   );

@@ -61,7 +61,7 @@ export function Label({ required, disabled, className, children, ...rest }: Labe
       {children}
       {required && (
         <>
-          <span className="text-error ml-1" aria-hidden="true">*</span>
+          <span className="text-error ms-1" aria-hidden="true">*</span>
           <span className="sr-only">(required)</span>
         </>
       )}

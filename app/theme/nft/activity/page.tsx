@@ -30,7 +30,7 @@ export default function NftActivityPage() {
 
           <label className="text-xs font-medium text-text-secondary">
             Event
-            <select className="ml-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+            <select className="ms-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
               <option>All events</option>
               <option>Sales</option>
               <option>Bids</option>
@@ -43,7 +43,7 @@ export default function NftActivityPage() {
 
           <label className="text-xs font-medium text-text-secondary">
             Chain
-            <select className="ml-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+            <select className="ms-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
               <option>All chains</option>
               <option>Ethereum</option>
               <option>Polygon</option>
@@ -55,7 +55,7 @@ export default function NftActivityPage() {
 
           <label className="text-xs font-medium text-text-secondary">
             Collection
-            <select className="ml-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+            <select className="ms-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
               <option>All collections</option>
               {COLLECTIONS.map((c) => (
                 <option key={c.collectionId}>{c.name}</option>

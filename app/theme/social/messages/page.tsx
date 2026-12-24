@@ -60,7 +60,7 @@ export default function MessagesPage() {
 
       {/* Conversation list */}
       <div className={cn(
-        'w-full lg:w-80 border-r border-border flex flex-col shrink-0',
+        'w-full lg:w-80 border-e border-border flex flex-col shrink-0',
         selected ? 'hidden lg:flex' : 'flex'
       )}>
         <div className="sticky top-0 bg-surface-base border-b border-border px-4 py-3 flex items-center gap-2">
@@ -75,14 +75,14 @@ export default function MessagesPage() {
               type="button"
               onClick={() => selectConversation(conv)}
               className={cn(
-                'w-full flex items-start gap-3 px-4 py-3 text-left hover:bg-surface-overlay transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
+                'w-full flex items-start gap-3 px-4 py-3 text-start hover:bg-surface-overlay transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
                 selected?.conversationId === conv.conversationId && 'bg-primary-subtle'
               )}
             >
               <div className="relative shrink-0">
                 <Avatar src={conv.participant.avatar ?? undefined} name={conv.participant.name} size="md" />
                 {conv.unreadCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-primary rounded-full border-2 border-surface-base" />
+                  <span className="absolute -top-0.5 -inset-e-0.5 w-3.5 h-3.5 bg-primary rounded-full border-2 border-surface-base" />
                 )}
               </div>
               <div className="flex-1 min-w-0">
@@ -133,8 +133,8 @@ export default function MessagesPage() {
                       <div className={cn(
                         'px-3.5 py-2 rounded-2xl text-sm leading-relaxed',
                         isMine
-                          ? 'bg-primary text-primary-fg rounded-tr-sm'
-                          : 'bg-surface-overlay text-text-primary rounded-tl-sm'
+                          ? 'bg-primary text-primary-fg rounded-se-sm'
+                          : 'bg-surface-overlay text-text-primary rounded-ss-sm'
                       )}>
                         {msg.content}
                       </div>

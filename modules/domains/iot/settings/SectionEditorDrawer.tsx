@@ -256,7 +256,7 @@ export function SectionEditorDrawer({ open, onClose, adapter, deviceId, settings
                 {reviewIssues.length > 0 && (
                   <>
                     <p className="mt-2 font-medium">{m.editor.needsReviewIssues}</p>
-                    <ul className="mt-1 list-disc pl-5">{issueMessages(m, section.section, schema, reviewIssues, lang).lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
+                    <ul className="mt-1 list-disc ps-5">{issueMessages(m, section.section, schema, reviewIssues, lang).lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
                   </>
                 )}
               </Callout>
@@ -265,7 +265,7 @@ export function SectionEditorDrawer({ open, onClose, adapter, deviceId, settings
             {banner && (
               <Callout variant={banner.tone} role={banner.tone === 'danger' ? 'alert' : 'status'}>
                 <p>{banner.text}</p>
-                {lines.length > 0 && <ul className="mt-1 list-disc pl-5">{lines.slice(0, 20).map((l, i) => <li key={i}>{l}</li>)}</ul>}
+                {lines.length > 0 && <ul className="mt-1 list-disc ps-5">{lines.slice(0, 20).map((l, i) => <li key={i}>{l}</li>)}</ul>}
                 {banner.conflict && <Button className="mt-2" size="sm" variant="outline" onClick={() => { onReload(); setBanner(null); }}>{m.common.reload}</Button>}
               </Callout>
             )}
@@ -306,7 +306,7 @@ export function SectionEditorDrawer({ open, onClose, adapter, deviceId, settings
             {dry && (
               <>
                 <p className="font-medium">{m.save.changes}</p>
-                <ul className="max-h-64 list-disc space-y-0.5 overflow-auto pl-5">
+                <ul className="max-h-64 list-disc space-y-0.5 overflow-auto ps-5">
                   {dry.paths.slice(0, 12).map((c) => (
                     <li key={c.path}>
                       <span className="font-medium">{pathLabel(m, section.section, schema, c.path, lang)}</span>

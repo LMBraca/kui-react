@@ -34,7 +34,7 @@ export function FilterChips({
       {chips.map((chip) => (
         <span
           key={chip.id}
-          className="inline-flex max-w-full items-center gap-1 rounded-full border border-border bg-surface-raised py-0.5 pl-2.5 pr-1 text-xs text-text-primary"
+          className="inline-flex max-w-full items-center gap-1 rounded-full border border-border bg-surface-raised py-0.5 ps-2.5 pe-1 text-xs text-text-primary"
           data-part="filter-chip"
         >
           <span className="truncate">{chip.text}</span>

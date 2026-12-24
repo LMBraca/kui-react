@@ -103,7 +103,7 @@ export default function NftThemeLayout({ children }: { children: React.ReactNode
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-1 ml-4" aria-label="Main navigation">
+            <nav className="hidden lg:flex items-center gap-1 ms-4" aria-label="Main navigation">
               {NAV_LINKS.map((item) => (
                 <a
                   key={item.label}
@@ -121,7 +121,7 @@ export default function NftThemeLayout({ children }: { children: React.ReactNode
             {searchOpen ? (
               <div className="flex items-center gap-2 flex-1 max-w-md">
                 <div className="flex flex-1 items-center rounded-lg border border-border bg-surface-raised px-3 py-1.5">
-                  <FontAwesomeIcon icon={faMagnifyingGlass} className="w-3.5 h-3.5 text-text-secondary shrink-0 mr-2" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faMagnifyingGlass} className="w-3.5 h-3.5 text-text-secondary shrink-0 me-2" aria-hidden="true" />
                   <input
                     autoFocus
                     type="search"

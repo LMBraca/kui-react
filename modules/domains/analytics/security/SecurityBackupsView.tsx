@@ -173,7 +173,7 @@ export function SecurityBackupsView({ backups, locale, messages, onSave, onBacku
           }}
         >
           <div className="flex flex-wrap items-center gap-3">
-            <Badge variant={state.variant}><FontAwesomeIcon icon={state.icon} className="mr-1" aria-hidden="true" />{state.text}</Badge>
+            <Badge variant={state.variant}><FontAwesomeIcon icon={state.icon} className="me-1" aria-hidden="true" />{state.text}</Badge>
             {backups.on && backups.next && <span className="text-sm text-text-secondary">{fillInsights(m.backupNext, { date: fmt.dateTime(backups.next) })}</span>}
           </div>
           {backups.error && <Callout variant="danger" title={null}>{backups.error}</Callout>}

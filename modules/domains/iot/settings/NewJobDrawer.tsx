@@ -266,7 +266,7 @@ export function JobPlanSummary({ plan, messages }: { plan: SettingsJobPlan; mess
   const { m } = useSettingsText(messages);
   return (
     <Callout variant={plan.needsConfirm ? 'warning' : 'info'} title={m.fleet.planTitle}>
-      <ul className="list-disc space-y-0.5 pl-5" data-job-plan="">
+      <ul className="list-disc space-y-0.5 ps-5" data-job-plan="">
         <li>{fill(m.fleet.planDevices, { n: plan.devices, waves: plan.waveSizes.length })}</li>
         {plan.waveSizes.length > 0 && <li>{fill(m.fleet.planWaves, { sizes: plan.waveSizes.join(' → ') })}</li>}
         {plan.skipped > 0 && <li>{fill(m.fleet.planSkipped, { n: plan.skipped })}</li>}

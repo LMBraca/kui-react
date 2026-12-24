@@ -77,7 +77,7 @@ export function Badge<C extends React.ElementType = 'span'>({
           type="button"
           aria-label="Remove"
           onClick={onDismiss}
-          className="ml-0.5 leading-none hover:opacity-70 transition-opacity focus-visible:outline-none rounded-full"
+          className="ms-0.5 leading-none hover:opacity-70 transition-opacity focus-visible:outline-none rounded-full"
         >
           <FontAwesomeIcon icon={faXmark} className="w-2.5 h-2.5" />
         </button>

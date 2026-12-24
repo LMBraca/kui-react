@@ -5,8 +5,9 @@ import { MINI_H, MINI_W, miniToWorld, miniViewport, type MiniMapping } from '../
 export type MiniItem = { id: string; x: number; y: number; w: number; h: number; error: boolean; colorClass: string };
 
 /**
- * The mini map, 180 x 120 at the bottom right: a box per block (red when it has errors), a frame for the visible
- * part. A click puts that place in the middle of the canvas; dragging follows. Hidden on a phone.
+ * The mini map, 180 x 120 at the bottom end corner (right; left in a right-to-left page): a box per block (red when it
+ * has errors), a frame for the visible part. Its drawing (an SVG, no text) never mirrors, like the canvas. A click puts
+ * that place in the middle of the canvas; dragging follows. Hidden on a phone.
  */
 export function MiniMap({ items, mapping, view, size, onGo }: {
   items: MiniItem[];
@@ -30,7 +31,7 @@ export function MiniMap({ items, mapping, view, size, onGo }: {
 
   return (
     <div ref={ref} data-testid="ruleset-minimap" aria-hidden="true"
-      className="absolute bottom-[3.75rem] right-3 z-[29] overflow-hidden rounded-lg border border-border bg-surface-base opacity-90 shadow-sm max-md:hidden"
+      className="absolute bottom-[3.75rem] inset-e-3 z-[29] overflow-hidden rounded-lg border border-border bg-surface-base opacity-90 shadow-sm max-md:hidden"
       style={{ width: MINI_W, height: MINI_H, cursor: 'pointer', touchAction: 'none' }}
       onPointerDown={(e) => {
         e.stopPropagation();

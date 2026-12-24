@@ -86,7 +86,7 @@ export function AppNav({
       </nav>
 
       {children && (
-        <div className="flex items-center gap-2 ml-auto shrink-0">
+        <div className="flex items-center gap-2 ms-auto shrink-0">
           {children}
         </div>
       )}

@@ -101,7 +101,7 @@ export function NumbersTable({ caption, head, rows }: { caption: string; head: s
       <thead className="sticky top-0 bg-surface-raised text-text-secondary">
         <tr>
           {head.map((h, i) => (
-            <th key={h} scope="col" className={cn('px-3 py-2 font-semibold', i ? 'text-right' : 'text-left')}>{h}</th>
+            <th key={h} scope="col" className={cn('px-3 py-2 font-semibold', i ? 'text-end' : 'text-start')}>{h}</th>
           ))}
         </tr>
       </thead>
@@ -110,8 +110,8 @@ export function NumbersTable({ caption, head, rows }: { caption: string; head: s
           <tr key={row.key} className="border-t border-border">
             {row.cells.map((c, i) =>
               i === 0
-                ? <th key={i} scope="row" className="px-3 py-1.5 text-left font-normal text-text-primary">{c}</th>
-                : <td key={i} className="px-3 py-1.5 text-right">{c}</td>,
+                ? <th key={i} scope="row" className="px-3 py-1.5 text-start font-normal text-text-primary">{c}</th>
+                : <td key={i} className="px-3 py-1.5 text-end">{c}</td>,
             )}
           </tr>
         ))}

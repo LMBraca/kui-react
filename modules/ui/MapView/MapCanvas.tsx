@@ -64,7 +64,8 @@ export function MapCanvas({
   ...display
 }: MapCanvasProps) {
   return (
-    <div role="region" aria-label={ariaLabel} className={cn('h-full w-full', className)} style={{ isolation: 'isolate' }}>
+    // A map is a drawn LTR surface (Leaflet places tiles and controls physically): it does not mirror right to left.
+    <div role="region" aria-label={ariaLabel} dir="ltr" className={cn('h-full w-full', className)} style={{ isolation: 'isolate' }}>
       <LeafletCanvas
         center={center}
         zoom={zoom}

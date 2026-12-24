@@ -61,7 +61,8 @@ export function ControlRow({
   const volumeIcon = muted || volume === 0 ? faVolumeOff : volume < 0.5 ? faVolumeLow : faVolumeHigh;
 
   return (
-    <div className="flex items-center gap-1">
+    // The media controls bar keeps its LTR layout right to left (play, seek, volume, time read left to right).
+    <div dir="ltr" className="flex items-center gap-1">
       {/* rewind */}
       <CtrlBtn onClick={() => onSeekBy(-10)} aria-label="Rewind 10 seconds">
         <FontAwesomeIcon icon={faRotateLeft} className="text-sm" aria-hidden="true" />
@@ -106,7 +107,7 @@ export function ControlRow({
       </div>
 
       {/* time */}
-      <span className="text-white/70 text-xs tabular-nums flex-1 pl-1 select-none">
+      <span className="text-white/70 text-xs tabular-nums flex-1 ps-1 select-none">
         {formatTime(currentTime)}
         <span className="text-white/30 mx-0.5">/</span>
         {formatTime(duration)}

@@ -113,7 +113,7 @@ export function CreditCardVisual({
             <div className="flex gap-1">
               {/* The chip, on the warning token (no raw palette colours). */}
               <div className="w-8 h-6 rounded bg-warning/80" />
-              <div className="w-8 h-6 rounded bg-warning/50 -ml-3" />
+              <div className="w-8 h-6 rounded bg-warning/50 -ms-3" />
             </div>
             {label && <span className="text-sm font-bold tracking-widest opacity-90">{label}</span>}
           </div>
@@ -126,7 +126,7 @@ export function CreditCardVisual({
                 {cardholderName || '••••• •••••'}
               </p>
             </div>
-            <div className="text-right">
+            <div className="text-end">
               <p className="text-[9px] uppercase opacity-60 mb-0.5">{m.expires}</p>
               <p className="text-xs font-medium font-mono">{expiryMonth}/{expiryYear}</p>
             </div>
@@ -141,7 +141,7 @@ export function CreditCardVisual({
           <div className="mt-7 h-10 bg-black/60 w-full" />
           <div className="px-5 mt-4 flex items-center justify-end gap-3">
             <div className="flex-1 h-6 bg-white/20 rounded" />
-            <div className="bg-surface-raised rounded px-3 py-1 text-right min-w-[3.5rem]">
+            <div className="bg-surface-raised rounded px-3 py-1 text-end min-w-[3.5rem]">
               <p className="text-[9px] text-text-secondary mb-0.5">{m.cvv}</p>
               <p className="font-mono text-sm text-text-primary tracking-widest">
                 {cvv ? '•'.repeat(cvv.length) : '•••'}
@@ -149,7 +149,7 @@ export function CreditCardVisual({
             </div>
           </div>
           {label && (
-            <p className="absolute bottom-4 right-5 text-sm font-bold tracking-widest opacity-80">{label}</p>
+            <p className="absolute bottom-4 inset-e-5 text-sm font-bold tracking-widest opacity-80">{label}</p>
           )}
         </div>
       </div>

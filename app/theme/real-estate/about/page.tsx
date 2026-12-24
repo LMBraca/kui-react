@@ -123,7 +123,7 @@ export default function AboutPage() {
               alt="EstateView office"
               className="rounded-2xl w-full object-cover h-80 shadow-lg"
             />
-            <div className="absolute -bottom-5 -left-5 rounded-xl border border-border bg-surface-base shadow-md px-4 py-3 hidden sm:block">
+            <div className="absolute -bottom-5 -inset-s-5 rounded-xl border border-border bg-surface-base shadow-md px-4 py-3 hidden sm:block">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success-subtle text-success">
                   <FontAwesomeIcon icon={faCheckCircle} className="w-5 h-5" aria-hidden="true" />
@@ -166,7 +166,7 @@ export default function AboutPage() {
           <p className="text-text-secondary mt-2 text-sm">From a small Istanbul office to a nationwide platform</p>
         </div>
         <div className="relative">
-          <div className="absolute left-1/2 -translate-x-px top-0 bottom-0 w-0.5 bg-border hidden sm:block" />
+          <div className="absolute inset-s-1/2 -translate-x-px rtl:translate-x-px top-0 bottom-0 w-0.5 bg-border hidden sm:block" />
           <div className="space-y-8">
             {MILESTONES.map((m, i) => (
               <div
@@ -177,10 +177,10 @@ export default function AboutPage() {
               >
                 <div
                   className={`flex-1 ${
-                    i % 2 === 0 ? 'sm:text-right sm:pr-10' : 'sm:text-left sm:pl-10'
+                    i % 2 === 0 ? 'sm:text-end sm:pe-10' : 'sm:text-start sm:ps-10'
                   }`}
                 >
-                  <div className="inline-block rounded-xl border border-border bg-surface-raised p-5 max-w-sm text-left">
+                  <div className="inline-block rounded-xl border border-border bg-surface-raised p-5 max-w-sm text-start">
                     <p className="text-xs font-bold text-primary uppercase tracking-widest mb-1">{m.year}</p>
                     <h3 className="text-base font-semibold text-text-primary">{m.title}</h3>
                     <p className="text-sm text-text-secondary mt-1 leading-relaxed">{m.desc}</p>
@@ -251,13 +251,13 @@ export default function AboutPage() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link href="/theme/real-estate/properties">
             <Button variant="primary" size="md">
-              <FontAwesomeIcon icon={faBuilding} className="w-4 h-4 mr-2" aria-hidden="true" />
+              <FontAwesomeIcon icon={faBuilding} className="w-4 h-4 me-2" aria-hidden="true" />
               Browse Properties
             </Button>
           </Link>
           <Link href="/theme/real-estate/contact">
             <Button variant="outline" size="md">
-              <FontAwesomeIcon icon={faUsers} className="w-4 h-4 mr-2" aria-hidden="true" />
+              <FontAwesomeIcon icon={faUsers} className="w-4 h-4 me-2" aria-hidden="true" />
               Get in Touch
             </Button>
           </Link>

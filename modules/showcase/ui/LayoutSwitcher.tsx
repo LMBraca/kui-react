@@ -32,7 +32,7 @@ interface LayoutSwitcherProps {
 export function LayoutSwitcher({ value, onChange }: LayoutSwitcherProps) {
   return (
     <div
-      className="flex items-center gap-0.5 mr-2 border border-border rounded-md p-0.5"
+      className="flex items-center gap-0.5 me-2 border border-border rounded-md p-0.5"
       role="group"
       aria-label="Layout"
     >

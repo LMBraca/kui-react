@@ -14,7 +14,7 @@ export function SkipLink({
     <a
       href={href}
       className={cn(
-        'sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]',
+        'sr-only focus:not-sr-only focus:fixed focus:top-4 focus:inset-s-4 focus:z-[100]',
         'px-4 py-2 rounded-md text-sm font-medium',
         'bg-primary text-primary-fg',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',

@@ -15,6 +15,11 @@ type ResponsiveContainerProps = {
   /** Take the parent's height. */
   fill?: boolean;
   className?: string;
+  /**
+   * Text direction of the box. The charts pass `ltr`: a plot is a drawn surface and never mirrors right to left.
+   * Unset (the default) it follows the page, for a host that mirrors its own drawing (ServiceMap).
+   */
+  dir?: 'ltr' | 'rtl';
   children: (size: { width: number; height: number }) => React.ReactNode;
 };
 
@@ -22,6 +27,7 @@ export function ResponsiveContainer({
   height = 240,
   fill = false,
   className,
+  dir,
   children,
 }: ResponsiveContainerProps) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -50,6 +56,7 @@ export function ResponsiveContainer({
   return (
     <div
       ref={ref}
+      dir={dir}
       className={cn('relative w-full', fill && 'h-full min-h-0', className)}
       style={fill ? { minHeight: 80 } : { height }}
     >

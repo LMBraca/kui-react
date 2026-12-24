@@ -95,7 +95,7 @@ export function ActivityFeedRow({ event, className }: ActivityFeedRowProps) {
         </p>
       </div>
 
-      <div className="shrink-0 text-right">
+      <div className="shrink-0 text-end">
         {event.priceEth !== null && event.priceEth !== undefined ? (
           <p className="inline-flex items-center gap-1 text-sm font-semibold text-text-primary tabular-nums">
             <FontAwesomeIcon icon={faEthereum} className="w-3 h-3 text-text-secondary" aria-hidden="true" />

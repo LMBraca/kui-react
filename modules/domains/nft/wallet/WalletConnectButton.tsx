@@ -60,7 +60,7 @@ export function WalletConnectButton({
         </button>
 
         {open && (
-          <div className="absolute right-0 top-full mt-1 w-64 rounded-xl border border-border bg-surface-base shadow-lg z-50 overflow-hidden">
+          <div className="absolute inset-e-0 top-full mt-1 w-64 rounded-xl border border-border bg-surface-base shadow-lg z-50 overflow-hidden">
             <div className="px-4 py-3 border-b border-border">
               <p className="text-xs text-text-secondary">Connected via {providerMeta[wallet.provider].label}</p>
               <p className="mt-1 font-mono text-sm text-text-primary truncate">
@@ -104,7 +104,7 @@ export function WalletConnectButton({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-1 w-60 rounded-xl border border-border bg-surface-base shadow-lg z-50 overflow-hidden py-1">
+        <div className="absolute inset-e-0 top-full mt-1 w-60 rounded-xl border border-border bg-surface-base shadow-lg z-50 overflow-hidden py-1">
           <p className="px-4 py-2 text-[10px] font-medium uppercase tracking-wide text-text-secondary border-b border-border">
             Choose a wallet
           </p>

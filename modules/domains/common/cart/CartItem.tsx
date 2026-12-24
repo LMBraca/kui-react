@@ -59,7 +59,7 @@ export function CartItem({
                 aria-label="Decrease quantity"
                 disabled={!canDecrement}
                 onClick={() => onQuantityChange(item.cartItemId, item.quantity - 1)}
-                className="flex h-6 w-6 items-center justify-center rounded-l-md text-text-secondary hover:bg-surface-overlay disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-xs font-bold"
+                className="flex h-6 w-6 items-center justify-center rounded-s-md text-text-secondary hover:bg-surface-overlay disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-xs font-bold"
               >
                 −
               </button>
@@ -71,7 +71,7 @@ export function CartItem({
                 aria-label="Increase quantity"
                 disabled={!canIncrement}
                 onClick={() => onQuantityChange(item.cartItemId, item.quantity + 1)}
-                className="flex h-6 w-6 items-center justify-center rounded-r-md text-text-secondary hover:bg-surface-overlay disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-xs font-bold"
+                className="flex h-6 w-6 items-center justify-center rounded-e-md text-text-secondary hover:bg-surface-overlay disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-xs font-bold"
               >
                 +
               </button>
@@ -94,7 +94,7 @@ export function CartItem({
       </div>
 
       {/* price */}
-      <div className="shrink-0 text-right space-y-0.5">
+      <div className="shrink-0 text-end space-y-0.5">
         <PriceDisplay
           amount={item.price * item.quantity}
           currency={item.currency}

@@ -31,7 +31,7 @@ export function GroupFrame({ group, bounds, readOnly, onTabPointerDown, onTabDou
         onPointerDown={(e) => onTabPointerDown(e, group.groupId)}
         onDoubleClick={() => !readOnly && onTabDoubleClick(group.groupId)}
         onKeyDown={(e) => { if (e.key === 'Enter' && !readOnly) onTabDoubleClick(group.groupId); }}
-        className="pointer-events-auto absolute left-3 top-0 max-w-[80%] cursor-pointer truncate rounded-b-md px-2 text-[11px] font-semibold leading-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+        className="pointer-events-auto absolute inset-s-3 top-0 max-w-[80%] cursor-pointer truncate rounded-b-md px-2 text-[11px] font-semibold leading-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
         style={{ height: GROUP_HEADER_H, background: color, color: 'var(--surface-base)' }}>
         {group.name || 'Group'}
       </div>

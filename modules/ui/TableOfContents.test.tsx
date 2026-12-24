@@ -34,3 +34,12 @@ describe('TableOfContents', () => {
     expect(screen.getByRole('navigation', { name: 'On this page' })).toBeInTheDocument();
   });
 });
+
+describe('TableOfContents right to left', () => {
+  it('indents deeper headings from the start side (logical padding), so the indent mirrors', () => {
+    render(<div dir="rtl"><TableOfContents items={items} /></div>);
+    const npm = screen.getByRole('link', { name: 'npm' });
+    expect(npm.style.paddingInlineStart).toBe('1.5rem');
+    expect(npm.style.paddingLeft).toBe('');
+  });
+});

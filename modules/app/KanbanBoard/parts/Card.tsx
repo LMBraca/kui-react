@@ -2,6 +2,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGripVertical } from '@fortawesome/free-solid-svg-icons';
 import { cn } from '@/libs/utils/cn';
+import { isRtlElement } from '@/modules/ui/_shared/dom';
 import type { KanbanCard, KanbanPriority } from '../types';
 
 type CardProps<T> = {
@@ -9,7 +10,8 @@ type CardProps<T> = {
   isDragging: boolean;
   renderCard?: (card: KanbanCard<T>) => React.ReactNode;
   onClick?: (card: KanbanCard<T>) => void;
-  /** Alt + arrow keys: move to the neighbouring column or one slot up / down. */
+  /** Alt + arrow keys: move to the neighbouring column or one slot up / down. Left and right follow the reading
+   *  direction: in a right-to-left board Alt + Left moves to the next column. */
   onKeyMove?: (card: KanbanCard<T>, key: 'left' | 'right' | 'up' | 'down') => void;
   keyboardHint?: string;
   onDragStart: (e: React.DragEvent<HTMLElement>, card: KanbanCard<T>) => void;
@@ -62,7 +64,10 @@ export function Card<T>({
         if (e.target !== e.currentTarget) return;
         if (e.altKey && e.key in KEYS && onKeyMove) {
           e.preventDefault();
-          onKeyMove(card, KEYS[e.key as keyof typeof KEYS]);
+          let key: 'left' | 'right' | 'up' | 'down' = KEYS[e.key as keyof typeof KEYS];
+          // 'left' / 'right' mean the previous / next column, which sit the other way round right to left.
+          if ((key === 'left' || key === 'right') && isRtlElement(e.currentTarget)) key = key === 'left' ? 'right' : 'left';
+          onKeyMove(card, key);
         } else if ((e.key === 'Enter' || e.key === ' ') && onClick) {
           e.preventDefault();
           onClick(card);
@@ -121,7 +126,7 @@ export function Card<T>({
                   </span>
                 ))}
                 {card.assignees && card.assignees.length > 0 && (
-                  <span className="ml-auto inline-flex items-center gap-0.5 text-[10px] text-text-secondary">
+                  <span className="ms-auto inline-flex items-center gap-0.5 text-[10px] text-text-secondary">
                     {card.assignees.slice(0, 3).map((a) => (
                       <span
                         key={a.id}

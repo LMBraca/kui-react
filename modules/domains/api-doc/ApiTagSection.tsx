@@ -30,7 +30,7 @@ export function ApiTagSection({ tag, paths, defaultOpen = true, className }: Pro
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className={cn(
-          'flex w-full items-center gap-3 px-5 py-4 text-left',
+          'flex w-full items-center gap-3 px-5 py-4 text-start',
           'bg-surface-raised hover:bg-surface-overlay transition-colors',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
           open && 'border-b border-border',
@@ -38,7 +38,7 @@ export function ApiTagSection({ tag, paths, defaultOpen = true, className }: Pro
       >
         <FontAwesomeIcon
           icon={faChevronDown}
-          className={cn('w-4 h-4 text-text-disabled shrink-0 transition-transform', !open && '-rotate-90')}
+          className={cn('w-4 h-4 text-text-disabled shrink-0 transition-transform', !open && '-rotate-90 rtl:rotate-90')}
           aria-hidden="true"
         />
 

@@ -38,7 +38,7 @@ export function TrafficHeatmap({ hours, fmt, m, className }: TrafficHeatmapProps
           <tbody>
             {g.values.map((row, d) => (
               <tr key={d}>
-                <th scope="row" className="pr-1 text-left font-normal text-text-secondary">
+                <th scope="row" className="pe-1 text-start font-normal text-text-secondary">
                   <abbr title={fmt.weekdays[d]} className="no-underline">{fmt.weekdaysShort[d]}</abbr>
                 </th>
                 {row.map((v, h) => (

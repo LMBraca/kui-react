@@ -62,6 +62,7 @@ export function WatchTimeChart({
         <p className="mt-0.5 text-xs text-text-secondary">{subtitle}</p>
       </div>
       <Line
+        dir="ltr"
         data={chartData}
         aria-label={title}
         options={{

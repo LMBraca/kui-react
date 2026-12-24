@@ -54,29 +54,32 @@ export default function VenueLeafletMap({
   const set = tileSourceTiles(source ?? OSM_TILES);
   const tiles = isDark ? set.dark : set.light;
   return (
-    <MapContainer
-      center={[lat, lng]}
-      zoom={zoom}
-      style={{ width: '100%', height: '100%' }}
-      zoomControl={interactive}
-      scrollWheelZoom={interactive}
-      dragging={interactive}
-      doubleClickZoom={interactive}
-      attributionControl={interactive}
-    >
-      <RecenterMap lat={lat} lng={lng} />
-      <TileLayer
-        key={`${isDark ? 'dark' : 'light'}-${tiles.url}-${tiles.dim ? 'dim' : ''}`}
-        url={tiles.url}
-        attribution={tiles.attribution}
-        referrerPolicy={TILE_REFERRER_POLICY}
-        {...(tiles.maxZoom !== undefined ? { maxNativeZoom: tiles.maxZoom } : {})}
-        {...(tiles.subdomains ? { subdomains: tiles.subdomains } : {})}
-        {...(tiles.dim ? { className: DIM_TILES_CLASS } : {})}
-      />
-      <Marker position={[lat, lng]} icon={markerIcon} keyboard={interactive} alt={name}>
-        <Popup>{name}</Popup>
-      </Marker>
-    </MapContainer>
+    // a map is drawn: it does not mirror right to left (Leaflet places its tiles and controls physically)
+    <div dir="ltr" className="h-full w-full">
+      <MapContainer
+        center={[lat, lng]}
+        zoom={zoom}
+        style={{ width: '100%', height: '100%' }}
+        zoomControl={interactive}
+        scrollWheelZoom={interactive}
+        dragging={interactive}
+        doubleClickZoom={interactive}
+        attributionControl={interactive}
+      >
+        <RecenterMap lat={lat} lng={lng} />
+        <TileLayer
+          key={`${isDark ? 'dark' : 'light'}-${tiles.url}-${tiles.dim ? 'dim' : ''}`}
+          url={tiles.url}
+          attribution={tiles.attribution}
+          referrerPolicy={TILE_REFERRER_POLICY}
+          {...(tiles.maxZoom !== undefined ? { maxNativeZoom: tiles.maxZoom } : {})}
+          {...(tiles.subdomains ? { subdomains: tiles.subdomains } : {})}
+          {...(tiles.dim ? { className: DIM_TILES_CLASS } : {})}
+        />
+        <Marker position={[lat, lng]} icon={markerIcon} keyboard={interactive} alt={name}>
+          <Popup>{name}</Popup>
+        </Marker>
+      </MapContainer>
+    </div>
   );
 }

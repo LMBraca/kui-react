@@ -108,7 +108,7 @@ export function MenuItemCard({ item, onAddToCart, className }: MenuItemCardProps
               aria-label={`Add ${item.name} to cart`}
               className="focus-visible:ring-2 focus-visible:ring-border-focus"
             >
-              <FontAwesomeIcon icon={faPlus} className="w-3 h-3 mr-1" aria-hidden="true" />
+              <FontAwesomeIcon icon={faPlus} className="w-3 h-3 me-1" aria-hidden="true" />
               Add
             </Button>
           )}

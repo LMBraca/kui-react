@@ -88,7 +88,7 @@ export function layoutWeek<E extends LayoutEvent>(events: E[], weekStart: Date, 
 }
 
 /**
- * Bar width by span. A bar sits in its first day's cell and overflows to the right: each further day adds one cell width
+ * Bar width by span. A bar sits in its first day's cell and overflows toward the end (left in a right-to-left page): each further day adds one cell width
  * (100% of the content box plus the cell's 8px padding and 1px right border).
  */
 export const BAR_WIDTH_CLASSES = [
@@ -104,7 +104,7 @@ export const BAR_WIDTH_CLASSES = [
 /** Square ends where a bar continues into the previous / next week. */
 export function barRadiusClass(continuesBefore: boolean, continuesAfter: boolean): string {
   if (continuesBefore && continuesAfter) return 'rounded-none';
-  if (continuesBefore) return 'rounded-r-md';
-  if (continuesAfter) return 'rounded-l-md';
+  if (continuesBefore) return 'rounded-e-md';
+  if (continuesAfter) return 'rounded-s-md';
   return 'rounded-md';
 }

@@ -72,7 +72,7 @@ export function EmptyWishlistState({
                 <a
                   href={p.href ?? '#'}
                   className={cn(
-                    'block rounded-lg border border-border bg-surface-base overflow-hidden text-left',
+                    'block rounded-lg border border-border bg-surface-base overflow-hidden text-start',
                     'hover:border-border-focus transition-colors',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
                   )}

@@ -430,7 +430,7 @@ export default function RulesetsPage() {
             <FontAwesomeIcon icon={faTriangleExclamation} className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
             <span>Check these before you share the file:</span>
           </p>
-          <ul className="list-disc space-y-1 pl-6 font-mono text-xs text-text-secondary">
+          <ul className="list-disc space-y-1 ps-6 font-mono text-xs text-text-secondary">
             {pendingExport?.suspicious.map((p) => <li key={p}>{p}</li>)}
           </ul>
           {!!pendingExport?.omitted.length && (

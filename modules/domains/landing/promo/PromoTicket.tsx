@@ -171,7 +171,7 @@ export function PromoTicket({
           )}
           data-part="stub"
         >
-          {closeButton && <div className="absolute end-2.5 top-2.5 z-10">{closeButton}</div>}
+          {closeButton && <div className="absolute inset-e-2.5 top-2.5 z-10">{closeButton}</div>}
           {stub?.label && <span className="col-start-1 row-start-1 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] opacity-90" data-part="stub-label">{stub.label}</span>}
           {stub?.big && <b className="col-start-1 row-span-2 row-start-2 text-[3.5rem] font-bold leading-[0.95] tracking-[-0.05em] @2xl:text-[4.75rem]" data-part="stub-big">{stub.big}</b>}
           {stub?.pill && <span className="col-start-2 row-start-2 self-end rounded-full bg-secondary px-2.5 py-0.5 text-[0.8125rem] font-semibold text-secondary-fg @2xl:mt-2 @2xl:self-center" data-part="stub-pill">{stub.pill}</span>}
@@ -182,7 +182,7 @@ export function PromoTicket({
               alt={ticket.image.alt ?? ''}
               loading="lazy"
               decoding="async"
-              className={cn('absolute end-9 w-24 drop-shadow-[0_10px_10px_color-mix(in_srgb,black_35%,transparent)] @2xl:static @2xl:mt-3.5 @2xl:w-[10.5rem] @2xl:max-w-full', stub?.link ? 'bottom-6 w-22' : 'bottom-1')}
+              className={cn('absolute inset-e-9 w-24 drop-shadow-[0_10px_10px_color-mix(in_srgb,black_35%,transparent)] @2xl:static @2xl:mt-3.5 @2xl:w-[10.5rem] @2xl:max-w-full', stub?.link ? 'bottom-6 w-22' : 'bottom-1')}
               data-part="stub-image"
             />
           )}
@@ -191,7 +191,7 @@ export function PromoTicket({
               href={stub.link.href}
               onClick={follow(stub.link.href)}
               className={cn(
-                'absolute end-5 bottom-2 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-fg underline decoration-primary-fg/40 underline-offset-[3px] hover:decoration-primary-fg',
+                'absolute inset-e-5 bottom-2 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-fg underline decoration-primary-fg/40 underline-offset-[3px] hover:decoration-primary-fg',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fg rounded-sm',
                 '@2xl:static @2xl:text-[0.8125rem]',
                 ticket.image ? '@2xl:mt-1' : '@2xl:mt-5',

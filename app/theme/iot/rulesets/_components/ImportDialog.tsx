@@ -99,7 +99,7 @@ export function ImportDialog({ open, chains, onClose, onImport }: {
       render: (item) => (
         <span className="text-xs text-text-secondary">
           {item.notes.length ? (
-            <ul className="list-disc space-y-0.5 pl-4">
+            <ul className="list-disc space-y-0.5 ps-4">
               {item.notes.map((n, i) => <li key={i}>{n}</li>)}
             </ul>
           ) : 'Ready'}
@@ -139,7 +139,7 @@ export function ImportDialog({ open, chains, onClose, onImport }: {
       footer={
         <div className="flex w-full flex-wrap items-center justify-end gap-2">
           {preview && (
-            <Button variant="ghost" size="sm" className="mr-auto" onClick={() => setPreview(null)}>Back</Button>
+            <Button variant="ghost" size="sm" className="me-auto" onClick={() => setPreview(null)}>Back</Button>
           )}
           <Button variant="ghost" size="sm" onClick={close}>Cancel</Button>
           {preview ? (
@@ -163,7 +163,7 @@ export function ImportDialog({ open, chains, onClose, onImport }: {
               aria-describedby={`${id}-file-hint`}
               className={cn(
                 'block w-full text-sm text-text-secondary',
-                'file:mr-3 file:rounded-lg file:border file:border-border file:bg-surface-base file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-text-primary hover:file:bg-surface-overlay',
+                'file:me-3 file:rounded-lg file:border file:border-border file:bg-surface-base file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-text-primary hover:file:bg-surface-overlay',
                 'rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
               )}
             />

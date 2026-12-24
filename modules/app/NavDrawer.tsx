@@ -6,6 +6,7 @@ import { cn } from '@/libs/utils/cn';
 type NavDrawerProps = {
   trigger: React.ReactNode;
   title?: string;
+  /** Edge the drawer opens from: left = the start side; mirrors right to left. */
   side?: 'left' | 'right';
   footer?: React.ReactNode;
   children: React.ReactNode;

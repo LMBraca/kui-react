@@ -20,7 +20,7 @@ Top bar wrapper passed into AppShell's header slot. The logo slot anchors the le
     onSelect={handleSelect}
     className="flex-1 max-w-sm hidden sm:block"
   />
-  <div className="ml-auto flex items-center gap-1">
+  <div className="ms-auto flex items-center gap-1">
     <Button variant="ghost" size="sm" iconOnly aria-label="Notifications"><FontAwesomeIcon icon={faBell} className="h-4 w-4" aria-hidden="true" /></Button>
     <Button variant="ghost" size="sm" iconOnly aria-label="Settings"><FontAwesomeIcon icon={faGear} className="h-4 w-4" aria-hidden="true" /></Button>
     <UserMenu user={currentUser} />
@@ -32,7 +32,7 @@ Top bar wrapper passed into AppShell's header slot. The logo slot anchors the le
 
 ```tsx
 <AppTopBar logo={<span className="font-black text-primary text-lg">Acme</span>}>
-  <div className="ml-auto flex items-center gap-2">
+  <div className="ms-auto flex items-center gap-2">
     <Button variant="primary" size="sm">Upgrade</Button>
     <UserMenu user={currentUser} />
   </div>

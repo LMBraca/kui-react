@@ -15,7 +15,7 @@ Context provider that sets dir="rtl"/"ltr" on a wrapper div based on the active 
 
 ```tsx
 <DirectionProvider lang="ar">
-  <p className="text-right">مرحبا بالعالم — Hello World</p>
+  <p className="text-end">مرحبا بالعالم — Hello World</p>
 </DirectionProvider>
 ```
 

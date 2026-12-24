@@ -214,7 +214,7 @@ export function ComboBox({
     <div ref={rootRef} className={cn('relative space-y-1', className)}>
       <label id={labelId} htmlFor={inputId} className="block text-sm font-medium text-text-primary">
         {label}
-        {required && <span className="ml-1 text-error" aria-hidden="true">*</span>}
+        {required && <span className="ms-1 text-error" aria-hidden="true">*</span>}
       </label>
 
       <Trigger

@@ -26,7 +26,7 @@ export function CartPreview({ cart, defaultOpen = false, className }: CartPrevie
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-surface-overlay transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus"
+        className="w-full flex items-center justify-between gap-3 px-4 py-3 text-start hover:bg-surface-overlay transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus"
       >
         <div className="flex items-center gap-2 min-w-0">
           <FontAwesomeIcon icon={faCartShopping} className="w-4 h-4 text-text-secondary" aria-hidden="true" />

@@ -133,12 +133,12 @@ export default async function OrderDetailPage({ params }: Props) {
                 </div>
                 <div className="flex justify-between gap-2">
                   <span>Sipariş Tarihi</span>
-                  <span className="text-text-primary text-xs text-right">{FMT_DATETIME.format(order.createdAt)}</span>
+                  <span className="text-text-primary text-xs text-end">{FMT_DATETIME.format(order.createdAt)}</span>
                 </div>
                 {order.paidAt && (
                   <div className="flex justify-between gap-2">
                     <span>Ödeme Tarihi</span>
-                    <span className="text-text-primary text-xs text-right">{FMT_DATETIME.format(order.paidAt)}</span>
+                    <span className="text-text-primary text-xs text-end">{FMT_DATETIME.format(order.paidAt)}</span>
                   </div>
                 )}
               </div>
@@ -148,7 +148,7 @@ export default async function OrderDetailPage({ params }: Props) {
               href={`/theme/event/events/${order.event.slug}`}
               className="flex w-full items-center justify-center rounded-xl border border-border bg-surface-raised hover:bg-surface-overlay px-4 py-2.5 text-sm font-semibold text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
-              Etkinlik Sayfasına Git <FontAwesomeIcon icon={faArrowRight} className="ml-2 h-3.5 w-3.5" aria-hidden="true" />
+              Etkinlik Sayfasına Git <FontAwesomeIcon icon={faArrowRight} className="ms-2 h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
         </div>

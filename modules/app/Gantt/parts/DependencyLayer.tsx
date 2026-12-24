@@ -51,7 +51,7 @@ export function DependencyLayer({
 
   return (
     <svg
-      className="absolute left-0 top-0 pointer-events-none"
+      className="absolute inset-s-0 top-0 pointer-events-none"
       width={totalWidth}
       height={totalHeight}
     >

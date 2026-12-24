@@ -57,7 +57,7 @@ export function OrderTrackingTimeline({ steps, className }: OrderTrackingTimelin
               <span
                 aria-hidden="true"
                 className={cn(
-                  'absolute left-[15px] top-8 bottom-0 w-px',
+                  'absolute inset-s-[15px] top-8 bottom-0 w-px',
                   isComplete ? 'bg-success' : 'bg-border',
                 )}
               />

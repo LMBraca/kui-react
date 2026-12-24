@@ -44,7 +44,7 @@ export function EsimDeviceAction({ adapter, deviceId, can, defaultOpen = false, 
   return (
     <>
       <Button size="sm" variant="outline" onClick={() => setOpen(true)} aria-haspopup="dialog" data-esim-action={deviceId}>
-        <FontAwesomeIcon icon={faSimCard} className="mr-1.5" aria-hidden="true" />{working ? m.action.busy : m.action.open}
+        <FontAwesomeIcon icon={faSimCard} className="me-1.5" aria-hidden="true" />{working ? m.action.busy : m.action.open}
       </Button>
       <Drawer open={open} onClose={() => setOpen(false)} title={m.action.title} closeLabel={m.common.close} className="w-full sm:max-w-3xl">
         {open && <EsimPanel adapter={adapter} deviceId={deviceId} can={can} inDrawer onView={follow} messages={m} locale={lang} />}

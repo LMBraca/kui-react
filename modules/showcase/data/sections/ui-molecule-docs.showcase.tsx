@@ -76,7 +76,7 @@ export function Callout({ variant = 'note', title, icon, children, className, ..
     <aside
       data-callout={variant}
       aria-label={typeof heading === 'string' ? heading : v.label}
-      className={cn('my-4 rounded-lg border border-l-4 px-4 py-3 text-sm', v.container, className)}
+      className={cn('my-4 rounded-lg border border-s-4 px-4 py-3 text-sm', v.container, className)}
       {...rest}
     >
       {(heading !== null || glyph !== null) && (
@@ -115,7 +115,7 @@ export function Callout({ variant = 'note', title, icon, children, className, ..
             <div className="w-full max-w-xl">
               <Callout variant="tip" title="Faster builds" icon={null}>
                 <p>Content is parsed once at build time.</p>
-                <ul className="list-disc pl-5"><li>No runtime markdown parser</li><li>No client JS for prose</li></ul>
+                <ul className="list-disc ps-5"><li>No runtime markdown parser</li><li>No client JS for prose</li></ul>
               </Callout>
             </div>
           ),
@@ -178,7 +178,7 @@ export function TableOfContents({
   return (
     <nav aria-label={ariaLabel} className={cn('text-sm', className)} {...rest}>
       {title && <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-secondary">{title}</p>}
-      <ul className="space-y-1 border-l border-border">
+      <ul className="space-y-1 border-s border-border">
         {visible.map((item) => {
           const isActive = item.id === current;
           return (
@@ -188,8 +188,8 @@ export function TableOfContents({
                 aria-current={isActive ? 'location' : undefined}
                 style={{ paddingLeft: \`\${0.75 + (item.depth - minDepth) * 0.75}rem\` }}
                 className={cn(
-                  '-ml-px block border-l py-0.5 pr-2 transition-colors',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-r',
+                  '-ms-px block border-s py-0.5 pe-2 transition-colors',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-e',
                   isActive
                     ? 'border-primary font-medium text-primary'
                     : 'border-transparent text-text-secondary hover:text-text-primary hover:border-border-strong'
@@ -264,7 +264,7 @@ export function DocPager({
   if (!prev && !next) return null;
 
   const link = (target: DocPagerLink, align: 'start' | 'end', label: string) => {
-    const cls = cn(cardClass, align === 'end' && 'items-end text-right');
+    const cls = cn(cardClass, align === 'end' && 'items-end text-end');
     const body = (
       <>
         <span className="flex items-center gap-1.5 text-xs text-text-secondary">
@@ -336,7 +336,7 @@ export function RestrictedMark({ label = 'Restricted', variant = 'inline', showL
       <span
         title={label}
         className={cn(
-          'absolute right-3 top-3 z-[1] inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-base/90 text-text-primary shadow-sm backdrop-blur-sm',
+          'absolute inset-e-3 top-3 z-[1] inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-base/90 text-text-primary shadow-sm backdrop-blur-sm',
           showLabel ? 'h-8 px-3 text-xs font-semibold' : 'h-8 w-8 justify-center',
           className
         )}
@@ -441,7 +441,7 @@ export function CodeBlock({ code, language, title, copyable = true, className }:
       className={cn(
         'kui-code__copy rounded-md border border-white/20 bg-white/[0.08] px-2 py-[0.1875rem] text-[0.6875rem] font-semibold leading-[1.4] text-[#e5e7eb] transition-opacity duration-150',
         'focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
-        title ? 'opacity-100' : 'absolute end-2 top-2 opacity-0 group-hover:opacity-100'
+        title ? 'opacity-100' : 'absolute inset-e-2 top-2 opacity-0 group-hover:opacity-100'
       )}
     >
       {copied ? 'Copied' : 'Copy'}
@@ -812,7 +812,7 @@ export function ShareBar({
       </div>
 
       <Modal open={open} onClose={() => setOpen(false)} title={l.dialogTitle} size="sm">
-        <div className="mb-4 flex items-center gap-2 rounded-lg border border-border bg-surface-base py-1.5 pl-3 pr-1.5 text-text-secondary">
+        <div className="mb-4 flex items-center gap-2 rounded-lg border border-border bg-surface-base py-1.5 ps-3 pe-1.5 text-text-secondary">
           <FontAwesomeIcon icon={faLink} className="h-4 w-4 shrink-0" aria-hidden="true" />
           <input
             id={inputId}
@@ -1004,7 +1004,7 @@ export function CookieConsent({
           className={cn(
             'max-w-2xl rounded-2xl border border-border bg-surface-raised p-5 shadow-xl',
             !inline && 'fixed inset-x-4 bottom-4 z-[60] mx-auto',
-            !inline && position === 'bottom-start' && 'sm:right-auto sm:mx-0 sm:max-w-md',
+            !inline && position === 'bottom-start' && 'sm:inset-e-auto sm:mx-0 sm:max-w-md',
             className
           )}
         >
@@ -1014,7 +1014,7 @@ export function CookieConsent({
             {policyUrl && <a href={policyUrl} className="font-medium text-primary underline-offset-2 hover:underline">{t.policy}</a>}
           </p>
           <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
-            <Button variant="ghost" onClick={openSettings} className="sm:mr-auto">{t.settings}</Button>
+            <Button variant="ghost" onClick={openSettings} className="sm:me-auto">{t.settings}</Button>
             {/* Reject and accept carry the same weight: refusing must be as easy as accepting. */}
             <Button variant="primary" onClick={() => decide(allChoices(categories, false))}>{t.rejectAll}</Button>
             <Button variant="primary" onClick={() => decide(allChoices(categories, true))}>{t.acceptAll}</Button>

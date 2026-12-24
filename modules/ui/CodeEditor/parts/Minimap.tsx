@@ -20,7 +20,7 @@ export function Minimap({ source }: MinimapProps) {
     <aside
       aria-hidden="true"
       data-kui-codeeditor-minimap
-      className={cn('hidden w-12 shrink-0 border-l border-border bg-surface-overlay')}
+      className={cn('hidden w-12 shrink-0 border-s border-border bg-surface-overlay')}
     />
   );
 }

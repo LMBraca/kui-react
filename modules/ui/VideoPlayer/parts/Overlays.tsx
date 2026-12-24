@@ -64,7 +64,8 @@ export function CenterPlayOverlay({ playing }: { playing: boolean }) {
           playing ? 'scale-125' : 'scale-100',
         )}
       >
-        <FontAwesomeIcon icon={faPlay} className="text-white text-2xl ml-1" />
+        {/* The play triangle never mirrors, so its optical nudge stays on the left: physical on purpose. */}
+        <FontAwesomeIcon icon={faPlay} className="text-white text-2xl [margin-left:0.25rem]" />
       </div>
     </div>
   );
@@ -82,7 +83,7 @@ export function SubtitleOverlay({
   return (
     <div
       className={cn(
-        'absolute left-0 right-0 flex justify-center px-6 pointer-events-none z-10 transition-all duration-300',
+        'absolute inset-s-0 inset-e-0 flex justify-center px-6 pointer-events-none z-10 transition-all duration-300',
         effectiveControls ? 'bottom-[4.5rem]' : 'bottom-4',
       )}
     >

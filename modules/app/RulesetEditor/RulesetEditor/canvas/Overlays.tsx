@@ -17,7 +17,7 @@ export function IssuesPanel({ result, nodeLabel, onSelect }: {
   const issues: GraphIssue[] = [...result.errors, ...result.warnings];
   if (!issues.length) return null;
   return (
-    <div className="absolute right-3 top-3 z-30 flex flex-col items-end gap-1.5" onPointerDown={(e) => e.stopPropagation()}>
+    <div className="absolute inset-e-3 top-3 z-30 flex flex-col items-end gap-1.5" onPointerDown={(e) => e.stopPropagation()}>
       <button type="button" aria-expanded={open} aria-label={m.issuesSummary(result.errors.length, result.warnings.length)} onClick={() => setOpen((o) => !o)}
         className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-base px-2.5 py-1 text-xs font-semibold shadow-sm transition-colors hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
         {result.errors.length > 0 && <span className="inline-flex items-center gap-1 text-error"><FontAwesomeIcon icon={faCircleExclamation} className="h-3 w-3" aria-hidden="true" />{result.errors.length}</span>}
@@ -28,7 +28,7 @@ export function IssuesPanel({ result, nodeLabel, onSelect }: {
           {issues.map((issue, i) => (
             <li key={`${issue.code}-${issue.nodeId ?? ''}-${i}`}>
               <button type="button" disabled={!issue.nodeId} onClick={() => issue.nodeId && onSelect(issue.nodeId)}
-                className={cn('flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus disabled:cursor-default')}>
+                className={cn('flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-start text-xs transition-colors hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus disabled:cursor-default')}>
                 <FontAwesomeIcon icon={issue.severity === 'error' ? faCircleExclamation : faTriangleExclamation} className={cn('mt-0.5 h-3 w-3 shrink-0', issue.severity === 'error' ? 'text-error' : 'text-warning')} aria-hidden="true" />
                 <span className="min-w-0">
                   {issue.nodeId && <span className="block truncate font-semibold text-text-primary">{nodeLabel(issue.nodeId)}</span>}

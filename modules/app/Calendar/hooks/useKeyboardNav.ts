@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, type RefObject } from 'react';
+import { isRtlElement } from '@/modules/ui/_shared/dom';
+import { horizontalStep } from './dayRange';
 
 type Options = {
   rootRef: RefObject<HTMLElement | null>;
@@ -22,6 +24,7 @@ type Options = {
  * - Arrow Right → +1 day
  * - Arrow Up   → −7 days (previous week-row)
  * - Arrow Down → +7 days (next week-row)
+ * Right to left (the root's computed direction) Arrow Left and Arrow Right swap, as the days run the other way.
  *
  * Focus must be inside `rootRef` (or the calendar must be focused) for the
  * shortcuts to fire — keeps the calendar from hijacking global keys.
@@ -57,7 +60,7 @@ export function useKeyboardNav({ rootRef, onPrev, onNext, onToday, onStepDays, e
         onToday();
       } else if (onStepDays && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        const delta = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' ? -7 : 7;
+        const delta = horizontalStep(e.key, isRtlElement(root)) || (e.key === 'ArrowUp' ? -7 : 7);
         e.preventDefault();
         onStepDays(delta);
       }

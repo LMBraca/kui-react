@@ -175,7 +175,8 @@ export function WorldMap({
 
   return (
     <figure className={cn('relative m-0 flex w-full min-w-0 flex-col gap-2', className)} {...rest}>
-      <div ref={wrap} className="relative w-full">
+      {/* The map is a drawn LTR surface (the tooltip is placed in px from the left): it does not mirror right to left. */}
+      <div ref={wrap} dir="ltr" className="relative w-full">
         <svg
           viewBox={WORLD.viewBox}
           className="block h-auto w-full"

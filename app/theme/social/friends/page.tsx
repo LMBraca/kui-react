@@ -24,7 +24,7 @@ export default function FriendsPage() {
       : list;
 
   return (
-    <div className="px-4 py-4 bg-surface-base border-r border-border min-h-full">
+    <div className="px-4 py-4 bg-surface-base border-e border-border min-h-full">
       <DocumentTitle text={`Friends — ${THEME_TITLES.social}`} />
       {/* Header */}
       <div className="sticky top-0 z-10 bg-surface-base/90 backdrop-blur-sm -mx-4 px-4 py-3 mb-4 border-b border-border flex items-center gap-2">

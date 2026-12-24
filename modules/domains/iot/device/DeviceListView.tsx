@@ -512,7 +512,7 @@ export function DeviceListView({
             {fill(m.devices.quarantinedChip, { n: quarantined })}
           </button>
         )}
-        <span className="ml-auto text-xs text-text-secondary" aria-live="polite">{state === 'live' ? m.common.live : m.common.polling}</span>
+        <span className="ms-auto text-xs text-text-secondary" aria-live="polite">{state === 'live' ? m.common.live : m.common.polling}</span>
       </div>
 
       {caps.failed && (

@@ -70,7 +70,7 @@ export function VenueMapBox({ venue, className }: VenueMapBoxProps) {
               <FontAwesomeIcon icon={faLocationDot} className="w-3.5 h-3.5" aria-hidden="true" /> Harita görünümü
             </div>
           )}
-          <div className="absolute bottom-2 right-2 z-[999] bg-surface-raised/90 backdrop-blur-sm text-xs text-text-secondary px-2 py-1 rounded-md border border-border pointer-events-none">
+          <div className="absolute bottom-2 inset-e-2 z-[999] bg-surface-raised/90 backdrop-blur-sm text-xs text-text-secondary px-2 py-1 rounded-md border border-border pointer-events-none">
             Büyüt
           </div>
         </button>
@@ -107,7 +107,7 @@ export function VenueMapBox({ venue, className }: VenueMapBoxProps) {
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-auto flex items-center gap-1.5 rounded-md bg-primary text-primary-fg hover:bg-primary-hover px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="ms-auto flex items-center gap-1.5 rounded-md bg-primary text-primary-fg hover:bg-primary-hover px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               <FontAwesomeIcon icon={faLocationDot} className="w-4 h-4" aria-hidden="true" />
               Google Maps&apos;te Aç

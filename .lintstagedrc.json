@@ -1,3 +1,4 @@
 {
-  "*.{ts,tsx,mjs,js}": "eslint --fix"
+  "*.{ts,tsx}": ["node scripts/rtl-logical-classes.mjs", "eslint --fix"],
+  "*.{mjs,js}": "eslint --fix"
 }

@@ -24,7 +24,8 @@ export function DragPreview({ label, count, x, y, container, previewRef }: DragP
       ref={previewRef}
       aria-hidden="true"
       data-tree-drag-preview
-      className="pointer-events-none fixed left-0 top-0 z-[80] flex max-w-[16rem] items-center gap-1.5 rounded-md border border-border bg-surface-raised px-2 py-1 text-sm text-text-primary shadow-lg"
+      // Placed by a translate from the viewport's top-left corner (pointer coordinates): physical on purpose.
+      className="pointer-events-none fixed [left:0] top-0 z-[80] flex max-w-[16rem] items-center gap-1.5 rounded-md border border-border bg-surface-raised px-2 py-1 text-sm text-text-primary shadow-lg"
       style={{ transform: `translate(${x + 12}px, ${y + 12}px)` }}
     >
       <span className="truncate">{label}</span>

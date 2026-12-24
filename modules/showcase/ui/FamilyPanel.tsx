@@ -63,7 +63,7 @@ function MemberCard({ member, current }: { member: Member; current?: boolean }) 
           <p className="text-[10px] text-text-secondary truncate">{member.meta}</p>
         </div>
         {current && (
-          <span className="ml-auto shrink-0 rounded-full bg-primary-subtle px-2 py-0.5 text-[10px] font-medium text-primary">
+          <span className="ms-auto shrink-0 rounded-full bg-primary-subtle px-2 py-0.5 text-[10px] font-medium text-primary">
             You are here
           </span>
         )}

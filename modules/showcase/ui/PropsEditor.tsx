@@ -82,7 +82,7 @@ function ControlInput({
           <span
             className={cn(
               'pointer-events-none inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform',
-              value ? 'translate-x-4' : 'translate-x-0',
+              value ? 'translate-x-4 rtl:-translate-x-4' : 'translate-x-0',
             )}
           />
         </button>
@@ -110,7 +110,7 @@ function ControlInput({
             onChange={(e) => onChange(Number(e.target.value))}
             className="flex-1 accent-primary"
           />
-          <span className="text-xs font-mono text-text-secondary w-8 text-right tabular-nums">
+          <span className="text-xs font-mono text-text-secondary w-8 text-end tabular-nums">
             {value as number}
           </span>
         </div>

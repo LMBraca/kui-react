@@ -82,7 +82,7 @@ export function TableOfContents({
   return (
     <nav aria-label={ariaLabel} className={cn('text-sm', className)} {...rest}>
       {title && <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-secondary">{title}</p>}
-      <ul className="space-y-1 border-l border-border">
+      <ul className="space-y-1 border-s border-border">
         {visible.map((item) => {
           const isActive = item.id === current;
           return (
@@ -92,8 +92,8 @@ export function TableOfContents({
                 aria-current={isActive ? 'location' : undefined}
                 style={{ paddingLeft: `${0.75 + (item.depth - minDepth) * 0.75}rem` }}
                 className={cn(
-                  '-ml-px block border-l py-0.5 pr-2 transition-colors',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-r',
+                  '-ms-px block border-s py-0.5 pe-2 transition-colors',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-e',
                   isActive
                     ? 'border-primary font-medium text-primary'
                     : 'border-transparent text-text-secondary hover:text-text-primary hover:border-border-strong'

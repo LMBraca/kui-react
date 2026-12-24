@@ -93,7 +93,7 @@ function AppShellFullDemo() {
         topbar={
           <AppTopBar>
             <GlobalSearch onSearch={() => {}} onSelect={() => {}} className="flex-1 max-w-sm hidden sm:block" />
-            <div className="ml-auto flex items-center gap-1">
+            <div className="ms-auto flex items-center gap-1">
               <NotificationMenuDemo />
               <UserMenu user={DEMO_USER} onlyAvatar />
             </div>
@@ -118,7 +118,7 @@ function AppShellMinimalDemo() {
       <AppShell
         topbar={
           <AppTopBar logo={<span className="font-bold text-primary text-sm">Acme</span>}>
-            <div className="ml-auto flex items-center gap-2">
+            <div className="ms-auto flex items-center gap-2">
               <Button variant="primary" size="sm">New project</Button>
               <UserMenu user={DEMO_USER} />
             </div>
@@ -288,7 +288,7 @@ function AppTopBarSearchDemo() {
       <div className="flex items-center h-14 px-4 bg-surface-raised">
         <AppTopBar>
           <GlobalSearch onSearch={() => {}} onSelect={() => {}} className="flex-1 max-w-sm hidden sm:block" />
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ms-auto flex items-center gap-1">
             <NotificationMenuDemo />
             <Button variant="ghost" size="sm" iconOnly aria-label="Settings"><FontAwesomeIcon icon={faGear} className="w-3 h-3" /></Button>
             <UserMenu user={DEMO_USER} />
@@ -304,7 +304,7 @@ function AppTopBarLogoDemo() {
     <div className="border border-border rounded-xl overflow-hidden">
       <div className="flex items-center h-14 px-4 bg-surface-raised">
         <AppTopBar logo={<span className="font-black text-primary text-lg">Acme</span>}>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ms-auto flex items-center gap-2">
             <Button variant="primary" size="sm">Upgrade</Button>
             <UserMenu user={DEMO_USER} />
           </div>
@@ -332,7 +332,7 @@ export function AppShell({ logo, compactLogo, sidebarCollapsed = false, sidebar,
   return (
     <div className={cn('relative flex h-screen overflow-hidden bg-surface-base', className)} {...rest}>
       {sidebar && (
-        <aside className="relative hidden lg:flex flex-col h-full min-h-0 shrink-0 border-r border-border bg-surface-raised">
+        <aside className="relative hidden lg:flex flex-col h-full min-h-0 shrink-0 border-e border-border bg-surface-raised">
           {logoContent && (
             <div className={cn(
               'absolute inset-x-0 top-0 z-10 flex items-center h-14 border-b border-border bg-surface-raised overflow-hidden',
@@ -382,7 +382,7 @@ export function AppShell({ logo, compactLogo, sidebarCollapsed = false, sidebar,
   topbar={
     <AppTopBar>
       <GlobalSearch onSearch={handleSearch} onSelect={handleSelect} className="flex-1 max-w-sm hidden sm:block" />
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ms-auto flex items-center gap-1">
         <Button variant="ghost" size="sm" iconOnly aria-label="Notifications"><FontAwesomeIcon icon={faBell} className="h-4 w-4" aria-hidden="true" /></Button>
         <UserMenu user={currentUser} onlyAvatar />
       </div>
@@ -399,7 +399,7 @@ export function AppShell({ logo, compactLogo, sidebarCollapsed = false, sidebar,
           code: `<AppShell
   topbar={
     <AppTopBar logo={<span className="font-bold text-primary">Acme</span>}>
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ms-auto flex items-center gap-2">
         <Button variant="primary" size="sm">New project</Button>
         <UserMenu user={currentUser} />
       </div>
@@ -459,7 +459,7 @@ export function AppSidebar({ navGroups, navItems, activeId, onSelect, collapsed,
                   onClick={() => onSelect?.(item.id)}
                   className={cn('w-full flex items-center gap-2.5 rounded-lg text-sm transition-colors',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
-                    isCollapsed ? 'justify-center px-2 py-2' : 'px-3 py-2 text-left',
+                    isCollapsed ? 'justify-center px-2 py-2' : 'px-3 py-2 text-start',
                     item.id === activeId ? 'bg-primary-subtle text-primary font-medium' : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay')}>
                   {item.icon && <span aria-hidden="true" className="shrink-0 w-5 text-center text-[15px] leading-none">{item.icon}</span>}
                   {!isCollapsed && <span className="flex-1 truncate">{item.label}</span>}
@@ -580,7 +580,7 @@ export function AppTopBar({ logo, children, className, ...rest }) {
     onSelect={handleSelect}
     className="flex-1 max-w-sm hidden sm:block"
   />
-  <div className="ml-auto flex items-center gap-1">
+  <div className="ms-auto flex items-center gap-1">
     <Button variant="ghost" size="sm" iconOnly aria-label="Notifications"><FontAwesomeIcon icon={faBell} className="h-4 w-4" aria-hidden="true" /></Button>
     <Button variant="ghost" size="sm" iconOnly aria-label="Settings"><FontAwesomeIcon icon={faGear} className="h-4 w-4" aria-hidden="true" /></Button>
     <UserMenu user={currentUser} />
@@ -592,7 +592,7 @@ export function AppTopBar({ logo, children, className, ...rest }) {
           layout: 'stack' as const,
           preview: <AppTopBarLogoDemo />,
           code: `<AppTopBar logo={<span className="font-black text-primary text-lg">Acme</span>}>
-  <div className="ml-auto flex items-center gap-2">
+  <div className="ms-auto flex items-center gap-2">
     <Button variant="primary" size="sm">Upgrade</Button>
     <UserMenu user={currentUser} />
   </div>

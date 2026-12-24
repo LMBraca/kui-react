@@ -78,4 +78,20 @@ describe('ImageGallery order and remove', () => {
     expect(screen.queryByRole('button', { name: /lightbox/ })).toBeNull();
     expect(screen.queryByRole('img')).toBeNull();
   });
+
+  it('lightbox arrow keys follow the reading direction', () => {
+    const counter = () => screen.getByRole('dialog', { name: 'Image lightbox' }).querySelector('span')?.textContent;
+    const { unmount } = render(<ImageGallery images={imgs} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Open Alpha in lightbox' }));
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(counter()).toBe('2 / 3');
+    unmount();
+
+    render(<div dir="rtl"><ImageGallery images={imgs} /></div>);
+    fireEvent.click(screen.getByRole('button', { name: 'Open Alpha in lightbox' }));
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(counter()).toBe('2 / 3');
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(counter()).toBe('1 / 3');
+  });
 });

@@ -1023,7 +1023,7 @@ export function RulesetEditor({
         {!readOnly && (
           <button type="button" onClick={() => setSheetOpen((o) => !o)} aria-label={m.addNodeSheet}
             onPointerDown={(e) => e.stopPropagation()}
-            className="absolute bottom-3 left-3 z-30 inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-fg shadow-lg transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus md:hidden">
+            className="absolute bottom-3 inset-s-3 z-30 inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-fg shadow-lg transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus md:hidden">
             <FontAwesomeIcon icon={faPlus} className="h-3 w-3" aria-hidden="true" /> {m.nodesButton}
           </button>
         )}

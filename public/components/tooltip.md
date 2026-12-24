@@ -57,7 +57,7 @@ import { useRef, useState } from 'react';
 export function Tooltip({ content, placement = 'top', children, className }) {
   const [visible, setVisible] = useState(false);
   const id = useRef(`tooltip-${Math.random().toString(36).slice(2)}`).current;
-  const placementClass = { top: 'bottom-full left-1/2 -translate-x-1/2 mb-1.5', bottom: 'top-full left-1/2 -translate-x-1/2 mt-1.5', left: 'right-full top-1/2 -translate-y-1/2 mr-1.5', right: 'left-full top-1/2 -translate-y-1/2 ml-1.5' }[placement];
+  const placementClass = { top: 'bottom-full left-1/2 -translate-x-1/2 mb-1.5', bottom: 'top-full left-1/2 -translate-x-1/2 mt-1.5', left: 'inset-e-full top-1/2 -translate-y-1/2 me-1.5', right: 'inset-s-full top-1/2 -translate-y-1/2 ms-1.5' }[placement];
   return (
     <span className={cn('relative inline-flex items-center', className)} onMouseEnter={() => setVisible(true)} onMouseLeave={() => setVisible(false)} onFocus={() => setVisible(true)} onBlur={() => setVisible(false)}>
       <span aria-describedby={id}>{children}</span>

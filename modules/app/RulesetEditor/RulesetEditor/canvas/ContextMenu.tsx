@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 
 export type ContextMenuItem =
-  | { kind: 'item'; label: string; icon?: IconDefinition; danger?: boolean; disabled?: boolean; /** the keys that do the same, shown at the right */ hint?: string; onSelect: () => void }
+  | { kind: 'item'; label: string; icon?: IconDefinition; danger?: boolean; disabled?: boolean; /** the keys that do the same, shown at the end of the row */ hint?: string; onSelect: () => void }
   | { kind: 'separator' };
 
 /** how the menu closed: a pointer outside it, Escape, or an item picked */
@@ -64,13 +64,13 @@ export function ContextMenu({ x, y, items, onClose, anchor }: {
           <button key={it.label} type="button" role="menuitem" disabled={it.disabled}
             aria-keyshortcuts={it.hint ? it.hint.replace('Ctrl', 'Control').replace('⌘', 'Meta') : undefined}
             onClick={() => { onClose('pick'); it.onSelect(); }}
-            className={cn('flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors focus-visible:outline-none disabled:cursor-default disabled:opacity-45 sm:py-1.5 max-sm:py-2.5',
+            className={cn('flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-start text-sm transition-colors focus-visible:outline-none disabled:cursor-default disabled:opacity-45 sm:py-1.5 max-sm:py-2.5',
               it.danger
                 ? 'text-error hover:bg-error-subtle focus-visible:bg-error-subtle'
                 : 'text-text-primary hover:bg-primary-subtle hover:text-primary focus-visible:bg-primary-subtle focus-visible:text-primary')}>
             {it.icon && <FontAwesomeIcon icon={it.icon} className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
             <span className="flex-1">{it.label}</span>
-            {it.hint && <kbd aria-hidden="true" className="ml-4 shrink-0 font-sans text-[11px] text-text-secondary">{it.hint}</kbd>}
+            {it.hint && <kbd aria-hidden="true" className="ms-4 shrink-0 font-sans text-[11px] text-text-secondary">{it.hint}</kbd>}
           </button>
         ))}
     </div>

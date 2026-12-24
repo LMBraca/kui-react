@@ -126,7 +126,7 @@ export function OpeningHours({
               className={cn('flex items-baseline justify-between gap-4 py-2.5', today ? 'font-semibold text-text-primary' : 'text-text-secondary')}
             >
               <dt>{labels?.[day] ?? DAY_NAMES[day]}</dt>
-              <dd className="text-right tabular-nums">
+              <dd className="text-end tabular-nums">
                 {list.length === 0 ? labels?.closed ?? 'Closed' : list.map((s) => `${s.open}–${s.close}`).join(', ')}
               </dd>
             </div>

@@ -494,7 +494,7 @@ function SplashInteractiveDemo() {
         className="absolute"
       />
       {visible && (
-        <div className="absolute bottom-4 left-0 right-0 flex justify-center">
+        <div className="absolute bottom-4 inset-s-0 inset-e-0 flex justify-center">
           <Button variant="outline" size="sm" onClick={() => setVisible(false)}>Dismiss</Button>
         </div>
       )}

@@ -180,7 +180,7 @@ export function BaselineEditorDrawer({ open, onClose, adapter, baseline, canMana
         {error && (
           <Callout variant="danger" role="alert">
             <p>{error.text}</p>
-            {error.lines.length > 0 && <ul className="mt-1 list-disc pl-5">{error.lines.slice(0, 20).map((l, i) => <li key={i}>{l}</li>)}</ul>}
+            {error.lines.length > 0 && <ul className="mt-1 list-disc ps-5">{error.lines.slice(0, 20).map((l, i) => <li key={i}>{l}</li>)}</ul>}
           </Callout>
         )}
         <Input id="baseline-name" label={m.fleet.name} value={name} maxLength={80} required disabled={readOnly} onChange={(e) => setName(e.target.value)} />

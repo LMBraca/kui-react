@@ -127,7 +127,7 @@ export function CurrencySelector({
               aria-selected={opt.value === value}
               onClick={() => { onChange(opt.value); setOpen(false); }}
               className={cn(
-                'flex w-full items-center gap-2 px-3 py-2 text-sm text-left transition-colors',
+                'flex w-full items-center gap-2 px-3 py-2 text-sm text-start transition-colors',
                 'focus-visible:outline-none focus-visible:bg-surface-overlay',
                 opt.value === value
                   ? 'bg-primary-subtle text-primary font-medium'

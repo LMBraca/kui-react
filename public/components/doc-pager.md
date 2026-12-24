@@ -75,7 +75,7 @@ export function DocPager({
   if (!prev && !next) return null;
 
   const link = (target: DocPagerLink, align: 'start' | 'end', label: string) => {
-    const cls = cn(cardClass, align === 'end' && 'items-end text-right');
+    const cls = cn(cardClass, align === 'end' && 'items-end text-end');
     const body = (
       <>
         <span className="flex items-center gap-1.5 text-xs text-text-secondary">

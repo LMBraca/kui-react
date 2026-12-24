@@ -69,7 +69,7 @@ export function TreeNodeRow({
         }}
         onFocus={() => onFocus(node.id)}
         onPointerDown={movable && !dragHandle ? (e) => onDragPointerDown?.(e, node.id, false) : undefined}
-        style={{ paddingLeft: `${depth * 1.25}rem` }}
+        style={{ paddingInlineStart: `${depth * 1.25}rem` }}
         className={cn(
           'flex items-center gap-1.5 px-2 py-1.5 text-sm rounded-md cursor-pointer select-none',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',

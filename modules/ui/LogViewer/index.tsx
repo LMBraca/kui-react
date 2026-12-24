@@ -373,7 +373,7 @@ export function LogViewer({
       <div className="flex flex-wrap items-center gap-2">
         {!hideSearch && (
           <div className="relative min-w-48 flex-1">
-            <FontAwesomeIcon icon={faMagnifyingGlass} aria-hidden="true" className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-disabled" />
+            <FontAwesomeIcon icon={faMagnifyingGlass} aria-hidden="true" className="pointer-events-none absolute inset-s-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-disabled" />
             <input
               type="search"
               value={q}
@@ -387,7 +387,7 @@ export function LogViewer({
               )}
             />
             {q && (
-              <button type="button" aria-label={msg.clearSearch} onClick={() => setQ('')} className="absolute end-1.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-text-secondary hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+              <button type="button" aria-label={msg.clearSearch} onClick={() => setQ('')} className="absolute inset-e-1.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-text-secondary hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
                 <FontAwesomeIcon icon={faXmark} aria-hidden="true" className="h-3 w-3" />
               </button>
             )}
@@ -463,6 +463,8 @@ export function LogViewer({
         <div
           ref={listRef}
           role="listbox"
+          // Log lines are an LTR surface (columns, code-like messages): they do not mirror right to left.
+          dir="ltr"
           tabIndex={0}
           aria-label={msg.label}
           aria-activedescendant={activeIndex >= 0 ? rowId(lines[rows[activeIndex]].id) : undefined}
@@ -475,7 +477,7 @@ export function LogViewer({
           style={{ height }}
         >
           {rows.length === 0 ? (
-            <div className="p-4 font-sans text-sm text-text-secondary">{total === 0 ? msg.noLines : msg.noMatches}</div>
+            <div dir="auto" className="p-4 font-sans text-sm text-text-secondary">{total === 0 ? msg.noLines : msg.noMatches}</div>
           ) : (
             <>
               {vl.offsetTop > 0 && <div aria-hidden="true" style={{ height: vl.offsetTop }} />}
@@ -544,7 +546,7 @@ export function LogViewer({
           <button
             type="button"
             onClick={jumpToLatest}
-            className="absolute bottom-3 start-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-fg shadow-md hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            className="absolute bottom-3 inset-s-1/2 -translate-x-1/2 rtl:translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-fg shadow-md hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
           >
             {fillMessage(msg.newLines, { count: newWhilePaused.toLocaleString() })} · {msg.jumpToLatest}
           </button>

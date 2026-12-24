@@ -53,11 +53,11 @@ export function DiffLine({ change, variant = 'unified', className }: DiffLinePro
         aria-hidden="true"
         className={cn(
           'grid grid-cols-[3rem_1rem_1fr] font-mono text-xs leading-5',
-          'bg-surface-overlay border-l border-border',
+          'bg-surface-overlay border-s border-border',
           className
         )}
       >
-        <span className="text-right pr-2 text-text-disabled select-none">&nbsp;</span>
+        <span className="text-end pe-2 text-text-disabled select-none">&nbsp;</span>
         <span className="text-center text-text-disabled select-none">&nbsp;</span>
         <span>&nbsp;</span>
       </div>
@@ -76,19 +76,19 @@ export function DiffLine({ change, variant = 'unified', className }: DiffLinePro
     <div
       data-diff-type={change.type}
       className={cn(
-        'grid font-mono text-xs leading-5 border-l-2',
+        'grid font-mono text-xs leading-5 border-s-2',
         gridCols,
         ROW_BG[change.type],
-        change.type === 'add' && 'border-l-success',
-        change.type === 'remove' && 'border-l-error',
-        change.type === 'context' && 'border-l-transparent',
+        change.type === 'add' && 'border-s-success',
+        change.type === 'remove' && 'border-s-error',
+        change.type === 'context' && 'border-s-transparent',
         className
       )}
     >
       {showOldNumber && (
         <span
           aria-label={change.oldLine != null ? `Old line ${change.oldLine}` : undefined}
-          className="text-right pr-2 text-text-disabled select-none border-r border-border"
+          className="text-end pe-2 text-text-disabled select-none border-e border-border"
         >
           {change.oldLine ?? ''}
         </span>
@@ -96,7 +96,7 @@ export function DiffLine({ change, variant = 'unified', className }: DiffLinePro
       {showNewNumber && (
         <span
           aria-label={change.newLine != null ? `New line ${change.newLine}` : undefined}
-          className="text-right pr-2 text-text-disabled select-none border-r border-border"
+          className="text-end pe-2 text-text-disabled select-none border-e border-border"
         >
           {change.newLine ?? ''}
         </span>
@@ -104,7 +104,7 @@ export function DiffLine({ change, variant = 'unified', className }: DiffLinePro
       <span aria-hidden="true" className={cn('text-center select-none', SIGN_FG[change.type])}>
         {SIGN[change.type]}
       </span>
-      <span className="pl-2 pr-3 whitespace-pre text-text-primary">
+      <span className="ps-2 pe-3 whitespace-pre text-text-primary">
         {change.content || ' '}
       </span>
     </div>

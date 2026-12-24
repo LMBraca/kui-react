@@ -49,7 +49,7 @@ export function PaymentSummaryCard({ payment, className }: PaymentSummaryCardPro
         {payment.providerPaymentId && (
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-text-secondary shrink-0">Ref</span>
-            <span className="text-xs font-mono text-text-secondary truncate text-right">
+            <span className="text-xs font-mono text-text-secondary truncate text-end">
               {payment.providerPaymentId}
             </span>
           </div>

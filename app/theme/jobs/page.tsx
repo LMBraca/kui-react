@@ -47,8 +47,8 @@ export default function JobsThemePage() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(55%_55%_at_30%_-5%,_var(--primary-subtle),_transparent_70%)]" />
-          <div className="absolute -top-20 right-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl motion-safe:animate-[jobs-float_18s_ease-in-out_infinite]" />
-          <div className="absolute top-40 -left-20 h-80 w-80 rounded-full bg-secondary/10 blur-3xl motion-safe:animate-[jobs-float_24s_ease-in-out_infinite]" />
+          <div className="absolute -top-20 inset-e-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl motion-safe:animate-[jobs-float_18s_ease-in-out_infinite]" />
+          <div className="absolute top-40 -inset-s-20 h-80 w-80 rounded-full bg-secondary/10 blur-3xl motion-safe:animate-[jobs-float_24s_ease-in-out_infinite]" />
         </div>
 
         <div className="mx-auto max-w-7xl px-6 pt-16 pb-20">
@@ -67,25 +67,25 @@ export default function JobsThemePage() {
               <div className="flex-1 relative">
                 <FontAwesomeIcon
                   icon={faMagnifyingGlass}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none"
+                  className="absolute inset-s-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
                   type="search"
                   placeholder="Job title or skill…"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-border bg-surface-raised text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus transition"
+                  className="w-full ps-10 pe-4 py-3 rounded-xl border border-border bg-surface-raised text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus transition"
                 />
               </div>
               <div className="relative sm:w-52">
                 <FontAwesomeIcon
                   icon={faLocationDot}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none"
+                  className="absolute inset-s-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
                   type="text"
                   placeholder="Location or Remote"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-border bg-surface-raised text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus transition"
+                  className="w-full ps-10 pe-4 py-3 rounded-xl border border-border bg-surface-raised text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus transition"
                 />
               </div>
               <Button variant="primary" size="lg" className="shrink-0 px-6">Search</Button>
@@ -153,7 +153,7 @@ export default function JobsThemePage() {
             </div>
           </div>
           <div className="flex flex-col gap-3 shrink-0">
-            <div className="text-right">
+            <div className="text-end">
               <div className="text-2xl font-bold text-text-primary">
                 ${(FEATURED_JOB.salaryMin! / 1000).toFixed(0)}k–${(FEATURED_JOB.salaryMax! / 1000).toFixed(0)}k
               </div>

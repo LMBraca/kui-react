@@ -55,7 +55,7 @@ export function PriceTag({
     <div
       className={cn(
         'inline-flex flex-col gap-0.5',
-        align === 'right' && 'items-end text-right',
+        align === 'right' && 'items-end text-end',
         className,
       )}
     >

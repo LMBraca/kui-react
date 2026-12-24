@@ -19,6 +19,8 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function
   return (
     <div
       ref={ref}
+      // The timeline is a drawn LTR surface: it does not mirror right to left (seek math uses clientX - rect.left).
+      dir="ltr"
       role="slider"
       aria-label="Seek"
       aria-valuemin={0}
@@ -31,16 +33,16 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function
       onMouseLeave={onSeekLeave}
     >
       <div
-        className="absolute inset-y-0 left-0 rounded-full bg-white/25"
+        className="absolute inset-y-0 inset-s-0 rounded-full bg-white/25"
         style={{ width: `${buffered}%` }}
       />
       <div
-        className="absolute inset-y-0 left-0 rounded-full bg-primary transition-all"
+        className="absolute inset-y-0 inset-s-0 rounded-full bg-primary transition-all"
         style={{ width: `${progress}%` }}
       />
       {seekHoverPct !== null && (
         <div
-          className="absolute inset-y-0 left-0 rounded-full bg-white/15"
+          className="absolute inset-y-0 inset-s-0 rounded-full bg-white/15"
           style={{ width: `${seekHoverPct}%` }}
         />
       )}

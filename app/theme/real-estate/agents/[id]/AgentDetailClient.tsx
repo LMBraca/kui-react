@@ -31,7 +31,7 @@ function StarRow({ rating, count }: { rating: number; count?: number }) {
           aria-hidden="true"
         />
       ))}
-      <span className="text-sm font-semibold text-text-primary ml-1">{rating.toFixed(1)}</span>
+      <span className="text-sm font-semibold text-text-primary ms-1">{rating.toFixed(1)}</span>
       {count != null && (
         <span className="text-sm text-text-secondary">({count} reviews)</span>
       )}
@@ -91,7 +91,7 @@ export function AgentDetailClient({
                 <h1 className="text-2xl font-bold text-text-primary">{agent.name}</h1>
                 {agent.rating != null && agent.rating >= 4.8 && (
                   <Badge variant="warning" size="sm">
-                    <FontAwesomeIcon icon={faMedal} className="w-3 h-3 mr-1" aria-hidden="true" />
+                    <FontAwesomeIcon icon={faMedal} className="w-3 h-3 me-1" aria-hidden="true" />
                     Top Rated
                   </Badge>
                 )}
@@ -116,7 +116,7 @@ export function AgentDetailClient({
                 </a>
               )}
               <Button variant="primary" size="md" onClick={() => setContactOpen(true)}>
-                <FontAwesomeIcon icon={faPaperPlane} className="w-3.5 h-3.5 mr-2" aria-hidden="true" />
+                <FontAwesomeIcon icon={faPaperPlane} className="w-3.5 h-3.5 me-2" aria-hidden="true" />
                 Message
               </Button>
             </div>
@@ -140,7 +140,7 @@ export function AgentDetailClient({
             <div>
               <h2 className="text-xl font-bold text-text-primary mb-5">
                 Active Listings
-                <span className="ml-2 text-sm font-normal text-text-secondary">({listings.length})</span>
+                <span className="ms-2 text-sm font-normal text-text-secondary">({listings.length})</span>
               </h2>
               {listings.length > 0 ? (
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -240,7 +240,7 @@ export function AgentDetailClient({
                 <span className="truncate">{agent.email}</span>
               </a>
               <Button variant="primary" fullWidth size="md" onClick={() => setContactOpen(true)}>
-                <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4 mr-2" aria-hidden="true" />
+                <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4 me-2" aria-hidden="true" />
                 Send Message
               </Button>
             </div>
@@ -328,7 +328,7 @@ export function AgentDetailClient({
                   />
                 </div>
                 <Button variant="primary" fullWidth type="submit">
-                  <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4 mr-2" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4 me-2" aria-hidden="true" />
                   Send Message
                 </Button>
               </form>

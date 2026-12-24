@@ -50,7 +50,7 @@ function DriverRow({ d, nested, fmt, m, siteUrl }: { d: TrafficDriver; nested?: 
   const icon = d.delta > 0 ? faArrowUp : d.delta < 0 ? faArrowDown : faMinus;
   const color = d.dim === 'channel' && isChannel(d.key) ? CHANNEL_COLOR[d.key] : TRAFFIC_SERIES_COLOR;
   return (
-    <div className={cn('flex flex-col gap-1', nested && 'border-l-2 border-border pl-3')}>
+    <div className={cn('flex flex-col gap-1', nested && 'border-s-2 border-border ps-3')}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm text-text-primary">
         <span className="inline-flex min-w-0 items-center gap-2">
           <DriverLabel d={d} nested={nested} fmt={fmt} m={m} siteUrl={siteUrl} />

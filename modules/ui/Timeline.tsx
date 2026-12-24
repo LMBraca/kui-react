@@ -188,14 +188,14 @@ export function Timeline({
               first marker.
             */}
             {showDay && (
-              <li className={cn('sticky top-0 z-10 mb-2 py-2 pl-[3.125rem] text-xs font-medium uppercase tracking-wide text-text-secondary', surfaceClass.bg)}>
+              <li className={cn('sticky top-0 z-10 mb-2 py-2 ps-[3.125rem] text-xs font-medium uppercase tracking-wide text-text-secondary', surfaceClass.bg)}>
                 {day}
               </li>
             )}
 
             {/* The last event ends at its text: no padding under it before whatever follows the timeline. */}
             <li
-              className={cn('relative flex gap-3 pl-1', !last && 'pb-5')}
+              className={cn('relative flex gap-3 ps-1', !last && 'pb-5')}
               aria-current={item.status === 'current' ? 'step' : undefined}
               data-status={item.status}
             >
@@ -210,9 +210,9 @@ export function Timeline({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'absolute left-[1.0625rem] top-8 bottom-0',
+                    'absolute inset-s-[1.0625rem] top-8 bottom-0',
                     // The way to a step not reached yet is dashed.
-                    rendered[index + 1]?.item.status === 'upcoming' ? 'border-l border-dashed border-border' : 'w-px bg-border',
+                    rendered[index + 1]?.item.status === 'upcoming' ? 'border-s border-dashed border-border' : 'w-px bg-border',
                   )}
                 />
               )}
@@ -243,7 +243,7 @@ export function Timeline({
                       {timeFormat.format(at)}
                     </time>
                   )}
-                  {item.meta && <span className="ml-auto">{item.meta}</span>}
+                  {item.meta && <span className="ms-auto">{item.meta}</span>}
                 </div>
 
                 {item.body && (
@@ -255,7 +255,7 @@ export function Timeline({
         );
       })}
       {hasMore && onLoadMore && (
-        <li className="pl-12 pt-5" data-part="load-more">
+        <li className="ps-12 pt-5" data-part="load-more">
           <Button variant="outline" size="sm" loading={loadingMore} disabled={loadingMore} onClick={onLoadMore}>
             {loadMoreLabel}
           </Button>

@@ -274,7 +274,7 @@ export type MediaPlaylist = {
 
 export const PLAYLISTS: MediaPlaylist[] = [
   {
-    playlistId: 'pl-01',
+    playlistId: 'ps-01',
     slug: 'modern-fullstack-with-nextjs',
     channelId: 'ch-01',
     title: 'Modern Full-Stack with Next.js',
@@ -284,7 +284,7 @@ export const PLAYLISTS: MediaPlaylist[] = [
     videoIds: ['v-01', 'v-02', 'v-03'],
   },
   {
-    playlistId: 'pl-02',
+    playlistId: 'ps-02',
     slug: 'cozy-italian-cooking-essentials',
     channelId: 'ch-03',
     title: 'Cozy Italian Cooking Essentials',
@@ -294,7 +294,7 @@ export const PLAYLISTS: MediaPlaylist[] = [
     videoIds: ['v-07', 'v-08', 'v-09'],
   },
   {
-    playlistId: 'pl-03',
+    playlistId: 'ps-03',
     slug: 'travel-smarter-not-pricier',
     channelId: 'ch-04',
     title: 'Travel Smarter, Not Pricier',

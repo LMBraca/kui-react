@@ -16,10 +16,11 @@ export type DrawerProps = {
   title: string;
   /**
    * Replaces the default title row with custom content in a fixed h-14 bar
-   * (the close button stays on the right). `title` is still the dialog's
+   * (the close button stays at the end). `title` is still the dialog's
    * accessible name.
    */
   header?: React.ReactNode;
+  /** Edge the drawer slides in from. `left` = the start side, `right` = the end side; mirrors right to left. */
   side?: 'left' | 'right';
   children?: React.ReactNode;
   footer?: React.ReactNode;
@@ -95,12 +96,12 @@ export function Drawer({
         className={cn(
           'relative z-[101] flex flex-col w-80 max-w-full h-full bg-surface-raised border-border shadow-xl',
           'transition-transform duration-200 focus-visible:outline-none',
-          side === 'right' ? 'ml-auto border-l' : 'mr-auto border-r',
+          side === 'right' ? 'ms-auto border-s' : 'me-auto border-e',
           state === 'open'
             ? 'translate-x-0'
             : side === 'right'
-              ? 'translate-x-full'
-              : '-translate-x-full',
+              ? 'translate-x-full rtl:-translate-x-full'
+              : '-translate-x-full rtl:translate-x-full',
           className,
         )}
       >

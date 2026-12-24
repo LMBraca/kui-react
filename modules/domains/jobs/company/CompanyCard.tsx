@@ -59,7 +59,7 @@ export function CompanyCard({ company, jobCount, href, onClick, className }: Com
           <span className="text-xs text-text-secondary">{company.size}</span>
         )}
         {jobCount !== undefined && (
-          <Badge variant="primary" size="sm" className="ml-auto">
+          <Badge variant="primary" size="sm" className="ms-auto">
             {jobCount} {jobCount === 1 ? 'job' : 'jobs'}
           </Badge>
         )}
@@ -79,7 +79,7 @@ export function CompanyCard({ company, jobCount, href, onClick, className }: Com
       <button
         type="button"
         onClick={onClick}
-        className={cn(baseClass, 'text-left w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus')}
+        className={cn(baseClass, 'text-start w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus')}
       >
         {body}
       </button>

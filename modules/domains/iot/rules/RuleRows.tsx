@@ -105,7 +105,7 @@ function Chips({ id, label, all, items, value, onChange, allLabel }: { id: strin
           className={cn('rounded-md border px-2 py-1 text-xs', !value || on.has(it.n) ? 'border-primary bg-primary-subtle text-primary' : 'border-border text-text-secondary')}
         >{it.label}</button>
       ))}
-      {!value ? <span className="ml-1 text-xs text-text-secondary">{allLabel}</span> : null}
+      {!value ? <span className="ms-1 text-xs text-text-secondary">{allLabel}</span> : null}
     </div>
   );
 }

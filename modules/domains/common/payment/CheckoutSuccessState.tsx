@@ -34,7 +34,7 @@ export function CheckoutSuccessState({
         </p>
       </div>
 
-      <div className="w-full space-y-4 text-left">
+      <div className="w-full space-y-4 text-start">
         <PaymentSummaryCard payment={payment} />
 
         {address && (

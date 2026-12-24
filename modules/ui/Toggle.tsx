@@ -2,9 +2,9 @@
 import { cn } from '@/libs/utils/cn';
 
 const sizeMap = {
-  sm: { track: 'h-4 w-7',   thumb: 'h-3 w-3',     on: 'translate-x-3.5' },
-  md: { track: 'h-5 w-9',   thumb: 'h-3.5 w-3.5', on: 'translate-x-4'   },
-  lg: { track: 'h-6 w-11',  thumb: 'h-4 w-4',     on: 'translate-x-5'   },
+  sm: { track: 'h-4 w-7',   thumb: 'h-3 w-3',     on: 'translate-x-3.5 rtl:-translate-x-3.5' },
+  md: { track: 'h-5 w-9',   thumb: 'h-3.5 w-3.5', on: 'translate-x-4 rtl:-translate-x-4' },
+  lg: { track: 'h-6 w-11',  thumb: 'h-4 w-4',     on: 'translate-x-5 rtl:-translate-x-5' },
 };
 
 export function Toggle({
@@ -76,7 +76,7 @@ export function Toggle({
         />
         <div
           className={cn(
-            'absolute top-0.5 left-0.5 rounded-full bg-white shadow-sm transition-transform duration-200',
+            'absolute top-0.5 inset-s-0.5 rounded-full bg-white shadow-sm transition-transform duration-200',
             thumb,
             checked ? on : 'translate-x-0'
           )}

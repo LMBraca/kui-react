@@ -2,6 +2,7 @@
 import { useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import { cn } from '@/libs/utils/cn';
 import { tokenize } from './highlight';
+import { isRtlElement } from '../_shared/dom';
 
 // The same example in several languages (C | Python | Go), one at a time, on CodeBlock's dark panel: the tabs sit in
 // its title bar, the Copy button copies the shown one. The choice is remembered (localStorage `syncKey`) and every
@@ -71,7 +72,10 @@ export function CodeTabs({ tabs, syncKey = 'kui-code-lang', copyable = true, cla
 
   function onKey(e: KeyboardEvent<HTMLButtonElement>, i: number) {
     const n = tabs.length;
-    const to = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+    // The tab row mirrors right to left, so the arrow towards the next tab swaps.
+    const nextKey = isRtlElement(e.currentTarget) ? 'ArrowLeft' : 'ArrowRight';
+    const prevKey = nextKey === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
+    const to = e.key === nextKey ? (i + 1) % n : e.key === prevKey ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
     if (to < 0) return;
     e.preventDefault();
     choose(to, true);

@@ -180,7 +180,7 @@ export function Toggle({
         />
         <div
           className={cn(
-            'absolute top-0.5 left-0.5 rounded-full bg-white shadow-sm transition-transform duration-200',
+            'absolute top-0.5 inset-s-0.5 rounded-full bg-white shadow-sm transition-transform duration-200',
             thumb,
             checked ? on : 'translate-x-0'
           )}

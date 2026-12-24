@@ -172,7 +172,7 @@ export function BoardFilterDialog({
                   return (
                     <li key={i} className="space-y-2">
                       {i > 0 && (
-                        <p className="pl-1 text-xs font-semibold uppercase tracking-wide text-text-secondary">{m.textJoin[draft.operation]}</p>
+                        <p className="ps-1 text-xs font-semibold uppercase tracking-wide text-text-secondary">{m.textJoin[draft.operation]}</p>
                       )}
                       <section
                         aria-labelledby={titleId}

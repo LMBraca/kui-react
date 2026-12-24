@@ -226,7 +226,7 @@ function AttachForm({
         </div>
       )}
       <Callout variant="info" title={m.attach.infoTitle}>
-        <ul className="list-disc space-y-1 pl-5" data-edge-what-happens>{happen.map((h) => <li key={h}>{h}</li>)}</ul>
+        <ul className="list-disc space-y-1 ps-5" data-edge-what-happens>{happen.map((h) => <li key={h}>{h}</li>)}</ul>
       </Callout>
       {error && <Callout variant="danger" title={null} role="alert">{error}</Callout>}
       <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">

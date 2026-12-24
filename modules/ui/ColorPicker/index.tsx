@@ -144,7 +144,7 @@ export function ColorPicker({
         >
           {icon && <FontAwesomeIcon icon={icon} className="w-3.5 h-3.5" aria-hidden="true" />}
           <span
-            className="absolute bottom-0.5 left-1 right-1 h-0.5 rounded-sm"
+            className="absolute bottom-0.5 inset-s-1 inset-e-1 h-0.5 rounded-sm"
             style={{ background: value || 'transparent' }}
             aria-hidden="true"
           />
@@ -179,7 +179,7 @@ export function ColorPicker({
           aria-label="Color picker"
           className={cn(
             'absolute top-full mt-1 z-50 w-64 p-3 rounded-lg border border-border bg-surface-raised shadow-lg',
-            align === 'right' ? 'right-0' : 'left-0',
+            align === 'right' ? 'inset-e-0' : 'inset-s-0',
             popoverClassName
           )}
         >

@@ -47,7 +47,7 @@ export function HowItWorksSection({
               <div key={step.stepId} className="relative flex flex-col items-center text-center">
                 {idx < sorted.length - 1 && (
                   <div
-                    className="hidden lg:block absolute top-7 left-[calc(50%+2.5rem)] w-[calc(100%-5rem)] h-px border-t-2 border-dashed border-border"
+                    className="hidden lg:block absolute top-7 inset-s-[calc(50%+2.5rem)] w-[calc(100%-5rem)] h-px border-t-2 border-dashed border-border"
                     aria-hidden="true"
                   />
                 )}

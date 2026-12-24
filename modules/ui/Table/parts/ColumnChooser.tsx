@@ -80,7 +80,7 @@ export function ColumnChooser({
       >
         {label}
         {hiddenCount > 0 && (
-          <Badge variant="neutral" size="sm" className="ml-1" aria-label={hiddenLabel}>
+          <Badge variant="neutral" size="sm" className="ms-1" aria-label={hiddenLabel}>
             {hiddenCount}
           </Badge>
         )}
@@ -91,7 +91,7 @@ export function ColumnChooser({
           id={panelId}
           role="dialog"
           aria-label={label}
-          className="absolute right-0 top-full mt-1 z-[70] w-max min-w-[12rem] max-w-[min(20rem,calc(100vw-2rem))] rounded-lg border border-border bg-surface-raised shadow-xl p-3"
+          className="absolute inset-e-0 top-full mt-1 z-[70] w-max min-w-[12rem] max-w-[min(20rem,calc(100vw-2rem))] rounded-lg border border-border bg-surface-raised shadow-xl p-3"
         >
           <div className="max-h-72 space-y-2 overflow-y-auto">
             {choices.map((c) => (

@@ -108,7 +108,7 @@ function CustomSelect({
     <div ref={containerRef} className={cn('space-y-1', className)} onKeyDown={onRootKeyDown}>
       <label id={`${id}-label`} className={cn(hideLabel ? 'sr-only' : 'block text-sm font-medium text-text-primary')}>
         {label}
-        {required && <><span className="text-error ml-1" aria-hidden="true">*</span><span className="sr-only">{m.required}</span></>}
+        {required && <><span className="text-error ms-1" aria-hidden="true">*</span><span className="sr-only">{m.required}</span></>}
       </label>
 
       <div
@@ -197,7 +197,7 @@ function CustomSelect({
                   >
                     {opt.icon && <span className="shrink-0" aria-hidden="true">{opt.icon}</span>}
                     {opt.label}
-                    {active && <FontAwesomeIcon icon={faCheck} className="ml-auto w-3 h-3 text-primary" aria-hidden="true" />}
+                    {active && <FontAwesomeIcon icon={faCheck} className="ms-auto w-3 h-3 text-primary" aria-hidden="true" />}
                   </li>
                 );
               })
@@ -239,7 +239,7 @@ export const Select = forwardRef<HTMLSelectElement, NativeProps>(function Select
         {label}
         {required && (
           <>
-            <span className="text-error ml-1" aria-hidden="true">*</span>
+            <span className="text-error ms-1" aria-hidden="true">*</span>
             <span className="sr-only">{messages?.required ?? DEFAULT_SELECT_MESSAGES.required}</span>
           </>
         )}
@@ -255,7 +255,7 @@ export const Select = forwardRef<HTMLSelectElement, NativeProps>(function Select
           aria-invalid={!!error}
           data-testid={`select-${id}`}
           className={cn(
-            'block w-full rounded-md border pl-3 pr-8 py-2 text-sm transition-colors appearance-none',
+            'block w-full rounded-md border ps-3 pe-8 py-2 text-sm transition-colors appearance-none',
             'bg-surface-base text-text-primary',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:border-border-focus',
             'disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-surface-sunken',
@@ -270,7 +270,7 @@ export const Select = forwardRef<HTMLSelectElement, NativeProps>(function Select
         </select>
         <FontAwesomeIcon
           icon={faChevronDown}
-          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-3 h-3 text-text-disabled"
+          className="pointer-events-none absolute inset-e-3 top-1/2 -translate-y-1/2 w-3 h-3 text-text-disabled"
           aria-hidden="true"
         />
       </div>

@@ -77,7 +77,7 @@ export function FieldPalette({
                 onDragStart={(e) => !disabled && onDragStart(e, meta.type)}
                 onClick={() => !disabled && onAdd(meta.type)}
                 className={cn(
-                  'w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-left text-sm',
+                  'w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-start text-sm',
                   'bg-surface-base border border-border',
                   'text-text-primary',
                   'hover:bg-surface-overlay hover:border-border-strong',
@@ -93,7 +93,7 @@ export function FieldPalette({
                 />
                 <span className="truncate">{meta.label}</span>
                 {disabled && (
-                  <span className="ml-auto text-[10px] uppercase text-text-disabled">soon</span>
+                  <span className="ms-auto text-[10px] uppercase text-text-disabled">soon</span>
                 )}
               </button>
             </li>

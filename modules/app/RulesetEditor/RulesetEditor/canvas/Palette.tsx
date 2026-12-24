@@ -29,8 +29,8 @@ export function Palette({ catalog, onDragStart, onDragEnd, onAdd, onDebugChain, 
 
   return (
     <aside aria-label={m.paletteLabel}
-      className={cn('flex w-48 shrink-0 flex-col overflow-hidden border-r border-border bg-surface-raised',
-        'max-md:absolute max-md:inset-x-0 max-md:bottom-0 max-md:z-40 max-md:max-h-[65%] max-md:w-auto max-md:rounded-t-xl max-md:border-r-0 max-md:border-t max-md:shadow-xl max-md:transition-transform motion-reduce:transition-none',
+      className={cn('flex w-48 shrink-0 flex-col overflow-hidden border-e border-border bg-surface-raised',
+        'max-md:absolute max-md:inset-x-0 max-md:bottom-0 max-md:z-40 max-md:max-h-[65%] max-md:w-auto max-md:rounded-t-xl max-md:border-e-0 max-md:border-t max-md:shadow-xl max-md:transition-transform motion-reduce:transition-none',
         sheetOpen ? 'max-md:translate-y-0' : 'max-md:translate-y-[105%]')}>
       <div className="px-3 pt-3 pb-1">
         <div className="mb-2 flex items-center justify-between px-1">
@@ -44,9 +44,9 @@ export function Palette({ catalog, onDragStart, onDragEnd, onAdd, onDebugChain, 
         </div>
         <label className="relative block">
           <span className="sr-only">{m.paletteSearchLabel}</span>
-          <FontAwesomeIcon icon={faMagnifyingGlass} className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-text-secondary" aria-hidden="true" />
+          <FontAwesomeIcon icon={faMagnifyingGlass} className="pointer-events-none absolute inset-s-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-text-secondary" aria-hidden="true" />
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={m.paletteSearchPlaceholder}
-            className="w-full rounded-lg border border-border bg-surface-base py-1.5 pl-7 pr-2 text-xs text-text-primary outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary/20" />
+            className="w-full rounded-lg border border-border bg-surface-base py-1.5 ps-7 pe-2 text-xs text-text-primary outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary/20" />
         </label>
       </div>
       <div className="flex-1 overflow-y-auto px-3 pb-3">

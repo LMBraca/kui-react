@@ -54,7 +54,7 @@ function NavDropdownDemo() {
             {['Option A', 'Option B', 'Option C'].map((item) => (
               <li key={item}>
                 <button
-                  className="w-full text-left px-3 py-2 text-sm transition-colors"
+                  className="w-full text-start px-3 py-2 text-sm transition-colors"
                   style={{ color: 'rgba(255,255,255,0.6)' }}
                   onClick={() => setOpen(false)}
                   onMouseOver={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; }}

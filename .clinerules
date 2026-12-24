@@ -32,6 +32,7 @@ npm run registry:snapshot
 6. Accessibility: `focus-visible:ring-2 focus-visible:ring-border-focus`, aria-* per pattern, `disabled:opacity-50 disabled:cursor-not-allowed`.
 7. Spread `...rest` to the root element.
 8. No business logic in `modules/ui/`.
+9. Right to left: logical sides only (`ms-`/`ps-`/`inset-s-`/`text-start`/`border-s`, never `ml-`/`pl-`/`left-`/`text-left`/`border-l`; `npm run audit:rtl`). A drawn surface that never mirrors carries `dir="ltr"`.
 
 ## Where new code goes
 

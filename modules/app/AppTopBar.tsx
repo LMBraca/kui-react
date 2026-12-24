@@ -43,7 +43,7 @@ function Region({ name, region }: { name: 'start' | 'end'; region: AppTopBarRegi
     content = visible.map((item) => <Fragment key={item.id}>{item.node}</Fragment>);
   }
   return (
-    <div data-region={name} className={cn('flex items-center gap-2', name === 'end' && 'ml-auto shrink-0')}>
+    <div data-region={name} className={cn('flex items-center gap-2', name === 'end' && 'ms-auto shrink-0')}>
       {content}
     </div>
   );

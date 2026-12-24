@@ -36,9 +36,9 @@ export default function NftCollectionsPage() {
             {t}
           </button>
         ))}
-        <label className="ml-auto text-xs font-medium text-text-secondary pb-2">
+        <label className="ms-auto text-xs font-medium text-text-secondary pb-2">
           Chain
-          <select className="ml-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+          <select className="ms-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
             <option>All chains</option>
             <option>Ethereum</option>
             <option>Polygon</option>

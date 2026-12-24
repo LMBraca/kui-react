@@ -95,7 +95,7 @@ export function BaselinesView({ adapter, jobsHref, onOpenJobs, onStartJob, showA
             jobsHref ? <Button as="a" href={jobsHref} variant="outline">{m.fleet.jobsButton}</Button> : <Button variant="outline" onClick={onOpenJobs}>{m.fleet.jobsButton}</Button>
           )}
           {withAssignments && <Button variant="outline" onClick={() => setAssigning(true)}>{m.assign.button}</Button>}
-          {canManage && <Button onClick={() => setEditing('new')}><FontAwesomeIcon icon={faPlus} className="mr-1.5" aria-hidden="true" />{m.fleet.newBaseline}</Button>}
+          {canManage && <Button onClick={() => setEditing('new')}><FontAwesomeIcon icon={faPlus} className="me-1.5" aria-hidden="true" />{m.fleet.newBaseline}</Button>}
         </div>
       </header>
       {notice && <Callout variant={notice.tone}>{notice.text}</Callout>}

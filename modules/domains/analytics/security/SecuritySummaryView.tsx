@@ -61,15 +61,15 @@ function DayTable({ title, dates, columns, ctx }: { title: string; dates: string
           <caption className="sr-only">{title}</caption>
           <thead>
             <tr className="border-b border-border text-text-secondary">
-              <th scope="col" className="py-1 pr-4 text-left font-medium">{ctx.m.date}</th>
-              {columns.map((c) => <th key={c.name} scope="col" className="py-1 pr-4 text-right font-medium">{c.name}</th>)}
+              <th scope="col" className="py-1 pe-4 text-start font-medium">{ctx.m.date}</th>
+              {columns.map((c) => <th key={c.name} scope="col" className="py-1 pe-4 text-end font-medium">{c.name}</th>)}
             </tr>
           </thead>
           <tbody>
             {dates.map((d, i) => (
               <tr key={d} className="border-b border-border last:border-0">
-                <th scope="row" className="py-1 pr-4 text-left font-normal text-text-secondary">{ctx.fmt.date(d)}</th>
-                {columns.map((c) => <td key={c.name} className="py-1 pr-4 text-right tabular-nums text-text-primary">{ctx.fmt.int(c.values[i] ?? 0)}</td>)}
+                <th scope="row" className="py-1 pe-4 text-start font-normal text-text-secondary">{ctx.fmt.date(d)}</th>
+                {columns.map((c) => <td key={c.name} className="py-1 pe-4 text-end tabular-nums text-text-primary">{ctx.fmt.int(c.values[i] ?? 0)}</td>)}
               </tr>
             ))}
           </tbody>
@@ -311,19 +311,19 @@ function AlertList({ alerts, ctx }: { alerts: SecurityAlert[]; ctx: Ctx }) {
       <table className="w-full border-collapse text-sm">
         <caption className="sr-only">{m.alerts}</caption>
         <thead>
-          <tr className="border-b border-border text-left text-xs text-text-secondary">
-            <th scope="col" className="py-2 pr-4 font-medium">{m.alertWhat}</th>
-            <th scope="col" className="py-2 pr-4 font-medium">{m.alertKind}</th>
-            <th scope="col" className="py-2 pr-4 font-medium">{m.alertOpened}</th>
+          <tr className="border-b border-border text-start text-xs text-text-secondary">
+            <th scope="col" className="py-2 pe-4 font-medium">{m.alertWhat}</th>
+            <th scope="col" className="py-2 pe-4 font-medium">{m.alertKind}</th>
+            <th scope="col" className="py-2 pe-4 font-medium">{m.alertOpened}</th>
             <th scope="col" className="py-2 font-medium">{m.alertResolved}</th>
           </tr>
         </thead>
         <tbody>
           {alerts.map((a) => (
             <tr key={`${a.key}-${a.openedAt}`} className="border-b border-border last:border-0 align-top">
-              <td className="py-2 pr-4 text-text-primary">{a.title || a.key}</td>
-              <td className="py-2 pr-4 text-text-secondary">{keyLabel(m, 'kind', a.kind)}</td>
-              <td className="py-2 pr-4 tabular-nums text-text-secondary">{fmt.dateTime(a.openedAt)}</td>
+              <td className="py-2 pe-4 text-text-primary">{a.title || a.key}</td>
+              <td className="py-2 pe-4 text-text-secondary">{keyLabel(m, 'kind', a.kind)}</td>
+              <td className="py-2 pe-4 tabular-nums text-text-secondary">{fmt.dateTime(a.openedAt)}</td>
               <td className="py-2 tabular-nums">
                 {a.state === 'open' || !a.resolvedAt ? (
                   <span className={cn('inline-flex items-center gap-1 font-medium', a.kind === 'integrity' ? 'text-error-fg' : 'text-warning-fg')}>{m.alertOpen}</span>

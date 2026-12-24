@@ -87,7 +87,7 @@ export function RangeSlider(props: RangeSliderProps) {
           <div className="pointer-events-none absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-surface-sunken" />
           <div
             className="pointer-events-none absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-primary"
-            style={{ left: `${pctLo}%`, right: `${100 - pctHi}%` }}
+            style={{ insetInlineStart: `${pctLo}%`, insetInlineEnd: `${100 - pctHi}%` }}
           />
           <input
             type="range"
@@ -140,8 +140,9 @@ export function RangeSlider(props: RangeSliderProps) {
         onPointerUp={props.onCommit ? commit.flush : undefined}
         onKeyUp={props.onCommit ? (e) => { if (COMMIT_KEYS.has(e.key)) commit.afterKey(); } : undefined}
         onBlur={props.onCommit ? commit.flush : undefined}
-        style={{ backgroundImage: `linear-gradient(to right, var(--primary) ${pct}%, var(--surface-sunken) ${pct}%)` }}
-        className={cn('h-1.5 w-full appearance-none rounded-full', THUMB_CLASSES)}
+        // The fill runs from the start side: a native range mirrors right to left, so the gradient turns with it.
+        style={{ backgroundImage: `linear-gradient(to var(--kui-range-to, right), var(--primary) ${pct}%, var(--surface-sunken) ${pct}%)` }}
+        className={cn('h-1.5 w-full appearance-none rounded-full rtl:[--kui-range-to:left]', THUMB_CLASSES)}
       />
       {hint && <p id={hintId} className="text-xs text-text-secondary">{hint}</p>}
     </div>

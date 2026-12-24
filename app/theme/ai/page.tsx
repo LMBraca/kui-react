@@ -33,7 +33,7 @@ export default function AIThemePage() {
               as="a"
               href="/theme/ai/playground"
               variant="outline"
-              className="flex-col items-start gap-2 h-auto p-4 rounded-2xl text-left"
+              className="flex-col items-start gap-2 h-auto p-4 rounded-2xl text-start"
             >
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-overlay">
                 <FontAwesomeIcon icon={s.icon} className="w-4 h-4 text-text-secondary" aria-hidden="true" />

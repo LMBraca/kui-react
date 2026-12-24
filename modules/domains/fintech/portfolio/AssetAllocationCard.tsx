@@ -83,7 +83,7 @@ export function AssetAllocationCard({
             />
             {Math.abs(changePct).toFixed(2)}%
             {changeAbsUsd !== undefined && (
-              <span className="ml-1 font-normal text-text-secondary">
+              <span className="ms-1 font-normal text-text-secondary">
                 ({changeAbsUsd >= 0 ? '+' : ''}{formatUsd(changeAbsUsd)})
               </span>
             )}
@@ -93,6 +93,7 @@ export function AssetAllocationCard({
 
       <div className="mx-auto mt-4 max-w-xs">
         <Doughnut
+          dir="ltr"
           data={chartData}
           aria-label="Asset allocation chart"
           options={{

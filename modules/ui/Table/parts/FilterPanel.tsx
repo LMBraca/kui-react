@@ -58,7 +58,7 @@ export function FilterToggle({
     >
       {label}
       {activeCount > 0 && (
-        <Badge variant="primary" size="sm" className="ml-1" aria-label={`${activeCount} active`}>
+        <Badge variant="primary" size="sm" className="ms-1" aria-label={`${activeCount} active`}>
           {activeCount}
         </Badge>
       )}

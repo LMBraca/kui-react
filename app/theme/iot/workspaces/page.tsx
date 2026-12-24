@@ -98,7 +98,7 @@ const columns: TableColumn<WorkspaceRow>[] = [
       <div className="text-center">
         <span className="tabular-nums text-text-primary font-medium">{row.onlineCount}</span>
         <span className="text-text-secondary">/{row.deviceCount}</span>
-        <span className="text-xs text-text-secondary ml-1">({row.onlinePct})</span>
+        <span className="text-xs text-text-secondary ms-1">({row.onlinePct})</span>
       </div>
     ),
   },

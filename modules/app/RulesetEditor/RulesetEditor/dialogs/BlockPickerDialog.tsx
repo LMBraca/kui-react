@@ -39,7 +39,7 @@ export function BlockPickerDialog({ title, catalog, addProblem, onPick, onClose 
                   <li key={block.type}>
                     <button
                       type="button" disabled={!!problem} title={problem ?? block.description} onClick={() => onPick(block.type)}
-                      className={cn('flex w-full items-start gap-2.5 rounded-lg border border-border bg-surface-base px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
+                      className={cn('flex w-full items-start gap-2.5 rounded-lg border border-border bg-surface-base px-3 py-2 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
                         problem ? 'cursor-not-allowed opacity-50' : 'hover:border-primary hover:bg-primary-subtle')}>
                       <FontAwesomeIcon icon={look.icon} className={cn('mt-0.5 h-3.5 w-3.5 shrink-0', look.iconColor)} aria-hidden="true" />
                       <span className="min-w-0">

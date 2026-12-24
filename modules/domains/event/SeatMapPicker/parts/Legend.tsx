@@ -20,7 +20,7 @@ export function Legend() {
       ))}
       <div className="flex items-center gap-1.5">
         <div className="relative h-3.5 w-3.5 rounded border border-success bg-success-subtle">
-          <FontAwesomeIcon icon={faWheelchair} className="absolute -top-1 -right-1 h-[6px] w-[6px]" aria-hidden="true" />
+          <FontAwesomeIcon icon={faWheelchair} className="absolute -top-1 -inset-e-1 h-[6px] w-[6px]" aria-hidden="true" />
         </div>
         <span>Engelsiz</span>
       </div>

@@ -33,8 +33,8 @@ export function DropIndicator({ position = null, depth = 0 }: DropIndicatorProps
     <span
       aria-hidden="true"
       data-tree-drop-indicator={position}
-      className="pointer-events-none absolute right-0 h-0.5 rounded-full bg-border-focus"
-      style={{ left: `${depth * 1.25}rem`, ...(position === 'before' ? { top: '-2px' } : { bottom: '-2px' }) }}
+      className="pointer-events-none absolute inset-e-0 h-0.5 rounded-full bg-border-focus"
+      style={{ insetInlineStart: `${depth * 1.25}rem`, ...(position === 'before' ? { top: '-2px' } : { bottom: '-2px' }) }}
     />
   );
 }

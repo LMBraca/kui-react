@@ -60,6 +60,7 @@ export function UserMenu({
   onSettings?: () => void;
   onSignOut?: () => void;
   labels?: UserMenuLabels;
+  /** Which edge of the trigger the menu lines up with. Left = the start side; mirrors right to left. */
   align?: 'left' | 'right';
   onlyAvatar?: boolean;
   /**
@@ -108,7 +109,7 @@ export function UserMenu({
     >
       <Avatar src={avatar} name={displayName} size="sm" />
       {!onlyAvatar && (
-        <div className="hidden sm:block text-left min-w-0">
+        <div className="hidden sm:block text-start min-w-0">
           {/* cut to 8 rem: the whole name (often an e-mail address) is its tooltip (next-boilerplate editors sweep 2026-12-19) */}
           <p className="text-sm font-medium text-text-primary truncate max-w-[8rem]" title={displayName}>{displayName}</p>
           {user.userRole && <p className="text-xs text-text-secondary truncate">{user.userRole}</p>}

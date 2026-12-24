@@ -434,7 +434,7 @@ export function AlarmListView({
             {fill(m.alarms.acknowledgeAll, { n: openInScope ?? 0 })}
           </Button>
         )}
-        <span className="ml-auto text-xs text-text-secondary" aria-live="polite">{state === 'live' ? m.common.live : m.common.polling}</span>
+        <span className="ms-auto text-xs text-text-secondary" aria-live="polite">{state === 'live' ? m.common.live : m.common.polling}</span>
       </div>
 
       {pendingNew > 0 && (

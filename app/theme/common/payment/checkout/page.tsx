@@ -346,7 +346,7 @@ export default function CheckoutPage() {
               </Button>
 
               <p className="text-xs text-center text-text-secondary">
-                <FontAwesomeIcon icon={faLock} className="mr-1 h-3 w-3" aria-hidden="true" />Payments are encrypted and secure
+                <FontAwesomeIcon icon={faLock} className="me-1 h-3 w-3" aria-hidden="true" />Payments are encrypted and secure
               </p>
             </div>
           </StepShell>

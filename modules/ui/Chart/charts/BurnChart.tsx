@@ -17,7 +17,6 @@ import { Grid } from '../primitives/Grid';
 import { Thresholds } from '../primitives/Thresholds';
 import { ChartTooltip } from '../primitives/Tooltip';
 import { ResponsiveContainer } from '../primitives/ResponsiveContainer';
-import { isRtlElement } from '../../_shared/dom';
 import { fillMessage } from '../../_shared/format';
 import type { PlotRect, ThresholdLine, TooltipDatum } from '../types';
 import { labelWidth, linePath, niceTicks, yScale } from './_helpers';
@@ -189,8 +188,8 @@ export function BurnChart({
     const idx = cursor === null ? -1 : nearestPointIndex(base, cursor);
     let next: number | null = null;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      const rtl = isRtlElement(e.currentTarget);
-      const forward = (e.key === 'ArrowRight') !== rtl;
+      // The plot is LTR in both directions, so ArrowRight is always later in time.
+      const forward = e.key === 'ArrowRight';
       next = Math.min(base.length - 1, Math.max(0, (idx < 0 ? (forward ? -1 : base.length) : idx) + (forward ? 1 : -1)));
     } else if (e.key === 'Home') next = 0;
     else if (e.key === 'End') next = base.length - 1;
@@ -213,6 +212,8 @@ export function BurnChart({
         aria-label={ariaLabel ?? msg.label}
         aria-describedby={`${uid}-summary`}
         onKeyDown={onKeyDown}
+        // The plot is a drawn LTR surface (time runs left to right): it does not mirror right to left.
+        dir="ltr"
         className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
       >
         <ResponsiveContainer height={totalH}>

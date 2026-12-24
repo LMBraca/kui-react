@@ -93,7 +93,7 @@ export default function FintechThemeLayout({ children }: { children: React.React
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden md:flex items-center border-l border-border pl-4 ml-2 gap-0.5" aria-label="Primary navigation">
+            <nav className="hidden md:flex items-center border-s border-border ps-4 ms-2 gap-0.5" aria-label="Primary navigation">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.label}
@@ -106,13 +106,13 @@ export default function FintechThemeLayout({ children }: { children: React.React
             </nav>
 
             {/* Right actions */}
-            <div className="ml-auto flex items-center gap-2 shrink-0">
+            <div className="ms-auto flex items-center gap-2 shrink-0">
               <button
                 aria-label="Notifications"
                 className="relative flex h-9 w-9 items-center justify-center rounded-full text-text-secondary hover:bg-surface-overlay transition-colors"
               >
                 <FontAwesomeIcon icon={faBell} className="w-4 h-4" aria-hidden="true" />
-                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-error ring-2 ring-surface-base" aria-label="2 unread notifications" />
+                <span className="absolute top-1.5 inset-e-1.5 h-2 w-2 rounded-full bg-error ring-2 ring-surface-base" aria-label="2 unread notifications" />
               </button>
 
               {/* User menu */}
@@ -121,14 +121,14 @@ export default function FintechThemeLayout({ children }: { children: React.React
                   onClick={() => setUserMenuOpen((o) => !o)}
                   aria-expanded={userMenuOpen}
                   aria-haspopup="true"
-                  className="flex items-center gap-2 rounded-full pl-1 pr-3 py-1 text-sm font-medium text-text-primary hover:bg-surface-overlay transition-colors"
+                  className="flex items-center gap-2 rounded-full ps-1 pe-3 py-1 text-sm font-medium text-text-primary hover:bg-surface-overlay transition-colors"
                 >
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-fg text-sm font-bold">A</span>
                   <span className="hidden md:block">Alex Johnson</span>
                   <FontAwesomeIcon icon={faChevronDown} className="w-3 h-3 text-text-secondary" aria-hidden="true" />
                 </button>
                 {userMenuOpen && (
-                  <div className="absolute right-0 mt-1 w-56 rounded-xl border border-border bg-surface-base shadow-lg py-1 z-50">
+                  <div className="absolute inset-e-0 mt-1 w-56 rounded-xl border border-border bg-surface-base shadow-lg py-1 z-50">
                     <div className="px-4 py-3 border-b border-border">
                       <p className="text-sm font-semibold text-text-primary">Alex Johnson</p>
                       <p className="text-xs text-text-secondary mt-0.5">alex@example.com</p>
@@ -143,7 +143,7 @@ export default function FintechThemeLayout({ children }: { children: React.React
                       </a>
                     ))}
                     <div className="border-t border-border mt-1">
-                      <button className="w-full text-left flex items-center gap-3 px-4 py-2 text-sm text-error hover:bg-error-subtle transition-colors">
+                      <button className="w-full text-start flex items-center gap-3 px-4 py-2 text-sm text-error hover:bg-error-subtle transition-colors">
                         <FontAwesomeIcon icon={faLock} className="w-4 h-4" aria-hidden="true" />
                         Log Out
                       </button>

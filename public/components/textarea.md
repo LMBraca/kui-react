@@ -58,7 +58,7 @@ function Demo() {
     <div className="space-y-1">
       <Textarea id="bio" label="Bio" value={v} maxLength={MAX} rows={3}
         onChange={(e) => setV(e.target.value)} />
-      <p className={`text-xs text-right ${MAX - v.length < 20 ? 'text-error' : 'text-text-secondary'}`}>
+      <p className={`text-xs text-end ${MAX - v.length < 20 ? 'text-error' : 'text-text-secondary'}`}>
         {MAX - v.length} characters remaining
       </p>
     </div>
@@ -79,7 +79,7 @@ export function Textarea({ id, label, hint, error, disabled, required, rows = 4,
   return (
     <div className={cn('space-y-1', className)}>
       <label htmlFor={id} className="block text-sm font-medium text-text-primary">
-        {label}{required && <span className="text-error ml-1" aria-hidden="true">*</span>}
+        {label}{required && <span className="text-error ms-1" aria-hidden="true">*</span>}
       </label>
       <textarea id={id} rows={rows} disabled={disabled} required={required} aria-describedby={describedBy} aria-invalid={!!error}
         className={cn('block w-full rounded-md border px-3 py-2 text-sm transition-colors resize-y text-text-primary placeholder:text-text-disabled focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-surface-sunken', error ? 'border-error ring-1 ring-error bg-error-subtle' : 'border-border bg-surface-base', className)} {...props} />

@@ -26,7 +26,7 @@ export default function NftExplorePage() {
 
           <label className="text-xs font-medium text-text-secondary">
             Chain
-            <select className="ml-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+            <select className="ms-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
               <option>All</option>
               <option>Ethereum</option>
               <option>Polygon</option>
@@ -38,7 +38,7 @@ export default function NftExplorePage() {
 
           <label className="text-xs font-medium text-text-secondary">
             Status
-            <select className="ml-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+            <select className="ms-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
               <option>All</option>
               <option>Listed</option>
               <option>Auction</option>
@@ -47,7 +47,7 @@ export default function NftExplorePage() {
 
           <label className="text-xs font-medium text-text-secondary">
             Rarity
-            <select className="ml-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+            <select className="ms-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
               <option>All tiers</option>
               <option>Common+</option>
               <option>Rare+</option>
@@ -58,7 +58,7 @@ export default function NftExplorePage() {
 
           <label className="text-xs font-medium text-text-secondary">
             Sort
-            <select className="ml-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+            <select className="ms-2 rounded-lg border border-border bg-surface-base px-2 py-1 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
               <option>Recently listed</option>
               <option>Price low → high</option>
               <option>Price high → low</option>
@@ -66,7 +66,7 @@ export default function NftExplorePage() {
             </select>
           </label>
 
-          <span className="ml-auto text-xs text-text-secondary">
+          <span className="ms-auto text-xs text-text-secondary">
             Showing <strong className="text-text-primary">{ASSETS.length}</strong> results
           </span>
         </div>

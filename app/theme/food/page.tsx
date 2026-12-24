@@ -85,7 +85,7 @@ export default function FoodThemePage() {
               />
             </div>
             <Button as="a" href="/theme/food/restaurants" variant="primary" size="lg" className="shrink-0 sm:px-8 justify-center">
-              <FontAwesomeIcon icon={faMagnifyingGlass} className="w-4 h-4 mr-2" aria-hidden="true" />
+              <FontAwesomeIcon icon={faMagnifyingGlass} className="w-4 h-4 me-2" aria-hidden="true" />
               Find food
             </Button>
           </div>

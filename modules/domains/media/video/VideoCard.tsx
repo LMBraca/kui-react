@@ -71,7 +71,7 @@ export function VideoCard({ video, href, className }: VideoCardProps) {
 
       {/* Duration overlay */}
       {video.duration !== undefined && video.duration > 0 && (
-        <span className="absolute bottom-2 right-2 rounded px-1.5 py-0.5 text-xs font-semibold bg-[rgba(0,0,0,0.75)] text-white">
+        <span className="absolute bottom-2 inset-e-2 rounded px-1.5 py-0.5 text-xs font-semibold bg-[rgba(0,0,0,0.75)] text-white">
           {formatDuration(video.duration)}
         </span>
       )}

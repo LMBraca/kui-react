@@ -23,7 +23,7 @@ export default function BlogArchivePage() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_15%_10%,_var(--primary-subtle),_transparent_70%)]" />
-          <div className="absolute -top-24 right-12 h-72 w-72 rounded-full bg-info/10 blur-3xl" />
+          <div className="absolute -top-24 inset-e-12 h-72 w-72 rounded-full bg-info/10 blur-3xl" />
         </div>
 
         <div className="mx-auto max-w-6xl px-6 pt-10 pb-12">

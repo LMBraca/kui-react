@@ -179,7 +179,7 @@ export function OutputsDialog({ title, schema, keys, initial, prefix, onSave, on
                     <FontAwesomeIcon icon={faTrash} className="h-3 w-3" aria-hidden="true" />
                   </button>
                 </div>
-                {problem && <p id={errId} data-testid="outputs-error" className="mt-1 pl-[4.5rem] text-xs text-error">{problemText(m, problem)}</p>}
+                {problem && <p id={errId} data-testid="outputs-error" className="mt-1 ps-[4.5rem] text-xs text-error">{problemText(m, problem)}</p>}
               </li>
             );
           })}

@@ -9,6 +9,7 @@ import { type Placement, placementClasses } from '../shared/positioning';
 export type PopoverProps = {
   trigger: React.ReactNode;
   children: React.ReactNode;
+  /** Side of the trigger the panel opens on. `left` = the start side, `right` = the end side; mirrors right to left. */
   placement?: Placement;
   className?: string;
   /**

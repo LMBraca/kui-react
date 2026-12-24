@@ -158,7 +158,7 @@ function InsightBody(p: InsightPanelProps) {
   /* the counts of the hidden tabs are in the button's name too (the dot is for the eye) */
   const moreLabel = hiddenCount.n > 0 ? `${m.insMoreTabs} (${countText(hiddenCount.n)})` : m.insMoreTabs;
   return (
-    <aside ref={asideRef} aria-label={m.insPanel} className={cn('relative flex h-full min-h-0 flex-col overflow-hidden border-l border-border bg-surface-raised', p.className)}>
+    <aside ref={asideRef} aria-label={m.insPanel} className={cn('relative flex h-full min-h-0 flex-col overflow-hidden border-s border-border bg-surface-raised', p.className)}>
       <div className="flex shrink-0 items-end gap-1 border-b border-border px-1.5 pt-1.5">
         <div ref={stripRef} className="flex min-w-0 flex-1 items-end overflow-hidden">
           <div role="tablist" aria-label={m.insPanel} className="flex items-end">
@@ -174,7 +174,7 @@ function InsightBody(p: InsightPanelProps) {
                   <Ic icon={icon} size=".8rem" />
                   {count && count.n > 0 && (
                     <span data-testid={id === 'errors' ? 'insight-err-count' : id === 'debug' ? 'insight-dbg-count' : `insight-${id}-count`}
-                      className={cn('absolute right-0 top-0.5 min-w-[0.95rem] rounded-full px-[.2rem] text-center text-[0.5625rem] font-semibold leading-[0.95rem] text-primary-fg', count.error ? 'bg-error' : 'bg-primary')}>{countText(count.n)}</span>
+                      className={cn('absolute inset-e-0 top-0.5 min-w-[0.95rem] rounded-full px-[.2rem] text-center text-[0.5625rem] font-semibold leading-[0.95rem] text-primary-fg', count.error ? 'bg-error' : 'bg-primary')}>{countText(count.n)}</span>
                   )}
                 </button>
               );
@@ -184,7 +184,7 @@ function InsightBody(p: InsightPanelProps) {
             <button ref={moreRef} type="button" data-testid="insight-more" aria-label={moreLabel} title={moreLabel} aria-haspopup="menu" aria-expanded={!!more} onClick={openMore}
               className="relative mb-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] text-text-secondary hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-2 focus-visible:outline-border-focus">
               <Ic icon={faEllipsis} size=".8rem" />
-              {hiddenCount.n > 0 && <span aria-hidden="true" className={cn('absolute right-1 top-1 h-1.5 w-1.5 rounded-full', hiddenCount.error ? 'bg-error' : 'bg-primary')} />}
+              {hiddenCount.n > 0 && <span aria-hidden="true" className={cn('absolute inset-e-1 top-1 h-1.5 w-1.5 rounded-full', hiddenCount.error ? 'bg-error' : 'bg-primary')} />}
             </button>
           )}
         </div>

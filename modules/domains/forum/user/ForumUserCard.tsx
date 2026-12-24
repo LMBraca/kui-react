@@ -68,7 +68,7 @@ export function ForumUserCard({ user, onMessage, onFollow, className }: ForumUse
             <Badge variant={role.variant} size="sm">
               <FontAwesomeIcon
                 icon={user.role === 'admin' ? faShield : user.role === 'moderator' ? faStar : faComments}
-                className="w-3 h-3 mr-1"
+                className="w-3 h-3 me-1"
                 aria-hidden="true"
               />
               {role.label}

@@ -87,7 +87,7 @@ export function IntegratorList({
               type="button"
               onClick={() => onOpen(i)}
               aria-label={fillPartnerText(m.open, { name: i.name })}
-              className="font-medium text-primary hover:underline rounded text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              className="font-medium text-primary hover:underline rounded text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               {i.name}
             </button>

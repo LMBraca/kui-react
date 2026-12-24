@@ -177,7 +177,7 @@ export function RuleEditor({
 
       {tried && shown.length ? (
         <Callout variant="warning" title={m.rules.problemsTitle}>
-          <ul className="list-disc pl-5 text-sm">{shown.slice(0, 6).map((p, i) => <li key={`${p.path.join('.')}-${i}`}>{p.message}</li>)}</ul>
+          <ul className="list-disc ps-5 text-sm">{shown.slice(0, 6).map((p, i) => <li key={`${p.path.join('.')}-${i}`}>{p.message}</li>)}</ul>
         </Callout>
       ) : null}
       {error ? <p role="alert" className="text-sm text-error-fg">{error}</p> : null}
@@ -227,7 +227,7 @@ export function RuleEditor({
         confirmLabel={m.rules.save}
         cancelLabel={m.rules.cancel}
         acknowledgement={m.rules.confirmCheck}
-        details={serverNeedsConfirmation?.length ? <ul className="list-disc pl-5 text-sm">{serverNeedsConfirmation.map((r) => <li key={r}>{r}</li>)}</ul> : undefined}
+        details={serverNeedsConfirmation?.length ? <ul className="list-disc ps-5 text-sm">{serverNeedsConfirmation.map((r) => <li key={r}>{r}</li>)}</ul> : undefined}
         busy={saving}
         error={error}
         onCancel={() => setConfirming(false)}

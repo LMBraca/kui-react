@@ -100,7 +100,7 @@ export function LoraGatewayMap({ gateways, onOpen, onMove, defaultCenter = [39.9
           </span>
         ))}
         {onMove && placed.length > 0 && <span>{m.dragHint}</span>}
-        {placed.length > 0 && <Button variant="outline" size="sm" className="ml-auto" onClick={() => setFitRound((n) => n + 1)}>{m.fitAll}</Button>}
+        {placed.length > 0 && <Button variant="outline" size="sm" className="ms-auto" onClick={() => setFitRound((n) => n + 1)}>{m.fitAll}</Button>}
       </div>
       {placedNow && <Callout variant="tip">{m.placeHint}</Callout>}
       <div className="flex min-h-0 flex-col gap-3 lg:flex-row-reverse">

@@ -52,7 +52,7 @@ export function Card({
       {...(isButton && { type: 'button' })}
       onClick={onClick}
       className={cn(
-        'rounded-xl border border-border overflow-hidden text-left',
+        'rounded-xl border border-border overflow-hidden text-start',
         variant === 'raised'  && 'bg-surface-raised shadow-sm',
         variant === 'flat'    && 'bg-surface-base',
         variant === 'outline' && 'bg-transparent',

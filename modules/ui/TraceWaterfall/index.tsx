@@ -332,7 +332,7 @@ export function TraceWaterfall({
 
         <div className="relative">
           {/* Vertical grid lines for the ticks, behind the rows. */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 end-0" style={{ insetInlineStart: labelWidth }}>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 inset-e-0" style={{ insetInlineStart: labelWidth }}>
             {ruler.map(({ t }) => (
               <span
                 key={t}
@@ -441,7 +441,7 @@ function WaterfallRow({ row, id, tree, selected, active, collapsed, critical, co
             onClick={(e) => { e.stopPropagation(); onToggle(); }}
             className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-text-secondary hover:bg-surface-sunken"
           >
-            <FontAwesomeIcon icon={faChevronRight} aria-hidden="true" className={cn('h-3 w-3 transition-transform motion-reduce:transition-none', !collapsed && 'rotate-90 rtl:-rotate-90', collapsed && 'rtl:rotate-180')} />
+            <FontAwesomeIcon icon={faChevronRight} aria-hidden="true" className={cn('h-3 w-3 transition-transform motion-reduce:transition-none', !collapsed && 'rotate-90', collapsed && 'rtl:rotate-180')} />
           </button>
         ) : (
           <span className="h-5 w-5 shrink-0" aria-hidden="true" />

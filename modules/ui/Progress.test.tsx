@@ -19,7 +19,17 @@ describe('Progress', () => {
     const seg = container.querySelector('[data-part="segment"]') as HTMLElement;
     expect(seg.style.width).toBe('30%');
     expect(seg.style.opacity).toBe('0.5');
-    expect((container.querySelector('[data-part="mark"]') as HTMLElement).style.left).toBe('75%');
+    expect((container.querySelector('[data-part="mark"]') as HTMLElement).style.insetInlineStart).toBe('75%');
+  });
+  it('right to left the segments and marks are placed from the start side and a gradient fill mirrors', () => {
+    const { container } = render(<div dir="rtl"><Progress value={50} gradient={['#0000ff', '#00ff00']} segments={[{ from: 10, to: 30, color: '#ff0000' }]} marks={[{ at: 75 }]} /></div>);
+    const seg = container.querySelector('[data-part="segment"]') as HTMLElement;
+    expect(seg.style.insetInlineStart).toBe('10%');
+    expect(seg.style.left).toBe('');
+    const mark = container.querySelector('[data-part="mark"]') as HTMLElement;
+    expect(mark.style.insetInlineStart).toBe('75%');
+    expect(mark.className).toContain('rtl:translate-x-1/2');
+    expect((screen.getByRole('progressbar').lastElementChild as HTMLElement).className).toContain('rtl:-scale-x-100');
   });
   it('a ring and a half ring, fixed or filling their parent', () => {
     const { container, rerender } = render(<Progress shape="circle" value={25} diameter={120} showLabel />);

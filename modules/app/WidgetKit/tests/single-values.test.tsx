@@ -225,7 +225,7 @@ describe('progress view', () => {
     });
     expect(z.container.querySelectorAll('[data-part="segment"]')).toHaveLength(2);
     expect(fill().style.backgroundImage).toContain('linear-gradient');
-    expect((z.container.querySelector('[data-part="mark"]') as HTMLElement).style.left).toBe('60%');
+    expect((z.container.querySelector('[data-part="mark"]') as HTMLElement).style.insetInlineStart).toBe('60%');
     const valueEl = z.container.querySelector('[data-part="value"]')!;
     expect(screen.getByRole('progressbar').compareDocumentPosition(valueEl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });

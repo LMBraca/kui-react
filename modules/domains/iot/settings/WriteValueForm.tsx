@@ -226,7 +226,7 @@ export function WriteValueForm({ deviceId, adapter, readPoints, settingsHref, on
       <button type="button" onClick={() => pick(t)} aria-pressed={t.key === key} disabled={!!t.blocked}
         title={t.blocked ? blockText(m, t.blocked) : undefined}
         className={cn(
-          'flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
+          'flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-start text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
           t.key === key ? 'bg-primary-subtle text-text-primary' : 'hover:bg-surface-overlay',
           t.blocked && 'cursor-not-allowed opacity-60',
         )}>
@@ -311,7 +311,7 @@ export function WriteValueForm({ deviceId, adapter, readPoints, settingsHref, on
               {notice && (
                 <div role={notice.tone === 'error' ? 'alert' : 'status'} className={cn('text-sm', notice.tone === 'error' ? 'text-error' : notice.tone === 'success' ? 'text-success-fg' : 'text-text-secondary')}>
                   <p>{notice.text}</p>
-                  {notice.lines && notice.lines.length > 0 && <ul className="mt-1 list-disc pl-5 text-xs">{notice.lines.map((l) => <li key={l}>{l}</li>)}</ul>}
+                  {notice.lines && notice.lines.length > 0 && <ul className="mt-1 list-disc ps-5 text-xs">{notice.lines.map((l) => <li key={l}>{l}</li>)}</ul>}
                 </div>
               )}
               <div className="flex flex-wrap items-center justify-end gap-2">

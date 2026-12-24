@@ -72,7 +72,7 @@ export const RuleNode = memo(function RuleNode({ node, decl, layout, issues = []
   const diffLabel = diff ? (diff === 'added' ? m.diffAdded : diff === 'changed' ? m.diffChanged : m.diffRemoved) : '';
   const diffBadge = diff && (
     <span data-testid="node-diff" aria-hidden="true"
-      className={cn('pointer-events-none absolute -top-2.5 left-2 z-10 rounded px-1.5 text-[9px] font-semibold uppercase leading-4 tracking-wide', DIFF_LOOK[diff].badge)}>
+      className={cn('pointer-events-none absolute -top-2.5 inset-s-2 z-10 rounded px-1.5 text-[9px] font-semibold uppercase leading-4 tracking-wide', DIFF_LOOK[diff].badge)}>
       {diffLabel}
     </span>
   );
@@ -146,14 +146,14 @@ export const RuleNode = memo(function RuleNode({ node, decl, layout, issues = []
       </div>
       {issues.length > 0 && (
         <span role="img" aria-label={issueText} title={issueText}
-          className={cn('absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold leading-none',
+          className={cn('absolute -inset-e-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold leading-none',
             hasError ? 'bg-error text-error-fg' : 'bg-warning text-warning-fg')}>
           {issues.length}
         </span>
       )}
       {tipShown && (
         <div id={tipId} role="tooltip" data-testid="node-tip"
-          className="pointer-events-none absolute bottom-full left-0 mb-2 w-max max-w-64 rounded-lg border border-border bg-surface-overlay px-2.5 py-1.5 text-xs text-text-primary shadow-lg">
+          className="pointer-events-none absolute bottom-full inset-s-0 mb-2 w-max max-w-64 rounded-lg border border-border bg-surface-overlay px-2.5 py-1.5 text-xs text-text-primary shadow-lg">
           <p className="font-semibold">{name}</p>
           <p className="mt-0.5 text-text-secondary">{placeholder ? `${originalType} – ${m.nodeNotAvailable}` : m.nodeTipKind(node.type, title)}</p>
           {node.description && <p className="mt-1 whitespace-pre-wrap break-words">{node.description}</p>}
@@ -165,7 +165,7 @@ export const RuleNode = memo(function RuleNode({ node, decl, layout, issues = []
         </div>
       )}
       {status && (
-        <div className="pointer-events-none absolute left-1 top-full mt-1.5 flex max-w-full items-center gap-1.5 truncate text-[11px] text-text-secondary">
+        <div className="pointer-events-none absolute inset-s-1 top-full mt-1.5 flex max-w-full items-center gap-1.5 truncate text-[11px] text-text-secondary">
           <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full"
             style={status.ring ? { border:`2px solid ${TONE[status.tone]}` } : { background:TONE[status.tone] }} />
           <span className="truncate">{status.text}</span>

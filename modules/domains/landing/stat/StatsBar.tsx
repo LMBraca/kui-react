@@ -38,7 +38,7 @@ export function StatsBar({ stats, variant = 'band', className }: StatsBarProps) 
       <div className="mx-auto max-w-6xl px-6">
         <dl className="grid grid-cols-2 gap-y-8 sm:grid-cols-4 divide-x divide-border">
           {stats.map((stat) => (
-            <div key={stat.statId} className="px-6 first:pl-0 text-center sm:text-left">
+            <div key={stat.statId} className="px-6 first:ps-0 text-center sm:text-start">
               <dt className="text-sm text-text-secondary">{stat.label}</dt>
               <dd className="mt-1 text-3xl font-extrabold text-primary tracking-tight">{stat.value}</dd>
               {stat.description && (

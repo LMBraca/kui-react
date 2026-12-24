@@ -24,9 +24,9 @@ describe('Debug tab: the message card', () => {
   it('draws the accent bar in the colour of the kind', () => {
     render(<InsightPanel nodeNames={names} messages={[msg(1), msg(2, { kind: 'warn', text: 'queue' }), msg(3, { kind: 'error', text: 'bad' })]} />);
     const [m, w, e] = Array.from(cards());
-    expect(m.className).toContain('border-l-primary');
-    expect(w.className).toContain('border-l-warning');
-    expect(e.className).toContain('border-l-error');
+    expect(m.className).toContain('border-s-primary');
+    expect(w.className).toContain('border-s-warning');
+    expect(e.className).toContain('border-s-error');
     expect(w).toHaveTextContent('queue');
     expect(w.querySelector('details')).toBeNull(); // a warning has no value
     expect(e).toHaveTextContent('bad');
@@ -187,7 +187,7 @@ describe('InsightPanel: the tab strip', () => {
   it('is the frame of the router side bar: a left border and a raised fill, not a rounded card', () => {
     render(<InsightPanel />);
     const aside = screen.getByRole('complementary');
-    expect(aside.className).toContain('border-l');
+    expect(aside.className).toContain('border-s');
     expect(aside.className).toContain('bg-surface-raised');
     expect(aside.className).not.toContain('rounded');
   });

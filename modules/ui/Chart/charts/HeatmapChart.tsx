@@ -105,7 +105,7 @@ export function HeatmapChart({
       aria-hidden="true"
       data-heat-legend="scale"
     >
-      {!side && valueLabel && <span className="mr-1">{valueLabel}</span>}
+      {!side && valueLabel && <span className="me-1">{valueLabel}</span>}
       <span className="tabular-nums">{lfmt(side ? hi : lo)}</span>
       <span
         className={cn('rounded-full', side ? 'w-2 flex-1' : 'h-2 w-full max-w-[200px] flex-1')}
@@ -119,7 +119,7 @@ export function HeatmapChart({
   );
 
   const plot = (
-    <ResponsiveContainer height={height} fill={fill}>
+    <ResponsiveContainer height={height} fill={fill} dir="ltr">
       {({ width, height }) => {
         const PAD = { top: 4, right: 4, bottom: 22 + Math.max(0, fs - 11), left: padLeft };
         const plotW = Math.max(0, width - PAD.left - PAD.right);

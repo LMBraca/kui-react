@@ -59,8 +59,8 @@ function ReviewBadge({ rating, reviewCount }: { rating: number; reviewCount: num
   return (
     <div className="flex items-center gap-2 shrink-0">
       <div>
-        <p className="text-xs font-semibold text-text-primary text-right">{label}</p>
-        <p className="text-xs text-text-secondary text-right">{reviewCount.toLocaleString()} reviews</p>
+        <p className="text-xs font-semibold text-text-primary text-end">{label}</p>
+        <p className="text-xs text-text-secondary text-end">{reviewCount.toLocaleString()} reviews</p>
       </div>
       <div className="flex h-9 w-11 items-center justify-center rounded-lg bg-primary text-primary-fg text-base font-extrabold shrink-0">
         {score}
@@ -106,13 +106,13 @@ export default function HotelsPage() {
       <div className="bg-surface-raised border border-border rounded-xl p-4 space-y-3">
         <h3 className="font-semibold text-text-primary">Search</h3>
         <div className="relative">
-          <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-secondary pointer-events-none" aria-hidden="true" />
+          <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-secondary pointer-events-none" aria-hidden="true" />
           <input
             type="text"
             placeholder="City, country or hotel"
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
+            className="w-full ps-9 pe-3 py-2 rounded-lg border border-border bg-surface-base text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus"
           />
         </div>
       </div>
@@ -359,7 +359,7 @@ export default function HotelsPage() {
                   </div>
 
                   {/* Price column */}
-                  <div className="sm:w-44 lg:w-52 shrink-0 p-4 flex flex-col items-stretch justify-between gap-3 border-t sm:border-t-0 sm:border-l border-border bg-surface-base">
+                  <div className="sm:w-44 lg:w-52 shrink-0 p-4 flex flex-col items-stretch justify-between gap-3 border-t sm:border-t-0 sm:border-s border-border bg-surface-base">
                     {/* Review badge */}
                     {hotel.rating != null && hotel.reviewCount != null && (
                       <ReviewBadge rating={hotel.rating} reviewCount={hotel.reviewCount} />

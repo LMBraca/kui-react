@@ -16,6 +16,13 @@ describe('Toggle', () => {
     expect(screen.getByRole('switch')).toHaveAttribute('aria-checked', 'true');
   });
 
+  it('an on thumb slides towards the end side, mirrored right to left', () => {
+    render(<Toggle id="notify" label="Notifications" checked onChange={() => {}} />);
+    const thumb = screen.getByTestId('toggle-notify').parentElement!.lastElementChild as HTMLElement;
+    expect(thumb.className).toContain('translate-x-4');
+    expect(thumb.className).toContain('rtl:-translate-x-4');
+  });
+
   it('calls onChange with the new value on click', async () => {
     const onChange = vi.fn();
     const user = userEvent.setup();

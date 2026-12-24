@@ -248,9 +248,9 @@
 .kui-rte-content ul,
 .ql-editor ul,
 .kui-rte-content ol,
-.ql-editor ol { padding-left: 1.5rem; margin: 0.25em 0; }
+.ql-editor ol { padding-inline-start: 1.5rem; margin: 0.25em 0; }
 .kui-rte-content blockquote,
-.ql-editor blockquote { border-left: 3px solid var(--border-strong); padding-left: 0.75rem; color: var(--text-secondary); font-style: italic; margin: 0.5em 0; }
+.ql-editor blockquote { border-inline-start: 3px solid var(--border-strong); padding-inline-start: 0.75rem; color: var(--text-secondary); font-style: italic; margin: 0.5em 0; }
 .kui-rte-content code,
 .ql-editor code { font-family: var(--font-geist-mono, ui-monospace, SFMono-Regular, Menlo, monospace); background: var(--surface-sunken); color: var(--text-primary); padding: 0.1em 0.35em; border-radius: 0.25rem; font-size: 0.875em; }
 .kui-rte-content pre,
@@ -288,4 +288,33 @@
     outline: 1px solid var(--error);
     outline-offset: 1px;
   }
+}
+
+/* Right to left. Components take logical sides (ms/me, ps/pe, inset-s/e, text-start/end, border-s/e, rounded-s/e),
+   so a page or a part of one with dir="rtl" mirrors; `npm run audit:rtl` keeps physical ones out. These rules cover
+   what a class cannot. A surface that is drawn and never mirrors (a chart, a code view, a media timeline, a canvas)
+   carries dir="ltr" itself. */
+@layer base {
+  /* Written with [dir] attributes, not :dir(): Tailwind's CSS compiler rewrites :dir(rtl) into a list of :lang()
+     selectors, which a page that sets only dir="rtl" never matches. A dir="ltr" surface inside a right-to-left page
+     takes the rules back. */
+  /* code, keys and addresses read left to right in every script */
+  [dir="rtl"] :where(code, kbd, samp, pre) { direction: ltr; unicode-bidi: isolate; }
+  [dir="rtl"] pre { text-align: left; }
+  /* an e-mail, web or phone field reads left to right once it has a value (an empty one keeps its placeholder on the reading side) */
+  [dir="rtl"] input:is([type="email"], [type="url"], [type="tel"]):not(:placeholder-shown) { direction: ltr; text-align: right; }
+  [dir="rtl"] [dir="ltr"] input:is([type="email"], [type="url"], [type="tel"]) { text-align: left; }
+  /* an icon that points the way of reading (next, back, open, reply, undo) points the other way. Not one a class
+     already turns (rotate-*, scale-x-*, an expanded chevron), nor one marked .kui-no-flip. */
+  [dir="rtl"] .svg-inline--fa:is(
+    .fa-arrow-right, .fa-arrow-left, .fa-arrow-right-long, .fa-arrow-left-long,
+    .fa-chevron-right, .fa-chevron-left, .fa-angle-right, .fa-angle-left, .fa-angles-right, .fa-angles-left,
+    .fa-caret-right, .fa-caret-left, .fa-circle-chevron-right, .fa-circle-chevron-left, .fa-circle-arrow-right, .fa-circle-arrow-left,
+    .fa-arrow-right-from-bracket, .fa-arrow-right-to-bracket, .fa-right-from-bracket, .fa-right-to-bracket,
+    .fa-reply, .fa-reply-all, .fa-share, .fa-outdent, .fa-indent,
+    .fa-rotate-left, .fa-rotate-right, .fa-arrow-rotate-left, .fa-arrow-rotate-right
+  ):not([class*=" rotate-"], [class*=" -rotate-"], [class*=":rotate-"], [class*=":-rotate-"], [class*="scale-x-"], .kui-no-flip) {
+    scale: -1 1;
+  }
+  [dir="rtl"] [dir="ltr"] .svg-inline--fa { scale: none; }
 }

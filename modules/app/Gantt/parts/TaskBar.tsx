@@ -71,7 +71,7 @@ export function TaskBar({
       <div
         aria-hidden="true"
         className={cn(
-          'absolute inset-y-0 left-0 rounded-l-md overflow-hidden',
+          'absolute inset-y-0 inset-s-0 rounded-s-md overflow-hidden',
           isCritical ? 'bg-error' : 'bg-primary',
         )}
         style={{ width: `${progress}%` }}
@@ -94,7 +94,7 @@ export function TaskBar({
       {/* Label (visual only — sits above the move button) */}
       <div className="relative h-full flex items-center px-2 text-[11px] font-medium text-text-primary truncate pointer-events-none">
         <span className="truncate">{task.name}</span>
-        <span className="ml-auto pl-2 tabular-nums text-text-secondary">
+        <span className="ms-auto ps-2 tabular-nums text-text-secondary">
           {progress}%
         </span>
       </div>
@@ -105,8 +105,8 @@ export function TaskBar({
         tabIndex={-1}
         aria-label="Resize start date"
         className={cn(
-          'absolute top-0 bottom-0 left-0 w-1.5 cursor-ew-resize',
-          'hover:bg-primary/30 rounded-l-md',
+          'absolute top-0 bottom-0 inset-s-0 w-1.5 cursor-ew-resize',
+          'hover:bg-primary/30 rounded-s-md',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
         )}
         onPointerDown={(e) => onResizeStartDown(e, task.id)}
@@ -116,8 +116,8 @@ export function TaskBar({
         tabIndex={-1}
         aria-label="Resize end date"
         className={cn(
-          'absolute top-0 bottom-0 right-0 w-1.5 cursor-ew-resize',
-          'hover:bg-primary/30 rounded-r-md',
+          'absolute top-0 bottom-0 inset-e-0 w-1.5 cursor-ew-resize',
+          'hover:bg-primary/30 rounded-e-md',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
         )}
         onPointerDown={(e) => onResizeEndDown(e, task.id)}

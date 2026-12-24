@@ -196,7 +196,7 @@ export function TranslatableField({
               )}
             </div>
             {suggestion && (
-              <div id={suggestionId} className="flex flex-wrap items-center gap-x-2 text-xs text-text-secondary sm:pl-[9.5rem]">
+              <div id={suggestionId} className="flex flex-wrap items-center gap-x-2 text-xs text-text-secondary sm:ps-[9.5rem]">
                 <span>
                   {msg.suggested}: <span lang={lang.code} dir={dir} className="text-text-primary">{suggestion.text}</span>
                   {suggestion.source && <> · {fill(msg.source, { source: suggestion.source })}</>}
@@ -216,10 +216,10 @@ export function TranslatableField({
               </div>
             )}
             {error && (
-              <p id={errorId} className="text-xs text-error sm:pl-[9.5rem]">{fill(msg.requiredError, { language: lang.name })}</p>
+              <p id={errorId} className="text-xs text-error sm:ps-[9.5rem]">{fill(msg.requiredError, { language: lang.name })}</p>
             )}
             {note && (
-              <p id={noteId} className="text-xs text-text-secondary sm:pl-[9.5rem]">{note}</p>
+              <p id={noteId} className="text-xs text-text-secondary sm:ps-[9.5rem]">{note}</p>
             )}
           </div>
         );

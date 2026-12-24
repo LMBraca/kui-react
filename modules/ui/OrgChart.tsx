@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useRef, useState } from 'react';
 import { cn } from '@/libs/utils/cn';
+import { isRtlElement } from './_shared/dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMinus, faPlus, faExpand, faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
 
@@ -10,7 +11,8 @@ import { faMinus, faPlus, faExpand, faChevronDown, faChevronUp } from '@fortawes
  * Nodes are nested (`getChildren`) or flat with a parent id (`buildOrgTree`). Each card is the host's own
  * (`renderNode`); the chart draws the connectors, collapses and expands subtrees (`defaultExpandedDepth`), opens the
  * path to every node `highlight` matches (search), zooms (−, +, fit) and is a keyboard tree: Arrow Up goes to the
- * parent, Arrow Down to the first child (opening it), Arrow Left / Right to the siblings, Enter or Space runs
+ * parent, Arrow Down to the first child (opening it), Arrow Left / Right to the siblings (in reading order, so they
+ * swap right to left, where the siblings mirror), Enter or Space runs
  * `onNodeClick`, `*` opens every child of the focused node. No chart library: the layout is nested flex boxes.
  */
 
@@ -153,6 +155,9 @@ export function OrgChart<T>({
     if (!f || e.target !== e.currentTarget) return;
     const siblings = f.parentId ? flat.get(f.parentId)!.childIds : roots.map(getId);
     const at = siblings.indexOf(id);
+    // The siblings row mirrors right to left, so the arrow pointing at the previous sibling swaps.
+    const rtl = isRtlElement(treeRef.current);
+    const prevKey = rtl ? 'ArrowRight' : 'ArrowLeft';
     switch (e.key) {
       case 'ArrowUp':
         e.preventDefault();
@@ -166,12 +171,9 @@ export function OrgChart<T>({
         }
         break;
       case 'ArrowLeft':
-        e.preventDefault();
-        focus(siblings[at - 1]);
-        break;
       case 'ArrowRight':
         e.preventDefault();
-        focus(siblings[at + 1]);
+        focus(siblings[e.key === prevKey ? at - 1 : at + 1]);
         break;
       case '*':
         e.preventDefault();
@@ -203,11 +205,11 @@ export function OrgChart<T>({
         {depth > 0 && (
           <span className="absolute top-0 left-1/2 h-6 w-px -translate-x-1/2 bg-border" aria-hidden="true" />
         )}
-        {/* Half rails left and right of this branch join the siblings' stems into one horizontal line. */}
+        {/* Half rails on the start and end side of this branch join the siblings' stems into one horizontal line. */}
         {depth > 0 && !single && (
           <>
-            <span className="absolute top-0 left-0 right-1/2 h-px bg-border [li:first-child>&]:hidden" aria-hidden="true" />
-            <span className="absolute top-0 left-1/2 right-0 h-px bg-border [li:last-child>&]:hidden" aria-hidden="true" />
+            <span className="absolute top-0 inset-s-0 inset-e-1/2 h-px bg-border [li:first-child>&]:hidden" aria-hidden="true" />
+            <span className="absolute top-0 inset-s-1/2 inset-e-0 h-px bg-border [li:last-child>&]:hidden" aria-hidden="true" />
           </>
         )}
         <div
@@ -259,7 +261,7 @@ export function OrgChart<T>({
   return (
     <div className={cn('relative w-full', className)} data-part="org-chart">
       {zoomable && (
-        <div className="absolute right-2 top-2 z-10 flex gap-1" data-part="org-zoom">
+        <div className="absolute inset-e-2 top-2 z-10 flex gap-1" data-part="org-zoom">
           <button type="button" className={zoomButton} aria-label={m.zoomOut} onClick={() => setZoom((z) => Math.max(0.4, +(z - 0.1).toFixed(2)))}>
             <FontAwesomeIcon icon={faMinus} className="h-3 w-3" aria-hidden="true" />
           </button>

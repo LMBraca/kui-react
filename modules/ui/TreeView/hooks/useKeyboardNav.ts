@@ -7,6 +7,7 @@
 import { useCallback, useRef } from 'react';
 import type { NodeId, VisibleRow } from '../types';
 import type { UseTreeStateReturn } from './useTreeState';
+import { isRtlElement } from '../../_shared/dom';
 
 const TYPE_AHEAD_RESET_MS = 500;
 
@@ -22,7 +23,10 @@ const MOVE_KEYS: Record<string, MoveDirection> = {
 type Options = {
   state: UseTreeStateReturn;
   onActivate?: (id: NodeId) => void;
-  /** Alt+ArrowUp/Down among siblings, Alt+ArrowLeft out to the parent's level, Alt+ArrowRight into the previous sibling. */
+  /**
+   * Alt+ArrowUp/Down among siblings, Alt+ArrowLeft out to the parent's level, Alt+ArrowRight into the previous sibling.
+   * Right to left the horizontal arrows swap (as for expand / collapse): the tree indents from the right.
+   */
   onMoveKey?: (id: NodeId, direction: MoveDirection) => void;
 };
 
@@ -93,11 +97,14 @@ export function useKeyboardNav({ state, onActivate, onMoveKey }: Options) {
       if (!focusId) return;
       const row = findRow(focusId);
       if (!row) return;
+      // Right to left the tree indents from the right, so ArrowLeft goes in (expand) and ArrowRight out.
+      const rtl = isRtlElement(e.currentTarget as Element);
+      const key = rtl && e.key === 'ArrowLeft' ? 'ArrowRight' : rtl && e.key === 'ArrowRight' ? 'ArrowLeft' : e.key;
 
       // Alt+Arrow moves the focused node (only when moving is on).
-      if (onMoveKey && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && MOVE_KEYS[e.key]) {
+      if (onMoveKey && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && MOVE_KEYS[key]) {
         e.preventDefault();
-        onMoveKey(focusId, MOVE_KEYS[e.key]);
+        onMoveKey(focusId, MOVE_KEYS[key]);
         return;
       }
 
@@ -115,7 +122,7 @@ export function useKeyboardNav({ state, onActivate, onMoveKey }: Options) {
         return;
       }
 
-      switch (e.key) {
+      switch (key) {
         case 'ArrowDown': {
           e.preventDefault();
           moveFocus(1);

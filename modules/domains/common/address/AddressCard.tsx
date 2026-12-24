@@ -31,7 +31,7 @@ export function AddressCard({ address, onEdit, onDelete, selected = false, class
         <span
           aria-hidden="true"
           className={cn(
-            'absolute top-3 right-3 flex h-4 w-4 items-center justify-center rounded-full border-2 transition-colors',
+            'absolute top-3 inset-e-3 flex h-4 w-4 items-center justify-center rounded-full border-2 transition-colors',
             selected ? 'border-primary bg-primary' : 'border-border bg-surface-base',
           )}
         >

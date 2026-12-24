@@ -79,7 +79,7 @@ export function PlaylistVideoRow({
           </div>
         )}
         {duration !== undefined && duration > 0 && (
-          <span className="absolute bottom-1 right-1 rounded bg-[rgba(0,0,0,0.75)] px-1 py-0.5 text-[10px] font-semibold text-white tabular-nums">
+          <span className="absolute bottom-1 inset-e-1 rounded bg-[rgba(0,0,0,0.75)] px-1 py-0.5 text-[10px] font-semibold text-white tabular-nums">
             {formatDuration(duration)}
           </span>
         )}

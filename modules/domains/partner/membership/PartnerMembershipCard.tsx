@@ -138,7 +138,7 @@ export function PartnerMembershipCard({
             </p>
           )}
         </div>
-        <div className="text-right">
+        <div className="text-end">
           <p className="sr-only">{m.status}</p>
           <PartnerStatusBadge status={status} labels={statusLabels} />
         </div>

@@ -36,7 +36,7 @@ function OrgChartDemo() {
         highlight={q.length > 1 ? (n) => n.node.name.toLowerCase().includes(q) : undefined}
         onNodeClick={() => {}}
         renderNode={(n, { childCount }) => (
-          <div className="w-48 rounded-lg border border-border bg-surface-raised p-3 text-left">
+          <div className="w-48 rounded-lg border border-border bg-surface-raised p-3 text-start">
             <div className="flex items-start justify-between gap-2">
               <span className="text-sm font-medium text-text-primary">{n.node.name}</span>
               <Badge variant={n.node.status === 'Active' ? 'success' : 'warning'} size="sm">{n.node.status}</Badge>
@@ -63,7 +63,7 @@ function OrgChartOpen() {
       zoomable={false}
       messages={{ expand: 'Aç', collapse: 'Kapat', hiddenChildren: '{count} kişi daha' }}
       renderNode={(n) => (
-        <div className="w-44 rounded-lg border border-border bg-surface-raised p-2 text-left">
+        <div className="w-44 rounded-lg border border-border bg-surface-raised p-2 text-start">
           <span className="block text-sm font-medium text-text-primary">{n.node.name}</span>
           <span className="block text-xs text-text-secondary">{n.node.title}</span>
         </div>

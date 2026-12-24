@@ -82,7 +82,7 @@ export default function CartPage() {
                     </button>
                   </div>
 
-                  <span className="text-sm font-bold text-text-primary shrink-0 w-16 text-right">
+                  <span className="text-sm font-bold text-text-primary shrink-0 w-16 text-end">
                     {formatPrice(item.unitPrice * item.quantity)}
                   </span>
 

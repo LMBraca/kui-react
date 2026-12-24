@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 
 export type ToastVariant = 'success' | 'warning' | 'error' | 'info' | 'loading';
 
+/** Corner or edge the toasts stack in. `left` = the start side, `right` = the end side; mirrors right to left. */
 export type ToastPosition =
   | 'top-right'
   | 'top-left'

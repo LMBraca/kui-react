@@ -85,8 +85,8 @@ export function AlarmEventTimeline({
       title: (
         <span>
           {titleOf(e)}
-          {e.by && <span className="ml-1.5 font-normal text-text-secondary">{fill(m.event.by, { by: e.by })}</span>}
-          {e.backfilled && <Badge variant="neutral" size="sm" className="ml-1.5 align-middle">{m.event.backfilled}</Badge>}
+          {e.by && <span className="ms-1.5 font-normal text-text-secondary">{fill(m.event.by, { by: e.by })}</span>}
+          {e.backfilled && <Badge variant="neutral" size="sm" className="ms-1.5 align-middle">{m.event.backfilled}</Badge>}
         </span>
       ),
       body: reasonOf(e) || e.note ? (

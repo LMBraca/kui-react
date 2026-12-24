@@ -1,6 +1,7 @@
 'use client';
 import { useState, type KeyboardEvent } from 'react';
 import { cn } from '@/libs/utils/cn';
+import { isRtlElement } from '@/modules/ui/_shared/dom';
 import { shouldShow, type FieldOption, type FieldSchema, type FontValue } from '../types';
 import { useOptionPreview, useSchemaFormMessages, type FieldOverrides } from '../schema-form.context';
 import { DataKeyControl, useDataKeyList } from './DataKeyControl';
@@ -242,8 +243,11 @@ function ChoiceControl({ id, field, value, onChange, invalid, describedBy }: Fie
   const thumbs = cards && !!renderPreview && options.some((o) => typeof o !== 'string' && o.preview);
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const last = options.length - 1;
-    const to = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i >= last ? 0 : i + 1)
-      : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i <= 0 ? last : i - 1)
+    // Left and right follow the reading direction: right to left, Left is the next option.
+    const rtl = isRtlElement(e.currentTarget);
+    const nextKey = rtl ? 'ArrowLeft' : 'ArrowRight', prevKey = rtl ? 'ArrowRight' : 'ArrowLeft';
+    const to = e.key === nextKey || e.key === 'ArrowDown' ? (i >= last ? 0 : i + 1)
+      : e.key === prevKey || e.key === 'ArrowUp' ? (i <= 0 ? last : i - 1)
         : e.key === 'Home' ? 0 : e.key === 'End' ? last : -1;
     if (to < 0) return;
     e.preventDefault();
@@ -389,13 +393,13 @@ function RepeaterControl({ id, field, value, onChange, overrides, depth = 0 }: F
         // summary is itself interactive, and controls nested in it are an a11y error
         // (nested-interactive). min-h-9 keeps the header the height the buttons gave it.
         <div key={i} className="relative">
-          <span className="absolute top-px right-px z-10 flex items-center gap-0.5 h-9 px-3">
+          <span className="absolute top-px inset-e-px z-10 flex items-center gap-0.5 h-9 px-3">
             <button type="button" className={btn} disabled={i === 0} aria-label={m.moveUp} onClick={() => move(i, -1)}>{m.up}</button>
             <button type="button" className={btn} disabled={i === items.length - 1} aria-label={m.moveDown} onClick={() => move(i, 1)}>{m.down}</button>
             <button type="button" className={cn(btn, 'hover:text-error')} aria-label={m.removeItem} onClick={() => onChange(items.filter((_, j) => j !== i))}>{m.remove}</button>
           </span>
           <details open={i === items.length - 1} className="rounded-lg border border-border">
-            <summary className="flex items-center min-h-9 px-3 pr-36 cursor-pointer select-none bg-surface-overlay">
+            <summary className="flex items-center min-h-9 px-3 pe-36 cursor-pointer select-none bg-surface-overlay">
               <span className="text-xs font-medium text-text-secondary truncate">{title(it, i)}</span>
             </summary>
             <div className="p-3 space-y-3 border-t border-border">

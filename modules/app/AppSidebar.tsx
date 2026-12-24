@@ -262,7 +262,7 @@ export function AppSidebar({
     const itemClassName = cn(
       'w-full flex items-center gap-2.5 rounded-lg text-sm transition-colors',
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus',
-      effectiveCollapsed ? 'justify-center px-2 py-2' : cn('px-3 text-left', depth > 0 ? 'py-1.5' : 'py-2'),
+      effectiveCollapsed ? 'justify-center px-2 py-2' : cn('px-3 text-start', depth > 0 ? 'py-1.5' : 'py-2'),
       isActive || holdsActive
         ? 'bg-primary-subtle text-primary font-medium'
         : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay'
@@ -270,7 +270,7 @@ export function AppSidebar({
     const chevron = (
       <FontAwesomeIcon
         icon={faChevronDown}
-        className={cn('w-3 h-3 transition-transform duration-200', expanded ? 'rotate-0' : '-rotate-90')}
+        className={cn('w-3 h-3 transition-transform duration-200', expanded ? 'rotate-0' : '-rotate-90 rtl:rotate-90')}
         aria-hidden="true"
       />
     );
@@ -344,7 +344,7 @@ export function AppSidebar({
           row
         )}
         {expanded && (
-          <div role="group" aria-label={item.label} className="ml-3 mt-0.5 space-y-0.5 border-l border-border pl-2">
+          <div role="group" aria-label={item.label} className="ms-3 mt-0.5 space-y-0.5 border-s border-border ps-2">
             {item.children!.map((child) => renderItem(child, depth + 1))}
           </div>
         )}
@@ -373,7 +373,7 @@ export function AppSidebar({
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           className="p-1.5 rounded text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
         >
-          <FontAwesomeIcon icon={faChevronLeft} className={cn('w-4 h-4 transition-transform', isCollapsed ? 'rotate-180' : '')} aria-hidden="true" />
+          <FontAwesomeIcon icon={faChevronLeft} className={cn('w-4 h-4 transition-transform', isCollapsed ? 'rotate-180 rtl:rotate-0' : '')} aria-hidden="true" />
         </button>
       </div>
 
@@ -386,7 +386,7 @@ export function AppSidebar({
       {searchable && !effectiveCollapsed && (
         <div className="px-3 py-2 border-b border-border shrink-0">
           <div className="relative">
-            <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-disabled" aria-hidden="true" />
+            <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute inset-s-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-disabled" aria-hidden="true" />
             <input
               type="search"
               value={searchQuery}
@@ -395,7 +395,7 @@ export function AppSidebar({
               placeholder="Search…"
               autoComplete="off"
               aria-label="Search navigation"
-              className="w-full rounded-md border border-border bg-surface-base pl-7 pr-3 py-1.5 text-xs text-text-primary placeholder:text-text-disabled focus:outline-none focus:ring-2 focus:ring-border-focus"
+              className="w-full rounded-md border border-border bg-surface-base ps-7 pe-3 py-1.5 text-xs text-text-primary placeholder:text-text-disabled focus:outline-none focus:ring-2 focus:ring-border-focus"
             />
           </div>
         </div>
@@ -430,7 +430,7 @@ export function AppSidebar({
                   <span className="text-[10px] font-semibold uppercase tracking-widest">{group.label}</span>
                   <FontAwesomeIcon
                     icon={faChevronDown}
-                    className={cn('w-3 h-3 transition-transform duration-200', expanded ? 'rotate-0' : '-rotate-90')}
+                    className={cn('w-3 h-3 transition-transform duration-200', expanded ? 'rotate-0' : '-rotate-90 rtl:rotate-90')}
                     aria-hidden="true"
                   />
                 </button>

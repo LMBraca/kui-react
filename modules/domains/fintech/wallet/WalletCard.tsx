@@ -53,14 +53,14 @@ export function WalletCard({ wallet, className }: WalletCardProps) {
       {/* Background decoration */}
       <div
         className={cn(
-          'absolute -top-8 -right-8 h-32 w-32 rounded-full opacity-10',
+          'absolute -top-8 -inset-e-8 h-32 w-32 rounded-full opacity-10',
           isPrimary ? 'bg-primary-fg' : 'bg-primary'
         )}
         aria-hidden="true"
       />
       <div
         className={cn(
-          'absolute -bottom-6 -right-4 h-20 w-20 rounded-full opacity-5',
+          'absolute -bottom-6 -inset-e-4 h-20 w-20 rounded-full opacity-5',
           isPrimary ? 'bg-primary-fg' : 'bg-secondary'
         )}
         aria-hidden="true"

@@ -53,12 +53,12 @@ export function RatingDistribution({
               aria-label={`${bucket} star rating: ${count} reviews (${percent}%)`}
             >
               <span
-                className="absolute inset-y-0 left-0 rounded-full bg-warning transition-[width] duration-300"
+                className="absolute inset-y-0 inset-s-0 rounded-full bg-warning transition-[width] duration-300"
                 style={{ width: `${percent}%` }}
               />
             </span>
             {showCounts && (
-              <span className="w-12 shrink-0 text-right text-text-secondary tabular-nums">
+              <span className="w-12 shrink-0 text-end text-text-secondary tabular-nums">
                 {count}
               </span>
             )}

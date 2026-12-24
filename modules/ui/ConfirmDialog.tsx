@@ -145,7 +145,7 @@ export function ConfirmDialog({
       className={className}
       footer={(
         <div className="flex w-full flex-wrap items-center justify-end gap-2">
-          {error && <p role="alert" className="mr-auto min-w-0 text-sm text-error">{error}</p>}
+          {error && <p role="alert" className="me-auto min-w-0 text-sm text-error">{error}</p>}
           {/* the safe choice takes the focus when the question opens (next-boilerplate e2e round 3, m-R3-17: it sat on the close X), so Enter keeps what the person has */}
           <Button variant="ghost" size="sm" onClick={cancel} disabled={busy} data-confirm-cancel="" data-autofocus="">{cancelLabel}</Button>
           {secondaryLabel && (
@@ -179,7 +179,7 @@ export function ConfirmDialog({
               htmlFor={`${id}-input`}
               className={cn(
                 'block text-sm font-medium text-text-primary',
-                (input.required || (input.minLength ?? 0) > 0) && "after:ml-0.5 after:text-error after:content-['*']",
+                (input.required || (input.minLength ?? 0) > 0) && "after:ms-0.5 after:text-error after:content-['*']",
               )}
             >
               {input.label}

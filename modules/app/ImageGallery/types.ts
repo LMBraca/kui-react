@@ -11,7 +11,7 @@ export type ImageGalleryImage = {
   src: string;
   alt: string;
   caption?: string;
-  /** Drawn on the tile's top-right corner (a "Primary" badge). */
+  /** Drawn on the tile's top end corner (top-right; top-left right to left), e.g. a "Primary" badge. */
   badge?: React.ReactNode;
   /**
    * Shown instead of the image when it cannot be shown (a stored file that is gone). Such a tile does not open the

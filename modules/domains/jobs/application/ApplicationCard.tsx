@@ -77,7 +77,7 @@ export function ApplicationCard({
           </ul>
           {nextStep && (
             <p className="mt-2 text-xs text-text-primary">
-              <Badge variant="primary" size="sm" className="mr-1.5">Next</Badge>
+              <Badge variant="primary" size="sm" className="me-1.5">Next</Badge>
               {nextStep}
             </p>
           )}

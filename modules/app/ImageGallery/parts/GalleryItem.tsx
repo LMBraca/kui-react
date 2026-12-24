@@ -91,14 +91,14 @@ export function GalleryItem({
       {reorderable && (
         <div
           aria-hidden="true"
-          className="absolute top-1.5 left-1.5 z-10 w-6 h-6 flex items-center justify-center rounded bg-black/40 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+          className="absolute top-1.5 inset-s-1.5 z-10 w-6 h-6 flex items-center justify-center rounded bg-black/40 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200"
         >
           <FontAwesomeIcon icon={faGripVertical} className="w-3 h-3" />
         </div>
       )}
 
       {/* Caller's badge (e.g. "Primary") */}
-      {image.badge && <div className="absolute top-1.5 right-1.5 z-10 pointer-events-none">{image.badge}</div>}
+      {image.badge && <div className="absolute top-1.5 inset-e-1.5 z-10 pointer-events-none">{image.badge}</div>}
 
       {/* Hover overlay → open lightbox */}
       {lightbox && shown && (
@@ -129,7 +129,7 @@ export function GalleryItem({
       {(reorderable || removable) && (
         <div
           className={cn(
-            'absolute right-1.5 z-10 flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200',
+            'absolute inset-e-1.5 z-10 flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200',
             showCaptions && image.caption ? 'bottom-7' : 'bottom-1.5',
           )}
         >

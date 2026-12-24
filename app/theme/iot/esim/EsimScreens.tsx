@@ -31,7 +31,7 @@ export function EsimScreen() {
         <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border p-4">
           <span className="text-sm text-text-primary">Field router</span>
           <EsimDeviceAction adapter={router} deviceId="r-1" can={{ manage: true }} />
-          <span className="ml-6 text-sm text-text-primary">Sensor gateway</span>
+          <span className="ms-6 text-sm text-text-primary">Sensor gateway</span>
           <EsimDeviceAction adapter={plain} deviceId="r-3" can={{ manage: true }} />
         </div>
       </section>

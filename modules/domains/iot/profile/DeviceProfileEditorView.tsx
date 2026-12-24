@@ -498,7 +498,7 @@ export function DeviceProfileEditorView({
   const issueTabs = new Set([...(unmarkedOnly ? [] : Object.keys(issues)), ...Object.keys(serverErrors)].map(tabOf));
   // the dot is drawn, its meaning is read out (an aria-label on a plain span is not; NB 41-ui-fixes/20 1.13)
   const badge = (id: string) => (issueTabs.has(id) ? (
-    <span className="ml-1 inline-flex items-center">
+    <span className="ms-1 inline-flex items-center">
       <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-error" />
       <span className="sr-only">{`(${m.profile.tabHasErrors})`}</span>
     </span>

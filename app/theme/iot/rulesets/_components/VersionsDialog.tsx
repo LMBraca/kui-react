@@ -30,7 +30,7 @@ export function VersionsDialog({ chain, versions, onClose, onRestore, onDownload
       render: (v) => (
         <span className="whitespace-nowrap font-medium text-text-primary">
           v{v.version}
-          {v.version === current && <Badge variant="success" size="sm" className="ml-2">current</Badge>}
+          {v.version === current && <Badge variant="success" size="sm" className="ms-2">current</Badge>}
         </span>
       ),
     },
@@ -79,7 +79,7 @@ export function VersionsDialog({ chain, versions, onClose, onRestore, onDownload
     >
       <div className="space-y-3">
         <p role="status" className="min-h-5 text-sm text-success-fg">
-          {status && <><FontAwesomeIcon icon={faCircleCheck} className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />{status}</>}
+          {status && <><FontAwesomeIcon icon={faCircleCheck} className="me-1.5 h-3.5 w-3.5" aria-hidden="true" />{status}</>}
         </p>
         {sorted.length === 0 ? (
           <p className="text-sm text-text-secondary">No versions saved yet.</p>

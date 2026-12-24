@@ -11,13 +11,15 @@ const themeMap: Record<TooltipTheme, string> = {
   light:   'bg-white text-gray-900 border border-border shadow-md',
 };
 
-const arrowBaseClass = 'absolute w-2 h-2 rotate-45 border border-border';
+// The arrow is a rotated square showing two borders. Under RTL the logical borders mirror, so the
+// rotation mirrors too (rtl:-rotate-45) to keep the corner pointing at the trigger.
+const arrowBaseClass = 'absolute w-2 h-2 rotate-45 rtl:-rotate-45 border border-border';
 
 const arrowPlacementClass: Record<TooltipPlacement, string> = {
-  top:    'bottom-[-5px] left-1/2 -translate-x-1/2 border-t-0 border-l-0',
-  bottom: 'top-[-5px] left-1/2 -translate-x-1/2 border-b-0 border-r-0',
-  left:   'right-[-5px] top-1/2 -translate-y-1/2 border-l-0 border-b-0',
-  right:  'left-[-5px] top-1/2 -translate-y-1/2 border-r-0 border-t-0',
+  top:    'bottom-[-5px] left-1/2 -translate-x-1/2 border-t-0 border-s-0',
+  bottom: 'top-[-5px] left-1/2 -translate-x-1/2 border-b-0 border-e-0',
+  left:   'inset-e-[-5px] top-1/2 -translate-y-1/2 border-s-0 border-b-0',
+  right:  'inset-s-[-5px] top-1/2 -translate-y-1/2 border-e-0 border-t-0',
 };
 
 const arrowThemeMap: Record<TooltipTheme, string> = {
@@ -29,8 +31,8 @@ const arrowThemeMap: Record<TooltipTheme, string> = {
 const placementClass: Record<TooltipPlacement, string> = {
   top:    'bottom-full left-1/2 -translate-x-1/2 mb-2',
   bottom: 'top-full left-1/2 -translate-x-1/2 mt-2',
-  left:   'right-full top-1/2 -translate-y-1/2 mr-2',
-  right:  'left-full top-1/2 -translate-y-1/2 ml-2',
+  left:   'inset-e-full top-1/2 -translate-y-1/2 me-2',
+  right:  'inset-s-full top-1/2 -translate-y-1/2 ms-2',
 };
 
 export function Tooltip({
@@ -43,6 +45,7 @@ export function Tooltip({
   className,
 }: {
   content: React.ReactNode;
+  /** `left` = the start side, `right` = the end side; mirrors right to left. */
   placement?: TooltipPlacement;
   theme?: TooltipTheme;
   arrow?: boolean;

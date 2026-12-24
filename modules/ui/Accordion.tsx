@@ -60,7 +60,7 @@ export function Accordion({
                 disabled={item.disabled}
                 onClick={() => toggle(item.id)}
                 className={cn(
-                  'flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-medium text-text-primary transition-colors',
+                  'flex w-full items-center justify-between gap-3 px-4 py-3 text-start text-sm font-medium text-text-primary transition-colors',
                   'hover:bg-surface-overlay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-inset',
                   'disabled:opacity-50 disabled:cursor-not-allowed'
                 )}

@@ -63,7 +63,7 @@ function UdpSetup({ eui, udp, messages, className }: { eui: string; udp: { host:
         <p className="mt-1 text-sm text-text-secondary">{m.udpIntro}</p>
       </div>
       <Callout variant="warning">{m.udpWarning}</Callout>
-      <ol className="flex list-decimal flex-col gap-3 pl-5 text-sm">
+      <ol className="flex list-decimal flex-col gap-3 ps-5 text-sm">
         <li>{m.udpStep1}</li>
         <li className="flex flex-col gap-2">
           <span>{m.udpStep2}</span>
@@ -93,7 +93,7 @@ export function LoraStationSetup({ gateway, setup, issued, issuedCert, onDownloa
         <h3 className="text-sm font-semibold">{m.title}</h3>
         <p className="mt-1 text-sm text-text-secondary">{m.intro}</p>
       </div>
-      <ol className="flex list-decimal flex-col gap-3 pl-5 text-sm">
+      <ol className="flex list-decimal flex-col gap-3 ps-5 text-sm">
         <li>{m.step1}</li>
         <li className="flex flex-col gap-2">
           <span>{m.step2}</span>

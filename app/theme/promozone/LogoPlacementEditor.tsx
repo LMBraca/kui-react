@@ -146,6 +146,7 @@ export function LogoPlacementEditor({
       {/* Sahne: ürün görseli + baskı alanı + logo */}
       <div
         ref={stageRef}
+        dir="ltr"
         className="relative aspect-square w-full touch-none select-none overflow-hidden rounded-xl border border-border bg-surface-sunken"
       >
         <img src={productImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-40" />
@@ -163,7 +164,7 @@ export function LogoPlacementEditor({
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
-            className="absolute left-1/2 top-1/2 max-h-[80%] max-w-[80%]"
+            className="absolute inset-s-1/2 top-1/2 max-h-[80%] max-w-[80%]"
             style={{
               transform: `translate(-50%, -50%) translate(${p.x}px, ${p.y}px) scale(${p.scale}) rotate(${p.rotation}deg)`,
               cursor: dragging ? 'grabbing' : 'grab',
@@ -171,7 +172,7 @@ export function LogoPlacementEditor({
           />
         </div>
 
-        <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-black/50 px-2 py-0.5 text-[10px] font-medium text-white">
+        <span className="pointer-events-none absolute bottom-2 inset-s-2 rounded bg-black/50 px-2 py-0.5 text-[10px] font-medium text-white">
           Print area
         </span>
       </div>

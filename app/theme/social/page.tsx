@@ -28,7 +28,7 @@ export default function SocialFeedPage() {
     <div className="flex gap-0">
 
       {/* ── Feed column ── */}
-      <div className="flex-1 min-w-0 border-r border-border bg-surface-base">
+      <div className="flex-1 min-w-0 border-e border-border bg-surface-base">
 
         {/* Compose bar */}
         <div className="sticky top-0 z-10 bg-surface-base/90 backdrop-blur-sm border-b border-border px-4 py-3">

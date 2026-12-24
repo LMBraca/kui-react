@@ -44,7 +44,7 @@ export function Input({ id, label, hint, error, required, className, ...props })
     <div className="space-y-1">
       <label htmlFor={id} className="block text-sm font-medium text-text-primary">
         {label}
-        {required && <span className="text-error ml-1" aria-hidden="true">*</span>}
+        {required && <span className="text-error ms-1" aria-hidden="true">*</span>}
       </label>
       <input id={id} required={required} aria-invalid={!!error} aria-describedby={describedBy || undefined}
         className={cn('block w-full rounded-md border px-3 py-2 text-sm transition-colors text-text-primary placeholder:text-text-disabled focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-surface-sunken', error ? 'border-error ring-1 ring-error bg-error-subtle' : 'border-border bg-surface-base', className)}
@@ -246,7 +246,7 @@ export function Textarea({ id, label, hint, error, disabled, required, rows = 4,
   return (
     <div className={cn('space-y-1', className)}>
       <label htmlFor={id} className="block text-sm font-medium text-text-primary">
-        {label}{required && <span className="text-error ml-1" aria-hidden="true">*</span>}
+        {label}{required && <span className="text-error ms-1" aria-hidden="true">*</span>}
       </label>
       <textarea id={id} rows={rows} disabled={disabled} required={required} aria-describedby={describedBy} aria-invalid={!!error}
         className={cn('block w-full rounded-md border px-3 py-2 text-sm transition-colors resize-y text-text-primary placeholder:text-text-disabled focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-surface-sunken', error ? 'border-error ring-1 ring-error bg-error-subtle' : 'border-border bg-surface-base', className)} {...props} />
@@ -316,7 +316,7 @@ export function Textarea({ id, label, hint, error, disabled, required, rows = 4,
                   <Textarea id="sc-ta-counter" label="Bio" rows={3}
                     value={v} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setV(e.target.value)}
                     maxLength={MAX} placeholder="Tell us about yourself…" />
-                  <p className={`text-xs text-right ${remaining < 20 ? 'text-error' : 'text-text-secondary'}`}>
+                  <p className={`text-xs text-end ${remaining < 20 ? 'text-error' : 'text-text-secondary'}`}>
                     {remaining} characters remaining
                   </p>
                 </div>
@@ -324,7 +324,7 @@ export function Textarea({ id, label, hint, error, disabled, required, rows = 4,
             }
             return <TextareaCounterDemo />;
           })(),
-          code: `function Demo() {\n  const MAX = 200;\n  const [v, setV] = useState('');\n  return (\n    <div className="space-y-1">\n      <Textarea id="bio" label="Bio" value={v} maxLength={MAX} rows={3}\n        onChange={(e) => setV(e.target.value)} />\n      <p className={\`text-xs text-right \${MAX - v.length < 20 ? 'text-error' : 'text-text-secondary'}\`}>\n        {MAX - v.length} characters remaining\n      </p>\n    </div>\n  );\n}`,
+          code: `function Demo() {\n  const MAX = 200;\n  const [v, setV] = useState('');\n  return (\n    <div className="space-y-1">\n      <Textarea id="bio" label="Bio" value={v} maxLength={MAX} rows={3}\n        onChange={(e) => setV(e.target.value)} />\n      <p className={\`text-xs text-end \${MAX - v.length < 20 ? 'text-error' : 'text-text-secondary'}\`}>\n        {MAX - v.length} characters remaining\n      </p>\n    </div>\n  );\n}`,
         },
       ],
     },
@@ -349,11 +349,11 @@ export function SearchBar({ id = 'search', placeholder = 'Search…', value, onC
   function handleClear() { if (!controlled) setInternal(''); onChange?.(''); onClear?.(); }
   return (
     <div className={cn('relative flex items-center', className)}>
-      <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-3 h-3.5 w-3.5 text-text-disabled pointer-events-none" aria-hidden="true" />
+      <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute inset-s-3 h-3.5 w-3.5 text-text-disabled pointer-events-none" aria-hidden="true" />
       <input id={id} type="search" role="searchbox" value={currentValue} onChange={handleChange} placeholder={placeholder} autoComplete="off"
-        className={cn('block w-full rounded-md border border-border bg-surface-base px-3 py-2 pl-8 text-sm text-text-primary placeholder:text-text-disabled focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus transition-colors', currentValue && 'pr-8')} />
+        className={cn('block w-full rounded-md border border-border bg-surface-base px-3 py-2 ps-8 text-sm text-text-primary placeholder:text-text-disabled focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus transition-colors', currentValue && 'pe-8')} />
       {currentValue && (
-        <button type="button" onClick={handleClear} aria-label="Clear search" className="absolute right-2 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none rounded"><FontAwesomeIcon icon={faXmark} className="h-3 w-3" aria-hidden="true" /></button>
+        <button type="button" onClick={handleClear} aria-label="Clear search" className="absolute inset-e-2 text-text-disabled hover:text-text-primary transition-colors focus-visible:outline-none rounded"><FontAwesomeIcon icon={faXmark} className="h-3 w-3" aria-hidden="true" /></button>
       )}
     </div>
   );

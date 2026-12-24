@@ -3,6 +3,7 @@ import { cn } from '@/libs/utils/cn';
 import { sortByOrder } from '@/libs/utils/orderItems';
 import { Suspense, useMemo, useState, type ErrorInfo, type ReactNode } from 'react';
 import { ContributionBoundary } from './ContributionBoundary';
+import { isRtlElement } from './_shared/dom';
 import { Spinner } from './Spinner';
 import { UnavailableContribution } from './UnavailableContribution';
 
@@ -94,10 +95,14 @@ export function TabGroup({
 
   function handleKeyDown(e: React.KeyboardEvent, index: number) {
     let nextIdx: number | null = null;
-    if (e.key === 'ArrowRight') {
+    // The tab row mirrors right to left, so the arrow towards the next tab swaps.
+    const rtl = isRtlElement(e.currentTarget);
+    const nextKey = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const prevKey = rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (e.key === nextKey) {
       nextIdx = (index + 1) % ordered.length;
       while (ordered[nextIdx].disabled && nextIdx !== index) nextIdx = (nextIdx + 1) % ordered.length;
-    } else if (e.key === 'ArrowLeft') {
+    } else if (e.key === prevKey) {
       nextIdx = (index - 1 + ordered.length) % ordered.length;
       while (ordered[nextIdx].disabled && nextIdx !== index) nextIdx = (nextIdx - 1 + ordered.length) % ordered.length;
     } else if (e.key === 'Home') {

@@ -73,7 +73,7 @@ export function SplitView({ hunks, className }: SplitViewProps) {
       aria-label="Split diff"
       className={cn('grid grid-cols-2 gap-0', className)}
     >
-      <div ref={leftRef} className="overflow-x-auto border-r border-border">
+      <div ref={leftRef} className="overflow-x-auto border-e border-border">
         {hunks.map((hunk, hi) => {
           const pairs = pairChanges(hunk.changes);
           return (

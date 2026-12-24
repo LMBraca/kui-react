@@ -13,7 +13,7 @@ export const Caps = ({ children }: { children: ReactNode }) => (
 /** the name of a block as a link that shows the block on the canvas; in a table it wraps, so a narrow side bar never scrolls sideways */
 export const NodeLink = ({ title, testid, onClick, children, className }: { title?: string; testid?: string; onClick?: () => void; children: ReactNode; className?: string }) => (
   <button type="button" title={title} data-testid={testid} onClick={onClick}
-    className={cn('inline-flex max-w-full items-center gap-2 border-0 bg-transparent p-0 text-left text-primary hover:underline', className)}>
+    className={cn('inline-flex max-w-full items-center gap-2 border-0 bg-transparent p-0 text-start text-primary hover:underline', className)}>
     {children}
   </button>
 );

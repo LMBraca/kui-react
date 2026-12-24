@@ -51,6 +51,8 @@ jobs:
         continue-on-error: true
       - name: Spacing audit
         run: npm run audit:spacing
+      - name: Right-to-left audit (logical sides, not left/right)
+        run: npm run audit:rtl
       - name: Circular import check
         run: npm run check:circular
       - name: Cross-vertical domain import check

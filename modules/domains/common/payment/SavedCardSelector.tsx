@@ -124,7 +124,7 @@ export function SavedCardSelector({
                   <p className="text-xs text-text-secondary">
                     {card.cardholderName} &middot; {card.expiryMonth}/{card.expiryYear}
                     {card.isDefault && (
-                      <span className="ml-2 text-[10px] font-semibold text-primary uppercase">{m.isDefault}</span>
+                      <span className="ms-2 text-[10px] font-semibold text-primary uppercase">{m.isDefault}</span>
                     )}
                   </p>
                 </div>

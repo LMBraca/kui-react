@@ -429,3 +429,18 @@ describe('interval series (INS-4)', () => {
     expect(Math.min(...labels)).toBeLessThanOrEqual(10);
   });
 });
+
+describe('right to left', () => {
+  it('a chart plot is an LTR surface inside a right-to-left page', () => {
+    const { container } = render(<div dir="rtl"><LineChart series={cats} /></div>);
+    const svg = container.querySelector('svg') as SVGElement;
+    expect(svg.closest('[dir]')).toHaveAttribute('dir', 'ltr');
+  });
+  it('a gauge draws its dial and bar left to right, its caption follows the page', () => {
+    const { container, rerender } = render(<div dir="rtl"><GaugeChart value={40} label="CPU" /></div>);
+    expect(container.querySelector('[data-part="track"]')!.closest('[dir]')).toHaveAttribute('dir', 'ltr');
+    rerender(<div dir="rtl"><GaugeChart value={40} label="CPU" layout="bar-horizontal" /></div>);
+    expect(container.querySelector('[data-part="track"]')!.closest('[dir]')).toHaveAttribute('dir', 'ltr');
+    expect(screen.getByText('CPU').closest('[dir]')).toHaveAttribute('dir', 'rtl');
+  });
+});

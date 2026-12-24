@@ -78,7 +78,7 @@ export function ModeSwitch({ placeName, mode, canSwitch, busy = false, now, onMa
     <div className={cn('flex flex-col gap-2', className)}>
       <div role="radiogroup" aria-label={fill(m.rules.modeLabel, { name: placeName })} className="inline-flex self-start overflow-hidden rounded-md border border-border">
         <button type="button" role="radio" aria-checked={!manual} disabled={!canSwitch || busy || followsAbove || !manual} onClick={() => open('auto')} className={seg(!manual)}>{m.rules.modeAuto}</button>
-        <button type="button" role="radio" aria-checked={manual} disabled={!canSwitch || busy || manual} onClick={() => open('manual')} className={cn(seg(manual), 'border-l border-border')}>{m.rules.modeManual}</button>
+        <button type="button" role="radio" aria-checked={manual} disabled={!canSwitch || busy || manual} onClick={() => open('manual')} className={cn(seg(manual), 'border-s border-border')}>{m.rules.modeManual}</button>
       </div>
 
       {manual ? <Callout variant="warning" title={null}>{manualBanner(m.rules, mode, now, locale)}{mode.reason ? ` · ${mode.reason}` : ''}</Callout> : null}
@@ -124,7 +124,7 @@ export function ModeSwitch({ placeName, mode, canSwitch, busy = false, now, onMa
             <p className="text-xs text-text-secondary">{m.rules.toAutoApplyHint}</p>
             {applyNow && holding !== null ? (
               holding.length
-                ? <div><p className="text-sm font-medium text-text-primary">{m.rules.toAutoHolding}</p><ul className="list-disc pl-5 text-sm text-text-primary">{holding.map((h) => <li key={h}>{h}</li>)}</ul></div>
+                ? <div><p className="text-sm font-medium text-text-primary">{m.rules.toAutoHolding}</p><ul className="list-disc ps-5 text-sm text-text-primary">{holding.map((h) => <li key={h}>{h}</li>)}</ul></div>
                 : <p className="text-sm text-text-secondary">{m.rules.toAutoNone}</p>
             ) : null}
           </div>

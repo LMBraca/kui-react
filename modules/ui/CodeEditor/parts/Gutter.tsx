@@ -28,8 +28,8 @@ export function Gutter({ lineCount, activeLine, minHeight, markers }: GutterProp
       data-kui-codeeditor-gutter
       aria-hidden="true"
       className={cn(
-        'select-none overflow-hidden border-r border-border bg-surface-overlay',
-        'px-2 py-2 text-right font-mono text-xs leading-5 text-text-disabled'
+        'select-none overflow-hidden border-e border-border bg-surface-overlay',
+        'px-2 py-2 text-end font-mono text-xs leading-5 text-text-disabled'
       )}
       style={{ minHeight }}
     >

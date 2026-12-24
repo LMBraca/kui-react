@@ -51,13 +51,13 @@ export function EventCard({ event, href, className }: Props) {
           </div>
         )}
         {/* overlay badges */}
-        <div className="absolute top-2 left-2 flex flex-wrap gap-1">
+        <div className="absolute top-2 inset-s-2 flex flex-wrap gap-1">
           {event.status !== 'PUBLISHED' && <EventStatusBadge status={event.status} />}
           <EventFormatBadge format={event.format} />
         </div>
         {/* price pill */}
         {priceLabel && (
-          <div className="absolute bottom-2 right-2 rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
+          <div className="absolute bottom-2 inset-e-2 rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
             {priceLabel}
           </div>
         )}

@@ -170,7 +170,7 @@ export default function CompaniesPage() {
                 {INDUSTRIES.map((ind) => (
                   <li key={ind}>
                     <button
-                      className={`w-full text-left px-2 py-1.5 rounded-lg text-sm transition-colors ${
+                      className={`w-full text-start px-2 py-1.5 rounded-lg text-sm transition-colors ${
                         ind === 'All'
                           ? 'bg-primary-subtle text-primary font-medium'
                           : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay'
@@ -189,7 +189,7 @@ export default function CompaniesPage() {
                 {SIZES.map((sz) => (
                   <li key={sz}>
                     <button
-                      className={`w-full text-left px-2 py-1.5 rounded-lg text-sm transition-colors ${
+                      className={`w-full text-start px-2 py-1.5 rounded-lg text-sm transition-colors ${
                         sz === 'All'
                           ? 'bg-primary-subtle text-primary font-medium'
                           : 'text-text-secondary hover:text-text-primary hover:bg-surface-overlay'

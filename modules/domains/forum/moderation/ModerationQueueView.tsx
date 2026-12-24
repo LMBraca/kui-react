@@ -159,7 +159,7 @@ function Reports({ item, ctx }: { item: ModerationItem; ctx: Ctx }) {
               </Badge>
             ))}
           </p>
-          <ul className="flex flex-col gap-1.5 border-l-2 border-error/40 pl-3" aria-label={m.reports}>
+          <ul className="flex flex-col gap-1.5 border-s-2 border-error/40 ps-3" aria-label={m.reports}>
             {open.map((r) => (
               <li key={r.id} className="text-xs text-text-secondary">
                 <span className="font-medium text-text-primary">{m[`reason_${r.reason}`]}</span>
@@ -195,9 +195,9 @@ function ItemCard({
   const { m } = ctx;
   const headId = useId();
   const status = item.status === 'pending'
-    ? <Badge variant="warning" size="sm"><FontAwesomeIcon icon={faHourglassHalf} className="mr-1 h-2.5 w-2.5" aria-hidden="true" />{m.statusPending}</Badge>
+    ? <Badge variant="warning" size="sm"><FontAwesomeIcon icon={faHourglassHalf} className="me-1 h-2.5 w-2.5" aria-hidden="true" />{m.statusPending}</Badge>
     : item.status === 'spam'
-      ? <Badge variant="error" size="sm"><FontAwesomeIcon icon={faBan} className="mr-1 h-2.5 w-2.5" aria-hidden="true" />{m.statusSpam}</Badge>
+      ? <Badge variant="error" size="sm"><FontAwesomeIcon icon={faBan} className="me-1 h-2.5 w-2.5" aria-hidden="true" />{m.statusSpam}</Badge>
       : <Badge variant="success" size="sm">{m.statusPublish}</Badge>;
   const actions = itemActions(item);
   // "in {topic}": the words around the topic's link, in the translation's order.
@@ -236,7 +236,7 @@ function ItemCard({
               <a href={item.topic.url} className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-sm">{item.topic.title}</a>
               {item.kind === 'reply' && after && <span className="font-normal text-text-secondary">{after}</span>}
             </h3>
-            <blockquote className="line-clamp-4 border-l-2 border-border-strong pl-3 text-sm text-text-primary break-words" aria-label={m.excerpt}>
+            <blockquote className="line-clamp-4 border-s-2 border-border-strong ps-3 text-sm text-text-primary break-words" aria-label={m.excerpt}>
               {item.excerpt}
             </blockquote>
             {item.status === 'pending' && (item.holdReasons ?? []).length > 0 && (
@@ -288,7 +288,7 @@ function ItemCard({
               href={item.url}
               size="xs"
               variant="ghost"
-              className="@3xl:ml-auto"
+              className="@3xl:ms-auto"
               iconRight={<FontAwesomeIcon icon={faArrowUpRightFromSquare} className="h-3 w-3" aria-hidden="true" />}
             >
               {m.open}
@@ -355,7 +355,7 @@ function TabPanel({
         <span className="text-xs text-text-secondary" aria-live="polite">
           {chosen.length > 0 ? fillModeration(m.selected, { count: chosen.length }) : ''}
         </span>
-        <div className="flex flex-wrap items-center gap-2 @2xl:ml-auto">
+        <div className="flex flex-wrap items-center gap-2 @2xl:ms-auto">
           {bulkActions(tab).map((a) => {
             const applies = applicableIds(items, chosen, a).filter((id) => !busy.has(id));
             return (
@@ -456,7 +456,7 @@ export function ModerationQueueView({
     badge: (
       <span
         className={cn(
-          'ml-1.5 inline-flex min-w-5 justify-center rounded-full px-1.5 text-xs font-semibold tabular-nums',
+          'ms-1.5 inline-flex min-w-5 justify-center rounded-full px-1.5 text-xs font-semibold tabular-nums',
           counts[t] > 0 && t !== 'spam' ? 'bg-error text-text-inverse' : 'bg-surface-sunken text-text-secondary',
         )}
       >

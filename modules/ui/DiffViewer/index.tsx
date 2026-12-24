@@ -44,6 +44,8 @@ export function DiffViewer({
 
   return (
     <div
+      // A diff is an LTR code surface (old on the left, new on the right): it does not mirror right to left.
+      dir="ltr"
       data-kui-diffviewer
       data-mode={mode}
       data-language={language ?? undefined}

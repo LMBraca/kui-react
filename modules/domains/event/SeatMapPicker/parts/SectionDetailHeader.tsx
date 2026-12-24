@@ -41,7 +41,7 @@ export function SectionDetailHeader({
       </div>
 
       {node.pricing && (
-        <div className="shrink-0 text-right">
+        <div className="shrink-0 text-end">
           <p className="text-sm font-black text-text-primary">
             {node.pricing.price === 0
               ? 'Ücretsiz'

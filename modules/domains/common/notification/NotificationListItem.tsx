@@ -71,7 +71,7 @@ export function NotificationListItem({
       {!read && (
         <span
           aria-hidden="true"
-          className="absolute left-1 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-primary"
+          className="absolute inset-s-1 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-primary"
         />
       )}
 

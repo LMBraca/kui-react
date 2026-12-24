@@ -1,0 +1,7 @@
+{
+  "why": "Files or folders the right-to-left codemod and audit skip. Prefer dir=\"ltr\" on a drawn surface, or an arbitrary property such as [left:0], to listing a file here.",
+  "dirs": {
+    "modules/app/WidgetKit/": "Its markup and model output are a parity contract with kui-ejs and KUInative (tests/parity goldens); it changes in all three together."
+  },
+  "files": []
+}

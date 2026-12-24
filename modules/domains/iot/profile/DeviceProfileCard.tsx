@@ -37,7 +37,7 @@ export function DeviceProfileCard({ profile, deviceCount, href, messages, classN
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
         <Badge variant="neutral" size="sm">{transportLabel(profile.transportType, (t) => m.transport[t])}</Badge>
         <Badge variant="neutral" size="sm">{m.online[profile.onlineRule]}</Badge>
-        <span className="ml-auto inline-flex items-center gap-1 text-xs text-text-secondary">
+        <span className="ms-auto inline-flex items-center gap-1 text-xs text-text-secondary">
           <FontAwesomeIcon icon={faMicrochip} className="h-3 w-3" aria-hidden="true" />
           <span>{deviceCount === null || deviceCount === undefined ? '—' : deviceCount}</span>
           <span className="sr-only">{m.profiles.devices}</span>

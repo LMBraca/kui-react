@@ -84,7 +84,7 @@ export default function TravelThemeLayout({ children }: { children: React.ReactN
         {/* ── Promo strip ── */}
         {promoVisible && (
           <div className="bg-primary text-primary-fg py-2 px-4 text-center text-xs sm:text-sm relative">
-            <FontAwesomeIcon icon={faBolt} className="w-3.5 h-3.5 mr-1.5" aria-hidden="true" />
+            <FontAwesomeIcon icon={faBolt} className="w-3.5 h-3.5 me-1.5" aria-hidden="true" />
             <strong>Flash Sale:</strong> Up to 30% off selected hotels —{' '}
             <Link href="/theme/travel/hotels" className="underline font-semibold hover:opacity-80">
               Book now
@@ -93,7 +93,7 @@ export default function TravelThemeLayout({ children }: { children: React.ReactN
               type="button"
               onClick={() => setPromoVisible(false)}
               aria-label="Dismiss promotion"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-primary-fg/80 hover:text-primary-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fg"
+              className="absolute inset-e-3 top-1/2 -translate-y-1/2 text-primary-fg/80 hover:text-primary-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fg"
             >
               <FontAwesomeIcon icon={faXmark} className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -116,7 +116,7 @@ export default function TravelThemeLayout({ children }: { children: React.ReactN
               </Link>
 
               {/* Right: currency + auth + mobile menu */}
-              <div className="ml-auto flex items-center gap-2 shrink-0">
+              <div className="ms-auto flex items-center gap-2 shrink-0">
                 {/* Deals */}
                 <Link
                   href="/theme/travel/hotels"

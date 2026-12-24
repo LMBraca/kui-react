@@ -68,7 +68,7 @@ export function HeaderCell<T extends Record<string, unknown>>({
         <span
           aria-hidden="true"
           data-part="sort-order"
-          className="ml-0.5 inline-flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-fg px-1"
+          className="ms-0.5 inline-flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-fg px-1"
         >
           {sortOrder}
         </span>

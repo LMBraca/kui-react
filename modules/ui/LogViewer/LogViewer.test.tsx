@@ -228,3 +228,10 @@ describe('useLogStream', () => {
     expect(result.current.lines).toHaveLength(1);
   });
 });
+
+describe('LogViewer right to left', () => {
+  it('the log lines are an LTR surface inside a right-to-left page', () => {
+    render(<div dir="rtl"><LogViewer lines={makeLines(7)} /></div>);
+    expect(screen.getByRole('listbox')).toHaveAttribute('dir', 'ltr');
+  });
+});
