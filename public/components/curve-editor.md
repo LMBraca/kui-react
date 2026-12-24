@@ -7,7 +7,7 @@
 - **status:** beta
 - **since:** 2026-12
 
-An editable curve of points over two numeric axes, in the ControlTile frame. Drag a point, move it with the keys, or type its numbers in the paired list, which is the single-pointer way WCAG 2.2 SC 2.5.7 asks for. A drag writes once on release; keys write once when idle or when focus leaves; Escape cancels. Points keep their order, stay `minXGap` apart and, with `monotonic`, never fall as x rises. A read-back that differs is drawn dashed with a legend. With `onChange` in place of `onCommit` it is a draft editor: each gesture goes to the host, nothing is written, and the frame shows no Sending or Done, so the host can send the whole curve with its own Apply. `requiredMarkers` draws fixed minimums as hollow markers. All text comes from `messages` and every number from `xFormat` / `yFormat`. SVG; part of the Chart library (`@/modules/ui/Chart`), logic in `curve-logic.ts`.
+An editable curve of points over two numeric axes, in the ControlTile frame. Drag a point, move it with the keys, or type its numbers in the paired list, which is the single-pointer way WCAG 2.2 SC 2.5.7 asks for. A drag writes once on release; keys write once when idle or when focus leaves; Escape cancels. Points keep their order, stay `minXGap` apart and, with `monotonic`, never fall as x rises. A read-back that differs is drawn dashed with a legend. With `onChange` in place of `onCommit` it is a draft editor: each gesture goes to the host, nothing is written, and the frame shows no Sending or Done, so the host can send the whole curve with its own Apply. `requiredMarkers` draws fixed minimums as hollow markers. A key or drag move held by a limit calls `onClamp` with what held it (the domain, a neighbour or the least gap), so the host can say where it stopped and why; a held drag also draws a tick at that edge. All text comes from `messages` and every number from `xFormat` / `yFormat`. SVG; part of the Chart library (`@/modules/ui/Chart`), logic in `curve-logic.ts`.
 
 ## When to use
 
@@ -38,7 +38,7 @@ One number (ControlSlider) or a range (RangeSlider). A chart that is only read (
   - `Insert` — Add a point in the widest gap and focus it
   - `Escape` — Cancel the gesture and return to the last written curve
 
-Each point is role="slider" with aria-valuenow as its x, its neighbours as the bounds, and aria-valuetext naming both values and its position; ARIA sliders are one-dimensional, so the number list is the fallback. Point targets are 24 px. Read-only keeps points focusable and readable, and shows the reason as text. Honours prefers-reduced-motion and forced colours.
+Each point is role="slider" with aria-valuenow as its x, its neighbours as the bounds, and aria-valuetext naming both values and its position; ARIA sliders are one-dimensional, so the number list is the fallback. Point targets are 24 px. Read-only keeps points focusable and readable, and shows the reason as text. A clamped move says nothing by itself: `onClamp` hands it to the host, which announces it in its own words. Honours prefers-reduced-motion and forced colours.
 
 ## Design tokens consumed
 
