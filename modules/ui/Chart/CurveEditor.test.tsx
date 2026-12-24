@@ -58,11 +58,14 @@ describe('CurveEditor', () => {
     act(() => p.focus());
     for (let i = 0; i < 3; i++) fireEvent.keyDown(p, { key: 'ArrowRight' });
     fireEvent.keyDown(p, { key: 'ArrowUp', shiftKey: true });
-    expect(p).toHaveAttribute('aria-valuetext', '63 C, 60 %, point 2 of 3');
+    expect(p).toHaveAttribute('aria-valuetext', '63 C, 55 %, point 2 of 3');
+    expect(p).toHaveAttribute('aria-valuenow', '63');
+    expect(p).toHaveAttribute('aria-valuemin', '41');
+    expect(p).toHaveAttribute('aria-valuemax', '79');
     expect(onCommit).not.toHaveBeenCalled();
     act(() => p.blur());
     expect(onCommit).toHaveBeenCalledTimes(1);
-    expect(onCommit).toHaveBeenCalledWith([{ x: 40, y: 30 }, { x: 63, y: 60 }, { x: 80, y: 90 }]);
+    expect(onCommit).toHaveBeenCalledWith([{ x: 40, y: 30 }, { x: 63, y: 55 }, { x: 80, y: 90 }]);
   });
 
   it('keys write once after they go idle; Home and End reach the lowest and highest y allowed', async () => {
@@ -169,12 +172,15 @@ describe('CurveEditor', () => {
     expect(onCommit).not.toHaveBeenCalled();
     fireEvent.keyDown(y, { key: 'Enter' });
     expect(onCommit).toHaveBeenLastCalledWith([{ x: 40, y: 30 }, { x: 60, y: 90 }, { x: 80, y: 90 }]);
+    expect(screen.getByRole('status')).toHaveTextContent('Highest allowed is 90 %.');
     await waitFor(() => expect(screen.getByText('Done')).toBeInTheDocument());
     fireEvent.click(screen.getByRole('button', { name: 'Add point' }));
     expect(onCommit).toHaveBeenCalledTimes(2);
     expect(onCommit.mock.calls[1]![0]).toHaveLength(4);
     // While a write is pending nothing else is sent.
     expect(screen.getByRole('button', { name: 'Remove point 1' })).toBeDisabled();
+    // Focus goes to the new point's first field.
+    await waitFor(() => expect(field(2, 'X', 4)).toHaveFocus());
     await waitFor(() => expect(screen.getByRole('button', { name: 'Remove point 1' })).toBeEnabled());
     fireEvent.click(screen.getByRole('button', { name: 'Remove point 1' }));
     expect(onCommit).toHaveBeenCalledTimes(3);
@@ -211,6 +217,44 @@ describe('CurveEditor', () => {
     expect(container.querySelectorAll('[data-threshold]')).toHaveLength(2);
     expect(screen.getByText('warm')).toBeInTheDocument();
     expect(screen.getByText('Now 52 C')).toBeInTheDocument();
+  });
+
+  it('draft mode: onChange gets each gesture, nothing is written, and the frame never says Sending or Done', async () => {
+    const onChange = vi.fn();
+    const onCommit = vi.fn().mockResolvedValue(undefined);
+    render(<CurveEditor value={CURVE} xDomain={[20, 100]} yDomain={[20, 100]} monotonic onChange={onChange} onCommit={onCommit} />);
+    const p = await waitFor(() => point(2));
+    act(() => p.focus());
+    fireEvent.keyDown(p, { key: 'ArrowUp' });
+    act(() => p.blur());
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith([{ x: 40, y: 30 }, { x: 60, y: 51 }, { x: 80, y: 90 }]);
+    expect(onCommit).not.toHaveBeenCalled();
+    expect(screen.queryByText('Sending…')).toBeNull();
+    expect(screen.queryByText('Done')).toBeNull();
+  });
+
+  it('Insert adds a point in the widest gap and focuses it; at the least count Remove says why', async () => {
+    const { onCommit } = editor({ value: CURVE.slice(0, 2) });
+    const p = await waitFor(() => point(1, 2));
+    expect(screen.getByText('At least 2 points are needed.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Remove point 1' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Remove point 1' })).toHaveAccessibleDescription('At least 2 points are needed.');
+    act(() => p.focus());
+    fireEvent.keyDown(p, { key: 'Insert' });
+    await waitFor(() => expect(point(2, 3)).toHaveFocus());
+    expect(point(2, 3)).toHaveAttribute('aria-valuetext', '50 C, 40 %, point 2 of 3');
+    act(() => point(2, 3).blur());
+    expect(onCommit).toHaveBeenCalledTimes(1);
+  });
+
+  it('required markers draw hollow and cannot be moved', async () => {
+    const { container } = editor({ requiredMarkers: [{ x: 40, y: 40 }, { x: 70, y: 60 }] });
+    await waitFor(() => expect(container.querySelectorAll('[data-curve-required]')).toHaveLength(2));
+    const m = container.querySelector('[data-curve-required]')!;
+    expect(m).toHaveAttribute('pointer-events', 'none');
+    expect(m).toHaveAttribute('fill', 'var(--surface-raised)');
+    expect(screen.getAllByRole('slider')).toHaveLength(3);
   });
 
   it('renders on the server without the window', () => {
