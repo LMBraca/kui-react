@@ -67,7 +67,7 @@ export function buildCurveEditorData(): ShowcaseComponent[] {
       id: 'curve-editor',
       title: 'CurveEditor',
       category: 'Molecule',
-      abbr: 'Ce',
+      abbr: 'Cw',
       since: '2026-12',
       status: 'beta',
       description:

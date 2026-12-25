@@ -65,7 +65,7 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'heatmap-chart',      title: 'HeatmapChart',    category: 'Molecule', abbr: 'Hm', since: '2026-10', status: 'beta' },
       { id: 'world-map',          title: 'WorldMap',        category: 'Molecule', abbr: 'Wm', since: '2026-12', status: 'beta' },
       { id: 'time-series-chart',  title: 'TimeSeriesChart', category: 'Molecule', abbr: 'Ts', since: '2026-10', status: 'beta' },
-      { id: 'curve-editor',       title: 'CurveEditor',     category: 'Molecule', abbr: 'Ce', since: '2026-12', status: 'beta' },
+      { id: 'curve-editor',       title: 'CurveEditor',     category: 'Molecule', abbr: 'Cw', since: '2026-12', status: 'beta' },
       { id: 'diff-viewer',       title: 'DiffViewer',      category: 'Molecule', abbr: 'Dv', since: '2026-05' },
       { id: 'accordion',         title: 'Accordion',       category: 'Molecule', abbr: 'Ac', since: '2026-09' },
       { id: 'range-slider',      title: 'RangeSlider',     category: 'Molecule', abbr: 'Rs', since: '2026-09' },
